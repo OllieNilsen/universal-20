@@ -76,6 +76,10 @@ The same learning assumptions can be added to the accounts of Cinque, Abels and 
 
 `python/crossing.py` extends the noun phrase grammar to longer hierarchies and looks for the inverse cross-serial pattern, which Abels (2007) says is unattested without a bound. If a host has at most *k* places, the inverse pattern stops at *k* + 1 pairs. The attested straight pattern has no such bound if a waiting word can itself host and the timing rule is dropped. Dropping the timing rule adds the order Dem A Num N.
 
+## Lifting without detours
+
+`python/open_lifting.py` replaces detours by a second case of lifting. It gives exactly Cinque's 14 orders, with one derivation each and no tuples. [ONE_RULE.md](ONE_RULE.md) has the rule and the proof, and shows that lifting alone cannot give cross-serial dependencies.
+
 ## Holmberg's Generalization
 
 `python/clauses.py` is a grammar for Norwegian clauses, after the remnant movement analysis in Nilsen (2003). Like the noun phrase grammar, it uses right adjoints only. `python/holmberg.py` is an earlier version with left adjoints, which gives the same orders. The grammar gets all 51 judgements coded from that chapter right, but it was built to fit them. Of ten from Nilsen (2005) it gets eight right, after prepositional phrases were added for them.

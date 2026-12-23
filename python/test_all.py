@@ -1,5 +1,6 @@
 """python3 -m unittest -v    (about a minute, on all processors)"""
 import unittest
+from itertools import permutations
 from multiprocessing import Pool
 
 import adjective_detours
@@ -8,6 +9,7 @@ import crossing
 import holmberg
 import lambek
 import lifting
+import open_lifting
 import participles
 import rivals
 import stops
@@ -108,6 +110,16 @@ class Holmberg(unittest.TestCase):
         self.assertLessEqual(set(participles.orders(4, True)), cinque)
         self.assertEqual(cinque - set(participles.orders(4, early='every need')), {(4, 1, 3, 2)})
         self.assertLessEqual(set(participles.orders(4, early='every need')), cinque)
+
+    def test_one_rule(self):
+        """Lifting open phrases gives exactly the 213-avoiding orders: Cinque's 14 with four words, and 42 with five."""
+        for n, count in ((3, 5), (4, 14), (5, 42)):
+            got = open_lifting.orders(n)
+            self.assertEqual(set(got), {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
+            self.assertEqual((len(got), {len(w) for w in got.values()}), (count, {1}))
+        self.assertEqual(set(open_lifting.orders(4)), crossing.orders(4, first=True))
+        for o in open_lifting.orders(5):
+            self.assertIn(((4, 0),), open_lifting.reductions(sum((x for _, x in open_lifting.derive(o, 5)[0]), ())))
 
     def judgements(self, rule):
         with Pool() as pool:
