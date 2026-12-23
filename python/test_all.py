@@ -17,6 +17,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import weak_pronouns
 import participles
 import pieces
 import power
@@ -221,7 +222,12 @@ class Holmberg(unittest.TestCase):
             got = {tuple(e['order'].split()) for e in examples.values()}
             self.assertEqual(got, pairs.clusters(n, 2))
             self.assertEqual(tuple(examples['1' * (n - 1)]['order'].split()), pairs.dutch(n))
-        self.assertEqual([t['order'] for t in data['topics']], ['Ola har jeg ikke sett', 'jeg har ikke sett Ola', 'ikke har jeg sett Ola', 'jeg så ’n ikke'])
+        self.assertEqual([t['order'] for t in data['topics']], ['Ola har jeg ikke sett', 'jeg har ikke sett Ola', 'ikke har jeg sett Ola', 'kysset har jeg henne ikke', 'jeg så ’n ikke'])
+
+    def test_weak_pronouns(self):
+        """Unlifted pronouns and lifted noun phrases replace the condition on weak pronouns, with one more error (157b)."""
+        wrong = [n for n, good, w in D + NEW if weak_pronouns.gram(w, weak_pronouns.three, 'need', True) != bool(good)]
+        self.assertEqual(wrong, ['157b', '2b+ikke', 'fn7'])
 
     def test_without_tuples(self):
         """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""
