@@ -46,18 +46,21 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <option value="3">Medeiros, easy orders (14)</option>
 <option value="8">No grammar (all 24)</option></select></label>
 <label>All languages start with<select id="start"></select></label>
-<label>Relative clauses pattern with<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option><option value="-1">nothing</option></select></label>
 </div>
 <label class="row"><input type="checkbox" id="habit" checked><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
 <label class="row"><input type="checkbox" id="harmony"><span><b>Harmony.</b> Children prefer the two fully regular orders, N A Num Dem and Dem Num A N (after Abels and Neeleman 2023).</span></label>
 <label class="row"><input type="checkbox" id="nounFirst"><span><b>Noun before adjective.</b> Children prefer the noun to come before the adjective (after Abels and Neeleman 2023).</span></label>
+<label class="row"><input type="checkbox" id="relativeOn" checked><span><b>Relative clauses.</b> Children expect <span id="relativeText">the adjective</span> on the same side of the noun as relative clauses, which follow the noun in four languages out of five (Dryer 2013).</span></label>
 <label class="row"><input type="checkbox" id="own" checked><span id="ownText"></span></label>
+<div class="bar"><button id="none" type="button">All off (baseline)</button><button id="usual" type="button">Default</button></div>
+<p class="soft">With every assumption off, all the possible orders come out about equally common: 5.9 to 6.7% each for the 16 orders of lifting and detours. Switch on one at a time to see what it does.</p>
 <details><summary>More settings</summary>
 <p class="soft">Empty fields differ at random from language to language, within the range shown.</p>
 <div class="grid">
 <label>Phrases each child hears (5–300)<input type="number" id="phrases" min="1" max="1000" step="1" placeholder="random"></label>
 <label>How often speakers undo, % (1–20)<input type="number" id="undo" min="0" max="100" step="any" placeholder="random"></label>
 <label>Speech errors, % (1–10)<input type="number" id="error" min="0.1" max="100" step="any" placeholder="random"></label>
+<label>Modifier linked to relative clauses<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option></select></label>
 <label>How the child chooses<select id="sampler"><option value="0">Best grammar</option><option value="1">In proportion to belief</option></select></label>
 </div></details>
 </form>
@@ -111,6 +114,15 @@ __EFFECTS__
 </ul>
 <p>The best combination of all is Abels and Neeleman's grammar with everything except harmony, at 0.83. Averages over 200 runs per combination, so small differences mean little.</p>
 
+<h2>Why harmony favours one of its two orders</h2>
+<p>Harmony treats N A Num Dem and Dem Num A N exactly alike. Yet if it is the only assumption switched on, N A Num Dem ends up far more common. The reason is which orders are possible:</p>
+<div class="wide"><table><thead><tr><th>Harmony alone, with</th><th class="n">N A Num Dem</th><th class="n">Dem Num A N</th></tr></thead><tbody>
+<tr><td>Lifting and detours (16 orders)</td><td class="n">29.9%</td><td class="n">13.5%</td></tr>
+<tr><td>Cinque's 14 orders</td><td class="n">29.8%</td><td class="n">14.9%</td></tr>
+<tr><td>No grammar (all 24 orders)</td><td class="n">21.2%</td><td class="n">21.5%</td></tr>
+</tbody></table></div>
+<p>Children mostly hear one modifier at a time, such as “N A” or “N Dem”. Six of the possible orders put N first, and in those phrases they all sound the same. When a child cannot tell them apart, harmony tips it towards N A Num Dem. Only one possible order puts N last, so Dem Num A N has no such neighbours to draw from. If all 24 orders are allowed, six begin with N and six end with it, and the two come out equal.</p>
+
 <h2>What this does not show</h2>
 <p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. The “undoing” ingredient has not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
@@ -149,7 +161,7 @@ worker.postMessage({ wasm: bytes });
 let api, account, allowed, rows, canvas, ctx, now, at, slot, piles, x, y, heat, scale, generation, playing = !still, owed = 0, last = 0, job = 0, ink, chosen = 4, trail;
 
 const number = id => $(id).value === "" ? -1 : +$(id).value;
-const settings = () => [account, +$("habit").checked, +$("harmony").checked, +$("nounFirst").checked, +$("own").checked, number("relative"), number("sampler"), number("phrases"),
+const settings = () => [account, +$("habit").checked, +$("harmony").checked, +$("nounFirst").checked, +$("own").checked, $("relativeOn").checked ? number("relative") : -1, number("sampler"), number("phrases"),
   number("undo") < 0 ? -1 : number("undo") / 100, number("error") < 0 ? -1 : number("error") / 100];
 
 function build() {                                          // rows for the orders this account allows
@@ -186,6 +198,7 @@ const line = i => allowed.indexOf(i);
 const goal = (k, s) => { const p = scale; return [(Math.floor(slot[k] / PILE) + .5) * p, line(at[k]) * ROW + ROW / 2 + (slot[k] % PILE - (PILE - 1) / 2) * 6]; };
 
 function restart() {
+  $("relativeText").textContent = $("relative").selectedOptions[0].text;
   api.set(...settings());
   now = [api.world_new(Math.floor(Math.random() * 2 ** 31), LANGUAGES, +$("start").value)];
   generation = 0; trail = []; owed = 0;
@@ -276,6 +289,9 @@ function frame(t) {
 const label = () => $("play").textContent = playing ? "Pause" : "Play";
 $("play").onclick = () => { playing = !playing; label(); };
 $("again").onclick = restart;
+const tick = on => { for (const id of ["habit", "harmony", "nounFirst", "relativeOn", "own"]) $(id).checked = on.includes(id); restart(); };
+$("none").onclick = () => tick([]);
+$("usual").onclick = () => tick(["habit", "relativeOn", "own"]);
 $("form").onsubmit = e => e.preventDefault();
 $("form").onchange = e => { if (!$("form").reportValidity()) return; if (e.target.id === "account") { build(); size(); } restart(); };
 addEventListener("resize", () => canvas && size());

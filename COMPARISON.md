@@ -200,3 +200,18 @@ These checks were made after the results above, without a plan written in advanc
 | mixing, A not basic, detour | 0.75 | 0.63 | 43.7 |
 
 It does not explain the two orders: N Num Dem A is predicted at 7.4, against 1.0. Adding a separate cost for detoured adjectives, next to the three costs, helps no more than splitting the detoured orders at random (9 of 28 splits do at least as well).
+
+## Why harmony favours one of its two orders
+
+Harmony treats N A Num Dem and Dem Num A N alike, but with harmony alone the simulation makes the first more than twice as common (`cargo run --release --example asymmetry`, 600 runs):
+
+| Harmony, with | N A Num Dem | Dem Num A N |
+|---|---|---|
+| 16 orders | 29.9% | 13.5% |
+| 16 orders, and the relative clause link | 30.0% | 10.9% |
+| Cinque's 14 orders | 29.8% | 14.9% |
+| All 24 orders | 21.2% | 21.5% |
+
+Children mostly hear one modifier at a time. The six orders that begin with N sound the same in those phrases, so harmony tips children who cannot tell them apart towards N A Num Dem. Only one of the possible orders ends in N, so Dem Num A N has no such neighbours. When all 24 orders are allowed, the two sides mirror each other and the difference disappears.
+
+**The baseline is even.** With every assumption off, the possible orders come out almost equally common (`cargo run --release --example baseline`, 600 runs): 5.9 to 6.7% each for 16 orders (equal would be 6.2%), 6.7 to 7.7% for Cinque's 14 (7.1%) and 3.9 to 4.4% for all 24 (4.2%). So the set of possible orders does not favour any order by itself. It matters only once an assumption tips the children who are undecided.
