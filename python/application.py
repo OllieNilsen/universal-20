@@ -3,7 +3,7 @@ when a function applies to an argument, the argument is pronounced first. Liftin
 
     finished phrase   x  =>  \\m. m x             (type raising)
     composition       f  =>  \\g. \\y. f (g y)     (a function takes a phrase that still needs something)
-    open need         g  =>  \\m. \\y. m (g y)     (raising and composition)
+    open argument         g  =>  \\m. \\y. m (g y)     (raising and composition)
 
 Every phrase carries its meaning, a real function, so each derivation can be checked against Dem(Num(A(N))).
 Words are numbered 1 (outermost) to n (the head). Level 0 is the bare head, level n-1 the finished phrase."""

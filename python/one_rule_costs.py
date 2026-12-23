@@ -1,4 +1,4 @@
-"""The two costs with the one lifting rule (open_lifting.py): a lift that stops before the top, and a lift past an open need."""
+"""The two costs with the one lifting rule (open_lifting.py): a lift that stops before the top, and a lift past an open argument."""
 import csv
 
 import numpy as np
@@ -13,7 +13,7 @@ WORDS = ['', 'Dem', 'Num', 'A', 'N']
 
 
 def table():
-    """For each order: adjusted frequency, languages, lifts as {word: (before the open need, after it, reaches the top)}."""
+    """For each order: adjusted frequency, languages, lifts as {word: (before the open argument, after it, reaches the top)}."""
     freq, out = frequencies(), []
     for o, ways in orders(4).items():
         (way,), name = ways, ' '.join(WORDS[w] for w in o)

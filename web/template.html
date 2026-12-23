@@ -84,13 +84,13 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>How an order is built</h2>
 <p id="about"></p>
 <div class="wide" id="links"></div>
-<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. The type x ⊸ y wants an x and gives a y, and x ⊸ y ⊸ z wants an x and then a y. Each line is one inference.</p>
-<p class="key soft"><span><i style="background:var(--dot)"></i>⊸E: x and x ⊸ y give y, with the argument first</span><span><i style="background:var(--move)"></i>lift: a phrase that is an x becomes (x ⊸ y) ⊸ y</span><span><i style="background:var(--third)"></i>comp: x ⊸ y becomes (s ⊸ x) ⊸ s ⊸ y, to pass on an open need</span></p>
+<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. The type x ⊸ y wants an x, its argument, and gives a y, and x ⊸ y ⊸ z wants an x and then a y. Each line is one inference.</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>⊸E: x and x ⊸ y give y, with the argument first</span><span><i style="background:var(--move)"></i>lift: a phrase that is an x becomes (x ⊸ y) ⊸ y</span><span><i style="background:var(--third)"></i>comp: x ⊸ y becomes (s ⊸ x) ⊸ s ⊸ y, to pass on an open argument</span></p>
 <p>A lifted word has its type from the lexicon, shown in orange. A phrase cannot be listed in the lexicon, so its lift is a step in the derivation. Either way, lifting is a theorem of linear logic. In lambda terms it turns <i>x</i> into <i>λm. m x</i>, so the meaning stays the same. But lifting has to be limited. If a word could have every type that linear logic derives, all 24 orders would be possible. Here a lifted phrase takes its modifiers from the inside out, one word at a time. That leaves 14. If a lifted phrase could also take phrases, there would be 22, the number that Steedman (2020) argues for.</p>
-<p>A cost on every lift does not explain which orders are common, because English needs three lifts. Two things do make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open need</b>. The four commonest orders have neither.</p>
+<p>A cost on every lift does not explain which orders are common, because English needs three lifts. Two things do make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open argument</b>. The four commonest orders have neither.</p>
 <h2>Which grammars children choose</h2>
-<p>A modifier follows the phrase it combines with, or goes first because the phrase was lifted to take it. The phrase may be finished by then, or still have an open need.</p>
-<p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Lifted to take it</span><span><i style="background:var(--third)"></i>Lifted past an open need</span><span>Thin bar: real languages</span></p>
+<p>A modifier follows the phrase it combines with, or goes first because the phrase was lifted to take it. The phrase may be finished by then, or still have an open argument.</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Lifted to take it</span><span><i style="background:var(--third)"></i>Lifted past an open argument</span><span>Thin bar: real languages</span></p>
 <div class="types" id="types"></div>
 <h2>Follow one language</h2>
 <p class="soft">Its latest changes, newest first. The words that changed place in the grammar are marked with *.</p>
@@ -100,7 +100,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>What the rules exclude: No 213</h2>
 <p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The grammar derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
 <div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
-<p><b>Antisymmetry: functors follow.</b> No language, word or rule chooses a direction, and in base order, languages differ only in what is lifted. With the opposite convention, the 14 orders would be the mirror images of these. They would cover 485 of the 576 languages, and not 565.</p>
+<p><b>Antisymmetry: functors follow.</b> No language, word or rule chooses a direction, and in base order, languages differ only in what is lifted. With the opposite principle, the 14 orders would be the mirror images of these. They would cover 485 of the 576 languages, and not 565.</p>
 <p>The same rules give the orders of Dutch and German verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern.</p>
 
 <h2>Words that wait</h2>
@@ -116,12 +116,12 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <div class="picks"><label class="row">Sentence <select id="topic"></select></label></div>
 <div class="wide"><table class="mono steps"><thead><tr><th>Word</th><th>Rule</th><th>Type</th><th>Waiting</th><th>Main</th></tr></thead><tbody id="topicSteps"></tbody></table></div>
 <p class="soft">v is a verb, o a verb phrase with its object, a with adverbs, s with a subject, f with the finite auxiliary, and c a finished clause. Levels can be skipped.</p>
-<p><b>Weak pronouns.</b> A verb wants its object, but in Norwegian objects are always lifted. A full noun phrase is lifted in the lexicon, and a weak pronoun only in the derivation. If a need that a lift created cannot be passed on by another lift, <i>jeg så ikke Ola</i> is possible, but not <i>*jeg så ikke 'n</i>. With this and three conditions for Norwegian, 59 of 61 judgements come out right. It also fits that a stressed pronoun behaves like a full noun phrase: <i>jeg så ikke HAM</i> is fine. In <i>kysset har jeg 'a ikke</i>, <i>jeg 'a</i> is a phrase that still wants the verb, like the remnant verb phrase in Nilsen (2003). Since <i>ikke 'a</i> cannot be such a phrase, <i>*kysset har jeg ikke 'a</i> is out.</p>
+<p><b>Weak pronouns.</b> A verb wants its object, but in Norwegian objects are always lifted. A full noun phrase is lifted in the lexicon, and a weak pronoun only in the derivation. If an open argument that a lift introduced cannot be passed on by another lift, <i>jeg så ikke Ola</i> is possible, but not <i>*jeg så ikke 'n</i>. With this and three conditions for Norwegian, 59 of 61 judgements come out right. It also fits that a stressed pronoun behaves like a full noun phrase: <i>jeg så ikke HAM</i> is fine. In <i>kysset har jeg 'a ikke</i>, <i>jeg 'a</i> is a phrase that still wants the verb, like the remnant verb phrase in Nilsen (2003). Since <i>ikke 'a</i> cannot be such a phrase, <i>*kysset har jeg ikke 'a</i> is out.</p>
 <h3>Why waiting is needed</h3>
 <ul>
-<li>Without waiting, the Dutch order needs one more open need for every verb. If there is no limit on open needs, the grammar is too strong: it is not mildly context-sensitive.</li>
+<li>Without waiting, the Dutch order needs one more open argument for every verb. If there is no limit on open arguments, the grammar is too strong: it is not mildly context-sensitive.</li>
 <li>If there is a limit but no waiting, the grammar is context-free, which is too weak for Swiss German.</li>
-<li>With a limit and with waiting, it is mildly context-sensitive, and two open needs are enough for any number of verbs.</li>
+<li>With a limit and with waiting, it is mildly context-sensitive, and two open arguments are enough for any number of verbs.</li>
 </ul>
 <p>What may wait, and where it lands, is still stipulated for each case. In the noun phrase, nothing changes if only the noun may wait. If every word could wait, all 24 orders would come back.</p>
 
@@ -130,7 +130,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <div class="wide"><table><thead><tr><th>Account</th><th>Own ingredient</th><th class="n">Fit</th></tr></thead><tbody>
 <tr><td>Abels and Neeleman</td><td>Movement is sometimes undone</td><td class="n">0.79</td></tr>
 <tr><td>No grammar, all 24 orders</td><td>Words are sometimes put back in closest-first order</td><td class="n">0.78</td></tr>
-<tr><td>Lifting</td><td>Lifts past an open need are sometimes undone</td><td class="n">0.67</td></tr>
+<tr><td>Lifting</td><td>Lifts past an open argument are sometimes undone</td><td class="n">0.67</td></tr>
 <tr><td>Medeiros</td><td>Waiting after N is sometimes undone</td><td class="n">0.67</td></tr>
 <tr><td>Medeiros</td><td>Two orders are easier to learn (his idea)</td><td class="n">0.57</td></tr>
 <tr><td>Cinque</td><td>Movement is sometimes undone</td><td class="n">0.57</td></tr>
@@ -168,7 +168,7 @@ __EFFECTS__
 <script>
 const WASM = "__WASM__", ORDERS = __ORDERS__, WAITING = __WAITING__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
 const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
-const OWN = { 0: "<b>Undoing.</b> Speakers sometimes let a phrase meet its open need before it is lifted, and say the resulting order.",
+const OWN = { 0: "<b>Undoing.</b> Speakers sometimes supply the open argument of a phrase before it is lifted, and say the resulting order.",
   1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
   2: "<b>Waiting.</b> Speakers sometimes say any word that must wait at the point where it can be used.",
   3: "<b>Easy orders.</b> N A Num Dem and Dem Num A N are easier to learn, because the child need not know the hierarchy.",
@@ -304,12 +304,12 @@ function bars() {
   forms.forEach((f, j) => { const s = [0, 0, 0], r = [0, 0, 0];
     allowed.forEach(i => { const k = kind(ORDERS[i].form[j]); s[k] += piles[i].length / LANGUAGES; r[k] += rows[i].real / 100; });
     [[f.sim, s], [f.real, r]].forEach(([e, v]) => { v.forEach((q, k) => { e.children[k].style.flex = `${q} 0 0`; e.children[k].hidden = !q; }); });
-    f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, phrase lifted ${(100 * s[1]).toFixed(0)}%, lifted past an open need ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
+    f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, phrase lifted ${(100 * s[1]).toFixed(0)}%, lifted past an open argument ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
 }
 function note(i) { if (account === 0) { const type = ORDERS[i].form.slice().reverse(); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
 function changes() {
   if (!trail.fresh) return; trail.fresh = false;
-  $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", { follows: "follows", first: "lift", open: "lift, open need" }[s] + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
+  $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", { follows: "follows", first: "lift", open: "lift, open argument" }[s] + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
 }
 function choose(i) {
   chosen = i; const o = ORDERS[i];

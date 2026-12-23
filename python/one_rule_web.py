@@ -1,5 +1,5 @@
 """What the web page shows: the derivation of each of the 24 orders with the two rules of the paper (types without direction, see simple.py),
-and examples with waiting words (pairs.py). derive() gives steps (rule, open needs, left, right). infer() turns them into single inferences: elim, lift and comp."""
+and examples with waiting words (pairs.py). derive() gives steps (rule, open arguments, left, right). infer() turns them into single inferences: elim, lift and comp."""
 from itertools import combinations, product
 
 from derivations import frequencies
@@ -20,7 +20,7 @@ def show(t, inner=False):
 
 
 def derive(words):
-    """Every derivation of the string: (type, word) or (type, (rule, open needs, left, right))."""
+    """Every derivation of the string: (type, word) or (type, (rule, open arguments, left, right))."""
     n, basic = len(words), set(TYPES.values())
     chart = {(i, i + 1): [(TYPES[w], w)] for i, w in enumerate(words)}
     for size in range(2, n + 1):
@@ -40,12 +40,12 @@ def nodes(d):
 
 
 def simplest(o):
-    """The derivation shown: fewest steps with an open need, then fewest lifts."""
+    """The derivation shown: fewest steps with an open argument, then fewest lifts."""
     return min(derive(o), key=lambda d: (sum(s > 0 for _, s, _, _ in nodes(d)), sum(r == 'lifted' for r, *_ in nodes(d))))
 
 
 def form(d):
-    """How each modifier is placed: it follows, or a lifted phrase takes it, perhaps past an open need."""
+    """How each modifier is placed: it follows, or a lifted phrase takes it, perhaps past an open argument."""
     out = {w: 'follows' for w in (1, 2, 3)}
     for rule, open_needs, left, _ in nodes(d):
         if rule == 'lifted':
@@ -132,7 +132,7 @@ def web_rows():
         if derive(o):
             best = simplest(o)
             row['tree'], row['form'] = tree(infer(best)), form(best)
-            row['costs'] = [c for c, on in zip(('stopping', 'lifting past an open need'), costs(lifted[order])) if on]
+            row['costs'] = [c for c, on in zip(('stopping', 'lifting past an open argument'), costs(lifted[order])) if on]
         else:
             row['banned'] = next([WORDS[w] for w in t] for t in combinations(o, 3) if t[1] < t[0] < t[2])
         rows.append(row)

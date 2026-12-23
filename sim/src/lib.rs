@@ -56,7 +56,7 @@ pub enum Account {
     Lifting,
     /// L17: as L, but N is lifted, not the modifier. This adds Dem A Num N. See python/lifting.py.
     LiftedNoun,
-    /// O: one rule, lifting that also applies to a phrase with an open need (ONE_RULE.md). Such a lift is sometimes undone.
+    /// O: one rule, lifting that also applies to a phrase with an open argument (ONE_RULE.md). Such a lift is sometimes undone.
     OneRule,
     /// M1: waiting after N is sometimes undone.
     StackAfterNoun,

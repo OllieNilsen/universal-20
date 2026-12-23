@@ -4,7 +4,7 @@ A verb wants its object, e -o o. A full noun phrase is lifted in the lexicon, (e
 the derivation. Assume that a need created by such a lift cannot be passed on by another lift. Then *ikke Ola* can be a phrase that still wants the
 verb and is lifted again, but *ikke 'n* cannot.
 
-After a fronted verb the subject may be low, as in the remnant VP of Nilsen (2003): kysset har [jeg 'a] ikke. The open need of *jeg 'a* is that of
+After a fronted verb the subject may be low, as in the remnant VP of Nilsen (2003): kysset har [jeg 'a] ikke. The open argument of *jeg 'a* is that of
 *jeg*, so the phrase can be lifted over *har*. Without the low subject, this order is lost unless the fronted verb waits (wait=True).
 
 Versions compared: none; stipulated (the old condition); strict (a pronoun combines only with the verb and its arguments);

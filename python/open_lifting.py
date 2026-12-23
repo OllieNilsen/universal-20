@@ -4,7 +4,7 @@ Every modifier has one type and follows, as in lifting.py. A phrase of type n1 i
     n1            ->  n2^r n1^rr n2
 A phrase that still needs n0 on its left is lifted in the same way. The new need is met first:
     n0^r n1       ->  n2^r n1^rr n0^r n2
-Lifting is written on the last word. If the open need belongs to an earlier word, the last word passes it on:
+Lifting is written on the last word. If the open argument belongs to an earlier word, the last word passes it on:
     red three:  n0^r n1 . n1^r n2      three -> n1^r n0^rr n3^r n2^rr n0^r n3
 There are no tuples, no detours and no silent words. Words are numbered 1 (outermost) to n (the noun).
 """
@@ -28,7 +28,7 @@ def forms(k, top, open_needs=True, passing=True):
         for c in range(top - level + 1):                                # the last lifts, after all needs
             after, end = lift(level, range(level + 1, level + c + 1))
             yield t + after + ((end, 0),), how + (c,)
-        for need in range(below) if passing else ():                    # or pass on an open need, and lift before it
+        for need in range(below) if passing else ():                    # or pass on an open argument, and lift before it
             for b in range(1, top - level + 1):
                 middle, y = lift(level, range(level + 1, level + b + 1))
                 yield from rest(y, need, t + ((need, 2),) + middle + ((need, 1),), how + (b,))
@@ -86,7 +86,7 @@ def cancel(t):
 
 
 def derive(o, n):
-    """The proof in ONE_RULE.md as a program: the word types for a 213-avoiding order. Returns [(word, type)], the open need and the result.
+    """The proof in ONE_RULE.md as a program: the word types for a 213-avoiding order. Returns [(word, type)], the open argument and the result.
     Levels are exact here: word w has the basic type (n-w-1)^r (n-w), and the noun has type 0."""
     if len(o) == 1:
         k = n - o[0]
@@ -106,7 +106,7 @@ def derive(o, n):
 
 
 SETTINGS = {'lifting finished phrases only': dict(open_needs=False, passing=False), 'and a word whose own need is open': dict(passing=False),
-            'and a phrase with an open need': {}}
+            'and a phrase with an open argument': {}}
 
 
 def report(job):

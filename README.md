@@ -25,9 +25,9 @@ Types say what a word wants and what it then gives, but nothing about left and r
 cd python
 python3 simple.py                   # the two rules: which orders they derive
 python3 pairs.py                    # waiting words: noun phrases, Dutch and German verbs, Norwegian topics
-python3 power.py                    # why open needs without a limit are too strong
+python3 power.py                    # why open arguments without a limit are too strong
 python3 one_rule_web.py             # every derivation, as on the web page
-python3 one_rule_costs.py           # the two costs: stopping a lift, and lifting past an open need
+python3 one_rule_costs.py           # the two costs: stopping a lift, and lifting past an open argument
 cd ../sim
 cargo run --release --example one_rule   # the learning simulation with this grammar
 ```
@@ -36,7 +36,7 @@ cargo run --release --example one_rule   # the learning simulation with this gra
 
 ## The earlier grammar
 
-An earlier version was a restricted form of Stabler's tupled pregroup grammar. Instead of lifting past an open need, a modifier could be detoured (it combines silently and is pronounced later). It allows Num N Dem A and N Num Dem A as well: 16 orders, and 571 languages.
+An earlier version was a restricted form of Stabler's tupled pregroup grammar. Instead of lifting past an open argument, a modifier could be detoured (it combines silently and is pronounced later). It allows Num N Dem A and N Num Dem A as well: 16 orders, and 571 languages.
 
 ```sh
 cd python

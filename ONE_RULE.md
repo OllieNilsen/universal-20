@@ -6,11 +6,11 @@
 
 - **Types** are strings of simple types *a*, *aʳ*, *aʳʳ*, … The only operation on them is contraction: *a aʳ → 1*, *aʳ aʳʳ → 1*, and so on. Only right adjoints are used.
 - **Hierarchy.** Words are numbered 1 (outermost) to *n* (the head). Below, *s(k)* is the type of a phrase whose outermost word is *k*. The head has type *s(n)*. Every other word *i* has one basic type, *s(i+1)ʳ s(i)*: it follows its phrase.
-- **Lifting.** Let a phrase have type *Γ s(k)*, where *Γ* is empty or one open need *s(j)ʳ*. Then it can be lifted to *s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. It now takes word *k−1* on its left, before *Γ* is met.
+- **Lifting.** Let a phrase have type *Γ s(k)*, where *Γ* is empty or one open argument *s(j)ʳ*. Then it can be lifted to *s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. It now takes word *k−1* on its left, before *Γ* is met.
 
 The rule used in the paper so far is the case where *Γ* is empty.
 
-Lifting can be written on the last word of the phrase. If the last word has type *δ s(k)*, it becomes *δ Γʳ s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. *Γʳ* cancels the open need, and *Γ* puts it back after the new one.
+Lifting can be written on the last word of the phrase. If the last word has type *δ s(k)*, it becomes *δ Γʳ s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. *Γʳ* cancels the open argument, and *Γ* puts it back after the new one.
 
 ## Theorem [No 213]
 
@@ -19,7 +19,7 @@ The orders of 1 … *n* are exactly those with no 2-1-3 pattern: no three words 
 **What phrases there are.** Every phrase covers an unbroken stretch *i … j* of the hierarchy, and is built in one of three ways:
 
 1. one word;
-2. *X Y*, where *Y* has an open need that *X* meets. *X* then covers the inner part *k+1 … j*, and *Y* the outer part *i … k*;
+2. *X Y*, where *Y* has an open argument that *X* meets. *X* then covers the inner part *k+1 … j*, and *Y* the outer part *i … k*;
 3. *i X*, where *X* covers *i+1 … j* and is lifted to take *i*. The new need is *s(i)ʳ s(i+1)ʳʳ*, and only the basic type of word *i* meets it.
 
 **No other order.** By induction, no phrase has the pattern.

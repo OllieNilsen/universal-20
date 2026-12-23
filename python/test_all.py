@@ -176,7 +176,7 @@ class Holmberg(unittest.TestCase):
         self.assertIn('m', {t for t, _ in simple.parse('kysset tror jeg ikke at han har henne'.split(), long)})
 
     def test_open_needs_are_a_queue(self):
-        """Without a bound on open needs, blocks must all have the same size, for any number of blocks: not semilinear."""
+        """Without a bound on open arguments, blocks must all have the same size, for any number of blocks: not semilinear."""
         for n in range(1, 5):
             for w in product(['Va', 'V#', 'Aa', 'A#'], repeat=n):
                 self.assertEqual(power.accepts([*w, 'V0']), power.queue([*w, 'V0']))
@@ -221,7 +221,7 @@ class Holmberg(unittest.TestCase):
                 self.assertEqual(r['tree'][0], 'n₃')
                 proof = one_rule_web.infer(one_rule_web.simplest([one_rule_web.WORDS.index(w) for w in r['order'].split()]))
                 self.assertTrue(one_rule_web.valid(proof), r['order'])
-                self.assertEqual('open' in r['form'], 'lifting past an open need' in r['costs'])
+                self.assertEqual('open' in r['form'], 'lifting past an open argument' in r['costs'])
 
     def test_web_page_waiting(self):
         """The clusters on the page are the ones that pairs.py derives by adding one verb at a time, and the topics are right."""

@@ -1,5 +1,5 @@
 """The two rules of simple.py on pairs (FORMAL.md, "Tuples again"). A phrase is (waiting part ; main part). Both rules put each part together in
-the same order: argument before function. At a landing place the waiting part is pronounced first. No phrase may have more than `bound` open needs."""
+the same order: argument before function. At a landing place the waiting part is pronounced first. No phrase may have more than `bound` open arguments."""
 from itertools import permutations
 
 from open_lifting import avoids_213
@@ -88,7 +88,7 @@ def clusters(n, bound):
 if __name__ == '__main__':
     for n in (3, 4, 5):
         want = {tuple(map(str, o)) for o in permutations(range(1, n + 1)) if avoids_213(o)}
-        print(n, 'words, one open need. No 213 if nothing waits:', orders(noun_phrase(n), f'n{n - 1}') == want,
+        print(n, 'words, one open argument. No 213 if nothing waits:', orders(noun_phrase(n), f'n{n - 1}') == want,
               '| if every word may wait:', len(orders(noun_phrase(n), f'n{n - 1}', wait='any')), 'orders')
         if n < 5:
             print('   if only the noun may wait, and lands anywhere:', orders({**noun_phrase(n)}, f'n{n - 1}', wait='any-simple') == want)
@@ -97,7 +97,7 @@ if __name__ == '__main__':
             got = clusters(n, bound)
             verbs = {tuple(int(w[1]) for w in o if w[0] == 'V') for o in got}
             want = {o for o in permutations(range(1, n + 1)) if avoids_213(o)}
-            print(f'at most {bound} open needs, {n} verbs: {len(got)} orders, Dutch {dutch(n) in got}, verbs = No 213: {verbs == want}, inside No 213: {verbs <= want},',
+            print(f'at most {bound} open arguments, {n} verbs: {len(got)} orders, Dutch {dutch(n) in got}, verbs = No 213: {verbs == want}, inside No 213: {verbs <= want},',
                   'arguments outermost first:', all(o[:n] == dutch(n)[:n] for o in got))
     for name, lex in (('objects want the verb', NORWEGIAN), ('the verb wants its object', ARGUMENTS)):
         print(name)
