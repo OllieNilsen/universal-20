@@ -1,5 +1,7 @@
 """python3 -m unittest -v    (about a minute, on all processors)"""
 import unittest
+
+import numpy as np
 from itertools import permutations
 from multiprocessing import Pool
 
@@ -10,6 +12,7 @@ import holmberg
 import lambek
 import lifting
 import one_rule_clauses
+import one_rule_costs
 import open_lifting
 import participles
 import rivals
@@ -121,6 +124,13 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(set(open_lifting.orders(4)), crossing.orders(4, first=True))
         for o in open_lifting.orders(5):
             self.assertIn(((4, 0),), open_lifting.reductions(sum((x for _, x in open_lifting.derive(o, 5)[0]), ())))
+
+    def test_one_rule_costs(self):
+        """The two costs counted on the lifts of the one rule."""
+        rows = one_rule_costs.table()
+        f = np.array([r[1] for r in rows])
+        _, all_orders, others, _ = one_rule_costs.fit(np.array([[1, *one_rule_costs.costs(r[3])] for r in rows], float), f)
+        self.assertEqual((sum(r[2] for r in rows), round(all_orders, 2), round(others, 2)), (565, .82, .68))
 
     def test_without_tuples(self):
         """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""

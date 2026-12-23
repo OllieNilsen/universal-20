@@ -19,6 +19,16 @@ function link(words) {
 }
 const clauses = JSON.parse(require('child_process').execFileSync('python3', [`${__dirname}/../python/clauses.py`, '--pictures']));
 for (const [name, words] of Object.entries(clauses)) FIGURES[name] = [link(words)];
+// The one lifting rule (ONE_RULE.md). Clause levels, from the inside: v, o object, a adverb, s subject, f finite auxiliary, c clause.
+const ONE_RULE = {
+  'open-lift': 'books|noun|n₀; red||n₀ʳ n₁; these||n₂ʳ n₃; three|lifted: takes these first|n₃ʳ n₂ʳʳ n₁ʳ n₃',
+  'one-jeg-saa-n-ikke': 'jeg|topic|fʳ c; så||v; ’n||vʳ o; ikke|lifted: takes the topic|oʳ cʳ fʳʳ c',
+  'one-jeg-har-ikke-sett-n': 'jeg|topic|fʳ c; har||aʳ f; ikke||oʳ a; sett||v; ’n|lifted to the top|vʳ aʳ oʳʳ fʳ aʳʳ cʳ fʳʳ c',
+  'one-at-jeg-ikke-saa-n': 'at||sʳ c; jeg||aʳ s; ikke||oʳ a; så||v; ’n|lifted to the top|vʳ aʳ oʳʳ sʳ aʳʳ cʳ sʳʳ c',
+  'one-kysset-har-jeg-henne-ikke': 'kysset||v; har||sʳ f; jeg||aʳ s; henne||vʳ o; ikke|lifted: takes jeg and har before v|oʳ vʳʳ sʳ aʳʳ fʳ sʳʳ vʳ f',
+  'one-jeg-saa-ikke-ola': 'jeg|topic|fʳ c; så||v; ikke||oʳ a; Ola|lifted: takes ikke before v|aʳ oʳʳ vʳ cʳ fʳʳ c',
+};
+for (const [name, text] of Object.entries(ONE_RULE)) FIGURES[name] = [link(text.split('; ').map(w => { const [word, note, types] = w.split('|'); return [word, note, types.split(' ')]; }))];
 const STEP = 18, depth = (links, [a, b]) => 24 + STEP * Math.max(0, ...links.filter(([c, d]) => a < c && d < b).map(l => (depth(links, l) - 24) / STEP + 1));
 function draw({ words, links, left, says, gap: GAP = 44 }, x0, width) {
   const gap = (width - words.reduce((n, w) => n + (w[2].length - 1) * GAP, 0)) / words.length, at = []; let x = x0, out = '';

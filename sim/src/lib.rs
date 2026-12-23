@@ -56,6 +56,8 @@ pub enum Account {
     Lifting,
     /// L17: as L, but N is lifted, not the modifier. This adds Dem A Num N. See python/lifting.py.
     LiftedNoun,
+    /// O: one rule, lifting that also applies to a phrase with an open need (ONE_RULE.md). Such a lift is sometimes undone.
+    OneRule,
     /// M1: waiting after N is sometimes undone.
     StackAfterNoun,
     /// M2: all waiting is sometimes undone.
@@ -101,7 +103,7 @@ impl Account {
         let mut o = *order;
         match self {
             Account::LiftedNoun if o == [0, 2, 1, 3] => o = [0, 1, 3, 2],
-            Account::Lifting | Account::LiftedNoun | Account::StackAfterNoun => o[n + 1..].sort_unstable_by(|a, b| b.cmp(a)),
+            Account::Lifting | Account::LiftedNoun | Account::StackAfterNoun | Account::OneRule => o[n + 1..].sort_unstable_by(|a, b| b.cmp(a)),
             Account::AnythingNested => {
                 o[..n].sort_unstable();
                 o[n + 1..].sort_unstable_by(|a, b| b.cmp(a));
@@ -125,7 +127,9 @@ impl Account {
     }
     /// Times that lifting starts and then stops before the top of the noun phrase.
     fn stops(self, order: &Order) -> usize {
-        (1..3).filter(|&m| before_noun(order, m) && !before_noun(order, m - 1)).count()
+        // N Num A Dem: the adjective is lifted to take the numeral, before N, and then stops.
+        let open = self == Account::OneRule && *order == [3, 1, 2, 0];
+        (1..3).filter(|&m| before_noun(order, m) && !before_noun(order, m - 1)).count() + open as usize
     }
     /// Steps by which the child prefers this order, before hearing anything.
     fn preference(self, row: usize) -> f64 {
@@ -594,6 +598,7 @@ mod tests {
     fn lifts_are_counted() {
         let count = |o: Order| (Account::Lifting.lifts(&o), Account::Lifting.lifted_words(&o));
         assert_eq!([[3, 2, 1, 0], [0, 1, 2, 3], [0, 3, 2, 1], [2, 3, 1, 0], [0, 2, 3, 1]].map(|o| Account::Lifting.stops(&o)), [0, 0, 0, 1, 1]);
+        assert_eq!([[3, 1, 2, 0], [3, 2, 0, 1], [2, 3, 0, 1]].map(|o| Account::OneRule.stops(&o)), [1, 0, 1]);
         assert_eq!(count([3, 2, 1, 0]), (0, 0)); // N A Num Dem
         assert_eq!(count([0, 1, 2, 3]), (3, 1)); // Dem Num A N: only N is lifted, three times
         assert_eq!(count([0, 1, 3, 2]), (2, 1)); // Dem Num N A: only A is lifted, twice

@@ -57,7 +57,8 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 
 ## Costs and coverage
 
-- The 14 orders need an open lift exactly where they needed a detour. So the two costs, stopping and detouring, become stopping and open lifting, and every figure for the 14 orders is unchanged.
+- The 14 orders need an open lift exactly where they needed a detour. The other cost, stopping, now also applies to N Num A Dem, where the adjective is lifted to take the numeral and then stops. `python/one_rule_costs.py`: the correlation with adjusted frequency is 0.82, against 0.87 for the earlier costs, and 0.68 when each order is predicted from the others.
+- In the learning simulation (`sim/examples/one_rule.rs`, 2,000 runs), carrying on and undoing give 0.75, against 0.85 with the earlier grammar.
 - Num N Dem A (5 languages) and N Num Dem A (1 language) are no longer derived. Nor is Dem A Num N (3 languages), as before.
 
 ## Holmberg's Generalization without tuples
@@ -89,3 +90,7 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 - The subject has two heights: next to the verb, or among the adverbs when there is an auxiliary or complementiser.
 - The object is always below the adverbs. This cannot hold in Dutch and German, where *object, adverb, verb* is a good order. There, objects would have to be allowed above adverbs.
 - The program works with phrases and conditions, not with word types.
+
+## What it is not for
+
+Scrambling, topicalization, wh-movement and cross-serial dependencies break the ban on 2-1-3, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
