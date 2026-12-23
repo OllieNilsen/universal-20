@@ -125,6 +125,15 @@ class Holmberg(unittest.TestCase):
         for o in open_lifting.orders(5):
             self.assertIn(((4, 0),), open_lifting.reductions(sum((x for _, x in open_lifting.derive(o, 5)[0]), ())))
 
+    def test_one_rule_cross_serial(self):
+        """The Dutch and German orders are derived if the verbs cluster first, but the Dutch one is not if each verb takes its argument at once."""
+        for n in (2, 3, 4):
+            a, v = range(1, n + 1), range(n + 1, 2 * n + 1)
+            for order in ((*a, *v), (*a, *reversed(v))):
+                types = sum((x for _, x in open_lifting.derive(order, 2 * n)[0]), ())
+                self.assertIn(((2 * n - 1, 0),), open_lifting.reductions(types))
+            self.assertFalse(open_lifting.avoids_213((*range(1, 2 * n, 2), *range(2, 2 * n + 1, 2))))
+
     def test_one_rule_costs(self):
         """The two costs counted on the lifts of the one rule."""
         rows = one_rule_costs.table()

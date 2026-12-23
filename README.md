@@ -78,7 +78,7 @@ The same learning assumptions can be added to the accounts of Cinque, Abels and 
 
 ## Lifting without detours
 
-`python/open_lifting.py` replaces detours by a second case of lifting. It gives exactly Cinque's 14 orders, with one derivation each and no tuples. [ONE_RULE.md](ONE_RULE.md) has the rule and the proof, and shows that lifting alone cannot give cross-serial dependencies.
+`python/open_lifting.py` replaces detours by a second case of lifting. It gives exactly Cinque's 14 orders, with one derivation each and no tuples. [ONE_RULE.md](ONE_RULE.md) has the rule and the proof, and discusses cross-serial dependencies: their order is derived if the verbs form a cluster before they take their arguments.
 
 ## Holmberg's Generalization
 

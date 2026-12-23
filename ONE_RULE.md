@@ -36,20 +36,14 @@ There are 1, 2, 5, 14, 42, … such orders (the Catalan numbers). With four word
 
 The theorem is about phrases. When lifting is written on words, the program finds the same orders for three, four and five words, with one derivation each.
 
-## Corollary: no cross-serial dependencies
+## Cross-serial dependencies
 
-Take two alternating series, A1 = 1, V1 = 2, A2 = 3, V2 = 4, A3 = 5, V3 = 6. All four cross-serial orders have the pattern from three pairs on:
+It depends on the hierarchy. Let A1, A2, A3 be the arguments of the verbs V1, V2, V3.
 
-| | order | pattern |
-|---|---|---|
-| straight, A first | 1 3 5 2 4 6 | 3 2 4 |
-| straight, V first | 2 4 6 1 3 5 | 2 1 3 |
-| inverse, A first | 5 3 1 6 4 2 | 5 3 6 |
-| inverse, V first | 6 4 2 5 3 1 | 4 2 5 |
+- **Each verb takes its argument at once:** A1 > V1 > A2 > V2 > A3 > V3. The Dutch order A1 A2 A3 V1 V2 V3 is 1 3 5 2 4 6, which has the pattern (3 2 4). So does the inverse order V3 V2 V1 A3 A2 A1, 6 4 2 5 3 1 (4 2 5).
+- **The verbs cluster first:** A1 > A2 > A3 > V1 > V2 > V3. The Dutch order is 1 2 3 4 5 6 and the German order A1 A2 A3 V3 V2 V1 is 1 2 3 6 5 4. Both are derived, for any number of pairs. So is the inverse order, 6 5 4 3 2 1, which Abels (2007) claims is unattested without a limit.
 
-So lifting alone gives neither the unattested inverse pattern nor the attested straight one.
-
-This does not depend on the details of the lifting rule. A pregroup grammar with a finite lexicon generates a context-free language (Buszkowski 2001), and Swiss German is not context-free (Shieber 1985). So no choice of types without tuples can work for Swiss German. Something more is needed there, such as the tuples of Stabler (2008).
+The types give the order, but not which argument belongs to which verb. A pregroup grammar with a finite lexicon generates a context-free language (Buszkowski 2001), and Swiss German, where the verbs fix the cases of their arguments, is not context-free (Shieber 1985). So unlimited case matching needs something more.
 
 ## Is this just a monoid?
 
@@ -93,4 +87,4 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 
 ## What it is not for
 
-Scrambling, topicalization, wh-movement and cross-serial dependencies break the ban on 2-1-3, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
+Scrambling, topicalization and wh-movement break the ban on 2-1-3, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
