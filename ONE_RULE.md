@@ -88,3 +88,5 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 ## What it is not for
 
 Scrambling, topicalization and wh-movement break the ban on 2-1-3, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
+
+**Where the two meet.** A participle can be fronted out of an embedded clause: *Kysset tror jeg ikke at han har henne* (judgement by the author). So participle fronting belongs to the other system, also in *kysset har jeg henne ikke*. The rest, *har jeg henne ikke*, is derived as before: it is a phrase with an open need for a verb. The other system would meet that need at a distance. The ban on 2-1-3 then holds of words as they are pronounced, not of the place where the participle belongs.
