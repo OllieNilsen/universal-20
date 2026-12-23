@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal 20: lifting, detours and learning</title>
+<style>
+:root { color-scheme: light; --bg:#fff; --ink:#191919; --soft:#666; --line:#ddd; --real:#257de0; --sim:#f47230; --tint:#f5f5f5; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --real:#338ced; --sim:#e76624; --tint:#242424; } }
+* { box-sizing: border-box; }
+body { margin:0 auto; max-width:60rem; padding:2rem 1rem 4rem; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; } h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; }
+p { max-width:42rem; margin:.5rem 0; } .soft { color:var(--soft); font-size:.875rem; }
+fieldset { border:0; padding:0; margin:1rem 0; } legend { font-weight:600; padding:0; margin-bottom:.25rem; }
+label { display:block; padding:.25rem 0; } label.row { display:flex; gap:.5rem; align-items:baseline; }
+select,input[type=number] { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:.3rem .4rem; max-width:100%; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.5rem 1.5rem; } .grid label { font-size:.875rem; } .grid input,.grid select { display:block; width:100%; margin-top:.2rem; }
+button { font:inherit; font-weight:600; padding:.5rem 1.2rem; border:0; border-radius:4px; background:var(--ink); color:var(--bg); cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--real); outline-offset:2px; }
+progress { width:12rem; accent-color:var(--ink); vertical-align:middle; margin-left:1rem; }
+.result { margin:1.5rem 0 1rem; } .result b { font-size:2rem; font-variant-numeric:tabular-nums; margin-right:.5rem; }
+.key span { margin-right:1.25rem; } .key i,.sw { display:inline-block; width:.75rem; height:.75rem; border-radius:2px; margin-right:.4rem; }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } th { text-align:left; font-size:.875rem; color:var(--soft); font-weight:500; padding:.25rem .5rem .25rem 0; }
+td { padding:.3rem .5rem .3rem 0; border-top:1px solid var(--line); vertical-align:middle; } td.n,th.n { text-align:right; white-space:nowrap; }
+td.bars { width:50%; min-width:7rem; } .bar { height:8px; border-radius:0 4px 4px 0; min-width:1px; } .bar + .bar { margin-top:2px; }
+tr[data-i] { cursor:pointer; } tr[data-i]:hover,tr[data-i].on { background:var(--tint); }
+tr button { all:unset; cursor:pointer; white-space:nowrap; } tr button:focus-visible { outline:2px solid var(--real); }
+.wide { overflow-x:auto; } .steps td { white-space:nowrap; font-family:ui-monospace,monospace; font-size:.875rem; }
+</style>
+</head>
+<body>
+<h1>Why are some noun phrase orders common and others rare?</h1>
+<p>Languages order demonstrative, numeral, adjective and noun in different ways. A small grammar allows 16 of the 24 possible orders. This page asks whether children learning from their parents, generation after generation, would make the common orders common.</p>
+<p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
+
+<h2>Simulation</h2>
+<p>A simulated child hears random phrases, such as “Dem N”, picks the grammar that best explains them, and passes it on. Choose what else to assume:</p>
+<form id="form">
+<fieldset><legend>Assumptions</legend>
+<label class="row"><input type="checkbox" id="habit" checked><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
+<label class="row"><input type="checkbox" id="waiting" checked><span><b>Waiting.</b> Speakers sometimes put a detoured word back next to the word it combines with.</span></label>
+<label>Children expect relative clauses to stand on the same side of the noun as
+<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option><option value="-1">nothing in particular</option></select></label>
+</fieldset>
+<details><summary>More settings</summary>
+<p class="soft">Empty fields are drawn at random for every run, from the range shown.</p>
+<div class="grid">
+<label>Phrases each child hears (5–300)<input type="number" id="phrases" min="1" max="1000" step="1" placeholder="random"></label>
+<label>Detours undone, % (1–20)<input type="number" id="undo" min="0" max="100" step="any" placeholder="random"></label>
+<label>Speech errors, % (1–10)<input type="number" id="error" min="0.1" max="100" step="any" placeholder="random"></label>
+<label>How the child chooses<select id="sampler"><option value="0">Best grammar</option><option value="1">In proportion to belief</option></select></label>
+<label>Number of runs<input type="number" id="runs" min="1" max="5000" step="1" value="200" required></label>
+<label>First random seed<input type="number" id="seed" min="0" max="1000000" step="1" value="0" required></label>
+</div></details>
+<p><button id="go">Run</button><progress id="bar" max="1" value="0" hidden aria-label="Progress"></progress></p>
+</form>
+<div class="result" role="status" id="result"></div>
+<p class="key soft"><span><i style="background:var(--real)"></i>Real languages</span><span><i style="background:var(--sim)"></i>Simulated</span></p>
+<table><thead><tr><th>Order</th><th>Share of the 16 orders</th><th class="n">Real %</th><th class="n">Simulated %</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="soft">Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area. Choose an order to see how it is built.</p>
+
+<h2 id="how">How an order is built</h2>
+<p id="about"></p>
+<div class="wide"><table class="steps"><thead><tr><th>Add</th><th>Form</th><th>Type of the word</th><th>Result</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p class="soft">n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left, and xˡ looks for one on its right. ε is silence. A detoured word combines silently and is pronounced later, when a host picks up its waiting piece (a or u).</p>
+
+<h2>What this does not show</h2>
+<p>The three assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. “Waiting” does most of the work and has not been shown independently. The simulation starts from the 16 orders, so it says nothing about why the other eight are rare or missing.</p>
+
+<script>
+const WASM = "__WASM__", ORDERS = __ORDERS__;
+const $ = id => document.getElementById(id);
+const total = ORDERS.reduce((s, o) => s + o.frequency, 0);
+const real = ORDERS.map(o => 100 * o.frequency / total);
+
+// The worker keeps the page responsive while the simulation runs.
+const worker = new Worker(URL.createObjectURL(new Blob([`
+let api;
+onmessage = async ({ data: d }) => {
+  try {
+    if (d.wasm) { api = (await WebAssembly.instantiate(d.wasm)).instance.exports; return postMessage({ ready: true }); }
+    const mean = new Float64Array(16), share = () => new Float64Array(api.memory.buffer, api.buffer(), 16);
+    let last = performance.now();
+    for (let k = 0; k < d.runs; k++) {
+      api.run(d.seed + k, d.habit, d.waiting, d.relative, d.sampler, d.phrases, d.undo, d.error);
+      share().forEach((x, i) => mean[i] += x);
+      if (performance.now() - last > 100) { last = performance.now(); postMessage({ done: (k + 1) / d.runs, mean: mean.map(x => x / (k + 1)) }); }
+    }
+    const m = mean.map(x => x / d.runs);
+    share().set(m);
+    postMessage({ done: 1, mean: m, fit: api.fit(), p: api.fit_p(4000), runs: d.runs });
+  } catch (e) { postMessage({ failed: String(e) }); }
+};`], { type: "text/javascript" })));
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+
+const rows = ORDERS.map((o, i) => {
+  const tr = el("tr"); tr.dataset.i = i;
+  const name = el("td"), b = el("button", o.order); b.type = "button"; name.append(b);
+  const bars = el("td", undefined, "bars"), r = el("div", undefined, "bar"), s = el("div", undefined, "bar");
+  r.style.background = "var(--real)"; s.style.background = "var(--sim)"; bars.append(r, s);
+  const rn = el("td", real[i].toFixed(1), "n"), sn = el("td", "–", "n");
+  tr.append(name, bars, rn, sn); tr.onclick = () => choose(i); $("rows").append(tr);
+  return { tr, b, r, s, sn };
+});
+
+function draw(sim) {
+  const top = Math.max(...real, ...(sim || []));
+  rows.forEach((x, i) => {
+    x.r.style.width = 100 * real[i] / top + "%";
+    x.s.style.width = sim ? 100 * sim[i] / top + "%" : "0";
+    x.s.style.visibility = sim ? "visible" : "hidden";
+    x.sn.textContent = sim ? sim[i].toFixed(1) : "–";
+    x.tr.title = `${ORDERS[i].order}: real ${real[i].toFixed(1)}%` + (sim ? `, simulated ${sim[i].toFixed(1)}%` : "");
+  });
+}
+
+function choose(i) {
+  const o = ORDERS[i];
+  rows.forEach((x, j) => { x.tr.classList.toggle("on", i === j); x.b.setAttribute("aria-pressed", i === j); });
+  $("about").textContent = `${o.order}: ${o.languages} ${o.languages === 1 ? "language" : "languages"}. Costs: ${o.costs.join(", ") || "none"}.`;
+  $("steps").replaceChildren(...o.steps.map(s => { const tr = el("tr"); s.forEach(c => tr.append(el("td", c))); return tr; }));
+}
+
+const busy = on => { $("go").disabled = on; $("bar").hidden = !on; };
+const percent = id => $(id).value === "" ? -1 : $(id).value / 100;
+
+worker.onmessage = ({ data: d }) => {
+  if (d.ready) return $("form").requestSubmit();
+  if (d.failed) { busy(false); $("result").textContent = "The simulation could not run in this browser: " + d.failed; return; }
+  $("bar").value = d.done;
+  draw(Array.from(d.mean, x => 100 * x));
+  if (d.done < 1 || d.fit === undefined) return;
+  busy(false);
+  const n = el("b", Number.isNaN(d.fit) ? "–" : d.fit.toFixed(2).replace("-", "−"));
+  $("result").replaceChildren(n, "rank correlation with real languages",
+    el("div", Number.isNaN(d.fit) ? "Every order came out equally often, so there is no ranking to compare."
+      : `1 is the same ranking, 0 is no relation. ${(100 * d.p).toFixed(d.p < .01 ? 2 : 0)}% of random shuffles fit at least as well. Average of ${d.runs} ${d.runs === 1 ? "run" : "runs"}.`, "soft"));
+};
+worker.onerror = () => { busy(false); $("result").textContent = "The simulation could not start in this browser."; };
+
+$("form").onsubmit = e => {
+  e.preventDefault(); busy(true); $("bar").value = 0; $("result").textContent = "Running…";
+  worker.postMessage({ seed: +$("seed").value, runs: +$("runs").value, habit: +$("habit").checked, waiting: +$("waiting").checked,
+    relative: +$("relative").value, sampler: +$("sampler").value, phrases: $("phrases").value === "" ? -1 : +$("phrases").value, undo: percent("undo"), error: percent("error") });
+};
+draw(); choose(4);
+busy(true); worker.postMessage({ wasm: Uint8Array.from(atob(WASM), c => c.charCodeAt(0)) });
+</script>
+</body>
+</html>

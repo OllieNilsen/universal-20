@@ -1,0 +1,25 @@
+"""Norwegian judgements, coded as strings of word classes.
+
+D: the 51 judgements from chapter 3 of Nilsen (2003), Eliminating Positions. The grammar in
+holmberg.py was built to fit these.
+NEW: ten from Nilsen (2005), Some notes on cyclic linearization. Prepositional phrases were
+added to the grammar for these, with the judgements known.
+
+Each entry is (example number, 1 good or 0 bad, words). Letters: a adverb, f focus particle,
+v verb (v9 the main verb, lower numbers auxiliaries), S I O subject, indirect object, object,
+P prepositional phrase, C complementiser, x a topic such as "therefore". Numbers give the
+scope order; a final w marks a weak pronoun.
+"""
+X="""128a 1 S a2 f3 v9 a4|128b 0 S a2 v9 a4|129 0 S f3 v9 a2 a4|130a 1 S f3 v9 a4 O|130b 0 S f3 a4 v9 O|119a 1 S f3 v9|120a 1 S v9 f3
+131a 1 x a2 f3 v9 Sw Ow a4|131b 1 x v9 Sw Ow a2 f3 a4|131c 0 x Sw Ow a2 f3 v9 a4|131d 0 x v9 a2 f3 Sw Ow a4
+132a 1 x v9 S Ow a2 a4|132b 1 x v9 a2 a4 S Ow|132c 0 x v9 S a2 a4 Ow|132d 0 x v9 Ow a2 a4 S
+133a 0 C S Ow a4 v9|133b 0 C S a4 O v9|134 0 C a4 v9 Sw Ow|140a 1 O a2 f3 v9 a4 S|140b 1 O a2 f3 v9 S a4|140c 0 O a2 f3 S v9 a4|140d 0 O a2 S f3 v9 a4|140e 0 O S a2 f3 v9 a4
+143 1 S v9 Ow a2|144 1 S v9 a2 O|145a 0 x v9 Ow a2 S|145b 1 x v9 a2 S Ow|152 0 x v1 a4 v2 Sw v9 O|154a 1 S v9 Ow a4|154b 0 S v9 a4 Ow|155a 0 S v1 Ow a4 v9|155b 1 S v1 a4 v9 Ow|156 1 O v1 S a4 v9|157a 1 v9 v1 S Ow a4|157b 0 v9 v1 S a4 Ow
+187 1 S v9 a6 I O|188 1 S v9 I a6 O|194 1 C S a6 v9 O
+189a 1 x v9 S I O a1 a4 a5|189b 1 x v9 S I a1 O a4 a5|189c 1 x v9 S a1 I O a4 a5|189d 1 x v9 S a1 I a4 O a5|189e 1 x v9 S a1 I a4 a5 O|189f 1 x v9 S a1 a4 a5 I O|189g 1 x v9 a1 S a4 a5 I O|189h 1 x v9 a1 a4 S a5 I O|189i 1 x v9 a1 a4 a5 S I O|189j 0 x v9 S a4 a1 I a5 O|189k 0 x v9 S a1 a4 O a5 I
+191a 1 C S a4 a5 a6 a7 v1 v2 v3 v9|191b 0 C S a4 v1 a5 v2 a6 v3 a7 v9"""
+D=[(p.split()[0],int(p.split()[1]),p.split()[2:]) for l in X.split('\n') for p in l.split('|')]
+
+N="""2a 1 x v9 S Iw Ow|2b+ikke 1 x v9 S Ow Iw a4|2b-ikke 0 x v9 S Ow Iw|4a 1 [ v9 P ] v1 S Ow a5|4b 1 S v1 a5 v9 Ow P|4c 0 S v1 a5 v9 P Ow
+6 1 [ v9 P ] v1 S Iw Ow a4|7a 0 [ v9 Ow P ] v1 S Iw a4|7b 1 [ v9 Iw P ] v1 S Ow a4|fn7 0 [ v9 P ] v1 S O a4"""
+NEW=[(p.split()[0],int(p.split()[1]),[w for w in p.split()[2:] if w not in'[]']) for l in N.split('\n') for p in l.split('|')]

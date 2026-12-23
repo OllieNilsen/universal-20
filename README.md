@@ -1,0 +1,91 @@
+# Universal 20: lifting, detours and learning
+
+Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar that allows 16 of the 24 orders, and a simulation of language learning that asks why some of the 16 are more common than others.
+
+Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
+
+## Try it in the browser
+
+Download [`web/index.html`](web/index.html) and open it. It is one file, needs no installation, and runs the simulation on your own computer.
+
+## What is here
+
+| Folder | Contents |
+|---|---|
+| `web/` | The browser version |
+| `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
+| `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
+| `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
+
+## The grammar
+
+It is a restricted form of Stabler's tupled pregroup grammar. A modifier can be basic (after the noun), lifted (before the noun) or detoured (it combines silently and is pronounced later). It allows Cinque's 14 orders plus Num N Dem A and N Num Dem A. These cover 571 of Dryer's 576 languages.
+
+```sh
+cd python
+python3 grammar.py                  # the 16 orders and the forms behind them
+python3 derivations.py              # every derivation, step by step
+python3 derivations.py --clusters   # the same for verb clusters
+```
+
+## The simulation
+
+A child hears random phrases from one of the 16 languages, picks the grammar that best explains them, and passes it on. The prediction is each order's long-run share. Three assumptions can be switched on:
+
+- **Habit:** the child expects modifiers to stand on the same side of the noun.
+- **Waiting:** speakers sometimes put a detoured word back next to the word it combines with. The child does not know this.
+- **Relative clauses:** the child expects adjectives to stand on the same side of the noun as relative clauses, which follow the noun in 579 of 720 languages (Dryer 2013).
+
+Every other setting is drawn at random for each run:
+
+| Setting | Range |
+|---|---|
+| Phrases each child hears | 5 to 300, log scale |
+| Phrases with two modifiers | 5 to 30% |
+| Phrases with three modifiers | 0.5 to 5% |
+| How often each modifier is used | any split, all equally likely |
+| Speech errors | 1 to 10% |
+| Detours undone | 1 to 20% |
+| Strength of habit (Beta parameter) | 0.1 to 1, log scale |
+| Strength of the relative clause link | 1 to 10, log scale |
+
+Rank correlation with Dryer's adjusted frequencies, over 400 runs in the Python version:
+
+| Assumptions | Correlation |
+|---|---|
+| None | −0.09 |
+| Habit | 0.19 |
+| Waiting | 0.52 |
+| Habit and waiting | 0.60 |
+| All three | 0.65 |
+
+The Rust version uses different random numbers and gives 0.63 for all three.
+
+**How far to trust it.** The strengths were not fitted, but the three assumptions were chosen with the frequencies already known, so this is not a blind test. Waiting does most of the work and has not been shown independently. The predicted shares are too even. The simulation starts from the 16 orders, so it does not explain why the other eight are rare or missing.
+
+## Holmberg's Generalization
+
+`python/holmberg.py` is a related grammar for Norwegian clauses, after the remnant movement analysis in Nilsen (2003). It gets all 51 judgements coded from that chapter right, but it was built to fit them. Of ten from Nilsen (2005) it gets eight right, after prepositional phrases were added for them.
+
+## Run and test everything
+
+You need Python 3.10 or later with numpy, and Rust.
+
+```sh
+pip install -r python/requirements.txt
+cd python && python3 -m unittest -v    # about a minute
+python3 learn.py                       # the full Python simulation, about a minute
+cd ../sim && cargo test --release
+
+rustup target add wasm32-unknown-unknown
+python3 ../web/build.py                # rebuilds web/index.html
+```
+
+## Sources
+
+- Cinque (2005), Deriving Greenberg's Universal 20 and its exceptions
+- Dryer (2013), Order of relative clause and noun, in the World Atlas of Language Structures
+- Dryer (2018), On the order of demonstrative, numeral, adjective, and noun
+- Nilsen (2003), Eliminating Positions
+- Nilsen (2005), Some notes on cyclic linearization
+- Stabler (2008), Tupled pregroup grammars

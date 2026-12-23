@@ -1,0 +1,52 @@
+"""python3 -m unittest -v    (about a minute, on all processors)"""
+import unittest
+from multiprocessing import Pool
+
+from costs import NAMES, fit
+from derivations import all_derivations, frequencies
+from grammar import WORDS, orders
+from holmberg import check
+from judgements import D, NEW
+
+
+class NounPhrase(unittest.TestCase):
+    def test_sixteen_orders_each_from_one_choice_of_forms(self):
+        found = orders()
+        self.assertEqual(len(found), 16)
+        self.assertTrue(all(len(f) == 1 for f in found.values()))
+        self.assertEqual(set(found), set(all_derivations()))
+        self.assertEqual(set(found), set(orders(restrict=False)))
+
+    def test_cinque_orders_plus_two(self):
+        rank = {w: i for i, w in enumerate(WORDS)}
+        def banned(o):   # middle ... highest ... lowest
+            p = [rank[w] for w in o.split()]
+            return any(p[j] < p[i] < p[k] for i in range(4) for j in range(i + 1, 4) for k in range(j + 1, 4))
+        cinque = {o for o in frequencies() if not banned(o)}
+        self.assertEqual(len(cinque), 14)
+        self.assertEqual(set(orders()) - cinque, {'Num N Dem A', 'N Num Dem A'})
+        self.assertLessEqual(cinque, set(orders()))
+
+    def test_coverage(self):
+        f = frequencies()
+        self.assertEqual(sum(int(r['languages']) for r in f.values()), 576)
+        self.assertEqual(sum(int(f[o]['languages']) for o in orders()), 571)
+
+    def test_costs(self):
+        w, rho, _ = fit(NAMES)
+        self.assertEqual([round(x, 2) for x in w], [-0.94, -0.81, -1.71])
+        self.assertEqual(round(rho, 2), 0.78)
+
+
+class Holmberg(unittest.TestCase):
+    def test_judgements(self):
+        with Pool() as pool:
+            done = pool.map(check, [(*d, False) for d in D] + [(*d, True) for d in NEW], 1)
+        old, new = done[:len(D)], done[len(D):]
+        self.assertEqual([n for n, g, r, _ in old if g != r], [])
+        # Two known failures, described in the README.
+        self.assertEqual([n for n, g, r, _ in new if g != r], ['2b+ikke', 'fn7'])
+
+
+if __name__ == '__main__':
+    unittest.main()
