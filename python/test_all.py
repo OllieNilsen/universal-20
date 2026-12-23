@@ -22,6 +22,8 @@ import open_lifting
 import pairs
 import typed_clauses
 import weak_pronouns
+import words
+import words_romance
 import participles
 import pieces
 import romance
@@ -283,6 +285,15 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(directions.mixed(n), directions.orders(n, limit='neither'))        # each word has its own direction, and nothing is lifted
             self.assertEqual(directions.mixed(n, 'follow'), here)
         self.assertEqual([len(x) for x in (directions.orders(4, limit='neither'), directions.orders(4) | directions.orders(4, False), directions.mixed(4, 'words'))], [22, 20, 8])
+
+    def test_words(self):
+        """The same data with a direction for every word instead of lifting."""
+        self.assertEqual(words.wrong(), [])
+        self.assertEqual({r: len(words.wrong(words.ALL - {r})) for r in words.RULES}, {'passed': 5, 'weak first': 5, 'finite': 1, 'weak topic': 1, 'waiting': 2})
+        for bag in ('S v9 O a4', 'x v9 S Ow a4', 'S v1 v9 Ow a4', 'S v1 v9 O a4', 'x v9 S I O a4', 'S v1 v9 I Ow a4', 'C S v9 O a4', 'S v9 f3 O a4'):
+            for p in permutations(bag.split()):
+                self.assertEqual(words.derive(p), typed_clauses.derivable(p), p)
+        self.assertEqual((words_romance.wrong('it'), words_romance.wrong('fr')), ([], []))
 
     def test_flip(self):
         """Every derivation has a counterpart with functors first, where Romance clitics and the arguments in clusters are always lifted."""
