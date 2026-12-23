@@ -9,6 +9,7 @@ import adjective_detours
 import application
 import clauses
 import crossing
+import french
 import holmberg
 import lambek
 import lifting
@@ -231,6 +232,11 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(got, pairs.clusters(n, 2))
             self.assertEqual(tuple(examples['1' * (n - 1)]['order'].split()), pairs.dutch(n))
         self.assertEqual([t['order'] for t in data['topics']], ['Ola har jeg ikke sett', 'jeg har ikke sett Ola', 'ikke har jeg sett Ola', 'jeg så ’n ikke'])
+
+    def test_french(self):
+        """Weak pronouns that are never lifted precede the verb and climb past pas and the auxiliary."""
+        self.assertTrue(all(map(french.derivable, french.GOOD + french.EXTRA)))
+        self.assertFalse(any(map(french.derivable, french.BAD)))
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
