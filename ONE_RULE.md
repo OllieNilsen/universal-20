@@ -12,7 +12,7 @@ The rule used in the paper so far is the case where *Γ* is empty.
 
 Lifting can be written on the last word of the phrase. If the last word has type *δ s(k)*, it becomes *δ Γʳ s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. *Γʳ* cancels the open need, and *Γ* puts it back after the new one.
 
-## Theorem (No 213)
+## Theorem [No 213]
 
 The orders of 1 … *n* are exactly those with no 2-1-3 pattern: no three words *b … a … c*, in that order, with *a < b < c*.
 
