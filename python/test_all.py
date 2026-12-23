@@ -6,6 +6,7 @@ from itertools import permutations, product
 from multiprocessing import Pool
 
 import adjective_detours
+import appendix
 import application
 import clauses
 import crossing
@@ -266,6 +267,16 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(typed_clauses.derivable(order.split()), bool(good), order)
         d = typed_clauses.proof(typed_clauses.derive('S v9 Ow a4'.split())[typed_clauses.CL])
         self.assertFalse(typed_clauses.check((d[0], d[1], (12345, *d[2][1:]))))                 # the check does reject a wrong line
+
+    def test_appendix(self):
+        """The tables of the paper: the scores follow from them, every derivation is checked, and the clusters are those of pairs.py."""
+        rows = appendix.data()
+        self.assertEqual({k: (len(v), sum(r['right'] for r in v)) for k, v in rows.items()},
+                         {'Norwegian': (61, 59), 'Italian': (49, 49), 'French': (33, 32), 'Three verbs': (6, 6), 'Four verbs': (24, 24)})
+        for n, key in ((3, 'Three verbs'), (4, 'Four verbs')):
+            for bound in range(1, n + 1):
+                self.assertEqual({tuple(r['text'].split()) for r in rows[key] if r['tree'] and r['open'] <= bound}, pairs.clusters(n, bound))
+            self.assertEqual({r['label'] for r in rows[key] if not r['tree']}, {'-'.join(map(str, o)) for o in permutations(range(1, n + 1)) if not open_lifting.avoids_213(o)})
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""

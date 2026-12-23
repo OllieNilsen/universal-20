@@ -23,3 +23,16 @@ D=[(p.split()[0],int(p.split()[1]),p.split()[2:]) for l in X.split('\n') for p i
 N="""2a 1 x v9 S Iw Ow|2b+ikke 1 x v9 S Ow Iw a4|2b-ikke 0 x v9 S Ow Iw|4a 1 [ v9 P ] v1 S Ow a5|4b 1 S v1 a5 v9 Ow P|4c 0 S v1 a5 v9 P Ow
 6 1 [ v9 P ] v1 S Iw Ow a4|7a 0 [ v9 Ow P ] v1 S Iw a4|7b 1 [ v9 Iw P ] v1 S Ow a4|fn7 0 [ v9 P ] v1 S O a4"""
 NEW=[(p.split()[0],int(p.split()[1]),[w for w in p.split()[2:] if w not in'[]']) for l in N.split('\n') for p in l.split('|')]
+
+
+# The sentences themselves. "%": good for some speakers only, marked so in Nilsen (2005). In (189) the last word, kald (cold), is not coded.
+SENTENCES = dict(zip([n for n, _, _ in D + NEW], """Jens vanligvis bare svarer ikke|Jens vanligvis svarer ikke|Jens bare svarer vanligvis ikke|Jens bare liker ikke fiskekaker|Jens bare ikke liker fiskekaker|Jens bare gikk|Jens gikk bare
+Derfor vanligvis bare svarte 'n 'a ikke|Derfor svarte 'n 'a vanligvis bare ikke|Derfor 'n 'a vanligvis bare svarte ikke|Derfor svarte vanligvis bare 'n 'a ikke
+Derfor svarte Jens 'a vanligvis ikke|Derfor svarte vanligvis ikke Jens 'a|Derfor svarte Jens vanligvis ikke 'a|Derfor svarte 'a vanligvis ikke Jens
+at Jens 'a ikke svarer|at Jens ikke fiskekaker liker|at ikke svarte 'n 'a|Meg vanligvis bare svarte ikke Jens|Meg vanligvis bare svarte Jens ikke|Meg vanligvis bare Jens svarte ikke|Meg vanligvis Jens bare svarte ikke|Meg Jens vanligvis bare svarte ikke
+Jens svarte meg vanligvis|Jens leste vanligvis en bok|Derfor gjenkjente meg vanligvis en student|Derfor gjenkjente vanligvis en student meg|Derfor kan ikke ha 'n sett Jens|Jeg så 'n ikke|Jeg så ikke 'n|Jeg har 'n ikke sett|Jeg har ikke sett 'n|Han har jeg ikke sett|Sett har jeg 'n ikke|Sett har jeg ikke 'n
+Jeg ga alltid Jens en kylling|Jeg ga Jens alltid en kylling|at Jens ofte spiser tran
+Derfor ga Jens Kari kyllingen tydeligvis ikke lenger (kald)|Derfor ga Jens Kari tydeligvis kyllingen ikke lenger (kald)|Derfor ga Jens tydeligvis Kari kyllingen ikke lenger (kald)|Derfor ga Jens tydeligvis Kari ikke kyllingen lenger (kald)|Derfor ga Jens tydeligvis Kari ikke lenger kyllingen (kald)|Derfor ga Jens tydeligvis ikke lenger Kari kyllingen (kald)|Derfor ga tydeligvis Jens ikke lenger Kari kyllingen (kald)|Derfor ga tydeligvis ikke Jens lenger Kari kyllingen (kald)|Derfor ga tydeligvis ikke lenger Jens Kari kyllingen (kald)|Derfor ga Jens ikke tydeligvis Kari lenger kyllingen (kald)|Derfor ga Jens tydeligvis ikke kyllingen lenger Kari (kald)
+at det ikke lenger alltid helt kunne ha blitt ordnet|at det ikke kunne lenger ha alltid blitt helt ordnet
+Hvorfor fortalte du meg det|Hvorfor fortalte du det meg ikke|Hvorfor fortalte du det meg|Lagt på bordet har jeg dem aldri|Jeg har aldri lagt dem på bordet|Jeg har aldri lagt på bordet dem|Gitt tilbake har han henne den nok_ikke|Gitt den gratis har jeg henne ikke|Gitt henne gratis har jeg den ikke|Lagt på bordet har jeg den_boka ikke""".replace('\n', '|').split('|')))
+SOME = {'4a', '6', '7b'}

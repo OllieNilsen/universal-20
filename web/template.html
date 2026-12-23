@@ -28,6 +28,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 .types { display:grid; grid-template-columns:auto 1fr; gap:.3rem .75rem; align-items:center; max-width:42rem; margin:.75rem 0; } .stack { display:flex; gap:2px; height:14px; } .stack div { border-radius:2px; min-width:0; } .stack.real { height:6px; opacity:.55; }
 #trail { min-height:9.5rem; }
 #links svg { display:block; max-width:100%; height:auto; } #links .lex { fill:var(--move); } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links line { stroke:var(--dot); stroke-width:2; } #links line.lift { stroke:var(--move); } #links line.comp { stroke:var(--third); }
+#proof svg { display:block; max-width:none; } #proof .lex { fill:var(--move); } #proof text { fill:var(--ink); } #proof .s { fill:var(--soft); } #proof line { stroke:var(--dot); stroke-width:2; } #proof line.lift { stroke:var(--move); } #proof line.comp { stroke:var(--third); }
 .picks label { max-width:100%; } .picks select { min-width:0; }
 .picks { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; margin:.75rem 0; } .steps td { white-space:nowrap; } @media (max-width:36rem) { .steps { font-size:.8rem; } .steps td, .steps th { font-size:inherit; padding-right:.6rem; } } .steps tr:last-child td { font-weight:600; }
 </style>
@@ -116,9 +117,15 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <div class="picks"><label class="row">Sentence <select id="topic"></select></label></div>
 <div class="wide"><table class="mono steps"><thead><tr><th>Word</th><th>Rule</th><th>Type</th><th>Waiting</th><th>Main</th></tr></thead><tbody id="topicSteps"></tbody></table></div>
 <p class="soft">v is a verb, o a verb phrase with its object, a with adverbs, s with a subject, f with the finite auxiliary, and c a finished clause. Levels can be skipped.</p>
-<p><b>Weak pronouns.</b> A verb wants its object, but in Norwegian objects are always lifted. A full noun phrase is lifted in the lexicon, and a weak pronoun only in the derivation. If an open argument that a lift introduced cannot be passed on by another lift, <i>jeg så ikke Ola</i> is possible, but not <i>*jeg så ikke 'n</i>. With this and three conditions for Norwegian, 59 of 61 judgements come out right. It also fits that a stressed pronoun behaves like a full noun phrase: <i>jeg så ikke HAM</i> is fine. In <i>kysset har jeg 'a ikke</i>, <i>jeg 'a</i> is a phrase that still wants the verb, like the remnant verb phrase in Nilsen (2003). Since <i>ikke 'a</i> cannot be such a phrase, <i>*kysset har jeg ikke 'a</i> is out.</p>
+<p><b>Weak pronouns.</b> A verb wants its object, but in Norwegian objects are always lifted. A full noun phrase is lifted in the lexicon, and a weak pronoun only in the derivation. If an open argument that a lift introduced cannot be passed on by another lift, <i>jeg så ikke Ola</i> is possible, but not <i>*jeg så ikke 'n</i>. With this and four conditions for Norwegian, 59 of 61 judgements come out right. It also fits that a stressed pronoun behaves like a full noun phrase: <i>jeg så ikke HAM</i> is fine. In <i>kysset har jeg 'a ikke</i>, <i>jeg 'a</i> is a phrase that still wants the verb, like the remnant verb phrase in Nilsen (2003). Since <i>ikke 'a</i> cannot be such a phrase, <i>*kysset har jeg ikke 'a</i> is out.</p>
 <p><b>French and Italian clitics.</b> Suppose that clitics are never lifted. Then they are only arguments, and precede the verb: French <i>je vois Marie</i>, but <i>je le vois</i>. The verb can keep its argument open, which gives <i>je ne l'ai pas vu</i> and Italian <i>lo voglio vedere</i>. So Holmberg's Generalization is expected only where weak pronouns are lifted. Italian infinitives wait, and land before their clitics. The clitics therefore keep their order: <i>me lo dà</i>, <i>darmelo</i>, not <i>*darlome</i>.</p>
 <p>Two assumptions from the literature say how high clitics go: all the clitics of a verb attach together to one verb that can host them, and some words, like Italian negation, do not pass on a clitic's argument. With these, all 49 Italian strings and 32 of 33 French ones come out right. The assumptions were chosen to fit, so this is not a test.</p>
+<h3 id="check">Check every sentence</h3>
+<p>These are all the sentences and orders behind the numbers above and in the paper. Choose one to see its derivation, or what excludes it. Each derivation was found by a program, and each inference was checked separately.</p>
+<div class="picks"><label class="row">Set <select id="set"></select></label><label class="row">Sentence <select id="sentence"></select></label></div>
+<p id="verdict" aria-live="polite"></p>
+<div class="wide" id="proof"></div>
+<p class="soft">* is ungrammatical, and % is good for some speakers only. n, d and e are the simple types of a subject, an indirect object and an object (in French and Italian, d is a dative and e an accusative). o is a verb phrase with its objects, a4 a phrase up to adverb 4, &lt;a4 anything lower than that, f a finite clause, and c a finished one. Scripts: <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/typed_clauses.py">Norwegian</a>, <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/romance.py">Italian and French</a>, <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/clusters.py">verb clusters</a>.</p>
 <h3>Why waiting is needed</h3>
 <ul>
 <li>Without waiting, the Dutch order needs one more open argument for every verb. If there is no limit on open arguments, the grammar is too strong: it is not mildly context-sensitive.</li>
@@ -168,7 +175,7 @@ __EFFECTS__
 <p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. Carrying on and undoing have not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
 <script>
-const WASM = "__WASM__", ORDERS = __ORDERS__, WAITING = __WAITING__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
+const WASM = "__WASM__", ORDERS = __ORDERS__, WAITING = __WAITING__, CHECK = __CHECK__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
 const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
 const OWN = { 0: "<b>Undoing.</b> Speakers sometimes supply the open argument of a phrase before it is lifted, and say the resulting order.",
   1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
@@ -322,6 +329,7 @@ function choose(i) {
   $("links").innerHTML = picture(o, say);
 }
 // The derivation: words on top, and a line under the two phrases that each step joins, as in the paper
+const safe = t => t.replace(/</g, "&lt;");
 function picture(o, say) {
   const pen = document.createElement("canvas").getContext("2d"), GAP = 22, H = 30;
   const wide = (t, size, slant = "") => { pen.font = `${slant} ${size}px Georgia, "DejaVu Serif", serif`; return pen.measureText(t).width + 4; };
@@ -329,14 +337,14 @@ function picture(o, say) {
   const box = t => {
     if (typeof t[2] === "boolean") {
       const w = Math.max(wide(say(t[1]), 18, "italic"), wide(t[0], 16));
-      return { w, h: 48, l: 0, r: w, draw: (x, y) => `<text x="${x + w / 2}" y="${y + 18}" font-size="18" font-style="italic">${say(t[1])}</text><text class="${t[2] ? "lex" : ""}" x="${x + w / 2}" y="${y + 42}" font-size="16">${t[0]}</text>` };
+      return { w, h: 48, l: 0, r: w, draw: (x, y) => `<text x="${x + w / 2}" y="${y + 18}" font-size="18" font-style="italic">${say(t[1])}</text><text class="${t[2] ? "lex" : ""}" x="${x + w / 2}" y="${y + 42}" font-size="16">${safe(t[0])}</text>` };
     }
     const [type, rule, ...premises] = t, b = premises.map(box), top = Math.max(...b.map(p => p.h)), name = rule === "elim" ? "⊸E" : rule, tw = wide(type, 16);
     let at = 0; const xs = b.map(p => { const x = at; at += p.w + GAP; return x; });
     let l = xs[0] + b[0].l, r = xs.at(-1) + b.at(-1).r; const c = (l + r) / 2; if (r - l < tw) { l = c - tw / 2; r = c + tw / 2; }
     const shift = Math.max(0, -l), w = Math.max(at - GAP, r + 8 + wide(name, 12)) + shift, m = c + shift;
     return { w, h: top + H, l: m - tw / 2, r: m + tw / 2, draw: (x, y) => b.map((p, i) => p.draw(x + shift + xs[i], y + top - p.h)).join("") +
-      `<line class="${rule}" x1="${x + shift + l}" x2="${x + shift + r}" y1="${y + top + 3}" y2="${y + top + 3}"/><text class="s" x="${x + shift + r + 6}" y="${y + top + 7}" font-size="12" text-anchor="start">${name}</text><text x="${x + m}" y="${y + top + 23}" font-size="16">${type}</text>` };
+      `<line class="${rule}" x1="${x + shift + l}" x2="${x + shift + r}" y1="${y + top + 3}" y2="${y + top + 3}"/><text class="s" x="${x + shift + r + 6}" y="${y + top + 7}" font-size="12" text-anchor="start">${name}</text><text x="${x + m}" y="${y + top + 23}" font-size="16">${safe(type)}</text>` };
   };
   const all = box(o.tree), w = Math.ceil(all.w + 8), h = Math.ceil(all.h + 6);
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Derivation of ${say(o.order)}">${all.draw(4, 0)}</svg>`;
@@ -358,6 +366,15 @@ $("verbs").onchange = $("dutch").onclick = () => verbs(every("1")); $("german").
 $("topic").replaceChildren(...WAITING.topics.map((t, i) => new Option(`${t.order} (${t.gloss})`, i)));
 const topic = () => table("topicSteps", WAITING.topics[+$("topic").value].steps); $("topic").onchange = topic; topic();
 $("banned").replaceChildren(...ORDERS.filter(o => o.banned).map(o => { const tr = el("tr"); tr.append(el("td", o.order), el("td", o.banned.join(" … ")), el("td", o.languages, "n")); return tr; }));
+
+// Every sentence behind the scores
+const pick = () => {
+  const r = CHECK[$("set").value][+$("sentence").value], name = r.mark + r.text;
+  $("verdict").replaceChildren(el("b", name), r.tree ? ` is derived${r.open ? `, with at most ${r.open} open argument${r.open > 1 ? "s" : ""}` : ""}.` : ` is not derived. Excluded by: ${r.why}.`, r.right ? "" : " The grammar is wrong here.");
+  $("proof").innerHTML = r.tree ? picture({ tree: r.tree, order: r.text }, t => t) : "";
+};
+const fill = () => { $("sentence").replaceChildren(...CHECK[$("set").value].map((r, i) => new Option(`${r.label ? r.label + ": " : ""}${r.mark}${r.text}`, i))); pick(); };
+$("set").replaceChildren(...Object.keys(CHECK).map(k => new Option(k, k))); $("set").onchange = fill; $("sentence").onchange = pick; fill();
 
 let shown = 0;
 function frame(t) {

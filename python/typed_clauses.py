@@ -118,7 +118,7 @@ def derive(words, on=ALL, best=True):
                 for f, kind in lex[0]:
                     for s, x in tails(t):
                         if fits(x, f[0]) and not skips(s, f[0]):
-                            put(chain(s, f[1]), (chain(s, f[1]), 'waits', len(s), d, (f, words[0], kind)), ks, True)
+                            put(chain(s, f[1]), (chain(s, f[1]), 'waits', len(s), d, (f, words[0], 'waits')), ks, True)
         if j - i == 1:
             for t, kind in lex[i]:
                 if kind == 'weak':
@@ -184,16 +184,14 @@ def derivable(words, on=ALL):
 def proof(d):
     """(type, word) | (type, 'elim', argument, functor) | (type, 'comp', functor) | (type, 'lift', phrase)."""
     if d[1] == 'land':
-        return (CL, 'land', proof(d[2]))
+        return (d[0], 'land', proof(d[2]))
     if len(d) == 3:
         t, w, kind = d
         t = strip(t)
-        return (t, 'lift', (t[0][0], w)) if kind == 'weak' else (t, w)
+        return (t, 'lift', (t[0][0], w)) if kind == 'weak' else (t, w, 'waits') if kind == 'waits' else (t, w)
     t, rule, k, left, right = d
     t, l, r = strip(t), proof(left), proof(right)
     if rule != 'lifted':
-        if rule == 'waits':
-            r = (*r, 'waits') if len(r) == 2 else r
         for a in [x for x, _ in zip(_open(l[0]), range(k))][::-1]:
             (x, y) = r[0]
             r = (((a, x), (a, y)), 'comp', r)
@@ -216,7 +214,7 @@ def check(p):
         a, f = q[0][0], q[1][0]
         good = isinstance(f, tuple) and fits(a, f[0]) and f[1] == t
     elif rule == 'land':
-        good = fits(q[0][0], F) and t == CL
+        good = t == q[0][0] or fits(q[0][0], F) and t == CL
     elif rule == 'comp':
         (s, x), (s2, y) = t
         good = s == s2 and q[0][0] == (x, y)
@@ -247,13 +245,13 @@ def name(t):
     return {O: 'o', P2: 'p', F: 'f', CL: 'c', 20: 'v', 30: 'a', 30.5: 's'}.get(t) or (f'v{20 - t}' if t < 20 else f'a{30 - t}')
 
 
-def show(p, depth=0):
+def show(p, depth=0, name=name):
     """The proof as text: each line follows from the lines indented below it."""
     pad = '    ' + '  ' * depth
     if len(p) == 2 or p[2] == 'waits':
         return [f"{pad}{name(p[0])}    {p[1]}{' (waits)' if len(p) == 3 else ''}"]
     rule = {'elim': '⊸E', 'lift': 'LIFT', 'comp': 'COMP', 'land': 'LAND'}[p[1]]
-    return [f'{pad}{name(p[0])}    [{rule}]'] + [line for q in p[2:] for line in show(q, depth + 1)]
+    return [f'{pad}{name(p[0])}    [{rule}]'] + [line for q in p[2:] for line in show(q, depth + 1, name)]
 
 
 def excluded_by(words):

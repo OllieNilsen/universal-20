@@ -24,6 +24,9 @@ Types say what a word wants and what it then gives, but nothing about left and r
 ```sh
 cd python
 python3 simple.py                   # the two rules: which orders they derive
+python3 typed_clauses.py show       # the 61 Norwegian sentences, each with its derivation or what excludes it
+python3 romance.py show             # the same for 82 Italian and French strings with clitics
+python3 clusters.py show            # the same for all orders of three and four verbs, with their arguments
 python3 pairs.py                    # waiting words: noun phrases, Dutch and German verbs, Norwegian topics
 python3 power.py                    # why open arguments without a limit are too strong
 python3 one_rule_web.py             # every derivation, as on the web page
