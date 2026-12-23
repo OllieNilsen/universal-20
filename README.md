@@ -1,12 +1,12 @@
 # Lifting: base word order without movement
 
-Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar with one rule that allows exactly Cinque's 14 of the 24 orders, and a simulation of language learning that asks why some of the 14 are more common than others. The same rule is used for verb clusters and Holmberg's Generalization.
+Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar that allows exactly Cinque's 14 of the 24 orders, and a simulation of language learning that asks why some of the 14 are more common than others. The same grammar is used for verb clusters, cross-serial dependencies and Holmberg's Generalization.
 
 Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
 
 ## Try it in the browser
 
-Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on your own computer, and `web/index.html` also works as a downloaded file. It shows 1,000 languages changing generation by generation, how each order is derived, and which orders the rule excludes.
+Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on your own computer, and `web/index.html` also works as a downloaded file. It shows 1,000 languages changing generation by generation, how each order is derived, which orders are excluded, and how words can wait.
 
 ## What is here
 
@@ -19,18 +19,20 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 
 ## The grammar
 
-Every modifier has one type and follows the phrase it combines with, as in Yoruba. A phrase can be lifted to take its next modifier on its left, even while it still needs something itself. The orders derived are exactly those without a 2-1-3 pattern (No 213). [ONE_RULE.md](ONE_RULE.md) has the rule and the proof. The 14 orders cover 565 of Dryer's 576 languages.
+Types say what a word wants and what it then gives, but nothing about left and right. What is wanted comes first, and what wants it comes last. There are two rules: a phrase is taken by its next modifier, or it is lifted and takes the modifier. The orders derived are exactly those without a 2-1-3 pattern (No 213). They cover 565 of Dryer's 576 languages. A phrase can also have a waiting part, which is pronounced later. That gives Dutch cross-serial order and Norwegian topics. [FORMAL.md](FORMAL.md) has the grammar and the proofs.
 
 ```sh
 cd python
-python3 open_lifting.py             # the rule: which orders it derives, for up to five words
-python3 one_rule_web.py             # every derivation step by step, as on the web page
+python3 simple.py                   # the two rules: which orders they derive
+python3 pairs.py                    # waiting words: noun phrases, Dutch and German verbs, Norwegian topics
+python3 power.py                    # why open needs without a limit are too strong
+python3 one_rule_web.py             # every derivation, as on the web page
 python3 one_rule_costs.py           # the two costs: stopping a lift, and lifting past an open need
 cd ../sim
 cargo run --release --example one_rule   # the learning simulation with this grammar
 ```
 
-[FORMAL.md](FORMAL.md) has notes for a version without direction in the types, where order comes from function application and lifting is a lambda term. It also covers tuples.
+[ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 
 ## The earlier grammar
 

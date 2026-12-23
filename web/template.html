@@ -9,7 +9,7 @@
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --dot:#338ced; --move:#e76624; --third:#00a888; --tint:#242424; } }
 * { box-sizing: border-box; } [hidden] { display:none !important; }
 body { margin:0 auto; max-width:62rem; padding:2rem 1rem 4rem; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
-h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; } h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; }
+h3 { font-size:1rem; margin:1.5rem 0 .25rem; } h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; } h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; }
 p, ul { max-width:42rem; margin:.5rem 0; } .soft { color:var(--soft); font-size:.875rem; }
 form { margin:1rem 0; } label { display:block; padding:.25rem 0; } label.row { display:flex; gap:.5rem; align-items:baseline; }
 select,input[type=number] { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:.3rem .4rem; max-width:100%; }
@@ -18,7 +18,7 @@ button { font:inherit; font-weight:600; padding:.45rem 1.1rem; border:1px solid 
 :focus-visible { outline:2px solid var(--dot); outline-offset:2px; }
 .bar { display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin:1.25rem 0 .5rem; } .bar label { display:flex; gap:.5rem; align-items:center; padding:0; } input[type=range] { accent-color:var(--ink); width:8rem; }
 .count { display:flex; flex-wrap:wrap; gap:.25rem 2rem; font-variant-numeric:tabular-nums; margin:.5rem 0 1rem; } .count b { font-size:1.35rem; margin-right:.35rem; }
-.key span { margin-right:1.25rem; white-space:nowrap; } .key i { display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.4rem; } .key i.tick { width:3px; height:1rem; vertical-align:-.15rem; background:var(--ink); border-radius:0; }
+.key { display:flex; flex-wrap:wrap; gap:0 1.25rem; } .key span { white-space:nowrap; } .key i { display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.4rem; } .key i.tick { width:3px; height:1rem; vertical-align:-.15rem; background:var(--ink); border-radius:0; }
 #world { position:relative; font-variant-numeric:tabular-nums; } #world canvas { position:absolute; pointer-events:none; }
 .r { display:grid; grid-template-columns:7.6rem 1fr 3.4rem 3.4rem 3.8rem; align-items:center; height:30px; border-top:1px solid var(--line); } .r.head { height:auto; border:0; font-size:.8rem; color:var(--soft); padding-bottom:.25rem; } .r > :nth-child(n+3) { text-align:right; }
 .r button { all:unset; cursor:pointer; white-space:nowrap; } .r button:focus-visible { outline:2px solid var(--dot); } .r.on { background:var(--tint); } .r button:disabled { cursor:default; }
@@ -27,12 +27,14 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 .wide { overflow-x:auto; } .mono td, .mono { font-family:ui-monospace,monospace; font-size:.875rem; } .mono td { white-space:nowrap; } .mono .n { font-family:inherit; }
 .types { display:grid; grid-template-columns:auto 1fr; gap:.3rem .75rem; align-items:center; max-width:42rem; margin:.75rem 0; } .stack { display:flex; gap:2px; height:14px; } .stack div { border-radius:2px; min-width:0; } .stack.real { height:6px; opacity:.55; }
 #trail { min-height:9.5rem; }
-#links svg { display:block; min-width:40rem; width:100%; max-width:47rem; } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links path { fill:none; stroke:var(--dot); stroke-width:2; } #links path.left { stroke:var(--ink); }
+#links svg { display:block; min-width:21rem; width:100%; max-width:42rem; } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links line { stroke:var(--dot); stroke-width:2; } #links line.lifted { stroke:var(--move); } #links line.open { stroke:var(--third); }
+.picks label { max-width:100%; } .picks select { min-width:0; }
+.picks { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; margin:.75rem 0; } .steps td { white-space:nowrap; } @media (max-width:36rem) { .steps { font-size:.8rem; } .steps td, .steps th { font-size:inherit; padding-right:.6rem; } } .steps tr:last-child td { font-weight:600; }
 </style>
 </head>
 <body>
 <h1>Lifting: Base word order without movement</h1>
-<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar every modifier follows the phrase it combines with, as in Yoruba (<i>books red three these</i>), and one rule changes the order: a phrase can be lifted, so that it takes its next modifier on its left. It can be lifted even while it still needs something itself. This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
+<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one convention: <b>what is wanted comes first, and what wants it comes last</b>. So a modifier follows its phrase, as in Yoruba (<i>books red three these</i>). A phrase can also be lifted. Then it takes its next modifier instead, and comes last itself, as in <i>these three red books</i>. This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
 <p>But why are some of the 14 common and others rare? Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
 <p class="soft">Work in progress by Øystein Nilsen. Computation and drafting by Claude (Anthropic). <a href="https://github.com/OllieNilsen/universal-20">Code and notes</a></p>
 <p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
@@ -40,7 +42,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <form id="form">
 <div class="grid">
 <label>Account of the possible orders<select id="account">
-<option value="0">Lifting, one rule (14 orders)</option>
+<option value="0">Lifting (14 orders)</option>
 <option value="4">Abels and Neeleman, free base (14)</option>
 <option value="5">Cinque, one base (14)</option>
 <option value="6">Cinque, marked movements (14)</option>
@@ -80,22 +82,44 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>How an order is built</h2>
 <p id="about"></p>
 <div class="wide" id="links"></div>
-<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. xʳ needs an x on its left, and a line joins each need to what meets it. The lift is written on the last word of the phrase that is lifted.</p>
-<div class="wide"><table class="mono"><thead><tr><th>Phrase</th><th>What happens</th><th>Type of the phrase</th></tr></thead><tbody id="steps"></tbody></table></div>
-<p>Two things make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open need</b>. The four commonest orders have neither.</p>
+<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. The type x ⊸ y wants an x and gives a y. Each line joins two phrases into the one below it.</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>Basic: the right phrase wants the left one</span><span><i style="background:var(--move)"></i>Lifted: the right phrase takes the word on its left</span><span><i style="background:var(--third)"></i>Lifted past an open need</span></p>
+<p>Lifting does not have to be added to the grammar. It is a theorem of linear logic, and in lambda terms it turns <i>x</i> into <i>λm. m x</i>, so the meaning stays the same. What has to be added is a limit: a lifted phrase takes one word at a time. Without the limit there are 22 orders, the number that Steedman (2020) argues for.</p>
+<p>A cost on every lift does not explain which orders are common, because English needs three lifts. Two things do make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open need</b>. The four commonest orders have neither.</p>
 <h2>Which grammars children choose</h2>
 <p>A modifier follows the phrase it combines with, or goes first because the phrase was lifted to take it. The phrase may be finished by then, or still have an open need.</p>
 <p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Lifted to take it</span><span><i style="background:var(--third)"></i>Lifted past an open need</span><span>Thin bar: real languages</span></p>
 <div class="types" id="types"></div>
 <h2>Follow one language</h2>
-<p class="soft">Its latest changes, newest first. The words whose type changed are marked with *.</p>
-<div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>N</th><th>A</th><th>Num</th><th>Dem</th></tr></thead><tbody id="changes"></tbody></table></div>
+<p class="soft">Its latest changes, newest first. The words that changed place in the grammar are marked with *.</p>
+<div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>A</th><th>Num</th><th>Dem</th></tr></thead><tbody id="changes"></tbody></table></div>
 </section>
 
-<h2>What the rule excludes: No 213</h2>
-<p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The rule derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/ONE_RULE.md">proof</a>). With four words, ten orders have the pattern:</p>
+<h2>What the rules exclude: No 213</h2>
+<p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The two rules, basic and lifted, derive exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
 <div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
-<p>The same rule gives the orders of Germanic verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern. The rule is meant for base word order only, not for scrambling, topicalization or wh-movement.</p>
+<p>The same rules give the orders of Dutch and German verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern.</p>
+
+<h2>Words that wait</h2>
+<p>Some orders need more. A phrase therefore has two parts, a waiting part and a main part, and the two rules put each part together in the same way. In the end the waiting part lands: it is pronounced before the main part. These are tuples, as in Stabler (2008), with two parts.</p>
+<h3>Dutch and German verbs with their arguments</h3>
+<p>Each verb wants the verb phrase below it, and then its own argument. All arguments wait. For each new verb, choose whether the phrase is lifted to take it:</p>
+<div class="picks"><label class="row">Verbs <select id="verbs"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><span id="lifts" class="picks"></span></div>
+<div class="picks"><button id="dutch" type="button">Dutch</button><button id="german" type="button">German</button><b id="verbOrder"></b></div>
+<div class="wide"><table class="mono steps"><thead><tr><th>Word</th><th>Rule</th><th>Type</th><th>Waiting</th><th>Main</th></tr></thead><tbody id="verbSteps"></tbody></table></div>
+<p>The arguments always come in the order of their verbs, for any number of verbs, so the inverse order is excluded. The verbs are added one at a time here. The order 3-1-2 is also possible, if the two higher verbs combine first.</p>
+<h3>Norwegian topics</h3>
+<p>A main clause lands one waiting word at its edge. Lower down there is no landing place, so <i>*Jeg har 'n ikke sett</i> stays excluded.</p>
+<div class="picks"><label class="row">Sentence <select id="topic"></select></label></div>
+<div class="wide"><table class="mono steps"><thead><tr><th>Word</th><th>Rule</th><th>Type</th><th>Waiting</th><th>Main</th></tr></thead><tbody id="topicSteps"></tbody></table></div>
+<p class="soft">v is a verb, o a verb phrase with its object, a with adverbs, s with a subject, f with the finite auxiliary, and c a finished clause. Levels can be skipped.</p>
+<h3>Why waiting is needed</h3>
+<ul>
+<li>Without waiting, the Dutch order needs one more open need for every verb. If there is no limit on open needs, the grammar is too strong: it is not mildly context-sensitive.</li>
+<li>If there is a limit but no waiting, the grammar is context-free, which is too weak for Swiss German.</li>
+<li>With a limit and with waiting, it is mildly context-sensitive, and two open needs are enough for any number of verbs.</li>
+</ul>
+<p>What may wait, and where it lands, is still stipulated for each case. In the noun phrase, nothing changes if only the noun may wait. If every word could wait, all 24 orders would come back.</p>
 
 <h2>How the accounts compare</h2>
 <p>Here every account got the same children, with habit and relative clauses, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 2,000 runs.</p>
@@ -138,7 +162,7 @@ __EFFECTS__
 <p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. Carrying on and undoing have not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
 <script>
-const WASM = "__WASM__", ORDERS = __ORDERS__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
+const WASM = "__WASM__", ORDERS = __ORDERS__, WAITING = __WAITING__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
 const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
 const OWN = { 0: "<b>Undoing.</b> Speakers sometimes let a phrase meet its open need before it is lifted, and say the resulting order.",
   1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
@@ -278,10 +302,10 @@ function bars() {
     [[f.sim, s], [f.real, r]].forEach(([e, v]) => { v.forEach((q, k) => { e.children[k].style.flex = `${q} 0 0`; e.children[k].hidden = !q; }); });
     f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, phrase lifted ${(100 * s[1]).toFixed(0)}%, lifted past an open need ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
 }
-function note(i) { if (account === 0) { const type = ORDERS[i].types; trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
+function note(i) { if (account === 0) { const type = ORDERS[i].form.slice().reverse(); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
 function changes() {
   if (!trail.fresh) return; trail.fresh = false;
-  $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", s + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
+  $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", { follows: "follows", first: "lift", open: "lift, open need" }[s] + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
 }
 function choose(i) {
   chosen = i; const o = ORDERS[i];
@@ -290,22 +314,40 @@ function choose(i) {
   const SAY = { Dem: "these", Num: "three", A: "red", N: "books" }, say = t => t.replace(/\b(Dem|Num|A|N)\b/g, w => SAY[w]);
   $("about").append(" With English words: ", el("i", say(o.order)), ".");
   $("links").innerHTML = picture(o, say);
-  $("steps").replaceChildren(...o.steps.map(([phrase, what, type]) => { const tr = el("tr"); [say(phrase), say(what), type].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "14rem", fontFamily: "inherit" }); return tr; }));
 }
-// Words with their types, and a line from each need to what meets it, as in the paper
+// The derivation: words on top, and a line under the two phrases that each step joins, as in the paper
 function picture(o, say) {
-  const W = 720, GAP = 40, STEP = 17, types = o.words.flatMap(w => w[1]), at = [], gap = (W - o.words.reduce((n, w) => n + (w[1].length - 1) * GAP, 0)) / o.words.length;
-  const depth = ([a, b]) => 22 + STEP * Math.max(0, ...o.links.filter(([c, d]) => a < c && d < b).map(l => (depth(l) - 22) / STEP + 1));
-  let left = 0, out = "";
-  for (const [word, ts, lifted] of o.words) {
-    const span = (ts.length - 1) * GAP, c = left + gap / 2 + span / 2;
-    out += `<text x="${c}" y="22" font-size="19" font-style="italic">${say(word)}</text><text class="s" x="${c}" y="41" font-size="12">${lifted ? "lift written here" : ""}</text>`;
-    ts.forEach((t, i) => { at.push(left + gap / 2 + i * GAP); out += `<text x="${at.at(-1)}" y="72" font-size="20">${t}</text>`; }); left += gap + span;
-  }
-  for (const l of o.links) { const [a, b] = l.map(i => at[i]), y = 82, d = depth(l); out += `<path d="M${a} ${y} V${y + d - 9} Q${a} ${y + d} ${a + 9} ${y + d} H${b - 9} Q${b} ${y + d} ${b} ${y + d - 9} V${y}"/>`; }
-  const end = 96 + Math.max(...o.links.map(depth)), x = at[o.left];
-  return `<svg viewBox="0 0 ${W} ${end + 24}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Types of the words in ${say(o.order)}, with lines joining each need to what meets it">${out}<path class="left" d="M${x} 82 V${end}"/><text class="s" x="${Math.min(x, W - 50)}" y="${end + 17}" font-size="13">left over: ${types[o.left]}</text></svg>`;
+  const W = 640, H = 52, TOP = 26, col = W / 4; let leaf = 0, out = "", deep = 0;
+  const walk = t => {
+    if (t.length === 2) {
+      const x = col * (leaf++ + .5) - 20;
+      out += `<text x="${x}" y="${TOP}" font-size="19" font-style="italic">${say(t[1])}</text><text x="${x}" y="${TOP + 28}" font-size="18">${t[0]}</text>`;
+      return { x, l: x - 38, r: x + 38, y: TOP + 28 };
+    }
+    const [type, rule, open, left, right] = t, a = walk(left), b = walk(right), y = Math.max(a.y, b.y) + 10, x = (a.x + b.x) / 2, kind = rule === "basic" ? "" : open ? "open" : "lifted";
+    out += `<line class="${kind}" x1="${a.l}" x2="${b.r}" y1="${y}" y2="${y}"/><text class="s" x="${b.r + 6}" y="${y + 4}" font-size="12" text-anchor="start">${rule}${open ? "+" : ""}</text><text x="${x}" y="${y + 23}" font-size="18">${type}</text>`;
+    deep = Math.max(deep, y + 23);
+    return { x, l: Math.max(a.l, x - 60), r: Math.min(b.r, x + 60), y: y + 23 };
+  };
+  walk(o.tree);
+  return `<svg viewBox="0 0 ${W} ${deep + 12}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Derivation of ${say(o.order)} in three steps">${out}</svg>`;
 }
+// Waiting words
+const RULE = { "": "", basic: "basic", lifted: "lifted", waits: "basic, waits", land: "land" };
+const table = (id, steps) => $(id).replaceChildren(...steps.map(([word, how, type, w, m]) => { const tr = el("tr"); [word, RULE[how], type, w, m].forEach(c => tr.append(el("td", c))); return tr; }));
+function verbs(choice) {
+  const n = +$("verbs").value;
+  $("lifts").replaceChildren(...[...choice].map((c, k) => { const l = el("label", undefined, "row"), b = el("input"); b.type = "checkbox"; b.checked = c === "1"; b.onchange = () => show(); l.append(b, `lift for V${n - 1 - k}`); return l; }));
+  show();
+}
+function show() {
+  const e = WAITING.verbs[$("verbs").value][[...$("lifts").querySelectorAll("input")].map(b => +b.checked).join("")];
+  $("verbOrder").textContent = e.order; table("verbSteps", e.steps);
+}
+const every = c => c.repeat(+$("verbs").value - 1);
+$("verbs").onchange = $("dutch").onclick = () => verbs(every("1")); $("german").onclick = () => verbs(every("0")); verbs(every("1"));
+$("topic").replaceChildren(...WAITING.topics.map((t, i) => new Option(`${t.order} (${t.gloss})`, i)));
+const topic = () => table("topicSteps", WAITING.topics[+$("topic").value].steps); $("topic").onchange = topic; topic();
 $("banned").replaceChildren(...ORDERS.filter(o => o.banned).map(o => { const tr = el("tr"); tr.append(el("td", o.order), el("td", o.banned.join(" … ")), el("td", o.languages, "n")); return tr; }));
 
 let shown = 0;

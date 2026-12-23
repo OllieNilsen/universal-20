@@ -209,8 +209,17 @@ class Holmberg(unittest.TestCase):
         self.assertEqual([o for o, r in rows.items() if r.get('costs') == []], ['N A Num Dem', 'Dem Num A N', 'Dem N A Num', 'Dem Num N A'])
         for r in rows.values():
             if 'banned' not in r:
-                self.assertEqual(r['steps'][-1][0::2], (r['order'], 'n₃'))
+                self.assertEqual(r['tree'][0], 'n₃')
                 self.assertEqual('open' in r['form'], 'lifting past an open need' in r['costs'])
+
+    def test_web_page_waiting(self):
+        """The clusters on the page are the ones that pairs.py derives by adding one verb at a time, and the topics are right."""
+        data = one_rule_web.waiting()
+        for n, examples in data['verbs'].items():
+            got = {tuple(e['order'].split()) for e in examples.values()}
+            self.assertEqual(got, pairs.clusters(n, 2))
+            self.assertEqual(tuple(examples['1' * (n - 1)]['order'].split()), pairs.dutch(n))
+        self.assertEqual([t['order'] for t in data['topics']], ['Ola har jeg ikke sett', 'jeg har ikke sett Ola', 'ikke har jeg sett Ola', 'jeg så ’n ikke'])
 
     def test_without_tuples(self):
         """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""
