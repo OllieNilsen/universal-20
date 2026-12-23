@@ -12,7 +12,7 @@ The rule used in the paper so far is the case where *Γ* is empty.
 
 Lifting can be written on the last word of the phrase. If the last word has type *δ s(k)*, it becomes *δ Γʳ s(k−1)ʳ s(k)ʳʳ Γ s(k−1)*. *Γʳ* cancels the open need, and *Γ* puts it back after the new one.
 
-## Theorem
+## Theorem (No 213)
 
 The orders of 1 … *n* are exactly those with no 2-1-3 pattern: no three words *b … a … c*, in that order, with *a < b < c*.
 
@@ -34,7 +34,7 @@ The orders of 1 … *n* are exactly those with no 2-1-3 pattern: no three words 
 
 There are 1, 2, 5, 14, 42, … such orders (the Catalan numbers). With four words they are Cinque's 14.
 
-The theorem is about phrases. When lifting is written on words, the program finds the same orders for three, four and five words, with one derivation each.
+No 213 is about phrases. When lifting is written on words, the program finds the same orders for three, four and five words, with one derivation each.
 
 ## Cross-serial dependencies
 
@@ -59,7 +59,7 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 
 `python/one_rule_clauses.py`. The hierarchy is: topic > finite auxiliary > adverbs > other auxiliaries > object > indirect object > subject > verb.
 
-**The core follows from the theorem.** Adverbs are above objects, and objects are above the verb. So *object … adverb … verb* is a 2-1-3 pattern, and no phrase can have it. An object can come before an adverb only if the verb does too:
+**The core follows from No 213.** Adverbs are above objects, and objects are above the verb. So *object … adverb … verb* is a 2-1-3 pattern, and no phrase can have it. An object can come before an adverb only if the verb does too:
 
 | | | |
 |---|---|---|
@@ -69,7 +69,7 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 | kysset har jeg 'n ikke | verb, object, adverb | possible |
 | *jeg ga boka ikke Ola | object, adverb, indirect object | 2-1-3 |
 
-**All the judgements.** The grammar gets all 51 judgements from Nilsen (2003) right, and 8 of 10 from Nilsen (2005), with the same two errors as the tuple grammar. It was built with the judgements known. The theorem, the hierarchy and the verb-second frame (one topic or fronted verb, and one place for the subject) exclude 12 of the 21 bad examples from 2003. The other nine need four conditions, and each is needed:
+**All the judgements.** The grammar gets all 51 judgements from Nilsen (2003) right, and 8 of 10 from Nilsen (2005), with the same two errors as the tuple grammar. It was built with the judgements known. No 213, the hierarchy and the verb-second frame (one topic or fronted verb, and one place for the subject) exclude 12 of the 21 bad examples from 2003. The other nine need four conditions, and each is needed:
 
 1. A phrase is not lifted to take an argument: the verb comes before its objects.
 2. A phrase is lifted to take an adverb, auxiliary or high subject, except after a fronted verb.
@@ -87,6 +87,6 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 
 ## What it is not for
 
-Scrambling, topicalization and wh-movement break the ban on 2-1-3, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
+Scrambling, topicalization and wh-movement break No 213, and are left out on purpose. The proposal is that base word order has this simple algebra, and that long-distance dependencies have another. The risk is circularity: a counterexample may be called scrambling only if something other than its order shows that it is.
 
-**Where the two meet.** A participle can be fronted out of an embedded clause: *Kysset tror jeg ikke at han har henne* (judgement by the author). So participle fronting belongs to the other system, also in *kysset har jeg henne ikke*. The rest, *har jeg henne ikke*, is derived as before: it is a phrase with an open need for a verb. The other system would meet that need at a distance. The ban on 2-1-3 then holds of words as they are pronounced, not of the place where the participle belongs.
+**Where the two meet.** A participle can be fronted out of an embedded clause: *Kysset tror jeg ikke at han har henne* (judgement by the author). So participle fronting belongs to the other system, also in *kysset har jeg henne ikke*. The rest, *har jeg henne ikke*, is derived as before: it is a phrase with an open need for a verb. The other system would meet that need at a distance. No 213 then holds of words as they are pronounced, not of the place where the participle belongs.
