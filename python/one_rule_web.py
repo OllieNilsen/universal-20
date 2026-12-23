@@ -1,5 +1,5 @@
 """What the web page shows: the derivation of each of the 24 orders with the two rules of the paper (types without direction, see simple.py),
-and examples with waiting words (pairs.py). A step is (rule, open needs, left, right); types are written with ⊸."""
+and examples with waiting words (pairs.py). derive() gives steps (rule, open needs, left, right). infer() turns them into single inferences: elim, lift and comp."""
 from itertools import combinations, product
 
 from derivations import frequencies
@@ -15,7 +15,7 @@ TYPES = {1: ('n2', 'n3'), 2: ('n1', 'n2'), 3: ('n0', 'n1'), 4: 'n0'}            
 def show(t, inner=False):
     if isinstance(t, str):
         return t[0] + ''.join(SUB[int(c)] for c in t[1:])
-    s = f'{show(t[0], True)} ⊸ {show(t[1], isinstance(t[1], tuple))}'
+    s = f'{show(t[0], True)} ⊸ {show(t[1])}'
     return f'({s})' if inner else s
 
 
@@ -53,9 +53,73 @@ def form(d):
     return [out[w] for w in (1, 2, 3)]
 
 
-def tree(d):
+def run(d):
+    """A word lifted straight from the lexicon: (word, the words it takes one after the other), or None."""
+    x = d[1]
+    if isinstance(x, int):
+        return x, []
+    if x[0] == 'lifted' and (r := run(x[3])):
+        return r[0], r[1] + [x[2]]
+    return None
+
+
+def infer(d):
+    """The same derivation in single inferences: (type, word), (type, 'lift' or 'comp', premise) or (type, 'elim', argument, function).
+    A word that is lifted has its lifted type from the lexicon. A phrase is lifted by an inference.
+    elim: x and x -o y => y, argument first.   comp: x -o y => (s -o x) -o (s -o y).   lift: s -> x => (x -o y) -o (s -> y)."""
     t, x = d
-    return [show(t), WORDS[x]] if isinstance(x, int) else [show(t), x[0], x[1], tree(x[2]), tree(x[3])]
+    if isinstance(x, int):
+        return d
+    if r := run(d):
+        for m in reversed(r[1]):
+            t = (m[0], t)
+        out = (t, r[0])
+        for m in r[1]:
+            out = (out[0][1], 'elim', m, out)
+        return out
+    rule, k, left, right = x
+    if rule == 'basic':
+        f = infer(right)
+        for s in reversed(wanted(left[0], k)):
+            (need, give) = f[0]
+            f = (((s, need), (s, give)), 'comp', f)
+        return (t, 'elim', infer(left), f)
+    return (t, 'elim', left, ((left[0], t), 'lift', infer(right)))
+
+
+def wanted(t, k):
+    return [] if k == 0 else [t[0]] + wanted(t[1], k - 1)
+
+
+def below(have, want):
+    """A lower level can stand where a higher one is wanted, also as a result."""
+    if isinstance(have, str) and isinstance(want, str):
+        return have[0] == want[0] and have[1:] <= want[1:]
+    return isinstance(have, tuple) and isinstance(want, tuple) and have[0] == want[0] and below(have[1], want[1])
+
+
+def valid(d):
+    """Is every line an instance of its rule, and every type of a word its simple type or a lifted one?"""
+    if len(d) == 2:
+        t = d[0]
+        while t != TYPES[d[1]] and isinstance(t, tuple) and t[0] in TYPES.values() and isinstance(t[0], tuple):
+            t = t[1]
+        s = TYPES[d[1]][0] if isinstance(TYPES[d[1]], tuple) else None
+        return t == TYPES[d[1]] or (isinstance(t, str) if s is None else isinstance(t, tuple) and t[0] == s)
+    t, rule = d[:2]
+    if rule == 'elim':
+        good = below(d[2][0], d[3][0][0]) and d[3][0][1] == t
+    elif rule == 'lift':
+        good = any(below(x, t[0][0]) and wants(s, t[0][1]) == t[1] for s, x in tails(d[2][0]))
+    else:
+        good = t[0][0] == t[1][0] and d[2][0] == (t[0][1], t[1][1])
+    return good and all(map(valid, d[2:]))
+
+
+def tree(d):
+    if len(d) == 2:
+        return [show(d[0]), WORDS[d[1]], d[0] != TYPES[d[1]]]
+    return [show(d[0]), d[1], *map(tree, d[2:])]
 
 
 def web_rows():
@@ -67,7 +131,7 @@ def web_rows():
         assert bool(derive(o)) == avoids_213(o)
         if derive(o):
             best = simplest(o)
-            row['tree'], row['form'] = tree(best), form(best)
+            row['tree'], row['form'] = tree(infer(best)), form(best)
             row['costs'] = [c for c, on in zip(('stopping', 'lifting past an open need'), costs(lifted[order])) if on]
         else:
             row['banned'] = next([WORDS[w] for w in t] for t in combinations(o, 3) if t[1] < t[0] < t[2])
@@ -123,9 +187,9 @@ def waiting():
 
 if __name__ == '__main__':
     def text(t, depth=0):
-        if len(t) == 2:
-            return f"{'  ' * depth}{t[1]}: {t[0]}"
-        return '\n'.join([f"{'  ' * depth}{t[0]}   ({t[1]}{'+' if t[2] else ''})", text(t[3], depth + 1), text(t[4], depth + 1)])
+        if t[1] in WORDS:
+            return f"{'  ' * depth}{t[1]}: {t[0]}{' (lifted in the lexicon)' * t[2]}"
+        return '\n'.join([f"{'  ' * depth}{t[0]}   ({t[1]})", *(text(x, depth + 1) for x in t[2:])])
     for r in web_rows():
         print(f"\n{r['order']} ({r['languages']})", 'banned: ' + ' … '.join(r['banned']) if 'banned' in r else f"{r['form']} costs: {', '.join(r['costs']) or 'none'}\n{text(r['tree'], 1)}")
     data = waiting()

@@ -19,7 +19,7 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 
 ## The grammar
 
-Types say what a word wants and what it then gives, but nothing about left and right. What is wanted comes first, and what wants it comes last. There are two rules: a phrase is taken by its next modifier, or it is lifted and takes the modifier. The orders derived are exactly those without a 2-1-3 pattern (No 213). They cover 565 of Dryer's 576 languages. A phrase can also have a waiting part, which is pronounced later. That gives Dutch cross-serial order and Norwegian topics. [FORMAL.md](FORMAL.md) has the grammar and the proofs.
+Types say what a word wants and what it then gives, but nothing about left and right. What is wanted comes first, and what wants it comes last. There are two rules: a phrase is taken by its next modifier, or it is lifted and takes the modifier. A lifted word has its lifted type from the lexicon, as nouns do in English. A phrase is lifted by a step in the derivation. The orders derived are exactly those without a 2-1-3 pattern (No 213). They cover 565 of Dryer's 576 languages. A phrase can also have a waiting part, which is pronounced later. That gives Dutch cross-serial order and Norwegian topics. [FORMAL.md](FORMAL.md) has the grammar and the proofs.
 
 ```sh
 cd python

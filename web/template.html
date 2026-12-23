@@ -18,7 +18,7 @@ button { font:inherit; font-weight:600; padding:.45rem 1.1rem; border:1px solid 
 :focus-visible { outline:2px solid var(--dot); outline-offset:2px; }
 .bar { display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin:1.25rem 0 .5rem; } .bar label { display:flex; gap:.5rem; align-items:center; padding:0; } input[type=range] { accent-color:var(--ink); width:8rem; }
 .count { display:flex; flex-wrap:wrap; gap:.25rem 2rem; font-variant-numeric:tabular-nums; margin:.5rem 0 1rem; } .count b { font-size:1.35rem; margin-right:.35rem; }
-.key { display:flex; flex-wrap:wrap; gap:0 1.25rem; } .key span { white-space:nowrap; } .key i { display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.4rem; } .key i.tick { width:3px; height:1rem; vertical-align:-.15rem; background:var(--ink); border-radius:0; }
+.key { display:flex; flex-wrap:wrap; gap:0 1.25rem; } .key i { display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.4rem; } .key i.tick { width:3px; height:1rem; vertical-align:-.15rem; background:var(--ink); border-radius:0; }
 #world { position:relative; font-variant-numeric:tabular-nums; } #world canvas { position:absolute; pointer-events:none; }
 .r { display:grid; grid-template-columns:7.6rem 1fr 3.4rem 3.4rem 3.8rem; align-items:center; height:30px; border-top:1px solid var(--line); } .r.head { height:auto; border:0; font-size:.8rem; color:var(--soft); padding-bottom:.25rem; } .r > :nth-child(n+3) { text-align:right; }
 .r button { all:unset; cursor:pointer; white-space:nowrap; } .r button:focus-visible { outline:2px solid var(--dot); } .r.on { background:var(--tint); } .r button:disabled { cursor:default; }
@@ -27,14 +27,14 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 .wide { overflow-x:auto; } .mono td, .mono { font-family:ui-monospace,monospace; font-size:.875rem; } .mono td { white-space:nowrap; } .mono .n { font-family:inherit; }
 .types { display:grid; grid-template-columns:auto 1fr; gap:.3rem .75rem; align-items:center; max-width:42rem; margin:.75rem 0; } .stack { display:flex; gap:2px; height:14px; } .stack div { border-radius:2px; min-width:0; } .stack.real { height:6px; opacity:.55; }
 #trail { min-height:9.5rem; }
-#links svg { display:block; min-width:21rem; width:100%; max-width:42rem; } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links line { stroke:var(--dot); stroke-width:2; } #links line.lifted { stroke:var(--move); } #links line.open { stroke:var(--third); }
+#links svg { display:block; max-width:100%; height:auto; } #links .lex { fill:var(--move); } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links line { stroke:var(--dot); stroke-width:2; } #links line.lift { stroke:var(--move); } #links line.comp { stroke:var(--third); }
 .picks label { max-width:100%; } .picks select { min-width:0; }
 .picks { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; align-items:center; margin:.75rem 0; } .steps td { white-space:nowrap; } @media (max-width:36rem) { .steps { font-size:.8rem; } .steps td, .steps th { font-size:inherit; padding-right:.6rem; } } .steps tr:last-child td { font-weight:600; }
 </style>
 </head>
 <body>
 <h1>Lifting: Base word order without movement</h1>
-<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one convention: <b>what is wanted comes first, and what wants it comes last</b>. So a modifier follows its phrase, as in Yoruba (<i>books red three these</i>). A phrase can also be lifted. Then it takes its next modifier instead, and comes last itself, as in <i>these three red books</i>. This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
+<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one convention: <b>what is wanted comes first, and what wants it comes last</b>. So in Yoruba, where modifiers want a noun, the noun comes first (<i>books red three these</i>). English nouns have a lifted type in the lexicon: they want their modifiers, and come last (<i>these three red books</i>). Phrases can be lifted too. This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
 <p>But why are some of the 14 common and others rare? Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
 <p class="soft">Work in progress by Øystein Nilsen. Computation and drafting by Claude (Anthropic). <a href="https://github.com/OllieNilsen/universal-20">Code and notes</a></p>
 <p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
@@ -82,9 +82,9 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>How an order is built</h2>
 <p id="about"></p>
 <div class="wide" id="links"></div>
-<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. The type x ⊸ y wants an x and gives a y. Each line joins two phrases into the one below it.</p>
-<p class="key soft"><span><i style="background:var(--dot)"></i>Basic: the right phrase wants the left one</span><span><i style="background:var(--move)"></i>Lifted: the right phrase takes the word on its left</span><span><i style="background:var(--third)"></i>Lifted past an open need</span></p>
-<p>Lifting does not have to be added to the grammar. It is a theorem of linear logic, and in lambda terms it turns <i>x</i> into <i>λm. m x</i>, so the meaning stays the same. What has to be added is a limit: a lifted phrase takes one word at a time. Without the limit there are 22 orders, the number that Steedman (2020) argues for.</p>
+<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. The type x ⊸ y wants an x and gives a y, and x ⊸ y ⊸ z wants an x and then a y. Each line is one inference.</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>⊸E: x and x ⊸ y give y, with the argument first</span><span><i style="background:var(--move)"></i>lift: a phrase that is an x becomes (x ⊸ y) ⊸ y</span><span><i style="background:var(--third)"></i>comp: x ⊸ y becomes (s ⊸ x) ⊸ s ⊸ y, to pass on an open need</span></p>
+<p>A lifted word has its type from the lexicon, shown in orange. A phrase cannot be listed in the lexicon, so its lift is a step in the derivation. Either way, lifting is a theorem of linear logic. In lambda terms it turns <i>x</i> into <i>λm. m x</i>, so the meaning stays the same. What has to be added is a limit: a lifted phrase takes one word at a time. Without the limit there are 22 orders, the number that Steedman (2020) argues for.</p>
 <p>A cost on every lift does not explain which orders are common, because English needs three lifts. Two things do make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open need</b>. The four commonest orders have neither.</p>
 <h2>Which grammars children choose</h2>
 <p>A modifier follows the phrase it combines with, or goes first because the phrase was lifted to take it. The phrase may be finished by then, or still have an open need.</p>
@@ -96,12 +96,12 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 </section>
 
 <h2>What the rules exclude: No 213</h2>
-<p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The two rules, basic and lifted, derive exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
+<p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The grammar derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
 <div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
 <p>The same rules give the orders of Dutch and German verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern.</p>
 
 <h2>Words that wait</h2>
-<p>Some orders need more. A phrase therefore has two parts, a waiting part and a main part, and the two rules put each part together in the same way. In the end the waiting part lands: it is pronounced before the main part. These are tuples, as in Stabler (2008), with two parts.</p>
+<p>Some orders need more. A phrase therefore has two parts, a waiting part and a main part, and ⊸E puts each part together in the same way, with the argument first. In the end the waiting part lands: it is pronounced before the main part. These are tuples, as in Stabler (2008), with two parts.</p>
 <h3>Dutch and German verbs with their arguments</h3>
 <p>Each verb wants the verb phrase below it, and then its own argument. All arguments wait. For each new verb, choose whether the phrase is lifted to take it:</p>
 <div class="picks"><label class="row">Verbs <select id="verbs"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><span id="lifts" class="picks"></span></div>
@@ -317,23 +317,26 @@ function choose(i) {
 }
 // The derivation: words on top, and a line under the two phrases that each step joins, as in the paper
 function picture(o, say) {
-  const W = 640, H = 52, TOP = 26, col = W / 4; let leaf = 0, out = "", deep = 0;
-  const walk = t => {
-    if (t.length === 2) {
-      const x = col * (leaf++ + .5) - 20;
-      out += `<text x="${x}" y="${TOP}" font-size="19" font-style="italic">${say(t[1])}</text><text x="${x}" y="${TOP + 28}" font-size="18">${t[0]}</text>`;
-      return { x, l: x - 38, r: x + 38, y: TOP + 28 };
+  const pen = document.createElement("canvas").getContext("2d"), GAP = 22, H = 30;
+  const wide = (t, size, slant = "") => { pen.font = `${slant} ${size}px Georgia, "DejaVu Serif", serif`; return pen.measureText(t).width + 4; };
+  // Each part gives what it draws, its size, and where its last line is (l to r). Everything is drawn from the top left, with the bottom lines level.
+  const box = t => {
+    if (typeof t[2] === "boolean") {
+      const w = Math.max(wide(say(t[1]), 18, "italic"), wide(t[0], 16));
+      return { w, h: 48, l: 0, r: w, draw: (x, y) => `<text x="${x + w / 2}" y="${y + 18}" font-size="18" font-style="italic">${say(t[1])}</text><text class="${t[2] ? "lex" : ""}" x="${x + w / 2}" y="${y + 42}" font-size="16">${t[0]}</text>` };
     }
-    const [type, rule, open, left, right] = t, a = walk(left), b = walk(right), y = Math.max(a.y, b.y) + 10, x = (a.x + b.x) / 2, kind = rule === "basic" ? "" : open ? "open" : "lifted";
-    out += `<line class="${kind}" x1="${a.l}" x2="${b.r}" y1="${y}" y2="${y}"/><text class="s" x="${b.r + 6}" y="${y + 4}" font-size="12" text-anchor="start">${rule}${open ? "+" : ""}</text><text x="${x}" y="${y + 23}" font-size="18">${type}</text>`;
-    deep = Math.max(deep, y + 23);
-    return { x, l: Math.max(a.l, x - 60), r: Math.min(b.r, x + 60), y: y + 23 };
+    const [type, rule, ...premises] = t, b = premises.map(box), top = Math.max(...b.map(p => p.h)), name = rule === "elim" ? "⊸E" : rule, tw = wide(type, 16);
+    let at = 0; const xs = b.map(p => { const x = at; at += p.w + GAP; return x; });
+    let l = xs[0] + b[0].l, r = xs.at(-1) + b.at(-1).r; const c = (l + r) / 2; if (r - l < tw) { l = c - tw / 2; r = c + tw / 2; }
+    const shift = Math.max(0, -l), w = Math.max(at - GAP, r + 8 + wide(name, 12)) + shift, m = c + shift;
+    return { w, h: top + H, l: m - tw / 2, r: m + tw / 2, draw: (x, y) => b.map((p, i) => p.draw(x + shift + xs[i], y + top - p.h)).join("") +
+      `<line class="${rule}" x1="${x + shift + l}" x2="${x + shift + r}" y1="${y + top + 3}" y2="${y + top + 3}"/><text class="s" x="${x + shift + r + 6}" y="${y + top + 7}" font-size="12" text-anchor="start">${name}</text><text x="${x + m}" y="${y + top + 23}" font-size="16">${type}</text>` };
   };
-  walk(o.tree);
-  return `<svg viewBox="0 0 ${W} ${deep + 12}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Derivation of ${say(o.order)} in three steps">${out}</svg>`;
+  const all = box(o.tree), w = Math.ceil(all.w + 8), h = Math.ceil(all.h + 6);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Derivation of ${say(o.order)}">${all.draw(4, 0)}</svg>`;
 }
 // Waiting words
-const RULE = { "": "", basic: "basic", lifted: "lifted", waits: "basic, waits", land: "land" };
+const RULE = { "": "", basic: "⊸E", lifted: "lift, ⊸E", waits: "⊸E, waits", land: "land" };
 const table = (id, steps) => $(id).replaceChildren(...steps.map(([word, how, type, w, m]) => { const tr = el("tr"); [word, RULE[how], type, w, m].forEach(c => tr.append(el("td", c))); return tr; }));
 function verbs(choice) {
   const n = +$("verbs").value;

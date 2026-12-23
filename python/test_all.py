@@ -210,6 +210,8 @@ class Holmberg(unittest.TestCase):
         for r in rows.values():
             if 'banned' not in r:
                 self.assertEqual(r['tree'][0], 'n₃')
+                proof = one_rule_web.infer(one_rule_web.simplest([one_rule_web.WORDS.index(w) for w in r['order'].split()]))
+                self.assertTrue(one_rule_web.valid(proof), r['order'])
                 self.assertEqual('open' in r['form'], 'lifting past an open need' in r['costs'])
 
     def test_web_page_waiting(self):
