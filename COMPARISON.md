@@ -100,7 +100,7 @@ Harmony was chosen knowing the frequencies, so better fits are expected. The que
 - **Relative clause link**: as before. It is another way to favour N before A, but only in communities whose relative clauses follow the noun.
 - **Own ingredient**: undoing, or marked steps, depending on the account.
 
-M3 is left out because its own ingredient is harmony, and N1 because it has none. Without an own ingredient, all accounts with the same 14 orders are the same, so they are run once. 200 runs per combination, with the same random settings throughout.
+M3 is left out because its own ingredient is harmony, and N1 because it has none. Without an own ingredient, all accounts with the same 14 orders are the same, so they are run once. 2,000 runs per combination (first 200, later repeated), with the same random settings throughout.
 
 Measure: how much the rank correlation over the 14 shared orders changes when an assumption is switched on, averaged over the 16 combinations of the others.
 
@@ -140,39 +140,39 @@ It draws learners away from the next most common orders while the rarest hold st
 ```
 Change in rank correlation over 14 orders
                habit         harmony      noun_first        relative             own       none    all
-L       +0.10 (12/16)    -0.04 ( 5/16)    +0.19 (16/16)    +0.07 (11/16)    +0.11 (12/16)    -0.12   0.48
-A       +0.12 (10/16)    -0.07 ( 6/16)    +0.11 (13/16)    +0.06 (10/16)    +0.05 ( 8/16)     0.23   0.48
-M1      +0.06 (11/16)    -0.10 ( 2/16)    +0.10 (13/16)    +0.08 (12/16)    +0.04 ( 9/16)     0.23   0.47
-M2      +0.07 (10/16)    -0.03 ( 5/16)    +0.12 (12/16)    +0.08 (11/16)    -0.07 ( 4/16)     0.23   0.46
-C1      +0.11 (11/16)    +0.05 ( 8/16)    +0.15 (13/16)    +0.10 (13/16)    -0.05 ( 8/16)     0.23   0.54
-C2      +0.03 ( 7/16)    -0.03 ( 3/16)    +0.09 (12/16)    +0.08 (12/16)    +0.03 ( 8/16)     0.23   0.50
-N2      +0.07 (11/16)    -0.03 ( 6/16)    +0.15 (13/16)    +0.15 (13/16)    +0.19 (12/16)    -0.21   0.53
+L       +0.12 (11/16)    -0.05 ( 5/16)    +0.18 (14/16)    +0.12 (14/16)    +0.08 (10/16)    -0.17   0.49
+A       +0.18 (12/16)    +0.02 ( 8/16)    +0.13 (13/16)    +0.06 (13/16)    +0.06 (10/16)    -0.11   0.54
+M1      +0.11 (12/16)    -0.01 ( 6/16)    +0.11 (12/16)    +0.07 (11/16)    +0.05 ( 9/16)    -0.11   0.46
+M2      +0.13 (14/16)    +0.06 ( 7/16)    +0.12 (13/16)    +0.06 (11/16)    +0.00 ( 7/16)    -0.11   0.56
+C1      +0.17 (13/16)    +0.11 ( 8/16)    +0.19 (13/16)    +0.11 (12/16)    -0.05 ( 6/16)    -0.11   0.60
+C2      +0.08 (13/16)    +0.04 ( 7/16)    +0.09 (13/16)    +0.07 (11/16)    +0.06 ( 9/16)    -0.11   0.57
+N2      +0.09 (12/16)    -0.03 ( 7/16)    +0.12 (11/16)    +0.11 (12/16)    +0.15 (10/16)    -0.26   0.54
 
 Change in % of languages misplaced (lower is better)
                habit         harmony      noun_first        relative             own       none    all
-L       -1.66 ( 0/16)    -2.11 ( 7/16)    +0.21 (11/16)    +0.29 (13/16)    -4.02 ( 8/16)    38.45  30.59
-A       -2.29 ( 3/16)    -6.91 ( 0/16)    +0.31 (11/16)    +0.17 (11/16)    -2.84 ( 0/16)    35.48  24.42
-M1      -1.58 ( 5/16)    -2.26 ( 7/16)    +0.12 (10/16)    +0.25 (12/16)    -3.07 ( 8/16)    35.48  28.76
-M2      -0.52 ( 9/16)    +0.50 ( 8/16)    +0.11 (10/16)    +0.13 (10/16)    +2.85 ( 8/16)    35.48  37.19
-C1      +0.33 ( 7/16)    -6.77 ( 0/16)    -1.24 ( 6/16)    -0.82 ( 7/16)    -2.36 ( 5/16)    35.48  23.36
-C2      -0.56 ( 9/16)    -3.42 ( 7/16)    +0.32 (11/16)    +0.25 (12/16)    -4.04 ( 4/16)    35.48  26.65
-N2      +1.78 (13/16)   -11.48 ( 0/16)    -1.59 ( 1/16)    -0.97 ( 3/16)    -6.18 ( 4/16)    49.53  31.42
+L       -1.55 ( 5/16)    -1.11 ( 8/16)    +0.11 (11/16)    +0.35 (14/16)    -3.66 ( 8/16)    38.23  31.81
+A       -2.38 ( 5/16)    -5.99 ( 1/16)    -0.21 ( 9/16)    +0.00 (10/16)    -2.67 ( 1/16)    35.55  24.87
+M1      -1.54 ( 5/16)    -1.34 ( 7/16)    -0.19 ( 9/16)    +0.23 (13/16)    -2.94 ( 8/16)    35.55  29.53
+M2      -0.30 ( 9/16)    +1.48 ( 8/16)    -0.15 ( 7/16)    +0.14 (11/16)    +3.61 ( 8/16)    35.55  38.47
+C1      +0.70 ( 8/16)    -5.50 ( 0/16)    -1.85 ( 5/16)    -1.07 ( 8/16)    -1.04 ( 7/16)    35.55  24.95
+C2      -0.30 ( 9/16)    -2.89 ( 8/16)    +0.22 (12/16)    +0.27 (14/16)    -3.47 ( 4/16)    35.55  27.60
+N2      +2.09 (15/16)   -10.42 ( 0/16)    -2.39 ( 1/16)    -1.26 ( 3/16)    -5.52 ( 6/16)    49.54  32.00
 
 Best three combinations by rank correlation, with % misplaced
-L   0.73  26% habit+noun_first+relative+own | 0.71  25% habit+noun_first+own | 0.68  25% habit+relative+own
-A   0.83  26% habit+noun_first+relative+own | 0.79  27% habit+noun_first+own | 0.73  28% habit+own
-M1  0.68  24% habit+noun_first+relative+own | 0.67  23% habit+noun_first+own | 0.64  24% habit+relative+own
-M2  0.62  32% habit+relative | 0.60  32% habit+noun_first+relative | 0.58  32% habit+noun_first
-C1  0.65  29% habit+noun_first+relative+own | 0.62  32% habit+relative | 0.60  32% habit+noun_first+own
-C2  0.62  32% habit+relative | 0.60  32% habit+noun_first+relative | 0.58  32% habit+noun_first
-N2  0.79  36% habit+noun_first+relative+own | 0.76  37% habit+noun_first+own | 0.73  38% habit+relative+own
+L   0.78  26% habit+noun_first+relative+own | 0.73  25% habit+noun_first+own | 0.71  25% habit+relative+own
+A   0.83  24% habit+noun_first+relative+own | 0.82  26% habit+noun_first+own | 0.79  27% habit+relative+own
+M1  0.77  23% habit+noun_first+relative+own | 0.69  23% habit+noun_first+own | 0.67  23% habit+relative+own
+M2  0.59  32% habit+noun_first+relative | 0.59  30% habit+noun_first+relative+own | 0.59  31% habit+relative
+C1  0.67  30% habit+noun_first+relative+own | 0.65  33% habit+noun_first+own | 0.60  25% habit+harmony+noun_first+relative+own
+C2  0.59  32% habit+noun_first+relative | 0.59  31% habit+relative | 0.58  31% habit+noun_first
+N2  0.83  35% habit+noun_first+relative+own | 0.80  36% habit+noun_first+own | 0.78  37% habit+relative+own
 
-How often each account at its best fits best, over possible true shares: L 1%, A 72%, M1 0%, M2 0%, C1 0%, C2 0%, N2 27%
+How often each account at its best fits best, over possible true shares: L 2%, A 53%, M1 1%, M2 0%, C1 0%, C2 0%, N2 44%
 ```
 
-- Noun before adjective helps most and most reliably. Habit and the relative clause link help every account a little.
-- The own ingredient helps lifting and detours and the version with no grammar most, and hurts M2 and C1.
-- The best combination is Abels and Neeleman's grammar with everything except harmony (0.83). In resamples of Dryer's counts it fits best in 72%, the version with no grammar in 27% and lifting and detours in 1%. The combinations were picked for their fit, so this flatters all of them.
+- Noun before adjective helps every account (0.09 to 0.19). So do habit (0.08 to 0.18) and the relative clause link (0.06 to 0.12).
+- The own ingredient helps the version with no grammar and lifting and detours most. It does nothing for M2 and hurts C1 a little.
+- Everything except harmony gives the best combinations: 0.83 for Abels and Neeleman's grammar and for no grammar, and 0.78 for lifting and detours. In resamples of Dryer's counts they fit best in 53%, 44% and 2%. The combinations were picked for their fit, so this flatters all of them.
 - Harmony and habit are rivals: habit works well without harmony, and stops helping once harmony is added.
 
 ## Dryer's two extra orders

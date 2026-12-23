@@ -74,17 +74,17 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <p class="soft">Fit is the rank correlation with real languages: 1 is the same ranking, 0 is no relation. It averages 2,000 runs of the model and does not depend on the order that languages start with. <span id="fitText"></span> Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area.</p>
 
 <section id="lifting">
-<h2>Which forms children choose</h2>
-<p>In this grammar, a language's word order comes from the form of each modifier: basic (after the noun), lifted (before it), or detoured (combined silently, pronounced later).</p>
-<p class="key soft"><span><i style="background:var(--dot)"></i>Basic</span><span><i style="background:var(--move)"></i>Lifted</span><span><i style="background:var(--third)"></i>Detoured</span><span>Thin bar: real languages</span></p>
+<h2>Which grammars children choose</h2>
+<p>In this grammar, a language's word order comes from what happens to each modifier: it follows the phrase it combines with, goes first because the phrase was lifted to take it, or is detoured (combined silently, pronounced later).</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Goes first (phrase lifted)</span><span><i style="background:var(--third)"></i>Detoured</span><span>Thin bar: real languages</span></p>
 <div class="types" id="types"></div>
 <h2>Follow one language</h2>
 <p class="soft">Its latest changes, newest first. The words whose type changed are marked with *.</p>
-<div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>Dem</th><th>Num</th><th>A</th></tr></thead><tbody id="changes"></tbody></table></div>
+<div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>N</th><th>A</th><th>Num</th><th>Dem</th></tr></thead><tbody id="changes"></tbody></table></div>
 <h2>How an order is built</h2>
 <p id="about"></p>
-<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>What happens</th><th>Result</th><th>Form</th><th>Type of the word</th></tr></thead><tbody id="steps"></tbody></table></div>
-<p class="soft">Choose an order in the chart above to see it here. n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left, and xˡ looks for one on its right. ε is silence. A detoured word leaves a waiting piece (a or u), which a host picks up.</p>
+<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>What happens</th><th>Result</th><th>Lifted to take</th><th>Type of the word</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p class="soft">Choose an order in the chart above to see it here. n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left. Every modifier has one type and follows, as in Yoruba. A modifier goes first when the phrase is lifted to take it: n0 becomes n1ʳ n0ʳʳ n1. The lift is written on the word that completes the phrase, so the noun has the longest type in English. ε is silence. A detoured word leaves a waiting piece (a or u), which a host picks up. Lifting costs little if it carries on to the top. Stopping on the way costs, and so does a detour.</p>
 </section>
 
 <h2>How the accounts compare</h2>
@@ -108,12 +108,13 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 __EFFECTS__
 </tbody></table></div>
 <ul>
-<li><b>Noun before adjective</b> is the only assumption that helps every account by about 0.1 or more, and it helps most settings.</li>
-<li><b>Habit</b> and <b>relative clauses</b> help everyone, but less.</li>
+<li><b>Noun before adjective</b> helps every account, by 0.09 to 0.19, and it helps most settings.</li>
+<li><b>Habit</b> helps every account too, by 0.08 to 0.18. <b>Relative clauses</b> help a little less.</li>
 <li><b>Harmony</b> does not improve the ranking, because it draws learners away from the next most common orders, such as Dem Num N A, while the rarest hold steady. In most accounts it does bring the share of each order closer to the real one.</li>
 <li><b>Undoing</b> depends on the account. It helps most with no grammar and in lifting and detours.</li>
 </ul>
-<p>The best combination of all is Abels and Neeleman's grammar with everything except harmony, at 0.83. Averages over 200 runs per combination, so small differences mean little.</p>
+<p>The best combinations reach 0.83 for Abels and Neeleman's grammar, 0.83 with no grammar and 0.78 for lifting and detours. None of them uses harmony. Averages over 2,000 runs per combination.</p>
+<p><b>Stopping</b> was tried later, in three accounts: children expect a lift that has started to carry on to the top. With only this and undoing, the fit is 0.85 for lifting and detours, 0.74 with no grammar and 0.73 for Abels and Neeleman. With other assumptions added, all three reach 0.87 to 0.88. The idea was chosen with the frequencies known, and it is not in the simulation above.</p>
 
 <h2>Why harmony favours one of its two orders</h2>
 <p>Harmony treats N A Num Dem and Dem Num A N exactly alike. Yet if it is the only assumption switched on, N A Num Dem ends up far more common. The reason is which orders are possible:</p>
@@ -256,7 +257,7 @@ function numbers() {
 }
 
 // Forms, for lifting and detours
-const kind = f => f.startsWith("basic") ? 0 : f === "lifted" ? 1 : 2;
+const kind = f => f === "goes first" ? 1 : f === "detoured" ? 2 : 0;
 ORDERS.forEach(o => { if (o.steps) { o.form = WORDS.map(w => o.steps.find(s => s[0] === w)); } });
 const forms = WORDS.map(w => {
   const make = cls => { const s = el("div", undefined, "stack" + cls); ["--dot", "--move", "--third"].forEach(c => { const d = el("div"); d.style.background = `var(${c})`; s.append(d); }); return s; };
@@ -266,9 +267,9 @@ function bars() {
   forms.forEach((f, j) => { const s = [0, 0, 0], r = [0, 0, 0];
     allowed.forEach(i => { const k = kind(ORDERS[i].form[j][1]); s[k] += piles[i].length / LANGUAGES; r[k] += rows[i].real / 100; });
     [[f.sim, s], [f.real, r]].forEach(([e, v]) => { v.forEach((q, k) => { e.children[k].style.flex = `${q} 0 0`; e.children[k].hidden = !q; }); });
-    f.sim.title = `Basic ${(100 * s[0]).toFixed(0)}%, lifted ${(100 * s[1]).toFixed(0)}%, detoured ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
+    f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, goes first ${(100 * s[1]).toFixed(0)}%, detoured ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
 }
-function note(i) { if (account === 0) { const type = ORDERS[i].form.map(s => s[2]); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
+function note(i) { if (account === 0) { const type = ORDERS[i].steps.map(s => s[2]); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
 function changes() {
   if (!trail.fresh) return; trail.fresh = false;
   $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", s + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
@@ -278,9 +279,10 @@ function choose(i) {
   for (const j of allowed) { rows[j].r.classList.toggle("on", i === j); rows[j].b.setAttribute("aria-pressed", i === j); }
   $("about").textContent = `${o.order}: ${o.languages} ${o.languages === 1 ? "language" : "languages"}. Costs: ${o.costs.join(", ") || "none"}.`;
   const SAY = { Dem: "these", Num: "three", A: "red", N: "books" }, say = t => t.replace(/\b(Dem|Num|A|N)\b/g, w => SAY[w]);
-  const DOES = { "": "The noun", basic: "Follows the phrase so far", lifted: "Goes in front of the phrase so far", detoured: "Combines now, but its sound waits", "basic, hosts": "Follows the phrase, and picks up what waits" };
+  const DOES = { "": "The noun", follows: "Follows the phrase so far", "goes first": "The lifted phrase takes it on its left", detoured: "Combines now, but its sound waits", hosts: "Follows the phrase, and picks up what waits" };
+  const TAKES = ["", "1 modifier", "2 modifiers", "3 modifiers"];
   $("about").append(" With English words: ", el("i", say(o.order)), ".");
-  $("steps").replaceChildren(...o.steps.map(([word, form, type, result]) => { const tr = el("tr"); [say(word), DOES[form], say(result), form, say(type)].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "10.5rem" }); return tr; }));
+  $("steps").replaceChildren(...o.steps.map(([word, form, type, result, lifts]) => { const tr = el("tr"); [say(word), DOES[form], say(result), TAKES[lifts], say(type)].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "10.5rem" }); return tr; }));
 }
 
 let shown = 0;

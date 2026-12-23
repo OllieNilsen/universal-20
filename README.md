@@ -19,11 +19,15 @@ Open [`web/index.html`](web/index.html), choose "Download raw file", and open th
 
 ## The grammar
 
-It is a restricted form of Stabler's tupled pregroup grammar. A modifier can be basic (after the noun), lifted (before the noun) or detoured (it combines silently and is pronounced later). It allows Cinque's 14 orders plus Num N Dem A and N Num Dem A. These cover 571 of Dryer's 576 languages.
+It is a restricted form of Stabler's tupled pregroup grammar. Every modifier has one type and follows the phrase it combines with, as in Yoruba. A phrase can be lifted to take a modifier on its left, and lifting the noun all the way up gives the English order. A modifier can also be detoured (it combines silently and is pronounced later). It allows Cinque's 14 orders plus Num N Dem A and N Num Dem A. These cover 571 of Dryer's 576 languages.
 
 ```sh
 cd python
-python3 grammar.py                  # the 16 orders and the forms behind them
+python3 lifting.py                  # one type per modifier: the orders, and every derivation step by step
+python3 stops.py                    # the two costs: stopping a lift, and detouring
+
+# The first version of the grammar, with a lifted type for each modifier. Same 16 orders.
+python3 grammar.py                  # the orders and the forms behind them
 python3 lambek.py                   # plain pregroups, without detours: 8 orders
 python3 derivations.py              # every derivation, step by step
 python3 derivations.py --clusters   # the same for verb clusters

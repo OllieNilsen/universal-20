@@ -10,9 +10,10 @@ because it changes the order.
 """
 from itertools import combinations, permutations, product
 
-from derivations import all_derivations
+from derivations import all_derivations, for_web, show
 from grammar import R, T, WORDS, con
 from published_rankings import AN2023
+from stops import features
 
 UP = {v: k for k, v in R.items()}
 
@@ -105,6 +106,37 @@ def tupled(must_move=True, forms=None, first=False, phrase_first=False):
     return out
 
 
+def cheapest():
+    """For each of the 16 orders, the one derivation with the fewest lifts, step by step:
+    word, how it combines, its type, the result, and how many modifiers its own lift takes."""
+    forms, out, words = full_forms(), {}, ('N', 'A', 'Num', 'Dem')
+    for choice in product(*(forms[w] for w in words)):
+        e, steps = choice[0][1], [('N', '', choice[0][1], choice[0][1], choice[0][2])]
+        for w, (form, x, n) in zip(words[1:], choice[1:]):
+            last = max(sum(b in R for b, _ in t) for t, _ in e)
+            e = tuple(sorted(e + x))
+            while (new := next(joins(e, True), None)) is not None:
+                e = new
+            steps.append((w, form or ('goes first' if last > 1 else 'follows'), x, e, n))
+        if len(e) == 1 and e[0][0] == T('n3'):
+            order, lifts_used = ' '.join(e[0][1]), sum(n for *_, n in choice)
+            out.setdefault(order, {}).setdefault(lifts_used, []).append(steps)
+    best = {o: d[min(d)] for o, d in out.items()}
+    assert all(len(b) == 1 for b in best.values())
+    return {o: b[0] for o, b in best.items()}
+
+
+def web_rows():
+    """The rows of derivations.for_web, with these types and with the two costs."""
+    found, rows = cheapest(), for_web()
+    for row in rows:
+        if 'steps' in row:
+            f = features(row['order'])
+            row['costs'] = [name for name, on in (('stopping', f['stop']), ('detour', f['detour'])) if on]
+            row['steps'] = [[w, form, show(x), show(e), n] for w, form, x, e, n in found[row['order']]]
+    return rows
+
+
 if __name__ == '__main__':
     p = plain()
     print(len(p), 'orders without tuples')
@@ -118,3 +150,9 @@ if __name__ == '__main__':
         print('  against the 16:', 'added', sorted(set(t) - old), 'lost', sorted(old - set(t)))
         print("  Cinque's 14:", set(t) == set(AN2023), ' ways per order:', sorted({len(w) for w in t.values()}))
         print('  fewest lifts = modifiers before N:', all(min(sum(n for *_, n in x) for x in w) == o.split().index('N') for o, w in t.items()))
+    print('\nThe derivation with the fewest lifts')
+    for r in web_rows():
+        if 'steps' in r:
+            print(f"\n{r['order']}   costs: {', '.join(r['costs']) or 'none'}")
+            for w, form, x, e, n in r['steps']:
+                print(f"  {w:4s}{form:11s}{'lifted x' + str(n) if n else '':10s} {x}\n{'=':>26s} {e}")

@@ -1,9 +1,9 @@
-//! cargo run --release --example assumptions > ../data/assumptions.csv
+//! cargo run --release --example assumptions > ../data/assumptions.csv    (about 20 minutes on four processors)
 //! Every combination of five assumptions, for every account. See COMPARISON.md.
 use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
 use u20::*;
 
-const RUNS: u64 = 200;
+const RUNS: u64 = 2000;
 
 fn main() {
     let shared: Vec<usize> = (0..N_ORDERS).filter(|&r| Account::FreeBase.allows(&ORDERS[r].0)).collect();

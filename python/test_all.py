@@ -4,7 +4,9 @@ from multiprocessing import Pool
 
 import adjective_detours
 import lambek
+import lifting
 import rivals
+import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
@@ -50,6 +52,21 @@ class NounPhrase(unittest.TestCase):
         f = frequencies()
         self.assertEqual(sum(int(r['languages']) for r in f.values()), 576)
         self.assertEqual(sum(int(f[o]['languages']) for o in orders()), 571)
+
+    def test_one_type_per_modifier(self):
+        self.assertEqual(set(lifting.plain()), set(lambek.orders()))
+        self.assertEqual(set(lifting.tupled()) - set(orders()), {'Dem A Num N'})
+        self.assertEqual(set(lifting.tupled(phrase_first=True)), set(orders()))
+        self.assertEqual(set(lifting.tupled(phrase_first=True, first=True)), adjective_detours.CINQUE)
+
+    def test_cheapest_derivations(self):
+        found = lifting.cheapest()
+        self.assertEqual(set(found), set(orders()))
+        for order, steps in found.items():
+            words, f = order.split(), stops.features(order)
+            self.assertEqual(sum(s[4] for s in steps), words.index('N'))
+            self.assertEqual(any(s[1] == 'detoured' for s in steps), f['detour'])
+            self.assertFalse(any(n < 0 for s in steps for t, _ in s[2] for _, n in t))    # no left adjoints
 
     def test_costs(self):
         w, rho, _ = fit(NAMES)
