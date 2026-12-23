@@ -13,6 +13,7 @@ import lambek
 import lifting
 import one_rule_clauses
 import one_rule_costs
+import one_rule_web
 import open_lifting
 import participles
 import rivals
@@ -140,6 +141,16 @@ class Holmberg(unittest.TestCase):
         f = np.array([r[1] for r in rows])
         _, all_orders, others, _ = one_rule_costs.fit(np.array([[1, *one_rule_costs.costs(r[3])] for r in rows], float), f)
         self.assertEqual((sum(r[2] for r in rows), round(all_orders, 2), round(others, 2)), (565, .82, .68))
+
+    def test_web_page_rows(self):
+        """The page shows Cinque's 14 orders, with the types and the costs that the paper gives them."""
+        rows = {r['order']: r for r in one_rule_web.web_rows()}
+        self.assertEqual({o for o, r in rows.items() if 'banned' not in r}, adjective_detours.CINQUE)
+        self.assertEqual([o for o, r in rows.items() if r.get('costs') == []], ['N A Num Dem', 'Dem Num A N', 'Dem N A Num', 'Dem Num N A'])
+        for r in rows.values():
+            if 'banned' not in r:
+                self.assertEqual(r['steps'][-1][0::2], (r['order'], 'n₃'))
+                self.assertEqual('open' in r['form'], 'lifting past an open need' in r['costs'])
 
     def test_without_tuples(self):
         """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""

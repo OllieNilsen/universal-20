@@ -529,15 +529,23 @@ pub mod wasm {
         unsafe { &mut *addr_of_mut!(WORLD) }
     }
 
+    /// The accounts on the web page: those in ACCOUNTS, but with the one lifting rule in place of the first.
+    fn shown(account: u32) -> Account {
+        match account {
+            0 => Account::OneRule,
+            k => ACCOUNTS[k as usize],
+        }
+    }
+
     #[no_mangle]
     #[allow(clippy::too_many_arguments)]
-    pub extern "C" fn set(account: u32, habit: u32, harmony: u32, noun_first: u32, own: u32, relative: i32, sampler: u32, phrases: f64, undo: f64, error: f64) {
+    pub extern "C" fn set(account: u32, habit: u32, harmony: u32, noun_first: u32, own: u32, carry_on: u32, relative: i32, sampler: u32, phrases: f64, undo: f64, error: f64) {
         let opt = |x: f64| (x >= 0.0).then_some(x);
         let s = Settings {
             harmony: harmony != 0,
-            follow: Follow::Free,
+            follow: if carry_on != 0 { Follow::EachStop } else { Follow::Free },
             noun_first: noun_first != 0,
-            account: ACCOUNTS.get(account as usize).copied().unwrap_or_default(),
+            account: shown(account),
             habit: habit != 0,
             own: own != 0,
             relative: usize::try_from(relative).ok().filter(|&m| m < 3),
@@ -550,7 +558,7 @@ pub mod wasm {
     }
     #[no_mangle]
     pub extern "C" fn allows(account: u32, row: u32) -> u32 {
-        ACCOUNTS[account as usize].allows(&ORDERS[row as usize].0) as u32
+        shown(account).allows(&ORDERS[row as usize].0) as u32
     }
     /// 24 shares, one per row of ORDERS.
     #[no_mangle]

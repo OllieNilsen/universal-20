@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal 20: a thousand languages changing</title>
+<title>Lifting: base word order without movement</title>
 <style>
 :root { color-scheme: light; --bg:#fff; --ink:#191919; --soft:#666; --line:#ddd; --dot:#257de0; --move:#f47230; --third:#00b894; --tint:#f5f5f5; }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --dot:#338ced; --move:#e76624; --third:#00a888; --tint:#242424; } }
@@ -27,18 +27,20 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 .wide { overflow-x:auto; } .mono td, .mono { font-family:ui-monospace,monospace; font-size:.875rem; } .mono td { white-space:nowrap; } .mono .n { font-family:inherit; }
 .types { display:grid; grid-template-columns:auto 1fr; gap:.3rem .75rem; align-items:center; max-width:42rem; margin:.75rem 0; } .stack { display:flex; gap:2px; height:14px; } .stack div { border-radius:2px; min-width:0; } .stack.real { height:6px; opacity:.55; }
 #trail { min-height:9.5rem; }
+#links svg { display:block; min-width:40rem; width:100%; max-width:47rem; } #links text { fill:var(--ink); } #links .s { fill:var(--soft); } #links path { fill:none; stroke:var(--dot); stroke-width:2; } #links path.left { stroke:var(--ink); }
 </style>
 </head>
 <body>
-<h1>Why are some noun phrase orders common and others rare?</h1>
-<p>Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
+<h1>Lifting: Base word order without movement</h1>
+<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar every modifier follows the phrase it combines with, as in Yoruba (<i>books red three these</i>), and one rule changes the order: a phrase can be lifted, so that it takes its next modifier on its left. It can be lifted even while it still needs something itself. This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
+<p>But why are some of the 14 common and others rare? Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
 <p class="soft">Work in progress by Øystein Nilsen. Computation and drafting by Claude (Anthropic). <a href="https://github.com/OllieNilsen/universal-20">Code and notes</a></p>
 <p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
 
 <form id="form">
 <div class="grid">
 <label>Account of the possible orders<select id="account">
-<option value="0">Lifting and detours (16 orders)</option>
+<option value="0">Lifting, one rule (14 orders)</option>
 <option value="4">Abels and Neeleman, free base (14)</option>
 <option value="5">Cinque, one base (14)</option>
 <option value="6">Cinque, marked movements (14)</option>
@@ -48,13 +50,14 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <option value="8">No grammar (all 24)</option></select></label>
 <label>All languages start with<select id="start"></select></label>
 </div>
-<label class="row"><input type="checkbox" id="habit" checked><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
+<label class="row"><input type="checkbox" id="carry" checked><span id="carryText"></span></label>
+<label class="row"><input type="checkbox" id="own" checked><span id="ownText"></span></label>
+<label class="row"><input type="checkbox" id="relativeOn"><span><b>Relative clauses.</b> Children expect <span id="relativeText">the adjective</span> on the same side of the noun as relative clauses, which follow the noun in four languages out of five (Dryer 2013).</span></label>
+<label class="row"><input type="checkbox" id="habit"><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
 <label class="row"><input type="checkbox" id="harmony"><span><b>Harmony.</b> Children prefer the two fully regular orders, N A Num Dem and Dem Num A N (after Abels and Neeleman 2023).</span></label>
 <label class="row"><input type="checkbox" id="nounFirst"><span><b>Noun before adjective.</b> Children prefer the noun to come before the adjective (after Abels and Neeleman 2023).</span></label>
-<label class="row"><input type="checkbox" id="relativeOn" checked><span><b>Relative clauses.</b> Children expect <span id="relativeText">the adjective</span> on the same side of the noun as relative clauses, which follow the noun in four languages out of five (Dryer 2013).</span></label>
-<label class="row"><input type="checkbox" id="own" checked><span id="ownText"></span></label>
 <div class="bar"><button id="none" type="button">All off (baseline)</button><button id="usual" type="button">Default</button></div>
-<p class="soft">With every assumption off, all the possible orders come out about equally common: 5.9 to 6.7% each for the 16 orders of lifting and detours. Switch on one at a time to see what it does.</p>
+<p class="soft">With every assumption off, all the possible orders come out about equally common: 6.7 to 7.7% each for the 14 orders of lifting. Switch on one at a time to see what it does.</p>
 <details><summary>More settings</summary>
 <p class="soft">Empty fields differ at random from language to language, within the range shown.</p>
 <div class="grid">
@@ -74,25 +77,32 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <p class="soft">Fit is the rank correlation with real languages: 1 is the same ranking, 0 is no relation. It averages 2,000 runs of the model and does not depend on the order that languages start with. <span id="fitText"></span> Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area.</p>
 
 <section id="lifting">
+<h2>How an order is built</h2>
+<p id="about"></p>
+<div class="wide" id="links"></div>
+<p class="soft">Choose an order in the chart above to see it here. n₀ is a bare noun, n₁ a phrase complete up to the adjective, n₂ up to the numeral, n₃ up to the demonstrative. xʳ needs an x on its left, and a line joins each need to what meets it. The lift is written on the last word of the phrase that is lifted.</p>
+<div class="wide"><table class="mono"><thead><tr><th>Phrase</th><th>What happens</th><th>Type of the phrase</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p>Two things make an order less common in the real languages: a lift that <b>stops</b> before the top, and a lift <b>past an open need</b>. The four commonest orders have neither.</p>
 <h2>Which grammars children choose</h2>
-<p>In this grammar, a language's word order comes from what happens to each modifier: it follows the phrase it combines with, goes first because the phrase was lifted to take it, or is detoured (combined silently, pronounced later).</p>
-<p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Goes first (phrase lifted)</span><span><i style="background:var(--third)"></i>Detoured</span><span>Thin bar: real languages</span></p>
+<p>A modifier follows the phrase it combines with, or goes first because the phrase was lifted to take it. The phrase may be finished by then, or still have an open need.</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>Follows</span><span><i style="background:var(--move)"></i>Lifted to take it</span><span><i style="background:var(--third)"></i>Lifted past an open need</span><span>Thin bar: real languages</span></p>
 <div class="types" id="types"></div>
 <h2>Follow one language</h2>
 <p class="soft">Its latest changes, newest first. The words whose type changed are marked with *.</p>
 <div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>N</th><th>A</th><th>Num</th><th>Dem</th></tr></thead><tbody id="changes"></tbody></table></div>
-<h2>How an order is built</h2>
-<p id="about"></p>
-<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>What happens</th><th>Result</th><th>Lifted to take</th><th>Type of the word</th></tr></thead><tbody id="steps"></tbody></table></div>
-<p class="soft">Choose an order in the chart above to see it here. n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left. Every modifier has one type and follows, as in Yoruba. A modifier goes first when the phrase is lifted to take it: n0 becomes n1ʳ n0ʳʳ n1. The lift is written on the word that completes the phrase, so the noun has the longest type in English. ε is silence. A detoured word leaves a waiting piece (a or u), which a host picks up. Lifting costs little if it carries on to the top. Stopping on the way costs, and so does a detour.</p>
 </section>
 
+<h2>What the rule excludes: No 213</h2>
+<p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The rule derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/ONE_RULE.md">proof</a>). With four words, ten orders have the pattern:</p>
+<div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
+<p>The same rule gives the orders of Germanic verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern. The rule is meant for base word order only, not for scrambling, topicalization or wh-movement.</p>
+
 <h2>How the accounts compare</h2>
-<p>Every account got the same children and the same expectations, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 2,000 runs.</p>
+<p>Here every account got the same children, with habit and relative clauses, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 2,000 runs.</p>
 <div class="wide"><table><thead><tr><th>Account</th><th>Own ingredient</th><th class="n">Fit</th></tr></thead><tbody>
 <tr><td>Abels and Neeleman</td><td>Movement is sometimes undone</td><td class="n">0.79</td></tr>
 <tr><td>No grammar, all 24 orders</td><td>Words are sometimes put back in closest-first order</td><td class="n">0.78</td></tr>
-<tr><td>Lifting and detours</td><td>Detours are sometimes undone</td><td class="n">0.71</td></tr>
+<tr><td>Lifting</td><td>Lifts past an open need are sometimes undone</td><td class="n">0.67</td></tr>
 <tr><td>Medeiros</td><td>Waiting after N is sometimes undone</td><td class="n">0.67</td></tr>
 <tr><td>Medeiros</td><td>Two orders are easier to learn (his idea)</td><td class="n">0.57</td></tr>
 <tr><td>Cinque</td><td>Movement is sometimes undone</td><td class="n">0.57</td></tr>
@@ -100,7 +110,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <tr><td>Medeiros</td><td>All waiting is sometimes undone</td><td class="n">0.53</td></tr>
 <tr><td>Any of the 14-order accounts</td><td>None</td><td class="n">0.59</td></tr>
 </tbody></table></div>
-<p>These differences are partly larger than sampling error, but with only 14 orders and assumptions we chose, they do not pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.86 to 0.92, against 0.65 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
+<p>Lifting and waiting after N come out the same, because they allow the same orders and undoing has the same effect. The other differences are partly larger than sampling error, but with only 14 orders and assumptions we chose, they do not pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.86 to 0.92, against 0.65 with no grammar. The chart above scores each account on the orders it allows, so with no grammar its figure differs.</p>
 
 <h2>Which assumptions make a difference?</h2>
 <p>Each assumption was switched on and off in every combination with the others, for every account. The table shows how much the fit changes on average when an assumption is switched on.</p>
@@ -108,30 +118,29 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 __EFFECTS__
 </tbody></table></div>
 <ul>
-<li><b>Noun before adjective</b> helps every account, by 0.09 to 0.19, and it helps most settings.</li>
+<li><b>Noun before adjective</b> helps every account, by 0.09 to 0.19.</li>
 <li><b>Habit</b> helps every account too, by 0.08 to 0.18. <b>Relative clauses</b> help a little less.</li>
 <li><b>Harmony</b> does not improve the ranking, because it draws learners away from the next most common orders, such as Dem Num N A, while the rarest hold steady. In most accounts it does bring the share of each order closer to the real one.</li>
-<li><b>Undoing</b> depends on the account. It helps most with no grammar and in lifting and detours.</li>
+<li><b>Undoing</b> depends on the account. It helps most with no grammar.</li>
 </ul>
-<p>The best combinations reach 0.83 for Abels and Neeleman's grammar, 0.83 with no grammar and 0.78 for lifting and detours. None of them uses harmony. Averages over 2,000 runs per combination.</p>
-<p><b>Stopping</b> was tried later, in three accounts: children expect a lift that has started to carry on to the top. With only this and undoing, the fit is 0.85 for lifting and detours, 0.74 with no grammar and 0.73 for Abels and Neeleman. With other assumptions added, all three reach 0.87 to 0.88. The idea was chosen with the frequencies known, and it is not in the simulation above.</p>
+<p>The best combinations reach 0.83 for Abels and Neeleman's grammar, 0.83 with no grammar and 0.77 for lifting. None of them uses harmony. Averages over 2,000 runs per combination.</p>
+<p><b>Carrying on</b> was tried later, in three accounts, and is not in the table. With only this and undoing, the fit is 0.75 for lifting, 0.74 with no grammar and 0.73 for Abels and Neeleman. With other assumptions added, the best results are 0.77, 0.88 and 0.87. So the frequencies do not favour lifting over its rivals.</p>
 
 <h2>Why harmony favours one of its two orders</h2>
 <p>Harmony treats N A Num Dem and Dem Num A N exactly alike. Yet if it is the only assumption switched on, N A Num Dem ends up far more common. The reason is which orders are possible:</p>
 <div class="wide"><table><thead><tr><th>Harmony alone, with</th><th class="n">N A Num Dem</th><th class="n">Dem Num A N</th></tr></thead><tbody>
-<tr><td>Lifting and detours (16 orders)</td><td class="n">29.9%</td><td class="n">13.5%</td></tr>
-<tr><td>Cinque's 14 orders</td><td class="n">29.8%</td><td class="n">14.9%</td></tr>
+<tr><td>Cinque's 14 orders, as with lifting</td><td class="n">29.8%</td><td class="n">14.9%</td></tr>
 <tr><td>No grammar (all 24 orders)</td><td class="n">21.2%</td><td class="n">21.5%</td></tr>
 </tbody></table></div>
-<p>Children mostly hear one modifier at a time, such as “N A” or “N Dem”. Six of the possible orders put N first, and in those phrases they all sound the same. When a child cannot tell them apart, harmony tips it towards N A Num Dem. Only one possible order puts N last, so Dem Num A N has no such neighbours to draw from. If all 24 orders are allowed, six begin with N and six end with it, and the two come out equal.</p>
+<p>Children mostly hear one modifier at a time, such as “N A” or “N Dem”. Five of the 14 orders put N first, and in those phrases they all sound the same. When a child cannot tell them apart, harmony tips it towards N A Num Dem. Only one possible order puts N last, so Dem Num A N has no such neighbours to draw from. If all 24 orders are allowed, six begin with N and six end with it, and the two come out equal.</p>
 
 <h2>What this does not show</h2>
-<p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. The “undoing” ingredient has not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
+<p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. Carrying on and undoing have not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
 <script>
 const WASM = "__WASM__", ORDERS = __ORDERS__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
 const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
-const OWN = { 0: "<b>Waiting.</b> Speakers sometimes undo a detour and say the word next to what it combines with.",
+const OWN = { 0: "<b>Undoing.</b> Speakers sometimes let a phrase meet its open need before it is lifted, and say the resulting order.",
   1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
   2: "<b>Waiting.</b> Speakers sometimes say any word that must wait at the point where it can be used.",
   3: "<b>Easy orders.</b> N A Num Dem and Dem Num A N are easier to learn, because the child need not know the hierarchy.",
@@ -139,6 +148,7 @@ const OWN = { 0: "<b>Waiting.</b> Speakers sometimes undo a detour and say the w
   5: "<b>Undoing.</b> Speakers sometimes undo all movement and say Dem Num A N.",
   6: "<b>Markedness.</b> Children avoid each step that Cinque calls marked.",
   8: "<b>Undoing.</b> Speakers sometimes put the words back in closest-first order." };
+const CARRY = "<b>Carrying on.</b> " , CARRY_LIFT = "Children expect a lift that has started to carry on to the top.", CARRY_REST = "Children expect that if a modifier stands before the noun, the higher ones do too.";
 const bytes = Uint8Array.from(atob(WASM), c => c.charCodeAt(0));
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -166,7 +176,7 @@ let long;
 let api, account, allowed, rows, canvas, ctx, now, at, slot, piles, x, y, heat, scale, generation, playing = !still, owed = 0, last = 0, job = 0, ink, chosen = 4, trail;
 
 const number = id => $(id).value === "" ? -1 : +$(id).value;
-const settings = () => [account, +$("habit").checked, +$("harmony").checked, +$("nounFirst").checked, +$("own").checked, $("relativeOn").checked ? number("relative") : -1, number("sampler"), number("phrases"),
+const settings = () => [account, +$("habit").checked, +$("harmony").checked, +$("nounFirst").checked, +$("own").checked, +$("carry").checked, $("relativeOn").checked ? number("relative") : -1, number("sampler"), number("phrases"),
   number("undo") < 0 ? -1 : number("undo") / 100, number("error") < 0 ? -1 : number("error") / 100];
 
 function build() {                                          // rows for the orders this account allows
@@ -186,7 +196,7 @@ function build() {                                          // rows for the orde
   $("world").replaceChildren(...all, canvas);
   $("start").replaceChildren(new Option("a random mix", -1), ...allowed.map(i => new Option(ORDERS[i].order, i)));
   $("start").value = [...$("start").options].some(o => o.value === keep) ? keep : "-1";
-  $("ownText").innerHTML = OWN[account]; $("lifting").hidden = account !== 0;
+  $("ownText").innerHTML = OWN[account]; $("carryText").innerHTML = CARRY + (account === 0 ? CARRY_LIFT : CARRY_REST); $("lifting").hidden = account !== 0;
   if (account === 0) choose(chosen);
 }
 
@@ -256,20 +266,19 @@ function numbers() {
   if (account === 0) { bars(); changes(); }
 }
 
-// Forms, for lifting and detours
-const kind = f => f === "goes first" ? 1 : f === "detoured" ? 2 : 0;
-ORDERS.forEach(o => { if (o.steps) { o.form = WORDS.map(w => o.steps.find(s => s[0] === w)); } });
+// Forms, for the lifting rule
+const kind = f => ["follows", "first", "open"].indexOf(f);
 const forms = WORDS.map(w => {
   const make = cls => { const s = el("div", undefined, "stack" + cls); ["--dot", "--move", "--third"].forEach(c => { const d = el("div"); d.style.background = `var(${c})`; s.append(d); }); return s; };
   const box = el("div"), sim = make(""), real = make(" real"); sim.style.marginBottom = "2px"; box.append(sim, real); $("types").append(el("span", w), box); return { sim, real };
 });
 function bars() {
   forms.forEach((f, j) => { const s = [0, 0, 0], r = [0, 0, 0];
-    allowed.forEach(i => { const k = kind(ORDERS[i].form[j][1]); s[k] += piles[i].length / LANGUAGES; r[k] += rows[i].real / 100; });
+    allowed.forEach(i => { const k = kind(ORDERS[i].form[j]); s[k] += piles[i].length / LANGUAGES; r[k] += rows[i].real / 100; });
     [[f.sim, s], [f.real, r]].forEach(([e, v]) => { v.forEach((q, k) => { e.children[k].style.flex = `${q} 0 0`; e.children[k].hidden = !q; }); });
-    f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, goes first ${(100 * s[1]).toFixed(0)}%, detoured ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
+    f.sim.title = `Follows ${(100 * s[0]).toFixed(0)}%, phrase lifted ${(100 * s[1]).toFixed(0)}%, lifted past an open need ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
 }
-function note(i) { if (account === 0) { const type = ORDERS[i].steps.map(s => s[2]); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
+function note(i) { if (account === 0) { const type = ORDERS[i].types; trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
 function changes() {
   if (!trail.fresh) return; trail.fresh = false;
   $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", s + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
@@ -279,11 +288,25 @@ function choose(i) {
   for (const j of allowed) { rows[j].r.classList.toggle("on", i === j); rows[j].b.setAttribute("aria-pressed", i === j); }
   $("about").textContent = `${o.order}: ${o.languages} ${o.languages === 1 ? "language" : "languages"}. Costs: ${o.costs.join(", ") || "none"}.`;
   const SAY = { Dem: "these", Num: "three", A: "red", N: "books" }, say = t => t.replace(/\b(Dem|Num|A|N)\b/g, w => SAY[w]);
-  const DOES = { "": "The noun", follows: "Follows the phrase so far", "goes first": "The lifted phrase takes it on its left", detoured: "Combines now, but its sound waits", hosts: "Follows the phrase, and picks up what waits" };
-  const TAKES = ["", "1 modifier", "2 modifiers", "3 modifiers"];
   $("about").append(" With English words: ", el("i", say(o.order)), ".");
-  $("steps").replaceChildren(...o.steps.map(([word, form, type, result, lifts]) => { const tr = el("tr"); [say(word), DOES[form], say(result), TAKES[lifts], say(type)].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "10.5rem" }); return tr; }));
+  $("links").innerHTML = picture(o, say);
+  $("steps").replaceChildren(...o.steps.map(([phrase, what, type]) => { const tr = el("tr"); [say(phrase), say(what), type].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "14rem", fontFamily: "inherit" }); return tr; }));
 }
+// Words with their types, and a line from each need to what meets it, as in the paper
+function picture(o, say) {
+  const W = 720, GAP = 40, STEP = 17, types = o.words.flatMap(w => w[1]), at = [], gap = (W - o.words.reduce((n, w) => n + (w[1].length - 1) * GAP, 0)) / o.words.length;
+  const depth = ([a, b]) => 22 + STEP * Math.max(0, ...o.links.filter(([c, d]) => a < c && d < b).map(l => (depth(l) - 22) / STEP + 1));
+  let left = 0, out = "";
+  for (const [word, ts, lifted] of o.words) {
+    const span = (ts.length - 1) * GAP, c = left + gap / 2 + span / 2;
+    out += `<text x="${c}" y="22" font-size="19" font-style="italic">${say(word)}</text><text class="s" x="${c}" y="41" font-size="12">${lifted ? "lift written here" : ""}</text>`;
+    ts.forEach((t, i) => { at.push(left + gap / 2 + i * GAP); out += `<text x="${at.at(-1)}" y="72" font-size="20">${t}</text>`; }); left += gap + span;
+  }
+  for (const l of o.links) { const [a, b] = l.map(i => at[i]), y = 82, d = depth(l); out += `<path d="M${a} ${y} V${y + d - 9} Q${a} ${y + d} ${a + 9} ${y + d} H${b - 9} Q${b} ${y + d} ${b} ${y + d - 9} V${y}"/>`; }
+  const end = 96 + Math.max(...o.links.map(depth)), x = at[o.left];
+  return `<svg viewBox="0 0 ${W} ${end + 24}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif" role="img" aria-label="Types of the words in ${say(o.order)}, with lines joining each need to what meets it">${out}<path class="left" d="M${x} 82 V${end}"/><text class="s" x="${Math.min(x, W - 50)}" y="${end + 17}" font-size="13">left over: ${types[o.left]}</text></svg>`;
+}
+$("banned").replaceChildren(...ORDERS.filter(o => o.banned).map(o => { const tr = el("tr"); tr.append(el("td", o.order), el("td", o.banned.join(" … ")), el("td", o.languages, "n")); return tr; }));
 
 let shown = 0;
 function frame(t) {
@@ -303,9 +326,9 @@ function frame(t) {
 const label = () => $("play").textContent = playing ? "Pause" : "Play";
 $("play").onclick = () => { playing = !playing; label(); };
 $("again").onclick = restart;
-const tick = on => { for (const id of ["habit", "harmony", "nounFirst", "relativeOn", "own"]) $(id).checked = on.includes(id); restart(); };
+const tick = on => { for (const id of ["carry", "own", "relativeOn", "habit", "harmony", "nounFirst"]) $(id).checked = on.includes(id); restart(); };
 $("none").onclick = () => tick([]);
-$("usual").onclick = () => tick(["habit", "relativeOn", "own"]);
+$("usual").onclick = () => tick(["carry", "own"]);
 $("form").onsubmit = e => e.preventDefault();
 $("form").onchange = e => { if (!$("form").reportValidity()) return; if (e.target.id === "account") { build(); size(); } restart(); };
 addEventListener("resize", () => canvas && size());
@@ -313,7 +336,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => canv
 
 WebAssembly.instantiate(bytes).then(m => {
   api = m.instance.exports; label(); build();
-  $("start").value = ORDERS.findIndex(o => o.order === "N Num Dem A");      // the rarest order
+  $("start").value = ORDERS.findIndex(o => o.order === "A N Dem Num");      // the rarest of the 14
   size(); restart(); requestAnimationFrame(t => { last = t; frame(t); });
 }).catch(e => { $("world").textContent = "The simulation could not start in this browser: " + e.message; });
 </script>

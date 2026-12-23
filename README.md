@@ -1,12 +1,12 @@
-# Universal 20: lifting, detours and learning
+# Lifting: base word order without movement
 
-Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar that allows 16 of the 24 orders, and a simulation of language learning that asks why some of the 16 are more common than others.
+Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar with one rule that allows exactly Cinque's 14 of the 24 orders, and a simulation of language learning that asks why some of the 14 are more common than others. The same rule is used for verb clusters and Holmberg's Generalization.
 
 Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
 
 ## Try it in the browser
 
-Open [`web/index.html`](web/index.html), choose "Download raw file", and open the downloaded file in a browser. (GitHub itself only shows the code.) It is one file, needs no installation, and runs on your own computer. It shows 1,000 languages changing generation by generation, and the types that children choose.
+Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on your own computer, and `web/index.html` also works as a downloaded file. It shows 1,000 languages changing generation by generation, how each order is derived, and which orders the rule excludes.
 
 ## What is here
 
@@ -19,7 +19,20 @@ Open [`web/index.html`](web/index.html), choose "Download raw file", and open th
 
 ## The grammar
 
-It is a restricted form of Stabler's tupled pregroup grammar. Every modifier has one type and follows the phrase it combines with, as in Yoruba. A phrase can be lifted to take a modifier on its left, and lifting the noun all the way up gives the English order. A modifier can also be detoured (it combines silently and is pronounced later). It allows Cinque's 14 orders plus Num N Dem A and N Num Dem A. These cover 571 of Dryer's 576 languages.
+Every modifier has one type and follows the phrase it combines with, as in Yoruba. A phrase can be lifted to take its next modifier on its left, even while it still needs something itself. The orders derived are exactly those without a 2-1-3 pattern (No 213). [ONE_RULE.md](ONE_RULE.md) has the rule and the proof. The 14 orders cover 565 of Dryer's 576 languages.
+
+```sh
+cd python
+python3 open_lifting.py             # the rule: which orders it derives, for up to five words
+python3 one_rule_web.py             # every derivation step by step, as on the web page
+python3 one_rule_costs.py           # the two costs: stopping a lift, and lifting past an open need
+cd ../sim
+cargo run --release --example one_rule   # the learning simulation with this grammar
+```
+
+## The earlier grammar
+
+An earlier version was a restricted form of Stabler's tupled pregroup grammar. Instead of lifting past an open need, a modifier could be detoured (it combines silently and is pronounced later). It allows Num N Dem A and N Num Dem A as well: 16 orders, and 571 languages.
 
 ```sh
 cd python
@@ -34,6 +47,8 @@ python3 derivations.py --clusters   # the same for verb clusters
 ```
 
 ## The simulation
+
+*This section describes the first results, with the earlier grammar. [ONE_RULE.md](ONE_RULE.md) has the results for the one rule, which the web page uses.*
 
 A child hears random phrases from one of the 16 languages, picks the grammar that best explains them, and passes it on. The prediction is each order's long-run share. Three assumptions can be switched on:
 
@@ -75,10 +90,6 @@ The same learning assumptions can be added to the accounts of Cinque, Abels and 
 ## Cross-serial dependencies
 
 `python/crossing.py` extends the noun phrase grammar to longer hierarchies and looks for the inverse cross-serial pattern, which Abels (2007) says is unattested without a bound. If a host has at most *k* places, the inverse pattern stops at *k* + 1 pairs. The attested straight pattern has no such bound if a waiting word can itself host and the timing rule is dropped. Dropping the timing rule adds the order Dem A Num N.
-
-## Lifting without detours
-
-`python/open_lifting.py` replaces detours by a second case of lifting. It gives exactly Cinque's 14 orders, with one derivation each and no tuples. [ONE_RULE.md](ONE_RULE.md) has the rule and the proof, and discusses cross-serial dependencies: their order is derived if the verbs form a cluster before they take their arguments.
 
 ## Holmberg's Generalization
 

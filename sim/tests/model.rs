@@ -107,3 +107,12 @@ fn a_world_settles_on_the_long_run_shares() {
     // Each language keeps its own settings, so about 0.01 of sampling error remains per order.
     assert!(gap < 0.03, "largest gap {gap}");
 }
+
+/// The one lifting rule and waiting after N allow the same orders, and undoing has the same effect. The web page and COMPARISON.md rely on this.
+#[test]
+fn one_rule_gives_the_same_as_waiting_after_n() {
+    let s = Settings { habit: true, own: true, relative: Some(2), ..Default::default() };
+    for seed in 0..5 {
+        assert_eq!(simulate(seed, &Settings { account: Account::OneRule, ..s }), simulate(seed, &Settings { account: Account::StackAfterNoun, ..s }));
+    }
+}
