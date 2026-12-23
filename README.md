@@ -82,7 +82,7 @@ The same learning assumptions can be added to the accounts of Cinque, Abels and 
 
 ## Holmberg's Generalization
 
-`python/clauses.py` is a grammar for Norwegian clauses, after the remnant movement analysis in Nilsen (2003). Like the noun phrase grammar, it uses right adjoints only. `python/holmberg.py` is an earlier version with left adjoints, which gives the same orders. The grammar gets all 51 judgements coded from that chapter right, but it was built to fit them. Of ten from Nilsen (2005) it gets eight right, after prepositional phrases were added for them.
+`python/clauses.py` is a grammar for Norwegian clauses, after the remnant movement analysis in Nilsen (2003). Like the noun phrase grammar, it uses right adjoints only. `python/holmberg.py` is an earlier version with left adjoints, which gives the same orders. The grammar gets all 51 judgements coded from that chapter right, but it was built to fit them. Of ten from Nilsen (2005) it gets eight right, after prepositional phrases were added for them. `python/one_rule_clauses.py` does the same with lifting alone, without tuples. There the core of the generalization follows from the ban on 2-1-3 (see [ONE_RULE.md](ONE_RULE.md)).
 
 ## Run and test everything
 

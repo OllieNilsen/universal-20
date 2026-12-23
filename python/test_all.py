@@ -9,6 +9,7 @@ import crossing
 import holmberg
 import lambek
 import lifting
+import one_rule_clauses
 import open_lifting
 import participles
 import rivals
@@ -120,6 +121,18 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(set(open_lifting.orders(4)), crossing.orders(4, first=True))
         for o in open_lifting.orders(5):
             self.assertIn(((4, 0),), open_lifting.reductions(sum((x for _, x in open_lifting.derive(o, 5)[0]), ())))
+
+    def test_without_tuples(self):
+        """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""
+        old, new = one_rule_clauses.report()
+        self.assertEqual((old, [n for n, _, _ in new]), ([], ['2b+ikke', 'fn7']))
+        for bad in ('S v1 Ow a4 v9', 'S v1 O a4 v9', 'C S Ow a4 v9', 'S v9 O a4 I'):
+            self.assertFalse(one_rule_clauses.grammatical(bad.split(), frozenset()), bad)
+        self.assertEqual(sum(not one_rule_clauses.grammatical(w, frozenset()) for _, good, w in D if not good), 12)
+        for name in one_rule_clauses.CONDITIONS:                      # each condition is needed
+            self.assertTrue(one_rule_clauses.report(frozenset(one_rule_clauses.CONDITIONS) - {name})[0], name)
+        for bad in ('C v9 S O a2', 'v9 v1 O S a4', 'x v1 a4 Sw v9 Ow', 'v9 O v1 S v2 a4'):
+            self.assertFalse(one_rule_clauses.grammatical(bad.split()), bad)
 
     def judgements(self, rule):
         with Pool() as pool:

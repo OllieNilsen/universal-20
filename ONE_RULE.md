@@ -59,4 +59,33 @@ Almost. Types form a free monoid, but contraction must go one way only. If it we
 
 - The 14 orders need an open lift exactly where they needed a detour. So the two costs, stopping and detouring, become stopping and open lifting, and every figure for the 14 orders is unchanged.
 - Num N Dem A (5 languages) and N Num Dem A (1 language) are no longer derived. Nor is Dem A Num N (3 languages), as before.
-- The clause grammar still uses tuples.
+
+## Holmberg's Generalization without tuples
+
+`python/one_rule_clauses.py`. The hierarchy is: topic > finite auxiliary > adverbs > other auxiliaries > object > indirect object > subject > verb.
+
+**The core follows from the theorem.** Adverbs are above objects, and objects are above the verb. So *object … adverb … verb* is a 2-1-3 pattern, and no phrase can have it. An object can come before an adverb only if the verb does too:
+
+| | | |
+|---|---|---|
+| jeg så 'n ikke | verb, object, adverb | possible |
+| *jeg har 'n ikke sett | object, adverb, verb | 2-1-3 |
+| *at jeg 'n ikke så | object, adverb, verb | 2-1-3 |
+| kysset har jeg 'n ikke | verb, object, adverb | possible |
+| *jeg ga boka ikke Ola | object, adverb, indirect object | 2-1-3 |
+
+**All the judgements.** The grammar gets all 51 judgements from Nilsen (2003) right, and 8 of 10 from Nilsen (2005), with the same two errors as the tuple grammar. It was built with the judgements known. The theorem, the hierarchy and the verb-second frame (one topic or fronted verb, and one place for the subject) exclude 12 of the 21 bad examples from 2003. The other nine need four conditions, and each is needed:
+
+1. A phrase is not lifted to take an argument: the verb comes before its objects.
+2. A phrase is lifted to take an adverb, auxiliary or high subject, except after a fronted verb.
+3. A finite main verb comes before the adverbs, unless a focus particle precedes it.
+4. A phrase that starts with a weak pronoun is not lifted to take an adverb. This makes object shift obligatory for weak pronouns.
+
+**Fewer bad orders.** All orders were compared on 30 sets of words. The tuple grammar allows orders such as *at så jeg Ola ikke* and *derfor jeg ikke så 'n*, which are bad. This grammar excludes them. The orders that only this grammar allows, such as *at ikke jeg så Ola*, look good but have not been judged by a speaker.
+
+**What it assumes.**
+
+- A topic fills a gap in the clause, and does not combine by lifting. Otherwise *Ola har jeg ikke sett* would be a 2-1-3 pattern too.
+- The subject has two heights: next to the verb, or among the adverbs when there is an auxiliary or complementiser.
+- The object is always below the adverbs. This cannot hold in Dutch and German, where *object, adverb, verb* is a good order. There, objects would have to be allowed above adverbs.
+- The program works with phrases and conditions, not with word types.
