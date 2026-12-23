@@ -9,7 +9,6 @@ import adjective_detours
 import application
 import clauses
 import crossing
-import french
 import holmberg
 import lambek
 import lifting
@@ -21,6 +20,7 @@ import pairs
 import weak_pronouns
 import participles
 import pieces
+import romance
 import power
 import rivals
 import simple
@@ -233,10 +233,18 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(tuple(examples['1' * (n - 1)]['order'].split()), pairs.dutch(n))
         self.assertEqual([t['order'] for t in data['topics']], ['Ola har jeg ikke sett', 'jeg har ikke sett Ola', 'ikke har jeg sett Ola', 'jeg så ’n ikke'])
 
-    def test_french(self):
-        """Weak pronouns that are never lifted precede the verb and climb past pas and the auxiliary."""
-        self.assertTrue(all(map(french.derivable, french.GOOD + french.EXTRA)))
-        self.assertFalse(any(map(french.derivable, french.BAD)))
+    def test_romance(self):
+        """Clitics are never lifted, and the verb waits for them in Italian infinitives and French imperatives."""
+        for language in ('it', 'fr'):
+            self.assertEqual(romance.report(language), ([], []))
+        self.assertTrue(all(romance.derivable(s, 'fr') for s in romance.EXTRA))
+        self.assertEqual(len(romance.report('it', one_host=False, blocking=False)[1]), 6)
+        self.assertEqual(romance.report('it', blocking=False), ([], ['lo voglio non vedere']))
+        self.assertEqual(len(romance.report('it', one_host=False)[1]), 3)
+        self.assertEqual(romance.report('fr', blocking=False), ([], ['je le veux voir']))
+        lost, wrong = romance.report('it', clitics='lift')                                      # the mirror order instead of darmelo
+        self.assertIn('vuole dare me lo', lost)
+        self.assertIn('vuole dare lo me', wrong)
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
