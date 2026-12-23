@@ -17,6 +17,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import typed_clauses
 import weak_pronouns
 import participles
 import pieces
@@ -245,6 +246,26 @@ class Holmberg(unittest.TestCase):
         lost, wrong = romance.report('it', clitics='lift')                                      # the mirror order instead of darmelo
         self.assertIn('vuole dare me lo', lost)
         self.assertIn('vuole dare lo me', wrong)
+
+    def test_typed_clauses(self):
+        """The 61 Norwegian judgements with full types: every derivation is a proof whose lines are all checked."""
+        wrong, alone = [], []
+        for name, good, w in D + NEW:
+            ds = typed_clauses.derive(w)
+            for d in ds.values():
+                p = typed_clauses.proof(d)
+                self.assertTrue(typed_clauses.check(p), name)
+                self.assertEqual(typed_clauses.pair(p), ([], list(w)))
+            if bool(ds) != bool(good):
+                wrong.append(name)
+            if not typed_clauses.derivable(w, frozenset()):
+                alone.append(name)
+        self.assertEqual(wrong, ['2b+ikke', 'fn7'])
+        self.assertEqual(alone, ['129', '131c', '133a', '140d', '140e', '152', '155a', '189j', '189k', '191b'])
+        for good, order in ((1, 'I v1 S v9 O'), (1, 'v9 v1 S a4 v2 Ow'), (0, 'v9 v1 S v2 Ow a4'), (0, 'v9 S v1 a4 O'), (0, 'Ow v1 S a4 v9')):
+            self.assertEqual(typed_clauses.derivable(order.split()), bool(good), order)
+        d = typed_clauses.proof(typed_clauses.derive('S v9 Ow a4'.split())[typed_clauses.CL])
+        self.assertFalse(typed_clauses.check((d[0], d[1], (12345, *d[2][1:]))))                 # the check does reject a wrong line
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
