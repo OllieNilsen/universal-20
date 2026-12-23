@@ -2,7 +2,7 @@
 import unittest
 
 import numpy as np
-from itertools import permutations
+from itertools import permutations, product
 from multiprocessing import Pool
 
 import adjective_detours
@@ -16,8 +16,10 @@ import one_rule_clauses
 import one_rule_costs
 import one_rule_web
 import open_lifting
+import pairs
 import participles
 import pieces
+import power
 import rivals
 import simple
 import stops
@@ -163,6 +165,25 @@ class Holmberg(unittest.TestCase):
             self.assertFalse({a[::-1] + v[::-1], v[::-1] + a[::-1]} & got)
         long = dict(kysset='v', henne=('v', 'o'), har=('o', 'f'), han=('f', 's'), at=('s', 'c'), ikke=('c', 'a'), jeg=('a', 't'), tror=('t', 'm'))
         self.assertIn('m', {t for t, _ in simple.parse('kysset tror jeg ikke at han har henne'.split(), long)})
+
+    def test_open_needs_are_a_queue(self):
+        """Without a bound on open needs, blocks must all have the same size, for any number of blocks: not semilinear."""
+        for n in range(1, 5):
+            for w in product(['Va', 'V#', 'Aa', 'A#'], repeat=n):
+                self.assertEqual(power.accepts([*w, 'V0']), power.queue([*w, 'V0']))
+        for blocks in (2, 3, 4):
+            self.assertEqual({c for c in product(range(3), repeat=blocks) if power.accepts(power.candidate(c))}, {(n,) * blocks for n in range(3)})
+
+    def test_waiting_with_bounded_needs(self):
+        want = lambda n: {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)}
+        for n in (3, 4):
+            for wait in ('nothing', 'any-simple'):
+                self.assertEqual(pairs.orders(pairs.noun_phrase(n), f'n{n - 1}', wait=wait), {tuple(map(str, o)) for o in want(n)})
+        for n in range(2, 7):
+            self.assertIn(pairs.dutch(n), pairs.clusters(n, 2))
+        self.assertEqual(pairs.clusters(3, 3), {pairs.dutch(3)[:3] + tuple(f'V{i}' for i in o) for o in want(3)})
+        self.assertTrue(all(good == got for good, got, _ in pairs.core(pairs.NORWEGIAN)))
+        self.assertEqual(sum(good != got for good, got, _ in pairs.core(pairs.ARGUMENTS)), 3)
 
     def test_pairs(self):
         """With one waiting part, the arguments always come in the order of their verbs."""

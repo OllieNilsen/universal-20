@@ -1,6 +1,6 @@
 # A formalism without direction
 
-Notes for a formal paper. The idea, that types have no direction and that function application fixes the order, is Øystein Nilsen's. `python/simple.py`, `python/application.py` and `python/pieces.py` check what is claimed here, for up to six words.
+Notes for a formal paper. The idea, that types have no direction and that function application fixes the order, is Øystein Nilsen's. `python/simple.py`, `python/power.py`, `python/pairs.py`, `python/application.py` and `python/pieces.py` check what is claimed here, for up to six words.
 
 ## The simplest version
 
@@ -16,11 +16,53 @@ The result is *y*, with *s* still open. Everything below about lifting and compo
 **What they derive.**
 
 - **Noun phrases:** exactly the orders of No 213, up to six words. Without the condition on *M*: Steedman's number, 22.
-- **Cross-serial dependencies, without tuples.** Let each verb want the verb phrase below it, and then its own argument: *V2* is *v₃•(a₂•v₂)*. Then *A1 A2 A3 V1 V2 V3* (Dutch) and *A1 A2 A3 V3 V2 V1* (German) are both derived, each argument goes with its own verb, and so its case can be matched. **Neither inverse order is derived** (*A3 A2 A1 V3 V2 V1*, *V3 V2 V1 A3 A2 A1*), checked for two to four pairs. The reason is that the need of a higher verb is added below the needs that are already open, so the argument of the highest verb is met last and stands first. This is close to Steedman's analysis of Dutch by composition, which must be compared and cited.
+- **Cross-serial dependencies, without tuples** (but see "Power" below). Let each verb want the verb phrase below it, and then its own argument: *V2* is *v₃•(a₂•v₂)*. Then *A1 A2 A3 V1 V2 V3* (Dutch) and *A1 A2 A3 V3 V2 V1* (German) are both derived, each argument goes with its own verb, and so its case can be matched. **Neither inverse order is derived** (*A3 A2 A1 V3 V2 V1*, *V3 V2 V1 A3 A2 A1*), checked for two to four pairs. The reason is that the need of a higher verb is added below the needs that are already open, so the argument of the highest verb is met last and stands first. This is close to Steedman's analysis of Dutch by composition, which must be compared and cited.
 - **Long fronting:** *kysset tror jeg ikke at han har henne*, because the need for a verb stays open all the way up.
 - **Topics:** *Ola har jeg ikke sett*, if the object is a need of the verb.
 
 **One difference between languages.** If the object is a *need of the verb*, it can come before an adverb with the verb after it, as in Dutch and German scrambling. If it is a *modifier* that wants the verb, it cannot, and this is Holmberg's Generalization. So scrambling and cross-serial order would go together. But then Norwegian topics such as *Ola har jeg ikke sett* need something more, since treating the object as a need also allows *\*jeg har 'n ikke sett*. That may be a use for tuples.
+
+## Power: open needs or tuples
+
+`python/power.py`, `python/pairs.py`. The simplest version can be read in two ways, and neither is right for Swiss German.
+
+**1. Without a bound on open needs, it is too strong.** Let the lexicon be *v*, *v•(a•v)*, *v•(b•v)*, *a* and *b*: verbs with two cases, and their arguments. The language is not mildly context-sensitive.
+
+*Proof.* Consider strings that end in the word of type *v*, and read them from the right. A phrase that contains this word has only arguments as open needs, and it grows to the left by one word at a time. An argument can only meet the first need in the list. A verb adds its need at the end of the list. (A group of two or more verbs wants more than one argument, so it does not have the type of a word, and cannot be taken by a lift.) So the list is a queue. Now keep only strings of the form
+
+*A<sub>b</sub> A<sub>a</sub>\* (V<sub>b</sub> A<sub>b</sub> (V<sub>a</sub> A<sub>a</sub>)\*)\* V<sub>b</sub> V<sub>a</sub>\* V*,
+
+which is a regular set. Each block takes the whole queue round once, so all blocks must have the same size *n*. With *k* blocks between the first and the last, there are *n(k+1)* verbs of type *a* and *k+1* of type *b*. This set of numbers is not semilinear. Multiple context-free languages are closed under intersection with regular sets, and they are semilinear. ∎ (The program confirms the queue for all strings of up to five words before the last, and equal blocks for up to four blocks.)
+
+**2. With a bound, it is too weak.** If no phrase may have more than *K* open needs, there are finitely many types, and the grammar is context-free. The Dutch order is then derived only up to a fixed number of verbs, and Swiss German is excluded.
+
+**3. With a bound and pairs, it fits.** Let a phrase be a pair, *(waiting part ; main part)*, and let both rules put each part together in the same order. If every argument waits, then *K = 2* gives the Dutch order for any number of verbs. Each argument is met as soon as its verb has been added, so no need has to stay open. There are finitely many types and two parts, and nothing is copied or deleted. So this is a multiple context-free grammar of dimension two, and mildly context-sensitive.
+
+So tuples are not a luxury. They are what makes unlimited cross-serial dependencies possible without making the grammar too strong.
+
+### What pairs derive
+
+**Verbs and arguments.** Every argument waits, and lands before the finished cluster. The arguments always come outermost first, so both inverse orders are excluded. The verbs obey No 213:
+
+| Open needs at most | Orders of 2, 3, 4, 5 verbs |
+|---|---|
+| 2 | 2, 4, 8, 16 |
+| 3 | 2, 5, 12, 29 |
+| 4 | 2, 5, 14, 37 |
+
+With three verbs, a bound of 3 gives exactly the five orders found in the Dutch dialects of SAND. With a bound of 2, *3-1-2* is missing, although it is the commonest order with participles.
+
+**Noun phrases.** One open need is enough for No 213. If only words that want nothing may wait, that is, only the noun, the orders are still exactly those of No 213 (checked for three and four words). If every word may wait, all 24 orders come back.
+
+**Norwegian topics.** Let the object want the verb, and let a main clause land one waiting word at its edge. Then ten core judgements come out right: *Ola har jeg ikke sett*, *Ola så jeg ikke*, *ikke har jeg sett Ola* and *sett har jeg 'n ikke* are derived, and *\*jeg har 'n ikke sett* and *\*at jeg 'n ikke så* are not. If the verb wants the object instead, three of the ten are wrong.
+
+**All the Norwegian judgements.** With one topic waiting and No 213 for the rest, all 36 good examples from Nilsen (2003, 2005) are derived, and 13 of the 25 bad ones are excluded. The other bad ones need the four conditions in [ONE_RULE.md](ONE_RULE.md). With those, 59 of 61 are right, as before. Pairs explain where the topic comes from, but do not remove any condition.
+
+### What is still stipulated
+
+- **Who may wait, and where it lands.** Dutch arguments land before the verb cluster. A Norwegian topic lands at the edge of the clause, and it may be a word that wants something. A noun phrase has no landing place for modifiers. One statement that covers all three is missing.
+- **The bound on open needs.** It must be at least 1 for noun phrases and 3 for three-verb clusters.
+- Embedding with an argument after its verb, as in *saw John help Mary*, is still not derived.
 
 ## Does closure under implication give the lifts?
 
@@ -67,7 +109,7 @@ In a pregroup the brackets can be removed: *(n₀•n₁)•n₁* becomes *n₁�
 
 ## Tuples
 
-*This was worked out before the simplest version, which derives most of these cases without tuples.*
+*An earlier way to use tuples, where the inverse order is not excluded. See "Power" above for the current one.*
 
 A phrase is a pair: a main part and a waiting part. The rule of order applies to each part: *(x₀; x₁)* and *(f₀; f₁)* give *(x₀ f₀; x₁ f₁)*. At a landing place the waiting part is pronounced first.
 
@@ -90,6 +132,5 @@ Two consequences:
 
 - What limits landing places, and how is locality stated? With open needs, locality is a limit on which needs may be passed on.
 - Is there a reason for the condition that a lifted phrase takes only something with the type of a word?
-- What is left for tuples, if open needs do most of the work? Norwegian topics are one candidate.
-- Power. The simplest version goes beyond context-free grammars if verbs match cases, but its exact power is not known. Stabler (2008, Theorem 3) shows that a restricted form of tupled pregroup grammar defines exactly the multiple context-free languages, which are mildly context-sensitive. The same is expected here if the number of parts is bounded and the types are finite, but it has not been proved.
+- One statement of what may wait and where it lands. Stabler (2008, Theorem 3) shows that a restricted form of tupled pregroup grammar defines exactly the multiple context-free languages, so pairs put the grammar in familiar company.
 - Earlier work on types without direction must be read before anything is called new. From memory: Curry on tectogrammatical structure, Oehrle's term-labelled grammars, de Groote's abstract categorial grammars, Muskens's lambda grammars, and Kanazawa on their power.
