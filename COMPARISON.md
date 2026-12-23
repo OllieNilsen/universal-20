@@ -62,3 +62,19 @@ One change was made after the plan was written and before any results were seen:
 So the size of the sample does not explain why lifting and detours stops at 0.66. The model itself misses something.
 
 Over the 14 shared orders, sampling error also leaves some differences standing. Compared with L, N2 does better in 99% of draws and A in 84%. M1, M2, C1 and N1 do worse in at least 99%, C2 in 95% and M3 in 86%. This covers only the uncertainty about how common each order is. It does not cover the choice of assumptions, or the fact that there are only 14 orders to test on.
+
+## Rankings the other papers propose themselves
+
+*Added after reading the papers; the sections above used summaries.* `python3 python/published_rankings.py`, over the 14 shared orders:
+
+| Ranking | Correlation with adjusted frequency |
+|---|---|
+| Abels and Neeleman (2023): harmony, then N before A, then no movement | 0.95 |
+| Our three costs (mixing, lifted A, detour), weights fitted | 0.86 |
+| Cinque (2005), marked steps read from his December 2004 manuscript | 0.62 to 0.74, depending on how much "more marked" counts |
+| Cinque (2005), marked steps as counted in Dryer (2018, Table 11) | 0.79 |
+
+- **Abels and Neeleman's ranking fits about as well as the sample allows** (a perfect model would reach about 0.94 on these 14 orders). Their three preferences are close to our three costs, and they came first.
+- They also propose, following Kirby (1999), that structures that are hard to parse are lost because children take in fewer of them. Our "undoing" assumption is a relative of that idea, not a new one.
+- All these rankings, ours included, were proposed by people who already knew the frequencies.
+- Account A in the tables above is Abels and Neeleman's grammar with our assumptions, not their own ranking.

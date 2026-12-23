@@ -65,7 +65,7 @@ The Rust version uses different random numbers, and gives 0.61 to 0.66 for all t
 
 ## Other accounts
 
-The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them.
+The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them. The best ranking so far is Abels and Neeleman's own (2023), which correlates 0.95 with the real frequencies.
 
 ## Holmberg's Generalization
 
@@ -88,6 +88,7 @@ python3 ../web/build.py                # rebuilds web/index.html
 ## Sources
 
 - Abels and Neeleman (2012), Linear asymmetries and the LCA
+- Abels and Neeleman (2023), *e* (manuscript, lingbuzz/007739)
 - Cinque (2005), Deriving Greenberg's Universal 20 and its exceptions
 - Dryer (2013), Order of relative clause and noun, in the World Atlas of Language Structures
 - Dryer (2018), On the order of demonstrative, numeral, adjective, and noun
