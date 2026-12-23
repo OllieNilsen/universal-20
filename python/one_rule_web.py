@@ -150,9 +150,9 @@ def step(phrase, word, t, how):
     return (t[1], w + [word], m) if how == 'waits' else (t[1], w, m + [word] if how == 'basic' else [word] + m)
 
 
-def build(start, steps, goal=None, waits=False):
-    phrase = (start[1], [start[0]], []) if waits else (start[1], [], [start[0]])
-    rows = [[start[0], 'first' if waits else '', phrase]]
+def build(start, steps, goal=None):
+    phrase = (start[1], [], [start[0]])
+    rows = [[start[0], '', phrase]]
     for word, t, how in steps:
         phrase = step(phrase, word, t, how)
         rows.append([word, how, phrase])
@@ -177,13 +177,12 @@ TOPICS = [
     ('Ola, I haven’t seen', ('sett', 'v'), [('Ola', OBJ, 'waits'), ('ikke', ADV, 'lifted'), ('jeg', SUBJ, 'lifted'), ('har', FIN, 'lifted')]),
     ('I haven’t seen Ola', ('sett', 'v'), [('Ola', OBJ, 'basic'), ('ikke', ADV, 'lifted'), ('jeg', SUBJ, 'waits'), ('har', FIN, 'lifted')]),
     ('I haven’t seen Ola, with negation first', ('sett', 'v'), [('Ola', OBJ, 'basic'), ('ikke', ADV, 'waits'), ('jeg', SUBJ, 'lifted'), ('har', FIN, 'lifted')]),
-    ('Kissed her, I haven’t', ('kysset', 'v'), [('henne', OBJ, 'basic'), ('ikke', ADV, 'basic'), ('jeg', SUBJ, 'lifted'), ('har', FIN, 'lifted')]),
     ('I didn’t see him', ('så', 'v'), [('’n', OBJ, 'basic'), ('ikke', ADV, 'basic'), ('jeg', SUBJ, 'waits')]),
 ]
 
 
 def waiting():
-    return {'verbs': {n: clusters(n) for n in (2, 3, 4, 5)}, 'topics': [{'gloss': g, **build(start, steps, 'c', start[0] == 'kysset')} for g, start, steps in TOPICS]}
+    return {'verbs': {n: clusters(n) for n in (2, 3, 4, 5)}, 'topics': [{'gloss': g, **build(start, steps, 'c')} for g, start, steps in TOPICS]}
 
 
 if __name__ == '__main__':

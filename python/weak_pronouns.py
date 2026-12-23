@@ -2,7 +2,10 @@
 
 A verb wants its object, e -o o. A full noun phrase is lifted in the lexicon, (e -o o) -o o. A weak pronoun is a plain e, so it has to be lifted in
 the derivation. Assume that a need created by such a lift cannot be passed on by another lift. Then *ikke Ola* can be a phrase that still wants the
-verb and is lifted again, but *ikke 'n* cannot. A fronted verb, alone or with some of its complements, waits.
+verb and is lifted again, but *ikke 'n* cannot.
+
+After a fronted verb the subject may be low, as in the remnant VP of Nilsen (2003): kysset har [jeg 'a] ikke. The open need of *jeg 'a* is that of
+*jeg*, so the phrase can be lifted over *har*. Without the low subject, this order is lost unless the fronted verb waits (wait=True).
 
 Versions compared: none; stipulated (the old condition); strict (a pronoun combines only with the verb and its arguments);
 subject (or with a subject too); need (the assumption above)."""
@@ -10,7 +13,17 @@ from functools import cache
 
 import one_rule_clauses as m
 from judgements import D, NEW
-from one_rule_clauses import C, FIN, PP, V, adverb, analyses, argument, helper
+from one_rule_clauses import C, FIN, OBJ, PP, SUBJ, V, adverb, argument, helper
+
+
+def analyses(words, low=True):
+    for seq, finite, fronted in m.analyses(words):
+        yield seq, finite, fronted
+        high = [i for i, (k, w) in enumerate(seq) if w[0] == 'S' and k % 1 == .5]
+        if low and high and fronted:
+            for level in (SUBJ, OBJ + .5):                        # below or above the indirect object
+                yield tuple((level if i in high else k, w) for i, (k, w) in enumerate(seq)), finite, fronted
+
 
 weakw=lambda w:w[1][-1]=='w'
 def derivable(seq, finite, fronted, on, W, silent=()):
@@ -63,8 +76,8 @@ def derivable(seq, finite, fronted, on, W, silent=()):
             if any(map(helper,x)) and helper(max(y)) or any(helper(w) and not adverb(w) for w in y): return False
         return max(y)[0] not in (C,FIN)
     return build(seq,bool(silent))
-def gram(words,on,W,wait):
-    for seq,fin,fr in analyses(tuple(words)):
+def gram(words,on=frozenset({'arguments','modifiers','second'}),W='need',wait=False,low=True):
+    for seq,fin,fr in analyses(tuple(words),low):
         if seq and seq[0][0]==0 and seq[0][1]!='C': continue
         if derivable(seq,fin,fr,on,W): return True
         if wait and fr:
@@ -74,8 +87,8 @@ def gram(words,on,W,wait):
 three=frozenset({'arguments','modifiers','second'})
 if __name__=='__main__':
     full=three|{'weak'}
-    assert all(gram(w,three,'stipulated',False)==m.grammatical(w,full) for _,_,w in D+NEW)
-    assert all(gram(w,frozenset(),'none',False)==m.grammatical(w,frozenset()) for _,_,w in D+NEW)
+    assert all(gram(w,three,'stipulated',False,False)==m.grammatical(w,full) for _,_,w in D+NEW)
+    assert all(gram(w,frozenset(),'none',False,False)==m.grammatical(w,frozenset()) for _,_,w in D+NEW)
     for on,lab in((three,'conditions 1-3'),(frozenset(),'no conditions')):
         for wait in(False,True):
             for W in('none','stipulated','strict','subject','need'):
