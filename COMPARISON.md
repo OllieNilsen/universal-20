@@ -78,3 +78,12 @@ Over the 14 shared orders, sampling error also leaves some differences standing.
 - They also propose, following Kirby (1999), that structures that are hard to parse are lost because children take in fewer of them. Our "undoing" assumption is a relative of that idea, not a new one.
 - All these rankings, ours included, were proposed by people who already knew the frequencies.
 - Account A in the tables above is Abels and Neeleman's grammar with our assumptions, not their own ranking.
+
+## Giving every account harmony
+
+*Plan, written before the results.* Abels and Neeleman's harmony is stricter than our "mixing": an order is harmonic only if all modifiers branch the same way *and* nothing has moved. Only N A Num Dem and Dem Num A N qualify. The other accounts can state the same thing: in lifting and detours, all three modifiers have the same form; in stack-sorting, either nothing waits or everything waits until N; in Cinque's account it has to be stipulated.
+
+1. **Ranking, nothing fitted.** Every account gets Abels and Neeleman's scheme, harmony > N before A > own cost, and only the own cost differs: a detour (L), waiting after N (M1), any waiting (M2), movement from a free base (A), movement from one base (C1), marked steps (C2), words out of closest-first order (N2), or none. Main measure: rank correlation over the 14 shared orders. As a check, the same with violations counted equally.
+2. **Simulation.** Harmony is added as a learning preference: the child's prior for the two harmonic orders is multiplied by a factor of 1 to 10 (log scale), on top of habit and the relative clause link. 600 runs per account, as before. For M3 harmony is its own ingredient, so M3 with harmony is the same as harmony with no own ingredient.
+
+Harmony was chosen knowing the frequencies, so better fits are expected. The question is whether it separates the accounts.
