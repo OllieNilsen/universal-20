@@ -36,7 +36,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <body>
 <h1>Lifting: Base word order without movement</h1>
 <p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one principle:</p>
-<p class="law"><b>Functors follow.</b> Whatever wants an argument comes after that argument, in every language and in every phrase.</p>
+<p class="law"><b>Principle 1 (Functors follow).</b> Whatever wants an argument comes after that argument, in every language and in every phrase.</p>
 <p>So in Yoruba, where modifiers want a noun, the noun comes first (<i>books red three these</i>). English nouns have a lifted type in the lexicon: they want their modifiers, and come last (<i>these three red books</i>). Phrases can be lifted too. (Only words that wait, such as topics, are pronounced elsewhere. See below.) This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
 <p>But why are some of the 14 common and others rare? Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
 <p class="soft">Work in progress by Øystein Nilsen. Computation and drafting by Claude (Anthropic). <a href="https://github.com/OllieNilsen/universal-20">Code and notes</a></p>
@@ -101,7 +101,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>What the rules exclude: No 213</h2>
 <p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The grammar derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
 <div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
-<p><b>Antisymmetry: functors follow.</b> No language, word or rule chooses a direction, and in base order, languages differ only in what is lifted. With the opposite principle, the 14 orders would be the mirror images of these. They would cover 485 of the 576 languages, and not 565.</p>
+<p><b>Antisymmetry.</b> By principle 1, no language, word or rule chooses a direction, and in base order, languages differ only in what is lifted. With the opposite principle, the 14 orders would be the mirror images of these. They would cover 485 of the 576 languages, and not 565.</p>
 <p>The same rules give the orders of Dutch and German verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern.</p>
 
 <h2>Words that wait</h2>
