@@ -30,6 +30,8 @@ cd ../sim
 cargo run --release --example one_rule   # the learning simulation with this grammar
 ```
 
+[FORMAL.md](FORMAL.md) has notes for a version without direction in the types, where order comes from function application and lifting is a lambda term. It also covers tuples.
+
 ## The earlier grammar
 
 An earlier version was a restricted form of Stabler's tupled pregroup grammar. Instead of lifting past an open need, a modifier could be detoured (it combines silently and is pronounced later). It allows Num N Dem A and N Num Dem A as well: 16 orders, and 571 languages.

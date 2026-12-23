@@ -6,6 +6,7 @@ from itertools import permutations
 from multiprocessing import Pool
 
 import adjective_detours
+import application
 import clauses
 import crossing
 import holmberg
@@ -16,6 +17,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import participles
+import pieces
 import rivals
 import stops
 from costs import NAMES, fit
@@ -141,6 +143,29 @@ class Holmberg(unittest.TestCase):
         f = np.array([r[1] for r in rows])
         _, all_orders, others, _ = one_rule_costs.fit(np.array([[1, *one_rule_costs.costs(r[3])] for r in rows], float), f)
         self.assertEqual((sum(r[2] for r in rows), round(all_orders, 2), round(others, 2)), (565, .82, .68))
+
+    def test_order_from_application(self):
+        """Types without direction: No 213 if a lift takes the next modifier only, and 22 orders if it takes any function."""
+        for n in range(2, 7):
+            self.assertEqual(application.orders(n), {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
+        self.assertEqual(set(permutations(range(1, 5))) - application.orders(4, reach='any'), {(2, 4, 1, 3), (3, 1, 4, 2)})
+
+    def test_pairs(self):
+        """With one waiting part, the arguments always come in the order of their verbs."""
+        for n in (2, 3, 4, 5):
+            got = application.series(n)
+            self.assertEqual(len(got), 2 ** (n - 1))
+            for o in got:
+                a, v = o.split()[:n], o.split()[n:]
+                self.assertEqual([x[1:] for x in a], [x[1:] for x in v])
+        self.assertEqual([application.clause(c) for c in application.CLAUSES],
+                         ['Ola har jeg ikke sett', 'kysset har jeg henne ikke', 'kysset tror jeg ikke at han har henne'])
+
+    def test_a_second_place_only_changes_the_hierarchy(self):
+        for silent in ({1}, {3}, {5}, {2, 4}):
+            rest = [x for x in range(1, 6) if x not in silent]
+            self.assertEqual(pieces.spoken(5, silent), {o for o in permutations(rest) if open_lifting.avoids_213(o)})
+        self.assertEqual(set().union(*(pieces.raised({w: a}) for w in pieces.NP[1:] for a in pieces.NP[:pieces.NP.index(w)])), set(frequencies()))
 
     def test_web_page_rows(self):
         """The page shows Cinque's 14 orders, with the types and the costs that the paper gives them."""
