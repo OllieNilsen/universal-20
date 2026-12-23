@@ -6,7 +6,7 @@ Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
 
 ## Try it in the browser
 
-Download [`web/index.html`](web/index.html) and open it. It is one file, needs no installation, and runs the simulation on your own computer.
+Download [`web/index.html`](web/index.html) and open it. It is one file, needs no installation, and runs on your own computer. It shows 1,000 languages changing generation by generation, and the types that children choose.
 
 ## What is here
 
@@ -59,9 +59,13 @@ Rank correlation with Dryer's adjusted frequencies, over 400 runs in the Python 
 | Habit and waiting | 0.60 |
 | All three | 0.65 |
 
-The Rust version uses different random numbers and gives 0.63 for all three.
+The Rust version uses different random numbers, and gives 0.61 to 0.66 for all three, depending on the number of runs.
 
 **How far to trust it.** The strengths were not fitted, but the three assumptions were chosen with the frequencies already known, so this is not a blind test. Waiting does most of the work and has not been shown independently. The predicted shares are too even. The simulation starts from the 16 orders, so it does not explain why the other eight are rare or missing.
+
+## Other accounts
+
+The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them.
 
 ## Holmberg's Generalization
 
@@ -83,9 +87,11 @@ python3 ../web/build.py                # rebuilds web/index.html
 
 ## Sources
 
+- Abels and Neeleman (2012), Linear asymmetries and the LCA
 - Cinque (2005), Deriving Greenberg's Universal 20 and its exceptions
 - Dryer (2013), Order of relative clause and noun, in the World Atlas of Language Structures
 - Dryer (2018), On the order of demonstrative, numeral, adjective, and noun
+- Medeiros (2017), Stack-sorting: Universal 20 and beyond (manuscript)
 - Nilsen (2003), Eliminating Positions
 - Nilsen (2005), Some notes on cyclic linearization
 - Stabler (2008), Tupled pregroup grammars

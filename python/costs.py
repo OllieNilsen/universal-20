@@ -13,7 +13,7 @@ def rank(x):
 
 def fit(used):
     """Poisson regression by Newton steps. Returns weights, rank correlation and misfit (deviance)."""
-    rows = for_web()
+    rows = [r for r in for_web() if 'costs' in r]
     f = np.array([r['frequency'] for r in rows])
     a = np.array([[1] + [c in r['costs'] for c in used] for r in rows], float)
     b = np.zeros(a.shape[1])

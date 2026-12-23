@@ -60,11 +60,15 @@ def all_derivations():
 
 
 def for_web():
-    """In the row order of the data file, which is also the order the simulation uses."""
-    freq, found = frequencies(), all_derivations()
-    return [{'order': o, 'languages': int(freq[o]['languages']), 'frequency': float(freq[o]['adjusted_frequency']),
-             'costs': costs(s), 'steps': [['N', '', 'n0 : N', 'n0 : N']] + [[w, f, show(x), show(e)] for w, f, x, e in s]}
-            for o in freq if (s := found.get(o))]
+    """All 24 orders, in the row order of the data file, which is also the order the simulation uses."""
+    rows, found = [], all_derivations()
+    for order, r in frequencies().items():
+        row = {'order': order, 'languages': int(r['languages']), 'frequency': float(r['adjusted_frequency'])}
+        if steps := found.get(order):
+            row['costs'] = costs(steps)
+            row['steps'] = [['N', '', 'n0 : N', 'n0 : N']] + [[w, f, show(x), show(e)] for w, f, x, e in steps]
+        rows.append(row)
+    return rows
 
 
 if __name__ == '__main__':

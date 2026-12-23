@@ -1,0 +1,50 @@
+# Comparing accounts under the same learning assumptions
+
+*Written before the comparison was run. Results are added at the end.*
+
+Every account gets the same child, the same random settings, and the same two assumptions: habit (modifiers stand on the same side) and the link between adjectives and relative clauses. What differs is the set of orders it allows, and one ingredient of its own:
+
+| Code | Account | Orders | Own ingredient |
+|---|---|---|---|
+| L | Lifting and detours | 16 | A detour is sometimes undone: words after N return to closest-first order |
+| M1 | Medeiros, stack-sorting | 14 | A word that must wait on the stack after N is sometimes said when it can be used. On these 14 orders this is the same as undoing a detour |
+| M2 | Medeiros, stack-sorting | 14 | Any word that must wait, before or after N, is sometimes said when it can be used, giving N A Num Dem |
+| M3 | Medeiros, stack-sorting | 14 | His own proposal: N A Num Dem and Dem Num A N are easier to learn, because the child need not know the hierarchy |
+| A | Abels and Neeleman, movement from a free base | 14 | Movement is sometimes undone, giving the base order it started from. Where two bases are possible, each is used half the time |
+| C1 | Cinque, movement from one base | 14 | Movement is sometimes undone, giving Dem Num A N |
+| C2 | Cinque, movement from one base | 14 | His own proposal: marked movements are dispreferred, here by the child, once for each marked step (counts from Dryer 2018, Table 11; a very marked step counts 1.5) |
+| N1 | No grammar | 24 | None |
+| N2 | No grammar | 24 | Words are sometimes put back in closest-first order, on both sides of N |
+
+Undoing happens in 1 to 20% of phrases. A learning preference (M3, C2) multiplies the child's prior by a factor of 1 to 10, log scale, per step. Neither is tuned.
+
+Main measure: rank correlation with Dryer's adjusted frequency over the 14 orders that every account allows. Second measure: the same over all 24, with 0 for orders an account excludes.
+
+Abels and Neeleman and Medeiros's "undoing" versions are our additions, not theirs.
+
+## Results
+
+Averages of 600 runs (`cd sim && cargo run --release --example compare`). Correlations are rank correlations with Dryer's adjusted frequency. p is the share of shuffled frequencies that fit at least as well over the 14 orders.
+
+| Code | Over 14 orders | p | Over all 24 | Share of N A Num Dem | Share of Dem Num A N |
+|---|---|---|---|---|---|
+| Real languages | | | | 20% | 16% |
+| L | 0.71 | 0.003 | 0.87 | 15% | 13% |
+| M1 | 0.64 | 0.008 | 0.89 | 16% | 14% |
+| M2 | 0.44 | 0.06 | 0.84 | 21% | 7% |
+| M3 | 0.52 | 0.03 | 0.86 | 33% | 14% |
+| A | 0.76 | 0.001 | 0.91 | 7% | 21% |
+| C1 | 0.52 | 0.03 | 0.86 | 6% | 32% |
+| C2 | 0.53 | 0.03 | 0.86 | 33% | 15% |
+| N1 | 0.53 | 0.03 | 0.27 | 6% | 5% |
+| N2 | 0.78 | 0.0005 | 0.63 | 11% | 10% |
+| 14 orders, no own ingredient | 0.57 | 0.02 | 0.87 | | |
+
+What they show:
+
+- **Frequencies do not single out lifting and detours.** Abels and Neeleman's system with undone movement does slightly better, and so do nesting preferences with no grammar at all.
+- **Differences this small mean little with 14 orders.** L and M1 undo the same things on the 14 shared orders, yet score 0.71 and 0.64 only because L also allows two more orders.
+- **Limiting the orders matters over all 24.** Every account with a limit scores 0.84 to 0.91. Without one, the best is 0.63.
+- **The accounts fail in different places.** A and C1 make N A Num Dem, the commonest order, rare. L and M1 get the two commonest orders in the right sequence.
+
+One change was made after the plan was written and before any results were seen: some of Abels and Neeleman's orders turned out to have two possible bases, so both are used.

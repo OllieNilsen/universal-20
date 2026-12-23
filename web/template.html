@@ -3,149 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal 20: lifting, detours and learning</title>
+<title>Universal 20: a thousand languages changing</title>
 <style>
-:root { color-scheme: light; --bg:#fff; --ink:#191919; --soft:#666; --line:#ddd; --real:#257de0; --sim:#f47230; --tint:#f5f5f5; }
-@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --real:#338ced; --sim:#e76624; --tint:#242424; } }
-* { box-sizing: border-box; }
-body { margin:0 auto; max-width:60rem; padding:2rem 1rem 4rem; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+:root { color-scheme: light; --bg:#fff; --ink:#191919; --soft:#666; --line:#ddd; --dot:#257de0; --move:#f47230; --third:#00b894; --tint:#f5f5f5; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --dot:#338ced; --move:#e76624; --third:#00a888; --tint:#242424; } }
+* { box-sizing: border-box; } [hidden] { display:none !important; }
+body { margin:0 auto; max-width:62rem; padding:2rem 1rem 4rem; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
 h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; } h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; }
 p { max-width:42rem; margin:.5rem 0; } .soft { color:var(--soft); font-size:.875rem; }
-fieldset { border:0; padding:0; margin:1rem 0; } legend { font-weight:600; padding:0; margin-bottom:.25rem; }
-label { display:block; padding:.25rem 0; } label.row { display:flex; gap:.5rem; align-items:baseline; }
+form { margin:1rem 0; } label { display:block; padding:.25rem 0; } label.row { display:flex; gap:.5rem; align-items:baseline; }
 select,input[type=number] { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:.3rem .4rem; max-width:100%; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.5rem 1.5rem; } .grid label { font-size:.875rem; } .grid input,.grid select { display:block; width:100%; margin-top:.2rem; }
-button { font:inherit; font-weight:600; padding:.5rem 1.2rem; border:0; border-radius:4px; background:var(--ink); color:var(--bg); cursor:pointer; } button:disabled { opacity:.5; cursor:default; }
-:focus-visible { outline:2px solid var(--real); outline-offset:2px; }
-progress { width:12rem; accent-color:var(--ink); vertical-align:middle; margin-left:1rem; }
-.result { margin:1.5rem 0 1rem; } .result b { font-size:2rem; font-variant-numeric:tabular-nums; margin-right:.5rem; }
-.key span { margin-right:1.25rem; } .key i,.sw { display:inline-block; width:.75rem; height:.75rem; border-radius:2px; margin-right:.4rem; }
-table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; } th { text-align:left; font-size:.875rem; color:var(--soft); font-weight:500; padding:.25rem .5rem .25rem 0; }
-td { padding:.3rem .5rem .3rem 0; border-top:1px solid var(--line); vertical-align:middle; } td.n,th.n { text-align:right; white-space:nowrap; }
-td.bars { width:50%; min-width:7rem; } .bar { height:8px; border-radius:0 4px 4px 0; min-width:1px; } .bar + .bar { margin-top:2px; }
-tr[data-i] { cursor:pointer; } tr[data-i]:hover,tr[data-i].on { background:var(--tint); }
-tr button { all:unset; cursor:pointer; white-space:nowrap; } tr button:focus-visible { outline:2px solid var(--real); }
-.wide { overflow-x:auto; } .steps td { white-space:nowrap; font-family:ui-monospace,monospace; font-size:.875rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.25rem 1.5rem; } .grid label { font-size:.875rem; } .grid input,.grid select { display:block; width:100%; margin-top:.2rem; }
+button { font:inherit; font-weight:600; padding:.45rem 1.1rem; border:1px solid var(--ink); border-radius:4px; background:var(--bg); color:var(--ink); cursor:pointer; min-width:5.5rem; } button.main { background:var(--ink); color:var(--bg); }
+:focus-visible { outline:2px solid var(--dot); outline-offset:2px; }
+.bar { display:flex; flex-wrap:wrap; gap:.75rem 1rem; align-items:center; margin:1.25rem 0 .5rem; } .bar label { display:flex; gap:.5rem; align-items:center; padding:0; } input[type=range] { accent-color:var(--ink); width:8rem; }
+.count { display:flex; flex-wrap:wrap; gap:.25rem 2rem; font-variant-numeric:tabular-nums; margin:.5rem 0 1rem; } .count b { font-size:1.35rem; margin-right:.35rem; }
+.key span { margin-right:1.25rem; white-space:nowrap; } .key i { display:inline-block; width:.7rem; height:.7rem; border-radius:2px; margin-right:.4rem; } .key i.tick { width:3px; height:1rem; vertical-align:-.15rem; background:var(--ink); border-radius:0; }
+#world { position:relative; font-variant-numeric:tabular-nums; } #world canvas { position:absolute; pointer-events:none; }
+.r { display:grid; grid-template-columns:7.6rem 1fr 3.4rem 3.4rem 3.8rem; align-items:center; height:30px; border-top:1px solid var(--line); } .r.head { height:auto; border:0; font-size:.8rem; color:var(--soft); padding-bottom:.25rem; } .r > :nth-child(n+3) { text-align:right; }
+.r button { all:unset; cursor:pointer; white-space:nowrap; } .r button:focus-visible { outline:2px solid var(--dot); } .r.on { background:var(--tint); } .r button:disabled { cursor:default; }
+@media (max-width:36rem) { .r { grid-template-columns:7.2rem 1fr 3.1rem 3.1rem; } .r > :nth-child(5) { display:none; } }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text-align:left; font-size:.875rem; color:var(--soft); font-weight:500; padding:.25rem 1.25rem .25rem 0; } td { padding:.3rem 1.25rem .3rem 0; border-top:1px solid var(--line); vertical-align:top; } .n { text-align:right; }
+.wide { overflow-x:auto; } .mono td, .mono { font-family:ui-monospace,monospace; font-size:.875rem; } .mono td { white-space:nowrap; } .mono .n { font-family:inherit; }
+.types { display:grid; grid-template-columns:auto 1fr; gap:.3rem .75rem; align-items:center; max-width:42rem; margin:.75rem 0; } .stack { display:flex; gap:2px; height:14px; } .stack div { border-radius:2px; min-width:0; } .stack.real { height:6px; opacity:.55; }
+#trail { min-height:9.5rem; }
 </style>
 </head>
 <body>
 <h1>Why are some noun phrase orders common and others rare?</h1>
-<p>Languages order demonstrative, numeral, adjective and noun in different ways. A small grammar allows 16 of the 24 possible orders. This page asks whether children learning from their parents, generation after generation, would make the common orders common.</p>
+<p>Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
 <p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
 
-<h2>Simulation</h2>
-<p>A simulated child hears random phrases, such as “Dem N”, picks the grammar that best explains them, and passes it on. Choose what else to assume:</p>
 <form id="form">
-<fieldset><legend>Assumptions</legend>
+<div class="grid">
+<label>Account of the possible orders<select id="account">
+<option value="0">Lifting and detours (16 orders)</option>
+<option value="4">Abels and Neeleman, free base (14)</option>
+<option value="5">Cinque, one base (14)</option>
+<option value="6">Cinque, marked movements (14)</option>
+<option value="1">Medeiros, waiting after N (14)</option>
+<option value="2">Medeiros, all waiting (14)</option>
+<option value="3">Medeiros, easy orders (14)</option>
+<option value="8">No grammar (all 24)</option></select></label>
+<label>All languages start with<select id="start"></select></label>
+<label>Relative clauses pattern with<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option><option value="-1">nothing</option></select></label>
+</div>
 <label class="row"><input type="checkbox" id="habit" checked><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
-<label class="row"><input type="checkbox" id="waiting" checked><span><b>Waiting.</b> Speakers sometimes put a detoured word back next to the word it combines with.</span></label>
-<label>Children expect relative clauses to stand on the same side of the noun as
-<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option><option value="-1">nothing in particular</option></select></label>
-</fieldset>
+<label class="row"><input type="checkbox" id="own" checked><span id="ownText"></span></label>
 <details><summary>More settings</summary>
-<p class="soft">Empty fields are drawn at random for every run, from the range shown.</p>
+<p class="soft">Empty fields differ at random from language to language, within the range shown.</p>
 <div class="grid">
 <label>Phrases each child hears (5–300)<input type="number" id="phrases" min="1" max="1000" step="1" placeholder="random"></label>
-<label>Detours undone, % (1–20)<input type="number" id="undo" min="0" max="100" step="any" placeholder="random"></label>
+<label>How often speakers undo, % (1–20)<input type="number" id="undo" min="0" max="100" step="any" placeholder="random"></label>
 <label>Speech errors, % (1–10)<input type="number" id="error" min="0.1" max="100" step="any" placeholder="random"></label>
 <label>How the child chooses<select id="sampler"><option value="0">Best grammar</option><option value="1">In proportion to belief</option></select></label>
-<label>Number of runs<input type="number" id="runs" min="1" max="5000" step="1" value="200" required></label>
-<label>First random seed<input type="number" id="seed" min="0" max="1000000" step="1" value="0" required></label>
 </div></details>
-<p><button id="go">Run</button><progress id="bar" max="1" value="0" hidden aria-label="Progress"></progress></p>
 </form>
-<div class="result" role="status" id="result"></div>
-<p class="key soft"><span><i style="background:var(--real)"></i>Real languages</span><span><i style="background:var(--sim)"></i>Simulated</span></p>
-<table><thead><tr><th>Order</th><th>Share of the 16 orders</th><th class="n">Real %</th><th class="n">Simulated %</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="soft">Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area. Choose an order to see how it is built.</p>
 
-<h2 id="how">How an order is built</h2>
+<div class="bar"><button id="play" class="main" type="button">Pause</button><button id="again" type="button">Restart</button>
+<label>Slow <input type="range" id="speed" min="0" max="100" value="45" aria-label="Speed"> Fast</label></div>
+<div class="count"><span><b id="gen">0</b>generations</span><span><b id="heard">0</b>phrases heard</span><span><b id="fit">…</b>fit in the long run</span></div>
+<p class="key soft"><span><i style="background:var(--dot)"></i>A language</span><span><i style="background:var(--move)"></i>Just changed</span><span><i class="tick"></i>Real languages</span></p>
+<div id="world"></div>
+<p class="soft">Fit is the rank correlation with real languages: 1 is the same ranking, 0 is no relation. <span id="fitText"></span> Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area.</p>
+
+<section id="lifting">
+<h2>Which forms children choose</h2>
+<p>In this grammar, a language's word order comes from the form of each modifier: basic (after the noun), lifted (before it), or detoured (combined silently, pronounced later).</p>
+<p class="key soft"><span><i style="background:var(--dot)"></i>Basic</span><span><i style="background:var(--move)"></i>Lifted</span><span><i style="background:var(--third)"></i>Detoured</span><span>Thin bar: real languages</span></p>
+<div class="types" id="types"></div>
+<h2>Follow one language</h2>
+<p class="soft">Its latest changes, newest first. The words whose type changed are marked with *.</p>
+<div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>Dem</th><th>Num</th><th>A</th></tr></thead><tbody id="changes"></tbody></table></div>
+<h2>How an order is built</h2>
 <p id="about"></p>
-<div class="wide"><table class="steps"><thead><tr><th>Add</th><th>Form</th><th>Type of the word</th><th>Result</th></tr></thead><tbody id="steps"></tbody></table></div>
-<p class="soft">n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left, and xˡ looks for one on its right. ε is silence. A detoured word combines silently and is pronounced later, when a host picks up its waiting piece (a or u).</p>
+<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>Form</th><th>Type of the word</th><th>Result</th></tr></thead><tbody id="steps"></tbody></table></div>
+<p class="soft">Choose an order in the chart above to see it here. n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left, and xˡ looks for one on its right. ε is silence. A detoured word leaves a waiting piece (a or u), which a host picks up.</p>
+</section>
+
+<h2>How the accounts compare</h2>
+<p>Every account got the same children and the same expectations, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 600 runs.</p>
+<div class="wide"><table><thead><tr><th>Account</th><th>Own ingredient</th><th class="n">Fit</th></tr></thead><tbody>
+<tr><td>No grammar, all 24 orders</td><td>Words are sometimes put back in closest-first order</td><td class="n">0.78</td></tr>
+<tr><td>Abels and Neeleman</td><td>Movement is sometimes undone</td><td class="n">0.76</td></tr>
+<tr><td>Lifting and detours</td><td>Detours are sometimes undone</td><td class="n">0.71</td></tr>
+<tr><td>Medeiros</td><td>Waiting after N is sometimes undone</td><td class="n">0.64</td></tr>
+<tr><td>Cinque</td><td>Children avoid marked movements (his idea)</td><td class="n">0.53</td></tr>
+<tr><td>Medeiros</td><td>Two orders are easier to learn (his idea)</td><td class="n">0.52</td></tr>
+<tr><td>Cinque</td><td>Movement is sometimes undone</td><td class="n">0.52</td></tr>
+<tr><td>Medeiros</td><td>All waiting is sometimes undone</td><td class="n">0.44</td></tr>
+<tr><td>Any of the 14-order accounts</td><td>None</td><td class="n">0.57</td></tr>
+</tbody></table></div>
+<p>With only 14 orders, these differences are too small to pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.84 to 0.91, against 0.63 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
 
 <h2>What this does not show</h2>
-<p>The three assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. “Waiting” does most of the work and has not been shown independently. The simulation starts from the 16 orders, so it says nothing about why the other eight are rare or missing.</p>
+<p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. The “undoing” ingredient has not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
 <script>
-const WASM = "__WASM__", ORDERS = __ORDERS__;
-const $ = id => document.getElementById(id);
-const total = ORDERS.reduce((s, o) => s + o.frequency, 0);
-const real = ORDERS.map(o => 100 * o.frequency / total);
+const WASM = "__WASM__", ORDERS = __ORDERS__, LANGUAGES = 1000, RUNS = 200, PILE = 4, ROW = 30;
+const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
+const OWN = { 0: "<b>Waiting.</b> Speakers sometimes undo a detour and say the word next to what it combines with.",
+  1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
+  2: "<b>Waiting.</b> Speakers sometimes say any word that must wait at the point where it can be used.",
+  3: "<b>Easy orders.</b> N A Num Dem and Dem Num A N are easier to learn, because the child need not know the hierarchy.",
+  4: "<b>Undoing.</b> Speakers sometimes undo a movement and use the order it started from.",
+  5: "<b>Undoing.</b> Speakers sometimes undo all movement and say Dem Num A N.",
+  6: "<b>Markedness.</b> Children avoid each step that Cinque calls marked.",
+  8: "<b>Undoing.</b> Speakers sometimes put the words back in closest-first order." };
+const bytes = Uint8Array.from(atob(WASM), c => c.charCodeAt(0));
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-// The worker keeps the page responsive while the simulation runs.
+// The long-run result is worked out in the background; the world below runs on the page itself.
 const worker = new Worker(URL.createObjectURL(new Blob([`
-let api;
+let api, job = 0;
 onmessage = async ({ data: d }) => {
-  try {
-    if (d.wasm) { api = (await WebAssembly.instantiate(d.wasm)).instance.exports; return postMessage({ ready: true }); }
-    const mean = new Float64Array(16), share = () => new Float64Array(api.memory.buffer, api.buffer(), 16);
-    let last = performance.now();
-    for (let k = 0; k < d.runs; k++) {
-      api.run(d.seed + k, d.habit, d.waiting, d.relative, d.sampler, d.phrases, d.undo, d.error);
-      share().forEach((x, i) => mean[i] += x);
-      if (performance.now() - last > 100) { last = performance.now(); postMessage({ done: (k + 1) / d.runs, mean: mean.map(x => x / (k + 1)) }); }
-    }
-    const m = mean.map(x => x / d.runs);
-    share().set(m);
-    postMessage({ done: 1, mean: m, fit: api.fit(), p: api.fit_p(4000), runs: d.runs });
-  } catch (e) { postMessage({ failed: String(e) }); }
+  if (d.wasm) { api = (await WebAssembly.instantiate(d.wasm)).instance.exports; return; }
+  const mine = job = d.job, mean = new Float64Array(24), share = () => new Float64Array(api.memory.buffer, api.buffer(), 24);
+  while (!api) await new Promise(r => setTimeout(r, 10));
+  for (let k = 0; k < d.runs; k++) {
+    if (k % 10 === 0) { await new Promise(r => setTimeout(r)); if (job !== mine) return; }
+    api.set(...d.settings); api.run(k); share().forEach((x, i) => mean[i] += x / d.runs);
+  }
+  share().set(mean);
+  postMessage({ job: mine, mean, fit: api.fit(), p: api.fit_p(4000) });
 };`], { type: "text/javascript" })));
+worker.postMessage({ wasm: bytes });
 
-function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+let api, account, allowed, rows, canvas, ctx, now, at, slot, piles, x, y, heat, scale, generation, playing = !still, owed = 0, last = 0, job = 0, ink, chosen = 4, trail;
 
-const rows = ORDERS.map((o, i) => {
-  const tr = el("tr"); tr.dataset.i = i;
-  const name = el("td"), b = el("button", o.order); b.type = "button"; name.append(b);
-  const bars = el("td", undefined, "bars"), r = el("div", undefined, "bar"), s = el("div", undefined, "bar");
-  r.style.background = "var(--real)"; s.style.background = "var(--sim)"; bars.append(r, s);
-  const rn = el("td", real[i].toFixed(1), "n"), sn = el("td", "–", "n");
-  tr.append(name, bars, rn, sn); tr.onclick = () => choose(i); $("rows").append(tr);
-  return { tr, b, r, s, sn };
-});
+const number = id => $(id).value === "" ? -1 : +$(id).value;
+const settings = () => [account, +$("habit").checked, +$("own").checked, number("relative"), number("sampler"), number("phrases"),
+  number("undo") < 0 ? -1 : number("undo") / 100, number("error") < 0 ? -1 : number("error") / 100];
 
-function draw(sim) {
-  const top = Math.max(...real, ...(sim || []));
-  rows.forEach((x, i) => {
-    x.r.style.width = 100 * real[i] / top + "%";
-    x.s.style.width = sim ? 100 * sim[i] / top + "%" : "0";
-    x.s.style.visibility = sim ? "visible" : "hidden";
-    x.sn.textContent = sim ? sim[i].toFixed(1) : "–";
-    x.tr.title = `${ORDERS[i].order}: real ${real[i].toFixed(1)}%` + (sim ? `, simulated ${sim[i].toFixed(1)}%` : "");
-  });
+function build() {                                          // rows for the orders this account allows
+  account = +$("account").value;
+  allowed = ORDERS.map((_, i) => i).filter(i => api.allows(account, i));
+  const total = allowed.reduce((s, i) => s + ORDERS[i].frequency, 0), keep = $("start").value;
+  const head = el("div", undefined, "r head"); ["Order", "", "Real %", "Now %", "Long run %"].forEach(t => head.append(el("span", t)));
+  canvas = el("canvas"); canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", "Languages piled up by word order; the numbers are in the columns beside it");
+  rows = {}; const all = [head];
+  for (const i of allowed) {
+    const r = el("div", undefined, "r"), b = el("button", ORDERS[i].order), nowCell = el("span", "0.0"), long = el("span", "…");
+    b.type = "button"; b.disabled = account !== 0; b.onclick = () => choose(i);
+    const real = 100 * ORDERS[i].frequency / total;
+    r.append(b, el("span"), el("span", real.toFixed(1)), nowCell, long); all.push(r);
+    rows[i] = { r, b, real, nowCell, long };
+  }
+  $("world").replaceChildren(...all, canvas);
+  $("start").replaceChildren(new Option("a random mix", -1), ...allowed.map(i => new Option(ORDERS[i].order, i)));
+  $("start").value = [...$("start").options].some(o => o.value === keep) ? keep : "-1";
+  $("ownText").innerHTML = OWN[account]; $("lifting").hidden = account !== 0;
+  if (account === 0) choose(chosen);
 }
 
+function size() {
+  const first = rows[allowed[0]].r, cell = first.children[1], box = $("world").getBoundingClientRect(), c = cell.getBoundingClientRect(), d = devicePixelRatio || 1;
+  canvas.style.left = c.left - box.left + "px"; canvas.style.top = first.getBoundingClientRect().top - box.top + "px";
+  canvas.w = c.width - 8; canvas.h = ROW * allowed.length;
+  canvas.style.width = canvas.w + "px"; canvas.style.height = canvas.h + "px"; canvas.width = canvas.w * d; canvas.height = canvas.h * d;
+  ctx = canvas.getContext("2d"); ctx.scale(d, d);
+  ink = { dot: color("--dot"), move: color("--move"), real: color("--ink") };
+}
+
+const line = i => allowed.indexOf(i);
+const goal = (k, s) => { const p = scale; return [(Math.floor(slot[k] / PILE) + .5) * p, line(at[k]) * ROW + ROW / 2 + (slot[k] % PILE - (PILE - 1) / 2) * 6]; };
+
+function restart() {
+  api.set(...settings());
+  now = [api.world_new(Math.floor(Math.random() * 2 ** 31), LANGUAGES, +$("start").value)];
+  generation = 0; trail = []; owed = 0;
+  at = new Int16Array(LANGUAGES).fill(-1); slot = new Int16Array(LANGUAGES); heat = new Float32Array(LANGUAGES); x = new Float32Array(LANGUAGES); y = new Float32Array(LANGUAGES);
+  piles = Object.fromEntries(allowed.map(i => [i, []]));
+  sort(); heat.fill(0); scale = aim(); for (let k = 0; k < LANGUAGES; k++) [x[k], y[k]] = goal(k);
+  numbers();
+  const mine = ++job; $("fit").textContent = "…"; $("fitText").textContent = ""; allowed.forEach(i => rows[i].long.textContent = "…");
+  worker.postMessage({ job: mine, runs: RUNS, settings: settings() });
+}
+worker.onmessage = ({ data: d }) => {
+  if (d.job !== job) return;
+  $("fit").textContent = Number.isNaN(d.fit) ? "none" : d.fit.toFixed(2).replace("-", "−");
+  $("fitText").textContent = Number.isNaN(d.fit) ? "Here all orders end up equally common." : `${(100 * d.p).toFixed(d.p < .01 ? 2 : 0)}% of random shuffles fit at least as well.`;
+  allowed.forEach(i => rows[i].long.textContent = (100 * d.mean[i]).toFixed(1));
+};
+
+function sort() {                                           // move each language to the pile of its order
+  const w = new Uint8Array(api.memory.buffer, now[0], LANGUAGES);
+  if (w[0] !== at[0]) note(w[0]);
+  for (let k = 0; k < LANGUAGES; k++) if (w[k] !== at[k]) {
+    if (at[k] >= 0) { const p = piles[at[k]], end = p.pop(); if (end !== k) { p[slot[k]] = end; slot[end] = slot[k]; } }
+    at[k] = w[k]; slot[k] = piles[w[k]].push(k) - 1; heat[k] = 1;
+  }
+}
+const aim = () => { const most = Math.max(...allowed.map(i => Math.max(piles[i].length, 10 * rows[i].real))); return Math.min(7, canvas.w / (most / PILE + 2)); };
+
+function draw(dt) {
+  const f = still ? 1 : 1 - Math.exp(-dt / 90), wide = aim(); scale += (wide - scale) * f;
+  ctx.clearRect(0, 0, canvas.w, canvas.h);
+  const dw = Math.max(1, Math.min(5, scale - 1));
+  ctx.fillStyle = ink.dot; const hot = [];
+  for (let k = 0; k < LANGUAGES; k++) {
+    const [gx, gy] = goal(k); x[k] += (gx - x[k]) * f; y[k] += (gy - y[k]) * f; heat[k] *= Math.exp(-dt / 350);
+    if (heat[k] > .3) hot.push(k); else ctx.fillRect(x[k] - dw / 2, y[k] - 2.5, dw, 5);
+  }
+  ctx.fillStyle = ink.move; for (const k of hot) ctx.fillRect(x[k] - dw / 2, y[k] - 2.5, dw, 5);
+  ctx.fillStyle = ink.real; allowed.forEach((i, n) => ctx.fillRect(10 * rows[i].real / PILE * scale - 1, n * ROW + 2, 2, ROW - 4));
+}
+
+function numbers() {
+  $("gen").textContent = generation.toLocaleString("en");
+  const h = api.world_phrases(); $("heard").textContent = h < 1e6 ? Math.round(h).toLocaleString("en") : h < 1e9 ? (h / 1e6).toFixed(1) + " million" : (h / 1e9).toFixed(2) + " billion";
+  allowed.forEach(i => rows[i].nowCell.textContent = (100 * piles[i].length / LANGUAGES).toFixed(1));
+  if (account === 0) { bars(); changes(); }
+}
+
+// Forms, for lifting and detours
+const kind = f => f.startsWith("basic") ? 0 : f === "lifted" ? 1 : 2;
+ORDERS.forEach(o => { if (o.steps) { o.form = WORDS.map(w => o.steps.find(s => s[0] === w)); } });
+const forms = WORDS.map(w => {
+  const make = cls => { const s = el("div", undefined, "stack" + cls); ["--dot", "--move", "--third"].forEach(c => { const d = el("div"); d.style.background = `var(${c})`; s.append(d); }); return s; };
+  const box = el("div"), sim = make(""), real = make(" real"); sim.style.marginBottom = "2px"; box.append(sim, real); $("types").append(el("span", w), box); return { sim, real };
+});
+function bars() {
+  forms.forEach((f, j) => { const s = [0, 0, 0], r = [0, 0, 0];
+    allowed.forEach(i => { const k = kind(ORDERS[i].form[j][1]); s[k] += piles[i].length / LANGUAGES; r[k] += rows[i].real / 100; });
+    [[f.sim, s], [f.real, r]].forEach(([e, v]) => { v.forEach((q, k) => { e.children[k].style.flex = `${q} 0 0`; e.children[k].hidden = !q; }); });
+    f.sim.title = `Basic ${(100 * s[0]).toFixed(0)}%, lifted ${(100 * s[1]).toFixed(0)}%, detoured ${(100 * s[2]).toFixed(0)}% (real ${r.map(q => (100 * q).toFixed(0)).join(", ")})`; });
+}
+function note(i) { if (account === 0) { const type = ORDERS[i].form.map(s => s[2]); trail.unshift({ generation, i, type, was: trail[0] && trail[0].type }); trail.length = Math.min(trail.length, 5); trail.fresh = true; } }
+function changes() {
+  if (!trail.fresh) return; trail.fresh = false;
+  $("changes").replaceChildren(...trail.map(t => { const tr = el("tr"); tr.append(el("td", t.generation.toLocaleString("en")), el("td", ORDERS[t.i].order), ...t.type.map((s, j) => el("td", s + (t.was && t.was[j] !== s ? " *" : "")))); return tr; }));
+}
 function choose(i) {
-  const o = ORDERS[i];
-  rows.forEach((x, j) => { x.tr.classList.toggle("on", i === j); x.b.setAttribute("aria-pressed", i === j); });
+  chosen = i; const o = ORDERS[i];
+  for (const j of allowed) { rows[j].r.classList.toggle("on", i === j); rows[j].b.setAttribute("aria-pressed", i === j); }
   $("about").textContent = `${o.order}: ${o.languages} ${o.languages === 1 ? "language" : "languages"}. Costs: ${o.costs.join(", ") || "none"}.`;
   $("steps").replaceChildren(...o.steps.map(s => { const tr = el("tr"); s.forEach(c => tr.append(el("td", c))); return tr; }));
 }
 
-const busy = on => { $("go").disabled = on; $("bar").hidden = !on; };
-const percent = id => $(id).value === "" ? -1 : $(id).value / 100;
+let shown = 0;
+function frame(t) {
+  const dt = Math.min(100, t - last); last = t;
+  if (playing) {
+    const v = +$("speed").value, rate = v >= 100 ? Infinity : 10 ** (v / 100 * 3);   // 1 to 1,000 generations a second
+    owed = Math.min(owed + rate * dt / 1000, rate === Infinity ? 1e9 : rate / 5 + 1);
+    const stop = performance.now() + 11; let n = 0;
+    while (owed >= 1 && (n === 0 || performance.now() < stop)) { api.world_step(); generation++; owed--; n++; }
+    if (n) sort();
+  }
+  draw(dt);
+  if (t - shown > 100) { shown = t; numbers(); }
+  requestAnimationFrame(frame);
+}
 
-worker.onmessage = ({ data: d }) => {
-  if (d.ready) return $("form").requestSubmit();
-  if (d.failed) { busy(false); $("result").textContent = "The simulation could not run in this browser: " + d.failed; return; }
-  $("bar").value = d.done;
-  draw(Array.from(d.mean, x => 100 * x));
-  if (d.done < 1 || d.fit === undefined) return;
-  busy(false);
-  const n = el("b", Number.isNaN(d.fit) ? "–" : d.fit.toFixed(2).replace("-", "−"));
-  $("result").replaceChildren(n, "rank correlation with real languages",
-    el("div", Number.isNaN(d.fit) ? "Every order came out equally often, so there is no ranking to compare."
-      : `1 is the same ranking, 0 is no relation. ${(100 * d.p).toFixed(d.p < .01 ? 2 : 0)}% of random shuffles fit at least as well. Average of ${d.runs} ${d.runs === 1 ? "run" : "runs"}.`, "soft"));
-};
-worker.onerror = () => { busy(false); $("result").textContent = "The simulation could not start in this browser."; };
+const label = () => $("play").textContent = playing ? "Pause" : "Play";
+$("play").onclick = () => { playing = !playing; label(); };
+$("again").onclick = restart;
+$("form").onsubmit = e => e.preventDefault();
+$("form").onchange = e => { if (!$("form").reportValidity()) return; if (e.target.id === "account") { build(); size(); } restart(); };
+addEventListener("resize", () => canvas && size());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => canvas && size());
 
-$("form").onsubmit = e => {
-  e.preventDefault(); busy(true); $("bar").value = 0; $("result").textContent = "Running…";
-  worker.postMessage({ seed: +$("seed").value, runs: +$("runs").value, habit: +$("habit").checked, waiting: +$("waiting").checked,
-    relative: +$("relative").value, sampler: +$("sampler").value, phrases: $("phrases").value === "" ? -1 : +$("phrases").value, undo: percent("undo"), error: percent("error") });
-};
-draw(); choose(4);
-busy(true); worker.postMessage({ wasm: Uint8Array.from(atob(WASM), c => c.charCodeAt(0)) });
+WebAssembly.instantiate(bytes).then(m => {
+  api = m.instance.exports; label(); build();
+  $("start").value = ORDERS.findIndex(o => o.order === "N Num Dem A");      // the rarest order
+  size(); restart(); requestAnimationFrame(t => { last = t; frame(t); });
+}).catch(e => { $("world").textContent = "The simulation could not start in this browser: " + e.message; });
 </script>
 </body>
 </html>
