@@ -112,7 +112,7 @@ impl Account {
     /// Steps by which the child prefers this order, before hearing anything.
     fn preference(self, row: usize) -> f64 {
         match self {
-            Account::StackHarmonic => matches!(ORDERS[row].0, [3, 2, 1, 0] | [0, 1, 2, 3]) as u8 as f64,
+            Account::StackHarmonic => is_harmonic(&ORDERS[row].0) as u8 as f64,
             Account::Markedness => -MARKED[row],
             _ => 0.0,
         }
@@ -164,6 +164,8 @@ fn sources(order: &Order) -> Vec<Order> {
 pub struct Settings {
     pub account: Account,
     pub habit: bool,
+    /// The child prefers the two harmonic orders (Abels and Neeleman 2023).
+    pub harmony: bool,
     /// Use the account's own ingredient ("waiting" for lifting and detours).
     pub own: bool,
     /// Modifier that the child expects on the same side as relative clauses.
@@ -177,6 +179,11 @@ pub struct Settings {
 
 fn noun(order: &Order) -> usize {
     order.iter().position(|&y| y == 3).unwrap()
+}
+
+/// All modifiers on one side, in closest-first order.
+fn is_harmonic(order: &Order) -> bool {
+    matches!(order, [3, 2, 1, 0] | [0, 1, 2, 3])
 }
 
 fn before_noun(order: &Order, m: u8) -> bool {
@@ -264,6 +271,8 @@ impl Community {
         let habit = g.log_between(0.1, 1.0);
         let link = g.log_between(1.0, 10.0);
         let step = g.log_between(1.0, 10.0);
+        // Drawn only when used, so that runs without it stay as they were.
+        let harmony = if s.harmony { g.log_between(1.0, 10.0) } else { 1.0 };
 
         let pairs = used[0] * used[1] + used[0] * used[2] + used[1] * used[2];
         let p_subset: [f64; 7] = std::array::from_fn(|i| match SUBSETS[i] {
@@ -306,6 +315,9 @@ impl Community {
                     }
                     if s.relative.is_some_and(|m| before_noun(order, m as u8) == rel_before) {
                         p += link.ln();
+                    }
+                    if is_harmonic(order) {
+                        p += harmony.ln();
                     }
                     if s.own {
                         p += s.account.preference(r) * step.ln();
@@ -466,6 +478,7 @@ pub mod wasm {
     pub extern "C" fn set(account: u32, habit: u32, own: u32, relative: i32, sampler: u32, phrases: f64, undo: f64, error: f64) {
         let opt = |x: f64| (x >= 0.0).then_some(x);
         let s = Settings {
+            harmony: false,
             account: ACCOUNTS.get(account as usize).copied().unwrap_or_default(),
             habit: habit != 0,
             own: own != 0,

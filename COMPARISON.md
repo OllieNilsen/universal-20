@@ -87,3 +87,17 @@ Over the 14 shared orders, sampling error also leaves some differences standing.
 2. **Simulation.** Harmony is added as a learning preference: the child's prior for the two harmonic orders is multiplied by a factor of 1 to 10 (log scale), on top of habit and the relative clause link. 600 runs per account, as before. For M3 harmony is its own ingredient, so M3 with harmony is the same as harmony with no own ingredient.
 
 Harmony was chosen knowing the frequencies, so better fits are expected. The question is whether it separates the accounts.
+
+### Every assumption, every account
+
+*Plan, written before the results.* Five assumptions are switched on and off in all 32 combinations:
+
+- **Habit**: modifiers stand on the same side.
+- **Harmony**: as above, a factor of 1 to 10 for the two harmonic orders.
+- **Noun before adjective**: a factor of 1 to 10 for orders with N before A. This is Abels and Neeleman's second preference, stated directly.
+- **Relative clause link**: as before. It is another way to favour N before A, but only in communities whose relative clauses follow the noun.
+- **Own ingredient**: undoing, or marked steps, depending on the account.
+
+M3 is left out because its own ingredient is harmony, and N1 because it has none. Without an own ingredient, all accounts with the same 14 orders are the same, so they are run once. 200 runs per combination, with the same random settings throughout.
+
+Measure: how much the rank correlation over the 14 shared orders changes when an assumption is switched on, averaged over the 16 combinations of the others.
