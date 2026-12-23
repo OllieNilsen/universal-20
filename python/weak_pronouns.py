@@ -13,10 +13,22 @@ from functools import cache
 
 import one_rule_clauses as m
 from judgements import D, NEW
-from one_rule_clauses import C, FIN, OBJ, PP, SUBJ, V, adverb, argument, helper
+from one_rule_clauses import AUX, C, FIN, OBJ, PP, SUBJ, V, adverb, argument, helper
+
+
+def low_auxiliary(seq):
+    """An auxiliary that is not in second position may be just above the verb: kysset tror jeg ikke at han [har 'a]."""
+    return tuple((V - 1 + (k - AUX) / 100 if AUX < k < OBJ - 1 and w[0] == 'v' else k, w) for k, w in seq)
 
 
 def analyses(words, low=True):
+    for seq, finite, fronted in subjects(words, low):
+        yield seq, finite, fronted
+        if low and low_auxiliary(seq) != seq:
+            yield low_auxiliary(seq), finite, fronted
+
+
+def subjects(words, low):
     for seq, finite, fronted in m.analyses(words):
         yield seq, finite, fronted
         high = [i for i, (k, w) in enumerate(seq) if w[0] == 'S' and k % 1 == .5]
@@ -72,7 +84,7 @@ def derivable(seq, finite, fronted, on, W, silent=()):
                 if not (args(x) and (hasV(x,q) or W=='subject' and not any(map(weakw,x)))): return False
             if x and weakw(x[0]) and not hasV(x,q): return False
         if 'modifiers' in on:
-            if any(k==V for k,_ in x) and not finite and any(map(helper,y)): return False
+            if any(k>=V-1 for k,_ in x) and not finite and any(map(helper,y)): return False  # x contains a verb
             if any(map(helper,x)) and helper(max(y)) or any(helper(w) and not adverb(w) for w in y): return False
         return max(y)[0] not in (C,FIN)
     return build(seq,bool(silent))
@@ -85,6 +97,17 @@ def gram(words,on=frozenset({'arguments','modifiers','second'}),W='need',wait=Fa
                 if any(k==V for k,_ in seq[:c]) and derivable(seq[:c],fin,False,on,W) and derivable(seq[c:],fin,True,on,W,seq[:c]): return True
     return False
 three=frozenset({'arguments','modifiers','second'})
+def embedded(words):
+    """An embedded clause whose verb is in front of the main clause: C S h Ow is "at han har 'a" (h = har)."""
+    level = {'C': C, 'a4': 14, 'Ow': OBJ, 'O': OBJ}
+    for subject in (13.5, 14.5):
+        for har in (AUX + 1, V - 1):
+            seq = tuple((subject if t == 'S' else har if t == 'h' else level[t], 'v1' if t == 'h' else t) for t in words.split())
+            if derivable(seq, False, False, three, 'need'):
+                return True
+    return False
+
+
 if __name__=='__main__':
     full=three|{'weak'}
     assert all(gram(w,three,'stipulated',False,False)==m.grammatical(w,full) for _,_,w in D+NEW)

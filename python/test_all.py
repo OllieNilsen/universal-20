@@ -229,6 +229,10 @@ class Holmberg(unittest.TestCase):
         wrong = lambda **k: [n for n, good, w in D + NEW if weak_pronouns.gram(w, **k) != bool(good)]
         self.assertEqual(wrong(), ['2b+ikke', 'fn7'])
         self.assertEqual(wrong(low=False, wait=True), ['157b', '2b+ikke', 'fn7'])
+        for good, order in ((1, "v9 v1 a4 S Ow"), (0, "v9 v1 S v2 Ow a4"), (0, "C S v9 O a4")):   # kysset har ikke Marit 'a; *kysset vil jeg ha 'a ikke
+            self.assertEqual(weak_pronouns.gram(order.split()), bool(good), order)
+        self.assertTrue(weak_pronouns.embedded('C S h Ow'))                                    # kysset tror jeg ikke at han har 'a
+        self.assertFalse(weak_pronouns.embedded('C S h a4 Ow'))
 
     def test_without_tuples(self):
         """one_rule_clauses.py: the judgements, and the core cases that need no condition specific to Norwegian."""
