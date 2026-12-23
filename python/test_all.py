@@ -3,6 +3,8 @@ import unittest
 from multiprocessing import Pool
 
 import adjective_detours
+import clauses
+import holmberg
 import lambek
 import lifting
 import rivals
@@ -10,7 +12,6 @@ import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from holmberg import CLAUSES, check, grammatical, walk
 from judgements import D, NEW
 
 
@@ -75,19 +76,30 @@ class NounPhrase(unittest.TestCase):
 
 
 class Holmberg(unittest.TestCase):
-    def test_derivations_in_the_paper(self):
-        got = [walk(steps)[1] for steps in CLAUSES.values()]
-        self.assertEqual(got, ['S v9 Ow a2', 'S v1 a2 v9 Ow', 'v9 v1 S Ow a2', 'S v9 a2 O'])
-        for bad in ('S v1 Ow a2 v9', 'S v9 a2 Ow', 'v9 v1 S a2 Ow'):
-            self.assertFalse(grammatical(bad.split()), bad)
+    def test_right_adjoints_only(self):
+        """clauses.py: the same orders as holmberg.py, and the derivations drawn in the paper."""
+        for words in ('S v9 Ow a2', 'S v9 a2 O', 'S v1 a4 v9 Ow', 'x v9 S Ow a2', 'C S a2 v9 Ow', 'x f2 v9 Sw Ow', 'S v9 I O'):
+            self.assertEqual(clauses.strings(words.split()), holmberg.strings(words.split()), words)
+        got = {name: clauses.picture(p)[0] for name, p in clauses.PICTURES.items()}
+        self.assertEqual(list(got.values()), ['S v9 Ow a1', 'S v1 a1 v9 Ow', 'v9 v1 S Ow a1', 'S v9 a1 O', 'C S a1 v9 Ow'])
+        for order in got.values():
+            self.assertTrue(clauses.grammatical(order.split()), order)
+        for bad in ('S v1 Ow a1 v9', 'S v9 a1 Ow', 'v9 v1 S a1 Ow', 'C S Ow a1 v9'):
+            self.assertFalse(clauses.grammatical(bad.split()), bad)
 
-    def test_judgements(self):
+    def judgements(self, rule):
         with Pool() as pool:
-            done = pool.map(check, [(*d, False) for d in D] + [(*d, True) for d in NEW], 1)
+            done = pool.map(rule, [(*d, False) for d in D] + [(*d, True) for d in NEW], 1)
         old, new = done[:len(D)], done[len(D):]
         self.assertEqual([n for n, g, r, _ in old if g != r], [])
         # Two known failures, described in the README.
         self.assertEqual([n for n, g, r, _ in new if g != r], ['2b+ikke', 'fn7'])
+
+    def test_judgements(self):
+        self.judgements(holmberg.check)
+
+    def test_judgements_right_adjoints_only(self):
+        self.judgements(clauses.check)
 
 
 if __name__ == '__main__':

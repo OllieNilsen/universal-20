@@ -121,55 +121,7 @@ def check(item):
     return name, bool(good), grammatical(words, lex_pp if new else lex), words
 
 
-# The derivations in section 5 of the paper: words with their forms, added in order. The first adverb rank stands for "ikke".
-TOPIC = 'st : ε, x : S'
-CLOSE = 'x^r c s1^l l^l : ε'
-CLAUSES = {
-    'Jeg så ’n ikke': [('v9', 'l w^l st^l : v9, r9 : ε'), ('S', TOPIC), ('Ow', 'w : Ow'), ('a2', 'r2 r3^l : a2'), ('', CLOSE)],
-    'Jeg har ikke sett ’n': [('v9', 'h w^l : v9'), ('Ow', 'w : Ow'), ('v1', 'l st^l : v1, i9 h^l : ε'), ('S', TOPIC), ('a2', 'i2 i3^l : a2'), ('', CLOSE)],
-    'Kysset har jeg henne ikke': [('v9', 'k w^l : ε, x : v9'), ('Ow', 'w : Ow'), ('v1', 'l k^l s^l : v1, r9 : ε', ('S', 's : S')), ('a2', 'r2 r3^l : a2'), ('', CLOSE)],
-    'Jeg så ikke Ola': [('v9', 'l od^l st^l : v9, r9 : ε'), ('S', TOPIC), ('O', 'od : ε, fo : O'), ('', 'o3 r3^l fo^l : ε'), ('a2', 'o2 o3^l : a2'), ('', CLOSE)],
-}
-
-
-def parse(text):
-    return E(*((t.strip(), w.replace('ε', '')) for t, w in (p.split(' : ') for p in text.split(','))))
-
-
-def show(e):
-    return ',   '.join(' '.join(b + ('ˡ' * -n if n < 0 else 'ʳ' * n) for b, n in t) + ' : ' + (' '.join(w) or 'ε') for t, w in e)
-
-
-def walk(steps):
-    """Combine the forms in the order given. Every form must be in the lexicon and every step must be allowed."""
-    def form(w, text):
-        x = parse(text)
-        assert x in (lex(w) if w else FOC + CC), text
-        return x
-
-    def join(e, x):
-        assert sat(e) or sat(x), (e, x)
-        done = close(tuple(sorted(e + x)))
-        assert len(done) == 1, done
-        return done.pop()
-    e, out = None, []
-    for w, text, *first in steps:
-        x = form(w, text)
-        for f in first:
-            x = join(x, form(*f))
-        e = x if e is None else join(e, x)
-        out.append((w, text, show(e)))
-    assert e[0][0] == T('c')
-    return out, ' '.join(e[0][1])
-
-
-if __name__ == '__main__' and '--derivations' in __import__('sys').argv:
-    for clause, steps in CLAUSES.items():
-        out, order = walk(steps)
-        print(f'\n{clause}   ({order})')
-        for w, text, result in out:
-            print(f"  + {w:3s} {text}\n      = {result}")
-elif __name__ == '__main__':
+if __name__ == '__main__':
     from multiprocessing import Pool
     from judgements import D, NEW
     for title, data, new in (('Nilsen 2003', D, False), ('Nilsen 2005', NEW, True)):

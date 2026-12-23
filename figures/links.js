@@ -9,9 +9,18 @@ const FIGURES = {
   'english': [{ words: [['these', '', ['n₂ʳ', 'n₃']], ['three', '', ['n₁ʳ', 'n₂']], ['red', '', ['n₀ʳ', 'n₁']], ['books', 'lifted to the top', ['n₁ʳ', 'n₀ʳʳ', 'n₂ʳ', 'n₁ʳʳ', 'n₃ʳ', 'n₂ʳʳ', 'n₃']]], links: [[5, 6], [4, 7], [3, 8], [2, 9], [1, 10], [0, 11]], left: 12, says: 'left over: n₃' }],
   'detour': [{ words: [['books', 'noun', ['n₀']], ['red', '', ['n₀ʳ', 'n₁']], ['(three)', 'silent', ['n₁ʳ', 'n₂']], ['these', 'hosts', ['n₂ʳ', 'n₃', 'u']], ['three', 'its sound', ['uʳ']]], links: [[0, 1], [2, 3], [4, 5], [7, 8]], left: 6, says: 'left over: n₃' }],
 };
+// The clauses come from python/clauses.py, which checks them. Here each need is linked to what meets it.
+const level = t => t.split('ʳ').length - 1, base = t => t.replace(/ʳ/g, '');
+function link(words) {
+  const types = words.flatMap(w => w[2]), open = [], links = [];
+  types.forEach((t, i) => { const j = open.at(-1); if (j !== undefined && base(types[j]) === base(t) && level(t) === level(types[j]) + 1) links.push([open.pop(), i]); else open.push(i); });
+  if (open.length !== 1) throw 'not a clause';
+  return { words, links, left: open[0], says: 'left over: ' + types[open[0]], gap: 38 };
+}
+const clauses = JSON.parse(require('child_process').execFileSync('python3', [`${__dirname}/../python/clauses.py`, '--pictures']));
+for (const [name, words] of Object.entries(clauses)) FIGURES[name] = [link(words)];
 const STEP = 18, depth = (links, [a, b]) => 24 + STEP * Math.max(0, ...links.filter(([c, d]) => a < c && d < b).map(l => (depth(links, l) - 24) / STEP + 1));
-const W = 680, GAP = 44;
-function draw({ words, links, left, says }, x0, width) {
+function draw({ words, links, left, says, gap: GAP = 44 }, x0, width) {
   const gap = (width - words.reduce((n, w) => n + (w[2].length - 1) * GAP, 0)) / words.length, at = []; let x = x0, out = '';
   for (const [word, note, types] of words) {
     const span = (types.length - 1) * GAP, c = x + gap / 2 + span / 2, soft = word[0] === '(' ? ' fill="#777"' : '';
@@ -28,8 +37,9 @@ function draw({ words, links, left, says }, x0, width) {
   return out + `<path d="M${at[left]} 106 V${end}" stroke="#222" stroke-width="2"/><text x="${Math.max(x0 + 60, Math.min(x0 + width - 80, at[left]))}" y="${end + 18}" font-size="14">${says}</text>`;
 }
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: 300 }, deviceScaleFactor: 2 });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1000, height: 300 }, deviceScaleFactor: 2 });
   for (const [name, parts] of Object.entries(FIGURES)) {
+    const W = parts[0].gap ? 860 : 680;
     const H = Math.max(166, 146 + Math.max(...parts.flatMap(f => f.links.map(l => depth(f.links, l))))), w = W / Math.max(parts.length, ['mary-sleeps', 'red-books'].includes(name) ? 1.5 : 1);
     await p.setContent(`<body style="margin:0;background:#fff"><svg width="${W}" height="${H}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif">${parts.map((f, i) => draw(f, parts.length > 1 ? i * w : (W - w) / 2, w)).join('')}</svg>`);
     await p.screenshot({ path: `${__dirname}/${name}.png`, clip: { x: 0, y: 0, width: W, height: H } });
