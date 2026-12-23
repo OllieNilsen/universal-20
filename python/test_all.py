@@ -7,6 +7,8 @@ from multiprocessing import Pool
 
 import adjective_detours
 import appendix
+import directions
+import flip
 import application
 import clauses
 import crossing
@@ -269,6 +271,28 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(typed_clauses.derivable(order.split()), bool(good), order)
         d = typed_clauses.proof(typed_clauses.derive('S v9 Ow a4'.split())[typed_clauses.CL])
         self.assertFalse(typed_clauses.check((d[0], d[1], (12345, *d[2][1:]))))                 # the check does reject a wrong line
+
+    def test_directions(self):
+        """Flipping principle 1 gives the mirror images; flipping it and moving the limit gives the same orders again."""
+        for n in range(3, 7):
+            here = directions.orders(n)
+            self.assertEqual(here, {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
+            self.assertEqual(directions.orders(n, last=False), {o[::-1] for o in here})
+            self.assertEqual(directions.orders(n, last=False, limit='basic'), here)
+            self.assertEqual(directions.orders(n, limit='neither'), directions.orders(n, last=False, limit='neither'))
+            self.assertEqual(directions.mixed(n), directions.orders(n, limit='neither'))        # each word has its own direction, and nothing is lifted
+            self.assertEqual(directions.mixed(n, 'follow'), here)
+        self.assertEqual([len(x) for x in (directions.orders(4, limit='neither'), directions.orders(4) | directions.orders(4, False), directions.mixed(4, 'words'))], [22, 20, 8])
+
+    def test_flip(self):
+        """Every derivation has a counterpart with functors first, where Romance clitics and the arguments in clusters are always lifted."""
+        rows = list(flip.everything())
+        self.assertEqual(len(rows), 99)
+        for name, words, p in rows:
+            self.assertTrue(flip.counterpart(p, words), words)
+            weak = {w for w in words if name == 'Clusters' and w[0] == 'A' or name in ('Italian', 'French') and w in ('lo', 'mi', 'me', 'le')}
+            self.assertFalse(weak & flip.lifted(p))
+            self.assertLessEqual(weak, flip.lifted(flip.flip(p)))
 
     def test_appendix(self):
         """The tables of the paper: the scores follow from them, every derivation is checked, and the clusters are those of pairs.py."""
