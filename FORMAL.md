@@ -34,6 +34,8 @@ The result is *y*, with *s* still open. Everything below about lifting and compo
 
 which is a regular set. Each block takes the whole queue round once, so all blocks must have the same size *n*. With *k* blocks between the first and the last, there are *n(k+1)* verbs of type *a* and *k+1* of type *b*. This set of numbers is not semilinear. Multiple context-free languages are closed under intersection with regular sets, and they are semilinear. ∎ (The program confirms the queue for all strings of up to five words before the last, and equal blocks for up to four blocks.)
 
+This is not surprising. Weir and Joshi (1988) are cited in later work for a similar result: combinatory categorial grammar with composition of unbounded degree is stronger than with a bound. Their paper has not been read for these notes.
+
 **2. With a bound, it is too weak.** If no phrase may have more than *K* open needs, there are finitely many types, and the grammar is context-free. The Dutch order is then derived only up to a fixed number of verbs, and Swiss German is excluded.
 
 **3. With a bound and pairs, it fits.** Let a phrase be a pair, *(waiting part ; main part)*, and let both rules put each part together in the same order. If every argument waits, then *K = 2* gives the Dutch order for any number of verbs. Each argument is met as soon as its verb has been added, so no need has to stay open. There are finitely many types and two parts, and nothing is copied or deleted. So this is a multiple context-free grammar of dimension two, and mildly context-sensitive.
