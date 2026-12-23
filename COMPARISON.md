@@ -172,3 +172,31 @@ How often each account at its best fits best, over possible true shares: L 1%, A
 - The own ingredient helps lifting and detours and the version with no grammar most, and hurts M2 and C1.
 - The best combination is Abels and Neeleman's grammar with everything except harmony (0.83). In resamples of Dryer's counts it fits best in 72%, the version with no grammar in 27% and lifting and detours in 1%. The combinations were picked for their fit, so this flatters all of them.
 - Harmony and habit are rivals: habit works well without harmony, and stops helping once harmony is added.
+
+## Dryer's two extra orders
+
+These checks were made after the results above, without a plan written in advance.
+
+**Can the rivals get them too?** (`python3 python/rivals.py`) Lifting and detours allows Num N Dem A (5 languages) and N Num Dem A (1), which the other accounts exclude. Each of the others gets exactly the same 16 orders with one change:
+
+| Account | Change | Orders |
+|---|---|---|
+| Cinque | the adjective alone may move right | 14 → 16 |
+| Abels and Neeleman | the adjective alone may move right | 14 → 16 |
+| Medeiros | the adjective may be anticipated once the noun is heard | 14 → 16 |
+| Lifting and detours | Dem may not host the adjective alone | 16 → 14 |
+
+- Looser changes let in unattested orders, in our grammar as in theirs. Cinque's version needs two movements per modifier; with one it reaches only 15.
+- Abels and Neeleman (2007) already say that dropping their c-command condition adds exactly these two orders, which they treat as unattested. They report (2023) that Cinque (2023) finds none of Dryer's apparent exceptions convincing. We have not read Cinque (2023).
+- So the two orders are not an advantage for lifting and detours.
+
+**One condition gives exactly 14** (`python3 python/adjective_detours.py`): a waiting word must be picked up by the first pronounced modifier added after it. In verb clusters this leaves the 14 orders that Abels (2016) expects. The grammar for Holmberg's Generalization has a similar condition.
+
+**A cost on detouring the adjective.** One cost for any adjective that is not basic (lifted or detoured) can replace the cost on lifted adjectives:
+
+| Costs, over the 16 orders | Correlation | Each order predicted from the rest | Misfit |
+|---|---|---|---|
+| mixing, lifted A, detour | 0.78 | 0.31 | 47.7 |
+| mixing, A not basic, detour | 0.75 | 0.63 | 43.7 |
+
+It does not explain the two orders: N Num Dem A is predicted at 7.4, against 1.0. Adding a separate cost for detoured adjectives, next to the three costs, helps no more than splitting the detoured orders at random (9 of 28 splits do at least as well).

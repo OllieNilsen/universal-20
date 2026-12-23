@@ -2,6 +2,9 @@
 import unittest
 from multiprocessing import Pool
 
+import adjective_detours
+import lambek
+import rivals
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
@@ -26,6 +29,22 @@ class NounPhrase(unittest.TestCase):
         self.assertEqual(len(cinque), 14)
         self.assertEqual(set(orders()) - cinque, {'Num N Dem A', 'N Num Dem A'})
         self.assertLessEqual(cinque, set(orders()))
+
+    def test_plain_pregroups_give_eight(self):
+        plain = {o for o, s in all_derivations().items() if not any(f == 'detoured' for _, f, _, _ in s)}
+        self.assertEqual(len(plain), 8)
+        self.assertEqual(set(lambek.orders()), plain)
+
+    def test_rivals_reach_the_same_sixteen(self):
+        got = {name: f() for name, f in rivals.SYSTEMS}
+        for name in ('Cinque', 'Abels & Neeleman', 'Medeiros'):
+            self.assertEqual(got[name], adjective_detours.CINQUE)
+        for name in (' + A alone moves right', ' + the same, but only after the noun'):
+            self.assertEqual(got[name], set(orders()))
+
+    def test_waiting_condition_leaves_fourteen(self):
+        kept = {o for o in orders() if not adjective_detours.features(o)['A passes a pronounced Num']}
+        self.assertEqual(kept, adjective_detours.CINQUE)
 
     def test_coverage(self):
         f = frequencies()

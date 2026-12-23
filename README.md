@@ -24,6 +24,7 @@ It is a restricted form of Stabler's tupled pregroup grammar. A modifier can be 
 ```sh
 cd python
 python3 grammar.py                  # the 16 orders and the forms behind them
+python3 lambek.py                   # plain pregroups, without detours: 8 orders
 python3 derivations.py              # every derivation, step by step
 python3 derivations.py --clusters   # the same for verb clusters
 ```
@@ -65,7 +66,7 @@ The Rust version uses different random numbers, and gives 0.61 to 0.66 for all t
 
 ## Other accounts
 
-The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them. The best ranking so far is Abels and Neeleman's own (2023), which correlates 0.95 with the real frequencies. Given the same ranking rules, three other accounts do exactly as well, ours included. The notes also show what each learning assumption contributes to each account.
+The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them. The best ranking so far is Abels and Neeleman's own (2023), which correlates 0.95 with the real frequencies. Given the same ranking rules, three other accounts do exactly as well, ours included. With one small change each, they also reach the same 16 orders. The notes also show what each learning assumption contributes to each account.
 
 ## Holmberg's Generalization
 
