@@ -2,6 +2,8 @@
 
 Notes for a formal paper. The idea, that types have no direction and that function application fixes the order, is Øystein Nilsen's. `python/simple.py`, `python/power.py`, `python/pairs.py`, `python/application.py` and `python/pieces.py` check what is claimed here, for up to six words.
 
+**Functors follow.** Whatever wants an argument comes after that argument. This is the only statement about order.
+
 ## The simplest version
 
 `python/simple.py`. The types are the closure of the basic types under linear implication, *x•y*: it wants an *x* and gives a *y*. There are two ways to combine two phrases. In both, *G* has type *x*, perhaps with a list *s* of needs still open, and those needs are passed on.
