@@ -36,3 +36,8 @@ Derfor ga Jens Kari kyllingen tydeligvis ikke lenger (kald)|Derfor ga Jens Kari 
 at det ikke lenger alltid helt kunne ha blitt ordnet|at det ikke kunne lenger ha alltid blitt helt ordnet
 Hvorfor fortalte du meg det|Hvorfor fortalte du det meg ikke|Hvorfor fortalte du det meg|Lagt på bordet har jeg dem aldri|Jeg har aldri lagt dem på bordet|Jeg har aldri lagt på bordet dem|Gitt tilbake har han henne den nok_ikke|Gitt den gratis har jeg henne ikke|Gitt henne gratis har jeg den ikke|Lagt på bordet har jeg den_boka ikke""".replace('\n', '|').split('|')))
 SOME = {'4a', '6', '7b'}
+
+# Parasitic gaps, (161)-(163) in Nilsen (2003). G: an adverbial clause with a gap (pg). U: without one. Not among the 61: the types of G and U were chosen with these in view.
+GAPS = [('161a', 0, 'S v9 Ow a4 G'.split()), ('161b', 1, 'S v9 Ow a4 U'.split()), ('162', 0, 'v9 v1 S Ow a4 G'.split()), ('163a', 1, 'v9 G v1 S Ow a4'.split()), ('163b', 0, 'v9 U v1 S Ow a4'.split())]
+SENTENCES |= dict(zip([n for n, _, _ in GAPS], """Jeg kysset henne aldri uten_å_danse_med_pg_først|Jeg kysset henne aldri uten_å_danse_med_henne_først|Kysset har jeg henne aldri uten_å_danse_med_pg_først
+Kysset uten_å_danse_med_pg_først har jeg henne aldri|Kysset uten_å_danse_med_henne_først har jeg henne aldri""".replace('\n', '|').split('|')))

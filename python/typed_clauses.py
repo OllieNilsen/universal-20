@@ -6,10 +6,14 @@ A full noun phrase is lifted in the lexicon, (e -o T) -o T. A weak pronoun is a 
 and a marked argument cannot be passed on by another lift (One lift).
 A topic has its ordinary type, but it waits: it combines anywhere (functors follow), and lands at the front of a finite clause, f => c.
 Only a word that is lifted in the lexicon waits, so a weak pronoun is no topic. If a verb is fronted instead, nothing waits.
+A finite main verb can also wait, like an Italian infinitive (romance.py). Its weak pronouns are then not lifted, so they come in the reverse order:
+fortalte du det meg ikke. The verb lands above an adverb. A pronoun is lifted, or the verb waits, but not both.
+G is an adverbial clause with a parasitic gap (uten å danse med _ først): it wants a verb phrase that still wants an object, and so does the result.
+U is one without a gap, and wants a verb phrase that has its object. See GAPS in judgements.py.
 Types are (x, y) for x -o y. The mark is ('weak', x). See CONDITIONS for what is assumed on top of the types.
 
 python3 typed_clauses.py          the score, and what each condition does
-python3 typed_clauses.py show     all 61 sentences with their derivations
+python3 typed_clauses.py show     all 61 sentences with their derivations, and five on parasitic gaps
 python3 typed_clauses.py compare  all orders of some words, against weak_pronouns.py"""
 import sys
 from functools import cache
@@ -23,6 +27,8 @@ CONDITIONS = {
     'one lift': 'an open argument that an inference LIFT introduced is not passed on by another lift',
     'in order': 'the arguments of a verb are supplied in order',
     'particle': 'an object does not follow a verb and its particle phrase',
+    'stranded': 'a fronted verb does not leave a full object behind',
+    'landing': 'a waiting verb lands just above an adverb',
 }
 ALL = frozenset(CONDITIONS)
 ENTITY = {'S': 'n', 'I': 'd', 'O': 'e'}
@@ -42,7 +48,11 @@ FRONT = FRAMES + [('d', 'n'), ('d', 'n', 'e')]                # after a fronted 
 VERBS = sorted({chain(f[i:]) for f in FRONT for i in range(len(f))}, key=str)
 
 
-def lexicon(words):
+def wants_object(t):
+    return isinstance(t, tuple) and (t[0] == 'e' or wants_object(t[1]))
+
+
+def lexicon(words, on=ALL):
     """[(type, kind)] for each word. kind: arg, weak, adverb, focus, aux, low, fin, high, comp, verb, particle, topic."""
     aux = sorted(w for w in words if w[0] == 'v' and w != 'v9')
     embedded, finite = words[0] == 'C', not aux and words[0] != 'C'
@@ -63,13 +73,17 @@ def lexicon(words):
         elif b == 'v':
             k = 20 - int(w[1:])
             here = [((F - .5, F), 'fin')] if not embedded and w == aux[0] else [((k - .5, k), 'aux')] + [((v, v), 'low') for v in VERBS]
+        elif b in 'GU':
+            here = [((v, v), 'particle') for v in VERBS if wants_object(v) == (b == 'G')] + [((O, P2), 'particle')] * (b == 'U')
         elif b == 'P':
             here = [((O, P2), 'particle')] + [((v, v), 'particle') for v in VERBS]
         else:
             e = ENTITY[b]
             here = [((v, v[1]), 'weak' if w[-1] == 'w' else 'arg') for v in VERBS if v[0] == e]
-            if b == 'S' and not finite:
+            if b == 'S' and (not finite or i == 0):
                 here += [((h, h + .5), 'high') for h in range(20, 31)]
+            if 'stranded' in on and fronted and w in ('I', 'O') and i > words.index(aux[0]):
+                here = []
         out.append(here)
     return out, finite, fronted
 
@@ -96,7 +110,7 @@ def derive(words, on=ALL, best=True):
     words = tuple(words)
     if 'C' in words[1:] or 'x' in words[1:]:
         return {}
-    lex, finite, fronted = lexicon(words)
+    lex, finite, fronted = lexicon(words, on)
     n = len(words)
     adverbs = [w[0] in 'af' for w in words]
     has_verb = lambda i, j: 'v9' in words[i:j]
@@ -138,7 +152,31 @@ def derive(words, on=ALL, best=True):
                         for s, x in tails(rt):
                             if fits(x, lt[0]) and lifted(i, j, s, lt[0], lk, rk):
                                 put(chain(s, lt[1]), (chain(s, lt[1]), 'lifted', len(s), l, r), lk | rk, lw or rw)
+        if finite and words[i] == 'v9':
+            for d in waiting_verb(i, j):
+                put(d[0], d, frozenset({'verb', 'adverb'} if adverbs[j - 1] else {'verb'}))
         return cell
+
+    def waiting_verb(i, j):
+        """(v9 ; [subject] pronouns [adverb]), and then the verb lands. The pronouns are plain arguments, so each comes before what it combines with."""
+        end = j - 1 if adverbs[j - 1] else j
+        if end == j and 'landing' in on:
+            return
+        subject = words[i + 1:i + 2] == ('S',)
+        pronouns = words[i + 1 + subject:end]
+        frame = tuple(ENTITY[w[0]] for w in reversed(pronouns)) if pronouns and all(w in ('Iw', 'Ow') for w in pronouns) else None
+        if frame not in (('e',), ('d',), ('d', 'e')):
+            return
+        d = (chain(frame), 'v9', 'waits')
+        for w in reversed(pronouns):
+            d = (d[0][1], 'basic', 0, (d[0][0], w, 'word'), d)
+        for h in range(20, 31) if subject else [None]:                                         # the subject is among the adverbs
+            e = (h + .5, 'lifted', 0, ((h, h + .5), 'S', 'high'), d) if subject else d
+            if end == j:
+                yield (e[0], 'land', e)
+            for a, kind in lex[end] if end < j else ():
+                if fits(e[0], a[0]):
+                    yield (a[1], 'land', (a[1], 'basic', 0, e, (a, words[end], kind)))
 
     def skips(s, x):
         return 'in order' in on and verbal(bare(x)) and any(isinstance(a, str) for a in s)
@@ -150,7 +188,7 @@ def derive(words, on=ALL, best=True):
             return fronted and i == 0 and j == n and not s and has_verb(i, k) and not any(w[0] == 'S' for w in words[:k])     # the fronted verb
         if {'fin', 'comp'} & (lk | rk):
             return False
-        if 'particle' in on and words[k - 1] == 'P' and words[k][0] in 'SIO':
+        if 'particle' in on and words[k - 1] in ('P', 'G', 'U') and words[k][0] in 'SIO':
             return False
         if 'modifiers' in on and rk & MOD:
             return not (rk & {'aux', 'high'} or lk & MOD or has_verb(i, k) and not finite)
@@ -266,9 +304,9 @@ def excluded_by(words):
 
 if __name__ == '__main__':
     import weak_pronouns
-    from judgements import D, NEW
+    from judgements import D, GAPS, NEW
     if 'show' in sys.argv:                                                                     # every sentence with its derivation, or what excludes it
-        for label, good, w in D + NEW:
+        for label, good, w in D + NEW + GAPS:
             ds = list(derive(w).values())
             print(f"\n{label}  {'' if good else '*'}{' '.join(w)}{'' if bool(ds) == bool(good) else '    <-- WRONG'}")
             why = [' + '.join(c) or 'the types and the verb-second frame' for c in excluded_by(w)]

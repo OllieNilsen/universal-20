@@ -261,9 +261,11 @@ class Holmberg(unittest.TestCase):
                 wrong.append(name)
             if not typed_clauses.derivable(w, frozenset()):
                 alone.append(name)
-        self.assertEqual(wrong, ['2b+ikke', 'fn7'])
+        self.assertEqual(wrong, [])
         self.assertEqual(alone, ['129', '131c', '133a', '140d', '140e', '152', '155a', '189j', '189k', '191b'])
-        for good, order in ((1, 'I v1 S v9 O'), (1, 'v9 v1 S a4 v2 Ow'), (0, 'v9 v1 S v2 Ow a4'), (0, 'v9 S v1 a4 O'), (0, 'Ow v1 S a4 v9')):
+        for good, order in ((1, 'I v1 S v9 O'), (1, 'v9 v1 S a4 v2 Ow'), (0, 'v9 v1 S v2 Ow a4'), (0, 'v9 S v1 a4 O'), (0, 'Ow v1 S a4 v9'),
+                            (1, 'S v9 Ow Iw a4'), (0, 'S v1 a4 v9 Ow Iw'), (0, 'x v9 S O Iw a4'), (0, 'v9 v1 S Ow Iw a4'),               # the four he judged afterwards
+                            (1, 'v9 O v1 S a4'), (1, 'O v1 S a4 v9 G'), (0, 'S v1 a4 v9 G Ow')):
             self.assertEqual(typed_clauses.derivable(order.split()), bool(good), order)
         d = typed_clauses.proof(typed_clauses.derive('S v9 Ow a4'.split())[typed_clauses.CL])
         self.assertFalse(typed_clauses.check((d[0], d[1], (12345, *d[2][1:]))))                 # the check does reject a wrong line
@@ -272,7 +274,7 @@ class Holmberg(unittest.TestCase):
         """The tables of the paper: the scores follow from them, every derivation is checked, and the clusters are those of pairs.py."""
         rows = appendix.data()
         self.assertEqual({k: (len(v), sum(r['right'] for r in v)) for k, v in rows.items()},
-                         {'Norwegian': (61, 59), 'Italian': (49, 49), 'French': (33, 32), 'Three verbs': (6, 6), 'Four verbs': (24, 24)})
+                         {'Norwegian': (61, 61), 'Parasitic gaps': (5, 5), 'Italian': (49, 49), 'French': (33, 32), 'Three verbs': (6, 6), 'Four verbs': (24, 24)})
         for n, key in ((3, 'Three verbs'), (4, 'Four verbs')):
             for bound in range(1, n + 1):
                 self.assertEqual({tuple(r['text'].split()) for r in rows[key] if r['tree'] and r['open'] <= bound}, pairs.clusters(n, bound))

@@ -8,9 +8,9 @@ from itertools import permutations, zip_longest
 import clusters
 import romance
 import typed_clauses as typed
-from judgements import D, NEW, SENTENCES, SOME
+from judgements import D, GAPS, NEW, SENTENCES, SOME
 
-SHORT = {'arguments': 'condition 1', 'modifiers': 'condition 2', 'second': 'condition 3', 'particle': 'condition 4', 'one lift': 'one lift', 'in order': 'arguments in order',
+SHORT = {'arguments': 'condition 1', 'modifiers': 'condition 2', 'second': 'condition 3', 'particle': 'condition 4', 'one lift': 'one lift', 'in order': 'arguments in order', 'stranded': 'condition 5', 'landing': 'condition 6',
          'one host': 'one host', 'blocking': 'blocking'}
 
 
@@ -39,9 +39,9 @@ def checked(d, words, proof=typed.proof):
     return p
 
 
-def norwegian():
+def norwegian(sentences):
     out = []
-    for label, good, w in D + NEW:
+    for label, good, w in sentences:
         d, words = next(iter(typed.derive(w).values()), None), dict(zip(w, tokens(label)))
         out.append({'label': label, 'text': SENTENCES[label].replace('_', ' '), 'mark': '' if good and label not in SOME else '%' if good else '*', 'right': bool(d) == bool(good),
                     'tree': d and tree(checked(d, w), typed.name, words.get), 'why': '' if d else reason(typed.excluded_by(w), 'types')})
@@ -69,7 +69,7 @@ def cluster_rows(n):
 
 
 def data():
-    return {'Norwegian': norwegian(), 'Italian': romance_rows('it'), 'French': romance_rows('fr'), 'Three verbs': cluster_rows(3), 'Four verbs': cluster_rows(4)}
+    return {'Norwegian': norwegian(D + NEW), 'Parasitic gaps': norwegian(GAPS), 'Italian': romance_rows('it'), 'French': romance_rows('fr'), 'Three verbs': cluster_rows(3), 'Four verbs': cluster_rows(4)}
 
 
 def latex():
@@ -83,6 +83,7 @@ def latex():
     sentence = lambda r: f"\\makebox[.8em][r]{{{tex(r['mark'])}}}\\word{{{tex(r['text'].replace(' (kald)', ''))}}}"
     out = ['% Written by python/appendix.py. Do not edit by hand.',
            table('tablenorwegian', 'No. & \\hspace*{.8em}Sentence & Grammar', 'lp{9.7cm}p{4.3cm}', [f"{r['label'].split('+')[0].split('-')[0].replace('fn7', 'n. 7')} & {sentence(r)} & {result(r)}" for r in sorted(rows['Norwegian'], key=number)])]
+    out.append(table('tablegaps', 'No. & \\hspace*{.8em}Sentence & Grammar', 'lp{9.7cm}p{4.3cm}', [f"{r['label']} & {sentence(r)} & {result(r)}" for r in rows['Parasitic gaps']]))
     for key, name in (('Italian', 'tableitalian'), ('French', 'tablefrench')):
         good, bad = [[r for r in rows[key] if bool(r['mark']) == b] for b in (False, True)]
         assert all(r['tree'] for r in good)
