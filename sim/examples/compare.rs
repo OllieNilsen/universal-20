@@ -35,11 +35,11 @@ fn main() {
             .collect();
         let done: Vec<_> = jobs.into_iter().map(|j| j.join().unwrap()).collect();
         done.iter().for_each(|(l, _)| println!("{l}"));
-        println!("\nshare %          real   {}", codes.map(|c| format!("{c:>5}")).join(""));
+        println!("\nshare %          real   {}", codes.map(|c| format!("{c:>6}")).join(""));
         let total: f64 = real.iter().sum();
         for r in 0..N_ORDERS {
             let name = ORDERS[r].0.map(|x| ["Dem", "Num", "A", "N"][x as usize]).join(" ");
-            let cells: String = (0..codes.len()).map(|k| format!("{:5.1}", 100.0 * done[k].1[r])).collect();
+            let cells: String = (0..codes.len()).map(|k| format!("{:6.2}", 100.0 * done[k].1[r])).collect();
             println!("{name:15} {:5.1}   {cells}", 100.0 * real[r] / total);
         }
     });

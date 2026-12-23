@@ -48,3 +48,17 @@ What they show:
 - **The accounts fail in different places.** A and C1 make N A Num Dem, the commonest order, rare. L and M1 get the two commonest orders in the right sequence.
 
 One change was made after the plan was written and before any results were seen: some of Abels and Neeleman's orders turned out to have two possible bases, so both are used.
+
+## How good could any fit be?
+
+*Added after the results above.* Dryer's counts are a sample, so even a model that knew the true share of every order would not reach 1. `python3 python/ceiling.py` estimates what it would reach.
+
+| | Over 16 orders, median and 95% range |
+|---|---|
+| A perfect model | 0.94 (0.86 to 0.98) |
+| The same, if languages are half as independent as Dryer's adjusted frequency implies | 0.90 (0.76 to 0.97) |
+| Lifting and detours | 0.64 (0.49 to 0.76); 0.66 against the observed frequencies |
+
+So the size of the sample does not explain why lifting and detours stops at 0.66. The model itself misses something.
+
+Over the 14 shared orders, sampling error also leaves some differences standing. Compared with L, N2 does better in 99% of draws and A in 84%. M1, M2, C1 and N1 do worse in at least 99%, C2 in 95% and M3 in 86%. This covers only the uncertainty about how common each order is. It does not cover the choice of assumptions, or the fact that there are only 14 orders to test on.
