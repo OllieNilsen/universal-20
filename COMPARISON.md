@@ -237,3 +237,34 @@ Children mostly hear one modifier at a time. The six orders that begin with N so
 | 5 to 300 | 0.73 | 0.83 | 0.77 |
 
 The assumptions matter most when children hear little. With 300 phrases, children mostly learn what they hear, and the fit drops for all three accounts. Picking the number that fits best would be tuning, so the range stays as it was.
+
+## One type for every modifier
+
+*Added after the other results, with the frequencies known.* `python3 python/lifting.py` restates the grammar. Every modifier has one type and follows the phrase, for example `n0ʳ n1` for the adjective. A modifier comes first when the phrase is lifted to take it: `n0` becomes `n1ʳ n0ʳʳ n1`. The result can be lifted again. No left adjoints are needed.
+
+| Conditions on detours | Orders |
+|---|---|
+| None | 17: the 16, and Dem A Num N |
+| A modifier combines with the phrase before it picks up a waiting word | The same 16 as before |
+| The same, and the first pronounced modifier must pick up the waiting word | Cinque's 14 |
+
+**What does lifting cost?** `python3 python/stops.py` fits costs to the frequencies. "Stopping" means that a lift starts but does not carry on to the top.
+
+| Costs | Correlation, 16 orders | Each order predicted from the others | 14 orders | Each predicted from the others |
+|---|---|---|---|---|
+| Mixing, adjective first, detour | 0.78 | 0.31 | 0.86 | 0.49 |
+| Stopping, detour | 0.78 | 0.52 | 0.87 | 0.71 |
+
+**In the simulation** (`cargo run --release --example lifts 1000`), a cost of 1 to 10 (log scale) is put on lifting. Correlations over the 14 orders, with each account's own ingredient:
+
+| | L | A | N2 |
+|---|---|---|---|
+| No cost | 0.32 | 0.14 | 0.47 |
+| Every lift | 0.16 | 0.26 | 0.37 |
+| Every lifted word | 0.52 | 0.62 | 0.57 |
+| Every stop | 0.85 | 0.73 | 0.74 |
+| Habit and relative clauses, no cost | 0.71 | 0.79 | 0.76 |
+| Habit, relative clauses, every stop | 0.77 | 0.83 | 0.73 |
+| Best tried | 0.87 | 0.87 | 0.88 |
+
+The best for L and N2 is every stop with noun before adjective. The best for A adds habit and relative clauses. So the cost on stopping suits lifting and detours, but it does not single it out.

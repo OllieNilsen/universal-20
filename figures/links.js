@@ -3,13 +3,14 @@
 const { chromium } = require('playwright');
 const FIGURES = {
   'mary-sleeps': [{ words: [['Mary', 'a name', ['d']], ['sleeps', 'needs a d on its left', ['dʳ', 's']]], links: [[0, 1]], left: 2, says: 'left over: s, a sentence' }],
-  'red-books': [
-    { words: [['red', 'lifted: needs n₀ on its right', ['n₁', 'n₀ˡ']], ['books', 'noun', ['n₀']]], links: [[1, 2]], left: 0, says: 'left over: n₁' },
-    { words: [['books', 'noun', ['n₀']], ['red', 'basic: needs n₀ on its left', ['n₀ʳ', 'n₁']]], links: [[0, 1]], left: 2, says: 'left over: n₁' }],
-  'these-books-red-three': [{ words: [['these', 'lifted', ['n₃', 'n₂ˡ']], ['books', 'noun', ['n₀']], ['red', 'basic', ['n₀ʳ', 'n₁']], ['three', 'basic', ['n₁ʳ', 'n₂']]], links: [[2, 3], [4, 5], [1, 6]], left: 0, says: 'left over: n₃' }],
-  'books-red-these-three': [{ words: [['books', 'noun', ['n₀']], ['red', 'basic', ['n₀ʳ', 'n₁']], ['(three)', 'silent', ['n₁ʳ', 'n₂']], ['these', 'basic, hosts', ['n₂ʳ', 'n₃', 'uˡ']], ['three', 'its sound', ['u']]], links: [[0, 1], [2, 3], [4, 5], [7, 8]], left: 6, says: 'left over: n₃' }],
+  'yoruba': [{ words: [['books', 'noun', ['n₀']], ['red', 'needs n₀', ['n₀ʳ', 'n₁']], ['three', 'needs n₁', ['n₁ʳ', 'n₂']], ['these', 'needs n₂', ['n₂ʳ', 'n₃']]], links: [[0, 1], [2, 3], [4, 5]], left: 6, says: 'left over: n₃' }],
+  'red-books': [{ words: [['red', 'the same type as before', ['n₀ʳ', 'n₁']], ['books', 'lifted: needs an adjective', ['n₁ʳ', 'n₀ʳʳ', 'n₁']]], links: [[1, 2], [0, 3]], left: 4, says: 'left over: n₁' }],
+  'dem-n-a-num': [{ words: [['these', '', ['n₂ʳ', 'n₃']], ['books', '', ['n₀']], ['red', '', ['n₀ʳ', 'n₁']], ['three', 'lifted: takes these', ['n₁ʳ', 'n₃ʳ', 'n₂ʳʳ', 'n₃']]], links: [[2, 3], [4, 5], [1, 6], [0, 7]], left: 8, says: 'left over: n₃' }],
+  'english': [{ words: [['these', '', ['n₂ʳ', 'n₃']], ['three', '', ['n₁ʳ', 'n₂']], ['red', '', ['n₀ʳ', 'n₁']], ['books', 'lifted to the top', ['n₁ʳ', 'n₀ʳʳ', 'n₂ʳ', 'n₁ʳʳ', 'n₃ʳ', 'n₂ʳʳ', 'n₃']]], links: [[5, 6], [4, 7], [3, 8], [2, 9], [1, 10], [0, 11]], left: 12, says: 'left over: n₃' }],
+  'detour': [{ words: [['books', 'noun', ['n₀']], ['red', '', ['n₀ʳ', 'n₁']], ['(three)', 'silent', ['n₁ʳ', 'n₂']], ['these', 'hosts', ['n₂ʳ', 'n₃', 'u']], ['three', 'its sound', ['uʳ']]], links: [[0, 1], [2, 3], [4, 5], [7, 8]], left: 6, says: 'left over: n₃' }],
 };
-const W = 680, GAP = 46;
+const STEP = 18, depth = (links, [a, b]) => 24 + STEP * Math.max(0, ...links.filter(([c, d]) => a < c && d < b).map(l => (depth(links, l) - 24) / STEP + 1));
+const W = 680, GAP = 44;
 function draw({ words, links, left, says }, x0, width) {
   const gap = (width - words.reduce((n, w) => n + (w[2].length - 1) * GAP, 0)) / words.length, at = []; let x = x0, out = '';
   for (const [word, note, types] of words) {
@@ -19,16 +20,17 @@ function draw({ words, links, left, says }, x0, width) {
     x += gap + span;
   }
   for (const [a, b] of links) {
-    const outer = links.some(([c, d]) => a < c && d < b), y = 106, d = outer ? 50 : 24;
+    const y = 106, d = depth(links, [a, b]);
     out += `<path d="M${at[a]} ${y} V${y + d - 10} Q${at[a]} ${y + d} ${at[a] + 10} ${y + d} H${at[b] - 10} Q${at[b]} ${y + d} ${at[b]} ${y + d - 10} V${y}" fill="none" stroke="#1a5fb4" stroke-width="2"/>`;
   }
-  const end = links.length > 1 && left === 0 ? 166 : 140;
+  const covered = links.filter(([a, b]) => a < left && left < b), end = Math.max(140, 120 + Math.max(...links.map(l => depth(links, l))));
+  if (covered.length) throw 'the type left over is under a link';
   return out + `<path d="M${at[left]} 106 V${end}" stroke="#222" stroke-width="2"/><text x="${Math.max(x0 + 60, Math.min(x0 + width - 80, at[left]))}" y="${end + 18}" font-size="14">${says}</text>`;
 }
 (async () => {
-  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: 192 }, deviceScaleFactor: 2 });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: 300 }, deviceScaleFactor: 2 });
   for (const [name, parts] of Object.entries(FIGURES)) {
-    const H = name.startsWith('these') ? 192 : 168, w = W / Math.max(parts.length, name === 'mary-sleeps' ? 1.6 : 1);
+    const H = Math.max(166, 146 + Math.max(...parts.flatMap(f => f.links.map(l => depth(f.links, l))))), w = W / Math.max(parts.length, ['mary-sleeps', 'red-books'].includes(name) ? 1.5 : 1);
     await p.setContent(`<body style="margin:0;background:#fff"><svg width="${W}" height="${H}" text-anchor="middle" font-family="Georgia,'DejaVu Serif',serif">${parts.map((f, i) => draw(f, parts.length > 1 ? i * w : (W - w) / 2, w)).join('')}</svg>`);
     await p.screenshot({ path: `${__dirname}/${name}.png`, clip: { x: 0, y: 0, width: W, height: H } });
   }

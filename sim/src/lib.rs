@@ -54,6 +54,8 @@ pub enum Account {
     /// L: a detour is sometimes undone.
     #[default]
     Lifting,
+    /// L17: as L, but N is lifted, not the modifier. This adds Dem A Num N. See python/lifting.py.
+    LiftedNoun,
     /// M1: waiting after N is sometimes undone.
     StackAfterNoun,
     /// M2: all waiting is sometimes undone.
@@ -86,6 +88,7 @@ impl Account {
         match self {
             // Words before N are lifted, so the closest combines first; anything goes after N.
             Account::Lifting => order[..n].is_sorted(),
+            Account::LiftedNoun => order[..n].is_sorted() || *order == [0, 2, 1, 3],
             Account::Anything | Account::AnythingNested => true,
             // Cinque's 14: no middle ... highest ... lowest.
             _ => !(0..4).any(|i| (i + 1..4).any(|j| (j + 1..4).any(|k| order[j] < order[i] && order[i] < order[k]))),
@@ -97,7 +100,8 @@ impl Account {
         let n = noun(order);
         let mut o = *order;
         match self {
-            Account::Lifting | Account::StackAfterNoun => o[n + 1..].sort_unstable_by(|a, b| b.cmp(a)),
+            Account::LiftedNoun if o == [0, 2, 1, 3] => o = [0, 1, 3, 2],
+            Account::Lifting | Account::LiftedNoun | Account::StackAfterNoun => o[n + 1..].sort_unstable_by(|a, b| b.cmp(a)),
             Account::AnythingNested => {
                 o[..n].sort_unstable();
                 o[n + 1..].sort_unstable_by(|a, b| b.cmp(a));
@@ -108,6 +112,20 @@ impl Account {
             _ => {}
         }
         vec![o]
+    }
+    /// Lifts: one for each modifier before the noun, except a detoured one.
+    fn lifts(self, order: &Order) -> usize {
+        noun(order) - (self == Account::LiftedNoun && *order == [0, 2, 1, 3]) as usize
+    }
+    /// Words that are lifted. The word that completes the phrase below a modifier in front is lifted to take it.
+    /// If the next modifier up is in front too, the same word takes both.
+    fn lifted_words(self, order: &Order) -> usize {
+        let front = |m: u8| before_noun(order, m) && !(self == Account::LiftedNoun && *order == [0, 2, 1, 3] && m == 2);
+        (0..3).filter(|&m| front(m) && !(m < 2 && front(m + 1))).count()
+    }
+    /// Times that lifting starts and then stops before the top of the noun phrase.
+    fn stops(self, order: &Order) -> usize {
+        (1..3).filter(|&m| before_noun(order, m) && !before_noun(order, m - 1)).count()
     }
     /// Steps by which the child prefers this order, before hearing anything.
     fn preference(self, row: usize) -> f64 {
@@ -159,6 +177,19 @@ fn sources(order: &Order) -> Vec<Order> {
     found
 }
 
+/// How lifting is counted, if it has a cost.
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+pub enum Follow {
+    #[default]
+    Free,
+    /// Every lift: every modifier before the noun.
+    EachLift,
+    /// Every lifted word. A word that is lifted again and again, to take several modifiers in a row, counts once.
+    EachWord,
+    /// Every stop: a modifier in front whose next modifier up follows. Lifting on to the top costs nothing.
+    EachStop,
+}
+
 /// Settings of a run. `None` means: draw at random from the range in the README.
 #[derive(Clone, Copy, Default)]
 pub struct Settings {
@@ -168,6 +199,8 @@ pub struct Settings {
     pub harmony: bool,
     /// The child prefers the noun before the adjective (Abels and Neeleman 2023).
     pub noun_first: bool,
+    /// The child prefers modifiers to follow: a cost for lifting.
+    pub follow: Follow,
     /// Use the account's own ingredient ("waiting" for lifting and detours).
     pub own: bool,
     /// Modifier that the child expects on the same side as relative clauses.
@@ -277,6 +310,8 @@ impl Community {
         let harmony = if s.harmony { g.log_between(1.0, 10.0) } else { 1.0 };
         let noun_first = if s.noun_first { g.log_between(1.0, 10.0) } else { 1.0 };
 
+        let follow = if s.follow != Follow::Free { g.log_between(1.0, 10.0) } else { 1.0 };
+
         let pairs = used[0] * used[1] + used[0] * used[2] + used[1] * used[2];
         let p_subset: [f64; 7] = std::array::from_fn(|i| match SUBSETS[i] {
             [a] => (1.0 - two - three) * used[*a as usize],
@@ -325,6 +360,12 @@ impl Community {
                     if !before_noun(order, 2) {
                         p += noun_first.ln();
                     }
+                    let lifts = match s.follow {
+                        Follow::EachStop => s.account.stops(order),
+                        Follow::EachWord => s.account.lifted_words(order),
+                        _ => s.account.lifts(order),
+                    };
+                    p -= lifts as f64 * follow.ln();
                     if s.own {
                         p += s.account.preference(r) * step.ln();
                     }
@@ -490,6 +531,7 @@ pub mod wasm {
         let opt = |x: f64| (x >= 0.0).then_some(x);
         let s = Settings {
             harmony: harmony != 0,
+            follow: Follow::Free,
             noun_first: noun_first != 0,
             account: ACCOUNTS.get(account as usize).copied().unwrap_or_default(),
             habit: habit != 0,
@@ -541,5 +583,22 @@ pub mod wasm {
     #[no_mangle]
     pub extern "C" fn world_phrases() -> f64 {
         world().as_ref().map_or(0.0, |w| w.phrases)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lifts_are_counted() {
+        let count = |o: Order| (Account::Lifting.lifts(&o), Account::Lifting.lifted_words(&o));
+        assert_eq!([[3, 2, 1, 0], [0, 1, 2, 3], [0, 3, 2, 1], [2, 3, 1, 0], [0, 2, 3, 1]].map(|o| Account::Lifting.stops(&o)), [0, 0, 0, 1, 1]);
+        assert_eq!(count([3, 2, 1, 0]), (0, 0)); // N A Num Dem
+        assert_eq!(count([0, 1, 2, 3]), (3, 1)); // Dem Num A N: only N is lifted, three times
+        assert_eq!(count([0, 1, 3, 2]), (2, 1)); // Dem Num N A: only A is lifted, twice
+        assert_eq!(count([0, 2, 3, 1]), (2, 2)); // Dem A N Num: N takes A, and Num takes Dem
+        assert_eq!(count([0, 3, 1, 2]), (1, 1)); // Dem N Num A
+        assert_eq!(Account::LiftedNoun.lifts(&[0, 2, 1, 3]), 2); // Dem A Num N: A detours, so it is not a lift
     }
 }
