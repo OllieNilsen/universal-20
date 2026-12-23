@@ -6,7 +6,7 @@ Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
 
 ## Try it in the browser
 
-Download [`web/index.html`](web/index.html) and open it. It is one file, needs no installation, and runs on your own computer. It shows 1,000 languages changing generation by generation, and the types that children choose.
+Open [`web/index.html`](web/index.html), choose "Download raw file", and open the downloaded file in a browser. (GitHub itself only shows the code.) It is one file, needs no installation, and runs on your own computer. It shows 1,000 languages changing generation by generation, and the types that children choose.
 
 ## What is here
 
@@ -95,3 +95,7 @@ python3 ../web/build.py                # rebuilds web/index.html
 - Nilsen (2003), Eliminating Positions
 - Nilsen (2005), Some notes on cyclic linearization
 - Stabler (2008), Tupled pregroup grammars
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
