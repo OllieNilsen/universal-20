@@ -10,7 +10,7 @@ import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from holmberg import check
+from holmberg import CLAUSES, check, grammatical, walk
 from judgements import D, NEW
 
 
@@ -75,6 +75,12 @@ class NounPhrase(unittest.TestCase):
 
 
 class Holmberg(unittest.TestCase):
+    def test_derivations_in_the_paper(self):
+        got = [walk(steps)[1] for steps in CLAUSES.values()]
+        self.assertEqual(got, ['S v9 Ow a2', 'S v1 a2 v9 Ow', 'v9 v1 S Ow a2', 'S v9 a2 O'])
+        for bad in ('S v1 Ow a2 v9', 'S v9 a2 Ow', 'v9 v1 S a2 Ow'):
+            self.assertFalse(grammatical(bad.split()), bad)
+
     def test_judgements(self):
         with Pool() as pool:
             done = pool.map(check, [(*d, False) for d in D] + [(*d, True) for d in NEW], 1)
