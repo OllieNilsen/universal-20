@@ -2,7 +2,7 @@
 use u20::*;
 
 fn main() {
-    const RUNS: u64 = 600;
+    const RUNS: u64 = 2000;
     let codes = ["L", "M1", "M2", "M3", "A", "C1", "C2", "N1", "N2"];
     let shared: Vec<usize> = (0..N_ORDERS).filter(|&r| Account::FreeBase.allows(&ORDERS[r].0)).collect();
     let real: Vec<f64> = shared.iter().map(|&r| ORDERS[r].1).collect();

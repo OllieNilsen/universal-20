@@ -32,6 +32,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <body>
 <h1>Why are some noun phrase orders common and others rare?</h1>
 <p>Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
+<p class="soft">Work in progress by Øystein Nilsen. Computation and drafting by Claude (Anthropic). <a href="https://github.com/OllieNilsen/universal-20">Code and notes</a></p>
 <p class="soft">Everything runs in your browser. Nothing is sent anywhere.</p>
 
 <form id="form">
@@ -70,7 +71,7 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <div class="count"><span><b id="gen">0</b>generations</span><span><b id="heard">0</b>phrases heard</span><span><b id="fit">…</b>fit in the long run</span></div>
 <p class="key soft"><span><i style="background:var(--dot)"></i>A language</span><span><i style="background:var(--move)"></i>Just changed</span><span><i class="tick"></i>Real languages</span></p>
 <div id="world"></div>
-<p class="soft">Fit is the rank correlation with real languages: 1 is the same ranking, 0 is no relation. <span id="fitText"></span> Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area.</p>
+<p class="soft">Fit is the rank correlation with real languages: 1 is the same ranking, 0 is no relation. It averages 2,000 runs of the model and does not depend on the order that languages start with. <span id="fitText"></span> Real shares use the adjusted frequency in Dryer (2018), which corrects for language family and area.</p>
 
 <section id="lifting">
 <h2>Which forms children choose</h2>
@@ -82,24 +83,24 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <div class="wide" id="trail"><table class="mono"><thead><tr><th>Generation</th><th>Order</th><th>Dem</th><th>Num</th><th>A</th></tr></thead><tbody id="changes"></tbody></table></div>
 <h2>How an order is built</h2>
 <p id="about"></p>
-<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>Form</th><th>Type of the word</th><th>Result</th></tr></thead><tbody id="steps"></tbody></table></div>
+<div class="wide"><table class="mono"><thead><tr><th>Add</th><th>What happens</th><th>Result</th><th>Form</th><th>Type of the word</th></tr></thead><tbody id="steps"></tbody></table></div>
 <p class="soft">Choose an order in the chart above to see it here. n0 is a bare noun, n1 a phrase complete up to the adjective, n2 up to the numeral, n3 up to the demonstrative. xʳ looks for an x on its left, and xˡ looks for one on its right. ε is silence. A detoured word leaves a waiting piece (a or u), which a host picks up.</p>
 </section>
 
 <h2>How the accounts compare</h2>
-<p>Every account got the same children and the same expectations, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 600 runs.</p>
+<p>Every account got the same children and the same expectations, plus one ingredient of its own. Fit is over the 14 orders that all of them allow, averaged over 2,000 runs.</p>
 <div class="wide"><table><thead><tr><th>Account</th><th>Own ingredient</th><th class="n">Fit</th></tr></thead><tbody>
+<tr><td>Abels and Neeleman</td><td>Movement is sometimes undone</td><td class="n">0.79</td></tr>
 <tr><td>No grammar, all 24 orders</td><td>Words are sometimes put back in closest-first order</td><td class="n">0.78</td></tr>
-<tr><td>Abels and Neeleman</td><td>Movement is sometimes undone</td><td class="n">0.76</td></tr>
 <tr><td>Lifting and detours</td><td>Detours are sometimes undone</td><td class="n">0.71</td></tr>
-<tr><td>Medeiros</td><td>Waiting after N is sometimes undone</td><td class="n">0.64</td></tr>
-<tr><td>Cinque</td><td>Children avoid marked movements (his idea)</td><td class="n">0.53</td></tr>
-<tr><td>Medeiros</td><td>Two orders are easier to learn (his idea)</td><td class="n">0.52</td></tr>
-<tr><td>Cinque</td><td>Movement is sometimes undone</td><td class="n">0.52</td></tr>
-<tr><td>Medeiros</td><td>All waiting is sometimes undone</td><td class="n">0.44</td></tr>
-<tr><td>Any of the 14-order accounts</td><td>None</td><td class="n">0.57</td></tr>
+<tr><td>Medeiros</td><td>Waiting after N is sometimes undone</td><td class="n">0.67</td></tr>
+<tr><td>Medeiros</td><td>Two orders are easier to learn (his idea)</td><td class="n">0.57</td></tr>
+<tr><td>Cinque</td><td>Movement is sometimes undone</td><td class="n">0.57</td></tr>
+<tr><td>Cinque</td><td>Children avoid marked movements (his idea)</td><td class="n">0.55</td></tr>
+<tr><td>Medeiros</td><td>All waiting is sometimes undone</td><td class="n">0.53</td></tr>
+<tr><td>Any of the 14-order accounts</td><td>None</td><td class="n">0.59</td></tr>
 </tbody></table></div>
-<p>These differences are partly larger than sampling error, but with only 14 orders and assumptions we chose, they do not pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.84 to 0.91, against 0.63 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
+<p>These differences are partly larger than sampling error, but with only 14 orders and assumptions we chose, they do not pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.86 to 0.92, against 0.65 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
 
 <h2>Which assumptions make a difference?</h2>
 <p>Each assumption was switched on and off in every combination with the others, for every account. The table shows how much the fit changes on average when an assumption is switched on.</p>
@@ -127,7 +128,7 @@ __EFFECTS__
 <p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. The “undoing” ingredient has not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
 
 <script>
-const WASM = "__WASM__", ORDERS = __ORDERS__, LANGUAGES = 1000, RUNS = 200, PILE = 4, ROW = 30;
+const WASM = "__WASM__", ORDERS = __ORDERS__, LANGUAGES = 1000, RUNS = 2000, PILE = 4, ROW = 30;
 const $ = id => document.getElementById(id), WORDS = ["Dem", "Num", "A"];
 const OWN = { 0: "<b>Waiting.</b> Speakers sometimes undo a detour and say the word next to what it combines with.",
   1: "<b>Waiting.</b> Speakers sometimes say a word that must wait after N at the point where it can be used.",
@@ -142,21 +143,24 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
 const color = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-// The long-run result is worked out in the background; the world below runs on the page itself.
-const worker = new Worker(URL.createObjectURL(new Blob([`
+// The long-run result is worked out in the background, by several workers; the world below runs on the page itself.
+const CREW = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+const code = URL.createObjectURL(new Blob([`
 let api, job = 0;
 onmessage = async ({ data: d }) => {
   if (d.wasm) { api = (await WebAssembly.instantiate(d.wasm)).instance.exports; return; }
-  const mine = job = d.job, mean = new Float64Array(24), share = () => new Float64Array(api.memory.buffer, api.buffer(), 24);
+  const mine = job = d.job; let sum = new Float64Array(24), n = 0;
   while (!api) await new Promise(r => setTimeout(r, 10));
-  for (let k = 0; k < d.runs; k++) {
-    if (k % 10 === 0) { await new Promise(r => setTimeout(r)); if (job !== mine) return; }
-    api.set(...d.settings); api.run(k); share().forEach((x, i) => mean[i] += x / d.runs);
+  for (let k = d.first; k < d.runs; k += d.crew) {
+    api.set(...d.settings); api.run(k); new Float64Array(api.memory.buffer, api.buffer(), 24).forEach((x, i) => sum[i] += x); n++;
+    if (n % 10 === 0 || k + d.crew >= d.runs) {
+      postMessage({ job: mine, sum, n }); sum = new Float64Array(24); n = 0;
+      await new Promise(r => setTimeout(r)); if (job !== mine) return;
+    }
   }
-  share().set(mean);
-  postMessage({ job: mine, mean, fit: api.fit(), p: api.fit_p(4000) });
-};`], { type: "text/javascript" })));
-worker.postMessage({ wasm: bytes });
+};`], { type: "text/javascript" }));
+const crew = Array.from({ length: CREW }, () => { const w = new Worker(code); w.postMessage({ wasm: bytes }); w.onmessage = e => heard(e.data); return w; });
+let long;
 
 let api, account, allowed, rows, canvas, ctx, now, at, slot, piles, x, y, heat, scale, generation, playing = !still, owed = 0, last = 0, job = 0, ink, chosen = 4, trail;
 
@@ -207,14 +211,19 @@ function restart() {
   sort(); heat.fill(0); scale = aim(); for (let k = 0; k < LANGUAGES; k++) [x[k], y[k]] = goal(k);
   numbers();
   const mine = ++job; $("fit").textContent = "…"; $("fitText").textContent = ""; allowed.forEach(i => rows[i].long.textContent = "…");
-  worker.postMessage({ job: mine, runs: RUNS, settings: settings() });
+  long = { sum: new Float64Array(24), n: 0 };
+  crew.forEach((w, first) => w.postMessage({ job: mine, first, crew: CREW, runs: RUNS, settings: settings() }));
 }
-worker.onmessage = ({ data: d }) => {
+function heard(d) {                                         // add up what the workers send, and show it once it is steady enough
   if (d.job !== job) return;
-  $("fit").textContent = Number.isNaN(d.fit) ? "none" : d.fit.toFixed(2).replace("-", "−");
-  $("fitText").textContent = Number.isNaN(d.fit) ? "Here all orders end up equally common." : `${(100 * d.p).toFixed(d.p < .01 ? 2 : 0)}% of random shuffles fit at least as well.`;
-  allowed.forEach(i => rows[i].long.textContent = (100 * d.mean[i]).toFixed(1));
-};
+  d.sum.forEach((x, i) => long.sum[i] += x); const before = long.n; long.n += d.n;
+  if (Math.floor(long.n / 200) === Math.floor(before / 200)) return;
+  new Float64Array(api.memory.buffer, api.buffer(), 24).set(long.sum.map(x => x / long.n));
+  const fit = api.fit(), p = api.fit_p(4000), count = long.n < RUNS ? `After ${(200 * Math.floor(long.n / 200)).toLocaleString("en")} of ${RUNS.toLocaleString("en")} runs. ` : "";
+  $("fit").textContent = Number.isNaN(fit) ? "none" : fit.toFixed(2).replace("-", "−");
+  $("fitText").textContent = count + (Number.isNaN(fit) ? "Here all orders end up equally common." : `${(100 * p).toFixed(p < .01 ? 2 : 0)}% of random shuffles fit at least as well.`);
+  allowed.forEach(i => rows[i].long.textContent = (100 * long.sum[i] / long.n).toFixed(1));
+}
 
 function sort() {                                           // move each language to the pile of its order
   const w = new Uint8Array(api.memory.buffer, now[0], LANGUAGES);
@@ -268,7 +277,10 @@ function choose(i) {
   chosen = i; const o = ORDERS[i];
   for (const j of allowed) { rows[j].r.classList.toggle("on", i === j); rows[j].b.setAttribute("aria-pressed", i === j); }
   $("about").textContent = `${o.order}: ${o.languages} ${o.languages === 1 ? "language" : "languages"}. Costs: ${o.costs.join(", ") || "none"}.`;
-  $("steps").replaceChildren(...o.steps.map(s => { const tr = el("tr"); s.forEach(c => tr.append(el("td", c))); return tr; }));
+  const SAY = { Dem: "these", Num: "three", A: "red", N: "books" }, say = t => t.replace(/\b(Dem|Num|A|N)\b/g, w => SAY[w]);
+  const DOES = { "": "The noun", basic: "Follows the phrase so far", lifted: "Goes in front of the phrase so far", detoured: "Combines now, but its sound waits", "basic, hosts": "Follows the phrase, and picks up what waits" };
+  $("about").append(" With English words: ", el("i", say(o.order)), ".");
+  $("steps").replaceChildren(...o.steps.map(([word, form, type, result]) => { const tr = el("tr"); [say(word), DOES[form], say(result), form, say(type)].forEach(c => tr.append(el("td", c))); Object.assign(tr.children[1].style, { whiteSpace: "normal", minWidth: "10.5rem" }); return tr; }));
 }
 
 let shown = 0;

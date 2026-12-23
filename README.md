@@ -60,7 +60,7 @@ Rank correlation with Dryer's adjusted frequencies, over 400 runs in the Python 
 | Habit and waiting | 0.60 |
 | All three | 0.65 |
 
-The Rust version uses different random numbers, and gives 0.61 to 0.66 for all three, depending on the number of runs.
+The Rust version uses different random numbers, and gives 0.61 to 0.67 for all three, depending on the number of runs.
 
 **How far to trust it.** The strengths were not fitted, but the three assumptions were chosen with the frequencies already known, so this is not a blind test. Waiting does most of the work and has not been shown independently. The predicted shares are too even. The simulation starts from the 16 orders, so it does not explain why the other eight are rare or missing.
 

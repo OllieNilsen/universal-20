@@ -24,27 +24,29 @@ Abels and Neeleman and Medeiros's "undoing" versions are our additions, not thei
 
 ## Results
 
-Averages of 600 runs (`cd sim && cargo run --release --example compare`). Correlations are rank correlations with Dryer's adjusted frequency. p is the share of shuffled frequencies that fit at least as well over the 14 orders.
+Averages of 2,000 runs (`cd sim && cargo run --release --example compare`). Correlations are rank correlations with Dryer's adjusted frequency. p is the share of shuffled frequencies that fit at least as well over the 14 orders.
 
 | Code | Over 14 orders | p | Over all 24 | Share of N A Num Dem | Share of Dem Num A N |
 |---|---|---|---|---|---|
 | Real languages | | | | 20% | 16% |
 | L | 0.71 | 0.003 | 0.87 | 15% | 13% |
-| M1 | 0.64 | 0.008 | 0.89 | 16% | 14% |
-| M2 | 0.44 | 0.06 | 0.84 | 21% | 7% |
-| M3 | 0.52 | 0.03 | 0.86 | 33% | 14% |
-| A | 0.76 | 0.001 | 0.91 | 7% | 21% |
-| C1 | 0.52 | 0.03 | 0.86 | 6% | 32% |
-| C2 | 0.53 | 0.03 | 0.86 | 33% | 15% |
-| N1 | 0.53 | 0.03 | 0.27 | 6% | 5% |
-| N2 | 0.78 | 0.0005 | 0.63 | 11% | 10% |
-| 14 orders, no own ingredient | 0.57 | 0.02 | 0.87 | | |
+| M1 | 0.67 | 0.005 | 0.89 | 16% | 14% |
+| M2 | 0.53 | 0.03 | 0.86 | 21% | 7% |
+| M3 | 0.57 | 0.02 | 0.87 | 33% | 15% |
+| A | 0.79 | 0.0008 | 0.92 | 7% | 20% |
+| C1 | 0.57 | 0.02 | 0.87 | 6% | 32% |
+| C2 | 0.55 | 0.02 | 0.87 | 33% | 15% |
+| N1 | 0.57 | 0.02 | 0.26 | 6% | 5% |
+| N2 | 0.78 | 0.0006 | 0.65 | 11% | 10% |
+| 14 orders, no own ingredient | 0.59 | 0.02 | 0.87 | | |
+
+The first version used 600 runs. That was too few for steady figures: M2, for example, scored 0.44.
 
 What they show:
 
 - **Frequencies do not single out lifting and detours.** Abels and Neeleman's system with undone movement does slightly better, and so do nesting preferences with no grammar at all.
-- **Differences this small mean little with 14 orders.** L and M1 undo the same things on the 14 shared orders, yet score 0.71 and 0.64 only because L also allows two more orders.
-- **Limiting the orders matters over all 24.** Every account with a limit scores 0.84 to 0.91. Without one, the best is 0.63.
+- **Differences this small mean little with 14 orders.** L and M1 undo the same things on the 14 shared orders, yet score 0.71 and 0.67 only because L also allows two more orders.
+- **Limiting the orders matters over all 24.** Every account with a limit scores 0.86 to 0.92. Without one, the best is 0.65.
 - **The accounts fail in different places.** A and C1 make N A Num Dem, the commonest order, rare. L and M1 get the two commonest orders in the right sequence.
 
 One change was made after the plan was written and before any results were seen: some of Abels and Neeleman's orders turned out to have two possible bases, so both are used.
@@ -57,11 +59,11 @@ One change was made after the plan was written and before any results were seen:
 |---|---|
 | A perfect model | 0.94 (0.86 to 0.98) |
 | The same, if languages are half as independent as Dryer's adjusted frequency implies | 0.90 (0.76 to 0.97) |
-| Lifting and detours | 0.64 (0.49 to 0.76); 0.66 against the observed frequencies |
+| Lifting and detours | 0.65 (0.50 to 0.77); 0.67 against the observed frequencies |
 
-So the size of the sample does not explain why lifting and detours stops at 0.66. The model itself misses something.
+So the size of the sample does not explain why lifting and detours stops at 0.67. The model itself misses something.
 
-Over the 14 shared orders, sampling error also leaves some differences standing. Compared with L, N2 does better in 99% of draws and A in 84%. M1, M2, C1 and N1 do worse in at least 99%, C2 in 95% and M3 in 86%. This covers only the uncertainty about how common each order is. It does not cover the choice of assumptions, or the fact that there are only 14 orders to test on.
+Over the 14 shared orders, sampling error also leaves some differences standing. Compared with L, N2 does better in 99% of draws and A in 86%. M2 does worse in all of them, C1 and N1 in 97%, M1 and C2 in 93% and M3 in 79%. This covers only the uncertainty about how common each order is. It does not cover the choice of assumptions, or the fact that there are only 14 orders to test on.
 
 ## Rankings the other papers propose themselves
 
@@ -124,12 +126,12 @@ N2  not closest-first      0.95     0.86       0.29           0.63       0.91 [0
 L, M1, A and N2 penalise the same orders: True
 ```
 
-**2. As a learning preference, harmony does not improve the ranking** (`cargo run --release --example harmony`). Correlations over the 14 orders, 600 runs, with habit, the relative clause link and the own ingredient:
+**2. As a learning preference, harmony does not improve the ranking** (`cargo run --release --example harmony`). Correlations over the 14 orders, 2,000 runs, with habit, the relative clause link and the own ingredient:
 
 | | L | M1 | M2 | M3 | A | C1 | C2 | N1 | N2 |
 |---|---|---|---|---|---|---|---|---|---|
-| Without harmony | 0.71 | 0.64 | 0.44 | 0.52 | 0.76 | 0.52 | 0.53 | 0.53 | 0.78 |
-| With harmony | 0.46 | 0.44 | 0.37 | 0.54 | 0.48 | 0.51 | 0.54 | 0.53 | 0.51 |
+| Without harmony | 0.71 | 0.67 | 0.53 | 0.57 | 0.79 | 0.57 | 0.55 | 0.57 | 0.78 |
+| With harmony | 0.49 | 0.46 | 0.49 | 0.56 | 0.50 | 0.46 | 0.54 | 0.56 | 0.52 |
 
 It draws learners away from the next most common orders while the rarest hold steady. It does bring the shares closer to the real ones in most accounts.
 
@@ -215,3 +217,23 @@ Harmony treats N A Num Dem and Dem Num A N alike, but with harmony alone the sim
 Children mostly hear one modifier at a time. The six orders that begin with N sound the same in those phrases, so harmony tips children who cannot tell them apart towards N A Num Dem. Only one of the possible orders ends in N, so Dem Num A N has no such neighbours. When all 24 orders are allowed, the two sides mirror each other and the difference disappears.
 
 **The baseline is even.** With every assumption off, the possible orders come out almost equally common (`cargo run --release --example baseline`, 600 runs): 5.9 to 6.7% each for 16 orders (equal would be 6.2%), 6.7 to 7.7% for Cinque's 14 (7.1%) and 3.9 to 4.4% for all 24 (4.2%). So the set of possible orders does not favour any order by itself. It matters only once an assumption tips the children who are undecided.
+
+## Does the starting order matter?
+
+*Added after the other results.* Not in the long run, because a child picks an order at random once in 500 times. It is forgotten slowly, though. `cargo run --release --example start` starts 1,000 languages on the same order, for four starting orders. On average, the starting order's share is above its long-run share by 32 percentage points after 100 generations, 18 after 300 and 3.5 after 1,000.
+
+## How many phrases do children hear?
+
+*Added after the other results.* In the simulation, each community has its own number of phrases, between 5 and 300, with small numbers more likely. `cargo run --release --example phrases` gives every child the same number instead, with every assumption except harmony. Correlations over the 14 orders, 400 runs each:
+
+| Phrases | L | A | N2 |
+|---|---|---|---|
+| 5 | 0.75 | 0.81 | 0.60 |
+| 10 | 0.75 | 0.81 | 0.67 |
+| 20 | 0.80 | 0.76 | 0.90 |
+| 50 | 0.63 | 0.70 | 0.66 |
+| 100 | 0.54 | 0.61 | 0.67 |
+| 300 | 0.45 | 0.43 | 0.50 |
+| 5 to 300 | 0.73 | 0.83 | 0.77 |
+
+The assumptions matter most when children hear little. With 300 phrases, children mostly learn what they hear, and the fit drops for all three accounts. Picking the number that fits best would be tuning, so the range stays as it was.

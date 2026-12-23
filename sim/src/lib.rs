@@ -339,11 +339,16 @@ impl Community {
     fn child(&self, g: &mut Rng, parent: usize, rel_before: bool, belief: &mut Vec<f64>) -> usize {
         belief.clear();
         belief.extend_from_slice(&self.prior[rel_before as usize]);
+        // Count each phrase first: much faster than scoring every phrase as it is heard.
+        let mut times = [0u32; 64];
+        let speak = &self.speak[parent];
         for _ in 0..self.n {
             let u = g.unit();
-            let h = self.speak[parent].partition_point(|&c| c < u).min(self.log_like.len() - 1);
-            for (b, l) in belief.iter_mut().zip(&self.log_like[h]) {
-                *b += l;
+            times[speak.partition_point(|&c| c < u).min(speak.len() - 1)] += 1;
+        }
+        for (&k, l) in times.iter().zip(&self.log_like) {
+            if k > 0 {
+                belief.iter_mut().zip(l).for_each(|(b, l)| *b += k as f64 * l);
             }
         }
         let noise = if self.sampler { 1.0 } else { 1e-6 };
