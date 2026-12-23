@@ -8,6 +8,7 @@ import crossing
 import holmberg
 import lambek
 import lifting
+import participles
 import rivals
 import stops
 from costs import NAMES, fit
@@ -98,6 +99,15 @@ class Holmberg(unittest.TestCase):
             got = crossing.orders(2 * pairs, places, relay=True, timing=False, targets=list(names.values()))
             self.assertEqual({k for k, o in names.items() if o in got},
                              {'straight, A first', 'straight, V first'} | ({'inverse, V first'} if pairs <= places + 1 else set()), (places, pairs))
+
+    def test_adjectival_participles(self):
+        """Without detours, a main verb that is an adjective or noun gives 1-3-2, 3-1-2 and 3-2-1, and nothing new with four verbs."""
+        self.assertEqual(participles.orders(3, True), {(1, 3, 2): True, (3, 1, 2): True, (3, 2, 1): True})
+        self.assertEqual(participles.orders(3, early=False), {(1, 2, 3): True, (1, 3, 2): True, (2, 3, 1): False, (3, 2, 1): True})
+        cinque = crossing.orders(4, first=True)
+        self.assertLessEqual(set(participles.orders(4, True)), cinque)
+        self.assertEqual(cinque - set(participles.orders(4, early='every need')), {(4, 1, 3, 2)})
+        self.assertLessEqual(set(participles.orders(4, early='every need')), cinque)
 
     def judgements(self, rule):
         with Pool() as pool:
