@@ -19,6 +19,7 @@ import open_lifting
 import participles
 import pieces
 import rivals
+import simple
 import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
@@ -149,6 +150,19 @@ class Holmberg(unittest.TestCase):
         for n in range(2, 7):
             self.assertEqual(application.orders(n), {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
         self.assertEqual(set(permutations(range(1, 5))) - application.orders(4, reach='any'), {(2, 4, 1, 3), (3, 1, 4, 2)})
+
+    def test_two_rules(self):
+        """simple.py: No 213; the straight and nested orders of verbs and arguments, but not the inverse one; and a verb fronted out of an embedded clause."""
+        for n in range(2, 7):
+            self.assertEqual(simple.orders(simple.noun_phrase(n), f'n{n - 1}'), {tuple(map(str, o)) for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
+        self.assertEqual(len(simple.orders(simple.noun_phrase(4), 'n3', free=True)), 22)
+        for n, meaning in ((2, 'V1(V2(A2), A1)'), (3, 'V1(V2(V3(A3), A2), A1)')):
+            got = simple.orders(simple.series(n), 'v1', meaning)
+            a, v = tuple(f'A{i}' for i in range(1, n + 1)), tuple(f'V{i}' for i in range(1, n + 1))
+            self.assertLessEqual({a + v, a + v[::-1]}, got)
+            self.assertFalse({a[::-1] + v[::-1], v[::-1] + a[::-1]} & got)
+        long = dict(kysset='v', henne=('v', 'o'), har=('o', 'f'), han=('f', 's'), at=('s', 'c'), ikke=('c', 'a'), jeg=('a', 't'), tror=('t', 'm'))
+        self.assertIn('m', {t for t, _ in simple.parse('kysset tror jeg ikke at han har henne'.split(), long)})
 
     def test_pairs(self):
         """With one waiting part, the arguments always come in the order of their verbs."""

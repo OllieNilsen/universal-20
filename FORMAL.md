@@ -1,6 +1,32 @@
 # A formalism without direction
 
-Notes for a formal paper. The idea, that types have no direction and that function application fixes the order, is Øystein Nilsen's. `python/application.py` and `python/pieces.py` check what is claimed here, for up to six words.
+Notes for a formal paper. The idea, that types have no direction and that function application fixes the order, is Øystein Nilsen's. `python/simple.py`, `python/application.py` and `python/pieces.py` check what is claimed here, for up to six words.
+
+## The simplest version
+
+`python/simple.py`. The types are the closure of the basic types under linear implication, *x•y*: it wants an *x* and gives a *y*. There are two ways to combine two phrases. In both, *G* has type *x*, perhaps with a list *s* of needs still open, and those needs are passed on.
+
+| | Order | Condition |
+|---|---|---|
+| Basic | *G F*, where *F* is *x•y* | none |
+| Lifted | *M G*, where *M* is *x•y* | *M* has the type of a word |
+
+The result is *y*, with *s* still open. Everything below about lifting and composition is contained in these two lines.
+
+**What they derive.**
+
+- **Noun phrases:** exactly the orders of No 213, up to six words. Without the condition on *M*: Steedman's number, 22.
+- **Cross-serial dependencies, without tuples.** Let each verb want the verb phrase below it, and then its own argument: *V2* is *v₃•(a₂•v₂)*. Then *A1 A2 A3 V1 V2 V3* (Dutch) and *A1 A2 A3 V3 V2 V1* (German) are both derived, each argument goes with its own verb, and so its case can be matched. **Neither inverse order is derived** (*A3 A2 A1 V3 V2 V1*, *V3 V2 V1 A3 A2 A1*), checked for two to four pairs. The reason is that the need of a higher verb is added below the needs that are already open, so the argument of the highest verb is met last and stands first. This is close to Steedman's analysis of Dutch by composition, which must be compared and cited.
+- **Long fronting:** *kysset tror jeg ikke at han har henne*, because the need for a verb stays open all the way up.
+- **Topics:** *Ola har jeg ikke sett*, if the object is a need of the verb.
+
+**One difference between languages.** If the object is a *need of the verb*, it can come before an adverb with the verb after it, as in Dutch and German scrambling. If it is a *modifier* that wants the verb, it cannot, and this is Holmberg's Generalization. So scrambling and cross-serial order would go together. But then Norwegian topics such as *Ola har jeg ikke sett* need something more, since treating the object as a need also allows *\*jeg har 'n ikke sett*. That may be a use for tuples.
+
+## Does closure under implication give the lifts?
+
+Yes. If *n₀* and *n₁* are types, so is *(n₀•n₁)•n₁*, and linear logic proves that every *n₀* also has that type. Nothing has to be added.
+
+But linear logic proves too much. If every proof is allowed, every order is derived. Read the words from the left, and let each new word *w* be lifted over the phrase *P* so far: *λP. λrest. P w rest*. This is a linear term, *w* is the function and comes last, and the whole has the right meaning. So the types can be the full closure, but the proofs must be limited. The two rules above are such a limit: they allow composition and lifting, but no reordering of needs.
 
 ## Types
 
@@ -41,6 +67,8 @@ In a pregroup the brackets can be removed: *(n₀•n₁)•n₁* becomes *n₁�
 
 ## Tuples
 
+*This was worked out before the simplest version, which derives most of these cases without tuples.*
+
 A phrase is a pair: a main part and a waiting part. The rule of order applies to each part: *(x₀; x₁)* and *(f₀; f₁)* give *(x₀ f₀; x₁ f₁)*. At a landing place the waiting part is pronounced first.
 
 - **Topics.** *Ola* is *(–; Ola)*. It combines as the object and is pronounced later: *(har jeg ikke sett; Ola)*, then *Ola har jeg ikke sett*. This is like movement with reconstruction. The fronted participles *kysset har jeg henne ikke* and *kysset tror jeg ikke at han har henne* work in the same way.
@@ -56,12 +84,12 @@ A phrase is a pair: a main part and a waiting part. The rule of order applies to
 Two consequences:
 
 1. **Landing places must be limited.** If any one noun phrase word may be pronounced above any higher word, all 24 orders are derived. So a tuple needs a place to land. If clauses have such places (topic, question) and noun phrases normally do not, that would explain why tuples are common in one and rare in the other. This is an assumption, not a result.
-2. **The inverse cross-serial order is the basic one.** *A3 A2 A1 V3 V2 V1* is what comes out if nothing is lifted. Abels (2007) claims that inverse patterns are unattested without a limit. The earlier grammar with detours limited them, because a waiting word needed a host on its left. This formalism loses that.
+2. **The inverse cross-serial order is the basic one.** *A3 A2 A1 V3 V2 V1* is what comes out if nothing is lifted. Abels (2007) claims that inverse patterns are unattested without a limit. The earlier grammar with detours limited them, because a waiting word needed a host on its left. Pairs lose that. The simplest version excludes the inverse order again, without tuples.
 
 ## Open questions
 
-- Why may a lift take only the next modifier?
-- What limits landing places, and how is locality stated?
-- What excludes the inverse order?
-- Power. Stabler (2008, Theorem 3) shows that a restricted form of tupled pregroup grammar defines exactly the multiple context-free languages, which are mildly context-sensitive. The same is expected here if the number of parts is bounded and the types are finite, but it has not been proved.
+- What limits landing places, and how is locality stated? With open needs, locality is a limit on which needs may be passed on.
+- Is there a reason for the condition that a lifted phrase takes only something with the type of a word?
+- What is left for tuples, if open needs do most of the work? Norwegian topics are one candidate.
+- Power. The simplest version goes beyond context-free grammars if verbs match cases, but its exact power is not known. Stabler (2008, Theorem 3) shows that a restricted form of tupled pregroup grammar defines exactly the multiple context-free languages, which are mildly context-sensitive. The same is expected here if the number of parts is bounded and the types are finite, but it has not been proved.
 - Earlier work on types without direction must be read before anything is called new. From memory: Curry on tectogrammatical structure, Oehrle's term-labelled grammars, de Groote's abstract categorial grammars, Muskens's lambda grammars, and Kanazawa on their power.
