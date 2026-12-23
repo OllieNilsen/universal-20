@@ -154,6 +154,14 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(application.orders(n), {o for o in permutations(range(1, n + 1)) if open_lifting.avoids_213(o)})
         self.assertEqual(set(permutations(range(1, 5))) - application.orders(4, reach='any'), {(2, 4, 1, 3), (3, 1, 4, 2)})
 
+    def test_direction(self):
+        """Arguments first covers 565 languages; functions first gives the mirror images and covers 485."""
+        orders = {o: tuple('Dem Num A N'.split().index(w) + 1 for w in o.split()) for o in frequencies()}
+        count = lambda names: sum(int(frequencies()[o]['languages']) for o in names)
+        first = {o for o, x in orders.items() if open_lifting.avoids_213(x)}
+        last = {o for o, x in orders.items() if open_lifting.avoids_213(x[::-1])}
+        self.assertEqual([(len(s), count(s)) for s in (first, last, first & last, first - last, last - first)], [(14, 565), (14, 485), (8, 480), (6, 85), (6, 5)])
+
     def test_two_rules(self):
         """simple.py: No 213; the straight and nested orders of verbs and arguments, but not the inverse one; and a verb fronted out of an embedded clause."""
         for n in range(2, 7):
