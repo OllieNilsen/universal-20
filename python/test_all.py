@@ -4,6 +4,7 @@ from multiprocessing import Pool
 
 import adjective_detours
 import clauses
+import crossing
 import holmberg
 import lambek
 import lifting
@@ -86,6 +87,17 @@ class Holmberg(unittest.TestCase):
             self.assertTrue(clauses.grammatical(order.split()), order)
         for bad in ('S v1 Ow a1 v9', 'S v9 a1 Ow', 'v9 v1 S a1 Ow', 'C S Ow a1 v9'):
             self.assertFalse(clauses.grammatical(bad.split()), bad)
+
+    def test_cross_serial(self):
+        """The inverse pattern stops at one pair more than a host has places. The straight one goes on if waiting words can host."""
+        number = {w: i for i, w in enumerate(('Dem', 'Num', 'A', 'N'), 1)}
+        for first in (False, True):
+            self.assertEqual(crossing.orders(4, first=first), {tuple(number[w] for w in o.split()) for o in lifting.tupled(first=first, phrase_first=True)})
+        for places, pairs in ((1, 2), (1, 3), (1, 4), (2, 3), (2, 4)):
+            names = crossing.patterns(pairs)
+            got = crossing.orders(2 * pairs, places, relay=True, timing=False, targets=list(names.values()))
+            self.assertEqual({k for k, o in names.items() if o in got},
+                             {'straight, A first', 'straight, V first'} | ({'inverse, V first'} if pairs <= places + 1 else set()), (places, pairs))
 
     def judgements(self, rule):
         with Pool() as pool:

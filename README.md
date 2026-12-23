@@ -72,6 +72,10 @@ The Rust version uses different random numbers, and gives 0.61 to 0.67 for all t
 
 The same learning assumptions can be added to the accounts of Cinque, Abels and Neeleman, and Medeiros. [COMPARISON.md](COMPARISON.md) has the plan and the results. In short: over the 14 orders they share, the accounts fit too similarly to pick a winner, and lifting and detours is not the best of them. The best ranking so far is Abels and Neeleman's own (2023), which correlates 0.95 with the real frequencies. Given the same ranking rules, three other accounts do exactly as well, ours included. With one small change each, they also reach the same 16 orders. The notes also show what each learning assumption contributes to each account.
 
+## Cross-serial dependencies
+
+`python/crossing.py` extends the noun phrase grammar to longer hierarchies and looks for the inverse cross-serial pattern, which Abels (2007) says is unattested without a bound. If a host has at most *k* places, the inverse pattern stops at *k* + 1 pairs. The attested straight pattern has no such bound if a waiting word can itself host and the timing rule is dropped. Dropping the timing rule adds the order Dem A Num N.
+
 ## Holmberg's Generalization
 
 `python/clauses.py` is a grammar for Norwegian clauses, after the remnant movement analysis in Nilsen (2003). Like the noun phrase grammar, it uses right adjoints only. `python/holmberg.py` is an earlier version with left adjoints, which gives the same orders. The grammar gets all 51 judgements coded from that chapter right, but it was built to fit them. Of ten from Nilsen (2005) it gets eight right, after prepositional phrases were added for them.
