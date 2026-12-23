@@ -101,3 +101,74 @@ Harmony was chosen knowing the frequencies, so better fits are expected. The que
 M3 is left out because its own ingredient is harmony, and N1 because it has none. Without an own ingredient, all accounts with the same 14 orders are the same, so they are run once. 200 runs per combination, with the same random settings throughout.
 
 Measure: how much the rank correlation over the 14 shared orders changes when an assumption is switched on, averaged over the 16 combinations of the others.
+
+### Results
+
+**1. As a ranking, harmony levels the field** (`python3 python/harmony.py`). With harmony > N before A, every account scores 0.85 to 0.95, and an account with no cost of its own already reaches 0.89. Lifting and detours, Abels and Neeleman, stack-sorting (waiting after N) and plain closest-first order all reach exactly 0.95, because over these 14 orders a detour, a movement, a wait after N and a word out of closest-first order are the same six orders. So the frequencies cannot tell these four apart.
+
+In lifting and detours, harmony has a simple statement: all three modifiers have the same form.
+
+```
+In L, harmony means one form throughout: True
+
+                          ranked   counted   own cost   with our mixing    ranked, against possible true shares
+L   detour                 0.95     0.86       0.29           0.63       0.91 [0.79, 0.97]
+M1  waiting after N        0.95     0.86       0.29           0.63       0.91 [0.79, 0.97]
+M2  any waiting            0.89     0.85       0.45           0.60       0.83 [0.68, 0.89]
+A   movement, free base    0.95     0.86       0.29           0.63       0.91 [0.79, 0.97]
+C1  movement, one base     0.89     0.89       0.38           0.55       0.83 [0.68, 0.89]
+C2  marked steps           0.85     0.85       0.71           0.61       0.79 [0.63, 0.90]
+N2  not closest-first      0.95     0.86       0.29           0.63       0.91 [0.79, 0.97]
+--  no own cost            0.89     0.85       0.00           0.55       0.83 [0.68, 0.89]
+
+L, M1, A and N2 penalise the same orders: True
+```
+
+**2. As a learning preference, harmony does not improve the ranking** (`cargo run --release --example harmony`). Correlations over the 14 orders, 600 runs, with habit, the relative clause link and the own ingredient:
+
+| | L | M1 | M2 | M3 | A | C1 | C2 | N1 | N2 |
+|---|---|---|---|---|---|---|---|---|---|
+| Without harmony | 0.71 | 0.64 | 0.44 | 0.52 | 0.76 | 0.52 | 0.53 | 0.53 | 0.78 |
+| With harmony | 0.46 | 0.44 | 0.37 | 0.54 | 0.48 | 0.51 | 0.54 | 0.53 | 0.51 |
+
+It draws learners away from the next most common orders while the rarest hold steady. It does bring the shares closer to the real ones in most accounts.
+
+**3. Every assumption, every account** (`python3 python/assumptions.py`):
+
+```
+Change in rank correlation over 14 orders
+               habit         harmony      noun_first        relative             own       none    all
+L       +0.10 (12/16)    -0.04 ( 5/16)    +0.19 (16/16)    +0.07 (11/16)    +0.11 (12/16)    -0.12   0.48
+A       +0.12 (10/16)    -0.07 ( 6/16)    +0.11 (13/16)    +0.06 (10/16)    +0.05 ( 8/16)     0.23   0.48
+M1      +0.06 (11/16)    -0.10 ( 2/16)    +0.10 (13/16)    +0.08 (12/16)    +0.04 ( 9/16)     0.23   0.47
+M2      +0.07 (10/16)    -0.03 ( 5/16)    +0.12 (12/16)    +0.08 (11/16)    -0.07 ( 4/16)     0.23   0.46
+C1      +0.11 (11/16)    +0.05 ( 8/16)    +0.15 (13/16)    +0.10 (13/16)    -0.05 ( 8/16)     0.23   0.54
+C2      +0.03 ( 7/16)    -0.03 ( 3/16)    +0.09 (12/16)    +0.08 (12/16)    +0.03 ( 8/16)     0.23   0.50
+N2      +0.07 (11/16)    -0.03 ( 6/16)    +0.15 (13/16)    +0.15 (13/16)    +0.19 (12/16)    -0.21   0.53
+
+Change in % of languages misplaced (lower is better)
+               habit         harmony      noun_first        relative             own       none    all
+L       -1.66 ( 0/16)    -2.11 ( 7/16)    +0.21 (11/16)    +0.29 (13/16)    -4.02 ( 8/16)    38.45  30.59
+A       -2.29 ( 3/16)    -6.91 ( 0/16)    +0.31 (11/16)    +0.17 (11/16)    -2.84 ( 0/16)    35.48  24.42
+M1      -1.58 ( 5/16)    -2.26 ( 7/16)    +0.12 (10/16)    +0.25 (12/16)    -3.07 ( 8/16)    35.48  28.76
+M2      -0.52 ( 9/16)    +0.50 ( 8/16)    +0.11 (10/16)    +0.13 (10/16)    +2.85 ( 8/16)    35.48  37.19
+C1      +0.33 ( 7/16)    -6.77 ( 0/16)    -1.24 ( 6/16)    -0.82 ( 7/16)    -2.36 ( 5/16)    35.48  23.36
+C2      -0.56 ( 9/16)    -3.42 ( 7/16)    +0.32 (11/16)    +0.25 (12/16)    -4.04 ( 4/16)    35.48  26.65
+N2      +1.78 (13/16)   -11.48 ( 0/16)    -1.59 ( 1/16)    -0.97 ( 3/16)    -6.18 ( 4/16)    49.53  31.42
+
+Best three combinations by rank correlation, with % misplaced
+L   0.73  26% habit+noun_first+relative+own | 0.71  25% habit+noun_first+own | 0.68  25% habit+relative+own
+A   0.83  26% habit+noun_first+relative+own | 0.79  27% habit+noun_first+own | 0.73  28% habit+own
+M1  0.68  24% habit+noun_first+relative+own | 0.67  23% habit+noun_first+own | 0.64  24% habit+relative+own
+M2  0.62  32% habit+relative | 0.60  32% habit+noun_first+relative | 0.58  32% habit+noun_first
+C1  0.65  29% habit+noun_first+relative+own | 0.62  32% habit+relative | 0.60  32% habit+noun_first+own
+C2  0.62  32% habit+relative | 0.60  32% habit+noun_first+relative | 0.58  32% habit+noun_first
+N2  0.79  36% habit+noun_first+relative+own | 0.76  37% habit+noun_first+own | 0.73  38% habit+relative+own
+
+How often each account at its best fits best, over possible true shares: L 1%, A 72%, M1 0%, M2 0%, C1 0%, C2 0%, N2 27%
+```
+
+- Noun before adjective helps most and most reliably. Habit and the relative clause link help every account a little.
+- The own ingredient helps lifting and detours and the version with no grammar most, and hurts M2 and C1.
+- The best combination is Abels and Neeleman's grammar with everything except harmony (0.83). In resamples of Dryer's counts it fits best in 72%, the version with no grammar in 27% and lifting and detours in 1%. The combinations were picked for their fit, so this flatters all of them.
+- Harmony and habit are rivals: habit works well without harmony, and stops helping once harmony is added.

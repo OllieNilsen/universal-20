@@ -10,7 +10,7 @@
 * { box-sizing: border-box; } [hidden] { display:none !important; }
 body { margin:0 auto; max-width:62rem; padding:2rem 1rem 4rem; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
 h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; } h2 { font-size:1.2rem; margin:2.5rem 0 .5rem; }
-p { max-width:42rem; margin:.5rem 0; } .soft { color:var(--soft); font-size:.875rem; }
+p, ul { max-width:42rem; margin:.5rem 0; } .soft { color:var(--soft); font-size:.875rem; }
 form { margin:1rem 0; } label { display:block; padding:.25rem 0; } label.row { display:flex; gap:.5rem; align-items:baseline; }
 select,input[type=number] { font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:.3rem .4rem; max-width:100%; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.25rem 1.5rem; } .grid label { font-size:.875rem; } .grid input,.grid select { display:block; width:100%; margin-top:.2rem; }
@@ -49,6 +49,8 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <label>Relative clauses pattern with<select id="relative"><option value="2">the adjective</option><option value="1">the numeral</option><option value="0">the demonstrative</option><option value="-1">nothing</option></select></label>
 </div>
 <label class="row"><input type="checkbox" id="habit" checked><span><b>Habit.</b> Children expect modifiers to stand on the same side of the noun.</span></label>
+<label class="row"><input type="checkbox" id="harmony"><span><b>Harmony.</b> Children prefer the two fully regular orders, N A Num Dem and Dem Num A N (after Abels and Neeleman 2023).</span></label>
+<label class="row"><input type="checkbox" id="nounFirst"><span><b>Noun before adjective.</b> Children prefer the noun to come before the adjective (after Abels and Neeleman 2023).</span></label>
 <label class="row"><input type="checkbox" id="own" checked><span id="ownText"></span></label>
 <details><summary>More settings</summary>
 <p class="soft">Empty fields differ at random from language to language, within the range shown.</p>
@@ -94,7 +96,20 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <tr><td>Medeiros</td><td>All waiting is sometimes undone</td><td class="n">0.44</td></tr>
 <tr><td>Any of the 14-order accounts</td><td>None</td><td class="n">0.57</td></tr>
 </tbody></table></div>
-<p>With only 14 orders, these differences are too small to pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.84 to 0.91, against 0.63 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
+<p>These differences are partly larger than sampling error, but with only 14 orders and assumptions we chose, they do not pick a winner. Where a grammar does help is in ruling orders out. Over all 24 orders, every account that limits them fits at 0.84 to 0.91, against 0.63 with no grammar. The chart above scores each account on the orders it allows, so its figures differ a little.</p>
+
+<h2>Which assumptions make a difference?</h2>
+<p>Each assumption was switched on and off in every combination with the others, for every account. The table shows how much the fit changes on average when an assumption is switched on.</p>
+<div class="wide"><table><thead><tr><th>Account</th><th class="n">Habit</th><th class="n">Harmony</th><th class="n">Noun before adjective</th><th class="n">Relative clauses</th><th class="n">Undoing or markedness</th></tr></thead><tbody>
+__EFFECTS__
+</tbody></table></div>
+<ul>
+<li><b>Noun before adjective</b> is the only assumption that helps every account by about 0.1 or more, and it helps most settings.</li>
+<li><b>Habit</b> and <b>relative clauses</b> help everyone, but less.</li>
+<li><b>Harmony</b> does not improve the ranking, because it draws learners away from the next most common orders, such as Dem Num N A, while the rarest hold steady. In most accounts it does bring the share of each order closer to the real one.</li>
+<li><b>Undoing</b> depends on the account. It helps most with no grammar and in lifting and detours.</li>
+</ul>
+<p>The best combination of all is Abels and Neeleman's grammar with everything except harmony, at 0.83. Averages over 200 runs per combination, so small differences mean little.</p>
 
 <h2>What this does not show</h2>
 <p>The assumptions were chosen with the real frequencies already known, so a good fit is not a blind test. The “undoing” ingredient has not been shown independently. Except where marked as their idea, the ingredients added to other people's accounts are ours, not theirs.</p>
@@ -134,7 +149,7 @@ worker.postMessage({ wasm: bytes });
 let api, account, allowed, rows, canvas, ctx, now, at, slot, piles, x, y, heat, scale, generation, playing = !still, owed = 0, last = 0, job = 0, ink, chosen = 4, trail;
 
 const number = id => $(id).value === "" ? -1 : +$(id).value;
-const settings = () => [account, +$("habit").checked, +$("own").checked, number("relative"), number("sampler"), number("phrases"),
+const settings = () => [account, +$("habit").checked, +$("harmony").checked, +$("nounFirst").checked, +$("own").checked, number("relative"), number("sampler"), number("phrases"),
   number("undo") < 0 ? -1 : number("undo") / 100, number("error") < 0 ? -1 : number("error") / 100];
 
 function build() {                                          // rows for the orders this account allows

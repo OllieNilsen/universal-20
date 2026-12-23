@@ -166,6 +166,8 @@ pub struct Settings {
     pub habit: bool,
     /// The child prefers the two harmonic orders (Abels and Neeleman 2023).
     pub harmony: bool,
+    /// The child prefers the noun before the adjective (Abels and Neeleman 2023).
+    pub noun_first: bool,
     /// Use the account's own ingredient ("waiting" for lifting and detours).
     pub own: bool,
     /// Modifier that the child expects on the same side as relative clauses.
@@ -271,8 +273,9 @@ impl Community {
         let habit = g.log_between(0.1, 1.0);
         let link = g.log_between(1.0, 10.0);
         let step = g.log_between(1.0, 10.0);
-        // Drawn only when used, so that runs without it stay as they were.
+        // Drawn only when used, so that runs without them stay as they were.
         let harmony = if s.harmony { g.log_between(1.0, 10.0) } else { 1.0 };
+        let noun_first = if s.noun_first { g.log_between(1.0, 10.0) } else { 1.0 };
 
         let pairs = used[0] * used[1] + used[0] * used[2] + used[1] * used[2];
         let p_subset: [f64; 7] = std::array::from_fn(|i| match SUBSETS[i] {
@@ -318,6 +321,9 @@ impl Community {
                     }
                     if is_harmonic(order) {
                         p += harmony.ln();
+                    }
+                    if !before_noun(order, 2) {
+                        p += noun_first.ln();
                     }
                     if s.own {
                         p += s.account.preference(r) * step.ln();
@@ -475,10 +481,11 @@ pub mod wasm {
 
     #[no_mangle]
     #[allow(clippy::too_many_arguments)]
-    pub extern "C" fn set(account: u32, habit: u32, own: u32, relative: i32, sampler: u32, phrases: f64, undo: f64, error: f64) {
+    pub extern "C" fn set(account: u32, habit: u32, harmony: u32, noun_first: u32, own: u32, relative: i32, sampler: u32, phrases: f64, undo: f64, error: f64) {
         let opt = |x: f64| (x >= 0.0).then_some(x);
         let s = Settings {
-            harmony: false,
+            harmony: harmony != 0,
+            noun_first: noun_first != 0,
             account: ACCOUNTS.get(account as usize).copied().unwrap_or_default(),
             habit: habit != 0,
             own: own != 0,
