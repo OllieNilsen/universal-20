@@ -23,18 +23,19 @@ def lift(level, levels):
 
 def forms(k, top, open_needs=True, passing=True):
     """All types of the word at level k: (type, how). how = modifiers taken before its own need is met,
-    then before a passed-on need is met, then after all needs are met."""
+    then before each passed-on need is met, then after all needs are met."""
+    def rest(level, below, t, how):
+        for c in range(top - level + 1):                                # the last lifts, after all needs
+            after, end = lift(level, range(level + 1, level + c + 1))
+            yield t + after + ((end, 0),), how + (c,)
+        for need in range(below) if passing else ():                    # or pass on an open need, and lift before it
+            for b in range(1, top - level + 1):
+                middle, y = lift(level, range(level + 1, level + b + 1))
+                yield from rest(y, need, t + ((need, 2),) + middle + ((need, 1),), how + (b,))
     out = []
     for a in range(top - k + 1 if open_needs and k else 1):
         before, x = lift(k, range(k + 1, k + a + 1))
-        own = ((k - 1, 1),) if k else ()
-        for b in range(top - x + 1 if passing and k > 1 else 1):
-            middle, y = lift(x, range(x + 1, x + b + 1))
-            for c in range(top - y + 1):
-                after, end = lift(y, range(y + 1, y + c + 1))
-                for need in range(k - 1) if b else (None,):
-                    passed = ((need, 2),) + middle + ((need, 1),) if b else ()
-                    out.append((before + own + passed + after + ((end, 0),), (a, b, c)))
+        out += rest(x, k - 1, before + (((k - 1, 1),) if k else ()), (a,))
     return out
 
 
