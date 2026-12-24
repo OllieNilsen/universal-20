@@ -407,6 +407,8 @@ class Holmberg(unittest.TestCase):
         self.assertEqual({a: sum(bool(me_se.settings(a, k)) for k in me_se.DATA) for a in me_se.ACCOUNTS}, dict(argument=6, lifter=2, modifier=9))
         self.assertIn('V D S', me_se.modifier('may', landing=False))
         self.assertIn('D V S', me_se.modifier('may', host=False))
+        self.assertEqual((sum(me_se.HEAP.values()), me_se.HEAP['me se', 'se te']), (234, 0))
+        self.assertTrue(all(a / b < c / d for a, b, c, d in me_se.COSER))                       # te se is always more common than me se
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""

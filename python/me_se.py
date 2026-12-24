@@ -9,7 +9,11 @@ Two conditions are used that are already in the grammar:
   landing    a waiting verb lands as soon as a modifier is added (typed_clauses.py, for adverbs)
   host       a clitic does not precede an infinitive that has landed, *lo vedere (romance.py)
 
-No setting gives V me se. The analysis was made with the data known, and three things are only stated: that a dative of the third person is not passed on in
+No setting gives V me se. Heap (2008) does not test this: his paper has no examples after the verb, and he leaves out the points with enclitics.
+He does show that person is not enough to say which datives se passes on in Spanish. See HEAP: te goes before se more easily than me, and nos and os rarely or
+never do. So passing on is stated for each clitic, on the scale te > me > the others, and the scale is not derived.
+If the speakers with only me se and te se are like Italian (must), they should have no enclitic combination at all, not even caerseme. Not tested.
+The analysis was made with the data known, and three things are only stated: that a dative of the third person is not passed on in
 Spanish, that it is in Italian and Valencian, and that Italian se must pass the dative on. Valencian is predicted to have se me before the verb too, which Ordóñez does not mention.
 
 python3 me_se.py"""
@@ -30,6 +34,12 @@ DATA = {
     ('Valencian', '3'): ({'D S V', 'V S D'}, set(), '39, 40'),
     ('Italian', '1/2'): ({'D S V'}, {'S D V', 'V D S'}, '24, table 2'),
 }
+
+
+# Heap (2008), Morphosyntactic theory needs Iberian linguistic geography, Dialectologia 1, map 1: 234 points of the ALPI atlas, by the orders given with me and te
+HEAP = {('se me', 'se te'): 7, ('se me', 'te se'): 47, ('me se', 'te se'): 175, ('both', 'both'): 5, ('me se', 'se te'): 0}
+# Figure 2, the COSER interviews: (me se, all with me, te se, all with te) in four groups of provinces
+COSER = [(1, 29, 1, 18), (7, 52, 7, 18), (9, 90, 11, 51), (3, 9, 4, 7)]
 
 
 def modifier(passes, landing=True, host=True):
@@ -82,6 +92,7 @@ if __name__ == '__main__':
         for s, orders in versions.items():
             print(f'{account:9} {s:18} {sorted(orders)}')
     print('\nWithout landing, may:', sorted(modifier('may', landing=False)), '| without host, may:', sorted(modifier('may', host=False)))
+    print('\nHeap, map 1:', HEAP, '| COSER, share of me se and te se:', [(round(a / b, 2), round(c / d, 2)) for a, b, c, d in COSER])
     for account in ACCOUNTS:
         print(f'\nse as {account}: {sum(bool(settings(account, k)) for k in DATA)} of {len(DATA)}')
         for key, (good, bad, where) in DATA.items():
