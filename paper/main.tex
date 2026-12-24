@@ -1,0 +1,985 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,tikz,bussproofs,gb4e}
+\noautomath
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{principle}{Principle}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+% The connective: x \wants y wants an x and gives a y. Change it here, for example to \mathbin{\bullet}.
+\newcommand{\wants}{\multimap}
+\newcommand{\word}[1]{\emph{#1}}
+\newcommand{\basic}{\textsc{basic}}
+\newcommand{\lifted}{\textsc{lifted}}
+\newcommand{\elim}{$\wants$E}
+\newcommand{\lift}{\textsc{lift}}
+\newcommand{\comp}{\textsc{comp}}
+\newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
+\EnableBpAbbreviations
+\def\defaultHypSeparation{\hskip .16in}
+\def\ScoreOverhang{2pt}
+\def\labelSpacing{3pt}
+\def\extraVskip{3.5pt}
+% Links: each need is joined to what meets it.
+\newcommand{\linkword}[4]{\node[anchor=base] at (#1,.55) {\word{#2}};\node[anchor=base] (#3) at (#1,0) {$#4$};}
+\newcommand{\linkarc}[4]{\draw (#1,-.12) to[out=-90,in=-90,looseness=#4] (#2,-.12);}
+\newcommand{\linksyoruba}{\begin{tikzpicture}[baseline]
+\linkword{0}{books}{a}{n_0}\linkword{1.4}{red}{b}{n_0\wants n_1}\linkword{3.1}{three}{c}{n_1\wants n_2}\linkword{4.8}{these}{d}{n_2\wants n_3}
+\linkarc{0}{1}{}{.9}\linkarc{1.85}{2.7}{}{.9}\linkarc{3.55}{4.4}{}{.9}
+\end{tikzpicture}}
+\newcommand{\linksenglish}{\begin{tikzpicture}[baseline]
+\linkword{0}{these}{d}{n_2\wants n_3}\linkword{1.7}{three}{c}{n_1\wants n_2}\linkword{3.4}{red}{b}{n_0\wants n_1}\linkword{4.8}{books}{a}{n_0}
+\linkarc{-.4}{2.15}{}{.7}\linkarc{1.3}{3.85}{}{.7}\linkarc{3}{4.8}{}{.7}
+\end{tikzpicture}}
+\input{derivations}
+\input{appendix}
+\title{From Universal 20 to Holmberg's Generalization\\[4pt]\large Base order in noun phrases, verb clusters, clauses and clitics}
+\author{Øystein Nilsen}
+\date{Draft, 24 December 2026. Computation and drafting by Claude (Anthropic).}
+\begin{document}
+\maketitle
+\begin{abstract}
+Of the 24 logically possible orders of demonstrative, numeral, adjective and noun, \citet{cinque2005} derives 14, and nearly all languages use one of them. In this paper, I derive the same 14 orders without movement, in a grammar where words have types, but the types do not mention left or right. Order is determined by a single principle: whatever wants an argument comes after it. Orders differ because a phrase can be lifted, so that it wants its modifier, rather than the other way around. With a limit on lifting, the orders derived are exactly those without a 2-1-3 pattern. I then show that the same rules extend to other areas. They derive the possible orders of Germanic verb clusters, and, if words can wait to be pronounced, cross-serial and nested dependencies for any number of verbs. Holmberg's Generalization follows as a corollary: an object that is lifted can only precede an adverb if the verb does so too. This suggests that Universal 20 and Holmberg's Generalization are due to the same restriction. An object that is never lifted precedes the verb instead, unless the verb waits, and this is what we find with clitics in French and Italian. The order of such clitics is the same whether or not the verb waits. In each area, I try to separate what follows from what has to be assumed. Finally, I compare the grammar to accounts of the noun phrase with movement and with a stack, and to a grammar where words choose sides. They fit the facts about equally well, and need about the same number of assumptions.
+\end{abstract}
+
+\section{Introduction}
+
+\citet{cinque2005} shows that the attested orders of demonstrative, numeral, adjective and noun can be derived from one base order, if the only movements are leftward movements of constituents that contain the noun. This gives 14 of the 24 logically possible orders. \citet{an2012} derive the same 14 from a free base order and the same kind of movement, and \citet{medeiros2018} shows that they are the orders which a stack can sort. In this paper, I add a fourth way of deriving them, from the types of words, with neither movement nor a stack.
+
+The grammar has functors, which want something, and arguments, which are what functors want. A word does not say on which side it wants its argument, because functors always follow. Orders differ because a phrase can be \emph{lifted}, which means that the functor and the argument change roles. If there is a limit on what a lifted phrase can take, exactly Cinque's 14 orders are derived. In general, the orders are those without what I will call a 2-1-3 pattern.
+
+For the noun phrase, this is no better than the alternatives. The 14 orders cover 565 of the 576 languages in \citet{dryer2018}, and this is of course the same for every account that derives them. The question is therefore what else the grammar can do. I will argue that the same rules, with the same limit, account for the order of verbs in Germanic clusters, for cross-serial dependencies, for the core of Holmberg's Generalization in Norwegian, and for the position and order of clitics in French and Italian. In particular, it turns out that Holmberg's Generalization and the position of Romance clitics are two sides of the same fact. An object either wants the verb, and then it cannot precede an adverb without the verb, or it is only wanted by the verb, and then it precedes the verb, unless the verb waits to be pronounced.
+
+Not everything follows from the rules. Each of these areas requires assumptions of its own, above all the Norwegian clauses, and I will try to be clear about which they are. Towards the end of the paper, I ask what the grammar has to assume in comparison with other accounts of the noun phrase, and with one where words choose sides, as in \citet{steedman2000,steedman2020}. Since they all fit the facts, what remains is Ockham's Razor: other things being equal, one should prefer the account that assumes the least.
+
+The paper is organized as follows. Section~\ref{sec:grammar} presents the grammar and proves which orders it derives. Section~\ref{sec:clusters} is devoted to verb clusters, section~\ref{sec:holmberg} to Holmberg's Generalization, and section~\ref{sec:clitics} to Romance clitics. Section~\ref{sec:out} addresses words that wait. In section~\ref{sec:comparison}, the grammar is compared to the alternatives, and in section~\ref{sec:common}, I discuss why some orders are more common than others. There is an interactive version of the grammar on the \href{https://ollienilsen.github.io/universal-20/web/}{web page}, and the code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}. The appendices list the sentences and orders behind the numbers in sections~\ref{sec:clusters} to~\ref{sec:clitics}, and the web page shows the derivation of each.
+
+\section{The grammar}
+\label{sec:grammar}
+
+\subsection{Types without direction}
+
+A type says what an expression is, or else what it wants and what it then gives. Consider \word{Mary sleeps}. Let $d$ be the type of names and noun phrases, and $s$ the type of sentences. Then \word{Mary} is a $d$, and the verb \word{sleeps} is $d\wants s$: it wants a $d$ and gives an $s$. The types are closed under this operation, so that if $x$ and $y$ are types, $x\wants y$ is a type as well. The arrow is the implication of linear logic, in which everything is used exactly once. Note that it does not say anything about left or right.
+
+In the noun phrase, the type says how much has been added so far. Suppose that a bare noun is $n_0$, that a phrase which is complete up to the adjective is $n_1$, and that $n_2$ and $n_3$ are complete up to the numeral and the demonstrative, respectively. Since modifiers can be left out, a lower type can stand wherever a higher one is wanted: $n_0\leq n_1\leq n_2\leq n_3$. Every modifier wants the phrase below it, and gives the next one up:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Modifier & Type & In words\\
+\midrule
+A & $n_0\wants n_1$ & Wants a bare noun\\
+Num & $n_1\wants n_2$ & Wants a phrase complete up to the adjective\\
+Dem & $n_2\wants n_3$ & Wants a phrase complete up to the numeral\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Order from application}
+
+I will refer to an expression that wants an $x$ as a functor, and to the $x$ as its argument. An argument that has not been supplied yet is an \emph{open argument}. Order is determined by a single principle:
+
+\begin{principle}[Functors follow]
+\label{prin:functors}
+Whatever wants an argument comes after that argument, in every language and in every phrase.
+\end{principle}
+
+In other words, there is no word, rule or language that chooses a direction. Orders differ because lifting changes which of two phrases is the functor.
+
+A functor and its argument are combined by implication elimination, \elim. In the derivations below, each line is one inference, with its premises above it and the name of the rule beside it:
+\[ \AxiomC{$x$}\AxiomC{$x\wants y$}\RightLabel{\elim}\BinaryInfC{$y$}\DisplayProof \]
+Suppose that only the modifiers are functors. Then there is only one possible order, N A Num Dem, which is the order of Yoruba (\citealp{hawkins1983}, cited in \citealp{cinque2005}). With English words, it is \word{books red three these}:
+
+\begin{center}\derivyoruba\end{center}
+
+How, then, can an adjective come first, as in \word{red books}? The answer is that the adjective is the same in both cases, but the noun has a different type. In English, the noun is \emph{lifted}, which is to say that it is the noun that wants the adjective, rather than the other way around. For \word{red books}, the type of the noun is $(n_0\wants n_1)\wants n_1$. Given that the noun is now the functor, it comes last.
+
+This type does not have to be stipulated. In linear logic, it follows from the simple one, whatever $x$ and $y$ are:
+\[ \AxiomC{$x$}\RightLabel{\lift}\UnaryInfC{$(x\wants y)\wants y$}\DisplayProof \]
+In lambda terms, $x$ becomes $\lambda m.\,m\,x$. In other words, the lifted noun applies the adjective to the noun, and hence the meaning is \word{red}(\word{books}) in both orders.
+
+The result can be lifted as well. Thus, an English noun can want an adjective, then a numeral, and then a demonstrative. Its type is $(n_0\wants n_1)\wants(n_1\wants n_2)\wants(n_2\wants n_3)\wants n_3$, where I leave out the brackets in $x\wants(y\wants z)$. If this is the type that the lexicon of English assigns to the noun, \word{these three red books} can be derived with \elim{} alone:
+
+\begin{center}\derivenglish\end{center}
+
+On this view, the difference between Yoruba and English is a difference in the lexicon. The modifiers are the same in the two languages, but the noun is $n_0$ in Yoruba and lifted in English. If there are fewer modifiers, the noun wants fewer arguments, so it has one type for each choice of modifiers.
+
+One way to see how the two orders are related is to link each argument of a functor to the expression that supplies it. The links are the same in both cases, and only the order differs:
+
+\begin{center}\linksyoruba\qquad\qquad\linksenglish\end{center}
+
+It is also possible for lifting to start later. In \word{these books red three}, the noun, the adjective and the numeral combine as they do in Yoruba, and it is only then that the phrase wants the demonstrative. Since a phrase is not listed in the lexicon, \lift{} is an inference in the derivation in this case:
+
+\begin{center}\derivlater\end{center}
+
+Hence, each modifier either follows what has been built so far or, if the latter is lifted, precedes it. This gives eight orders: Dem Num A N, Dem Num N A, Dem A N Num, Dem N A Num, Num A N Dem, Num N A Dem, A N Num Dem and N A Num Dem. They cover 480 of the 576 languages in \citet{dryer2018}, and they are precisely the orders that \citet{an2012} derive without movement.
+
+This leaves us with six of Cinque's 14 orders. Consider, for example, N A Dem Num. Here, the numeral must combine with N A before the demonstrative does, but the demonstrative stands between them.
+
+\subsection{Open arguments}
+
+The solution is to let a phrase with an open argument occur where its result is wanted, provided that the open argument is passed on. This is composition, which is one more inference that linear logic allows. It changes the functor as follows:
+\[ \AxiomC{$x\wants y$}\RightLabel{\comp}\UnaryInfC{$(s\wants x)\wants(s\wants y)$}\DisplayProof \]
+A functor that wanted an $x$ now wants a phrase which would give an $x$ if it had an $s$, and the result still wants the $s$. In lambda terms, $f$ becomes $\lambda g.\,\lambda s.\,f(g\,s)$. If there are several open arguments, \comp{} applies once for each of them.
+
+A phrase with an open argument can also be lifted, and then the open argument is passed on in the same way:
+\[ \AxiomC{$s\wants x$}\RightLabel{\lift}\UnaryInfC{$(x\wants y)\wants s\wants y$}\DisplayProof \]
+Again, if there are several open arguments, all of them are passed on.
+
+This completes the list of inferences: \elim, \lift{} and \comp. Two words or phrases are always combined by \elim, and ordered by principle~\ref{prin:functors}. In order to state the grammar more compactly, let $s\to x$ stand for a phrase that gives $x$ once a list $s$ of open arguments has been supplied, where $s$ may be empty. There are then exactly two ways of combining two phrases:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Step & Phrases & Order & Condition\\
+\midrule
+\basic & $G: s\to x$ and $F: x\wants y$ & $G\;F$ & none\\
+\lifted & $G: s\to x$ and $M: x\wants y$ & $M\;G$ & $M$ has the type of a word\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In both cases the result is $s\to y$, with the meaning $\lambda s.\,F(G\,s)$ or $\lambda s.\,M(G\,s)$. In a basic step, $F$ is the functor, and \comp{} applies to it if $G$ has open arguments. In a lifted step, $G$ is lifted, either by \lift{} or already in the lexicon, so that $G$ is the functor and comes last. The condition amounts to saying that a lifted phrase takes one word at a time.
+
+Let us return to N A Dem Num, or \word{books red these three}. Here, the numeral is lifted past its own open argument. In the lexicon of such a language, it wants a demonstrative first, and \word{books red} afterwards:
+
+\begin{center}\derivopen\end{center}
+
+The open argument may also be that of an earlier word. In \word{books these red three}, it is \word{red} that wants \word{books}, and \comp{} lets \word{three} pass this open argument on. The phrase \word{red three} is then lifted to take \word{these}, and \word{books} is supplied last:
+
+\begin{center}\derivopenb\end{center}
+
+\subsection{Without a limit, everything is possible}
+\label{sec:limit}
+
+Lifting is free in linear logic. However, if it were free in the grammar as well, the grammar would not exclude anything. To see this, suppose that a noun could have any type that linear logic derives from $n_0$. One of these types is $(n_2\wants n_3)\wants(n_1\wants n_2)\wants n_3$, with the meaning $\lambda d.\,\lambda m.\,d(m\,x)$. A noun of this type wants the demonstrative first and the numeral afterwards. Hence, it gives rise to the excluded order \word{three these books}, and the meaning is the right one:
+\[ \AxiomC{\word{three}}\noLine\UnaryInfC{$n_1\wants n_2$}
+\AxiomC{\word{these}}\noLine\UnaryInfC{$n_2\wants n_3$}
+\AxiomC{\word{books}}\noLine\UnaryInfC{$(n_2\wants n_3)\wants(n_1\wants n_2)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$(n_1\wants n_2)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}\DisplayProof \]
+This is not an accident of the example. The same can be done for any order:
+
+\begin{proposition}
+\label{prop:chaos}
+If a word can have every type that linear logic derives from its simple type, all $n!$ orders of $n$ words are derived, with the same meaning.
+\end{proposition}
+
+\begin{proof}
+Take any order $w_1\dots w_n$, and let $t$ be the meaning of the whole phrase, in which each word is used once. Give $w_n$ the meaning $\lambda x_{n-1}\dots\lambda x_1.\,t$, where $x_i$ stands in the place of $w_i$. Since each variable is used once, linear logic derives its type. Then $w_n$ takes $w_{n-1}$, then $w_{n-2}$, and so on. Each is an argument, so each comes first, and the order is $w_1\dots w_n$.
+\end{proof}
+
+It follows that the empirical content of the theory does not reside in the types, or in lifting as such, but in the limit on lifting. This limit has two parts. The first one is that only \lift{} and \comp{} are used, in the two steps above. As a consequence, a lifted word or phrase always takes its modifiers from the inside out, although an open argument of its own may be supplied after them. This must hold in the lexicon as well as in derivations, since the unwanted orders could otherwise be reintroduced by means of lexical types. The second part of the limit is that a lifted phrase takes one word at a time. The effect of each part can be seen from the number of orders of four words:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+What is allowed & Orders\\
+\midrule
+No lifting & 1\\
+\lift{} and \comp{}, one word at a time & 14\\
+\lift{} and \comp{}, also with phrases & 22\\
+Everything that linear logic allows & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What the rules derive}
+\label{sec:proof}
+
+I now turn to the question of exactly which orders the two rules derive. Let us number the words from 1 (outermost) to $n$ (the noun). An order has a 2-1-3 pattern iff it contains $b\dots a\dots c$, in that order, with $a<b<c$. The words do not have to be adjacent.
+
+\begin{theorem}[No 213]
+\label{thm:213}
+The orders derived are exactly those without a 2-1-3 pattern.
+\end{theorem}
+
+\begin{proof}
+Every phrase covers an unbroken stretch $i\dots j$ of the hierarchy. It has an open argument iff it lacks the noun, and that argument is the phrase below $j$. A single word is such a phrase. In a basic step $X\,Y$, the phrase $X$ gives what $Y$ wants, so $X$ covers the stretch just below $Y$. In a lifted step $M\,X$, the phrase $M$ has the type of a word. A phrase of two or more modifiers spans two or more levels, and no word does. So $M$ is a single word $i$, and $X$ covers $i+1\dots j$.
+
+\emph{No other orders.} In $X\,Y$, every number in $X$ is larger than every number in $Y$. If $c$ is in $Y$, so is $b$, since $b<c$. If $c$ is in $X$, so are $a$ and $b$, which come before it. In $i\,X$, the word $i$ is the smallest and comes first, so it cannot be $a$, $b$ or $c$. Either way, the pattern would already be inside $X$ or $Y$. A single word does not have it.
+
+\emph{All of these orders.} Take an order of $i\dots j$ without the pattern, and split it at its smallest number: $L\,i\,R$. If $L$ is empty, build $R$ and lift it to take $i$. If not, every number in $R$ is smaller than every number in $L$; otherwise some $b$ in $L$, then $i$, then some $c$ in $R$ would form the pattern. So $L$ and $i\,R$ each cover an unbroken stretch, and $i\,R$ wants $L$. Build both and join them.
+\end{proof}
+
+The pattern itself is not new. \citet{medeiros2018} already describes the possible noun phrase orders as those that avoid 2-1-3, and with four words, these are Cinque's 14 orders. A computer search with the two rules finds exactly the orders of the theorem for up to six words. Some of the orders have more than one derivation, because composition can apply in different places, but the meaning is always the same.
+
+\subsection{Waiting}
+\label{sec:waiting}
+
+So far, I have assumed that a word is pronounced where it combines. Suppose now that a phrase has two parts, a \emph{waiting} part and a \emph{main} part, written $(w\,;\,m)$. An ordinary word only has a main part, while a word that waits only has a waiting part. Both rules put each of the parts together separately, in the order already given:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+& Phrases & Result\\
+\midrule
+\basic & $G=(w\,;\,m)$ and $F=(w'\,;\,m')$ & $(w\,w'\,;\;m\,m')$\\
+\lifted & $M=(w'\,;\,m')$ and $G=(w\,;\,m)$ & $(w'\,w\,;\;m'\,m)$\\
+\textsc{land} & $(w\,;\,m)$ & $(\;\,;\;w\,m)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The types and the meanings are as before. In the last step, the waiting part is pronounced before the main part. Such pairs are tuples with two parts, in the sense of \citet{stabler2008}.
+
+Clearly, if every word could wait and land anywhere, waiting would undo the theorem, and all 24 orders would be derived. Hence, something must be said about what may wait, and where it lands. In the noun phrase, one restriction is enough:
+
+\begin{corollary}
+If only a word that wants nothing may wait, the noun phrase orders are still exactly those without a 2-1-3 pattern.
+\end{corollary}
+
+\begin{proof}
+Only the noun wants nothing. While it waits, the main part is put together by the same two rules, so it has no 2-1-3 pattern. When the noun lands, it comes first in its phrase. It has the largest number, so it cannot be $b$ in a pattern, and nothing comes before it, so it cannot be $a$ or $c$.
+\end{proof}
+
+\subsection{What is assumed and what follows}
+\label{sec:assumed}
+
+Let me summarize what is assumed and what follows from what. \emph{Lifting follows.} The types are closed under implication, so $(n_0\wants n_1)\wants n_1$ is a type, and it is a theorem of linear logic that everything of type $n_0$ also has this type. Hence, nothing has to be added to the grammar in order to get it. In a grammar where the types have direction, such as that of \citet{lambek1999}, a lift that changes the order has to be stated as an extra rule.
+
+\emph{The limit on lifting does not follow.} As we have seen, linear logic allows every order (proposition~\ref{prop:chaos}), so the limit has to be assumed.
+
+In particular, the condition on the second rule matters. Without it, there are 6, 22 and 90 orders of three, four and five words, rather than 5, 14 and 42. With four words, only Num N Dem A and A Dem N Num are then excluded. These are the separable permutations, which \citet{steedman2020} argues are the possible orders in any language. The difference between 14 and 22 orders thus comes down to whether a lifted phrase can only take a word, or also a phrase such as Num Dem.
+
+\emph{The brackets are needed.} In a pregroup (\citealp{lambek1999}), a type is a string of simple types, and brackets can be removed. One might therefore think that the simplest grammar without direction would be a pregroup with one kind of adjoint, rather than two. But then the adjoint of an adjoint of $x$ is $x$, and there is no way of telling which of two phrases is the functor. The word \word{red} and the lifted noun \word{books} would cancel in either order, and hence function application could not determine the order. In $(n_0\wants n_1)\wants n_1$, that information is carried by the brackets.
+
+\emph{Lexicon or derivation.} I have assumed that a lift on a word is part of the lexicon, while a lift on a phrase is a step in the derivation. As far as the noun phrase is concerned, one could put all lifts in the lexicon, on the last word of the phrase that is lifted. In \word{these books red three}, for instance, the numeral would be $n_1\wants(n_2\wants n_3)\wants n_3$. But then every word that can come last must have such a type, and in a verb cluster, where there is no limit on the number of verbs, there would be no end to the types. Hence, lifting must be available as an inference as well.
+
+The rest is assumed, rather than explained. In particular, the hierarchy of adjective, numeral and demonstrative is written into the types, and principle~\ref{prin:functors} is assumed. The restriction on waiting is also an assumption.
+
+\subsection{Result}
+
+The 14 orders cover 565 of Dryer's 576 languages. They also account for 96\% of his adjusted frequency, which is his count corrected for language family and area. Table~\ref{tab:orders} shows which modifiers are taken by a lifted phrase in each of the orders.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrll}
+\toprule
+Order & Languages & Adjusted & Taken by a & Costs\\
+ & & frequency & lifted phrase & (section~\ref{sec:costs})\\
+\midrule
+N A Num Dem & 182 & 44.2 & none & none\\
+Dem Num A N & 113 & 35.6 & A, Num, Dem & none\\
+Dem N A Num & 53 & 29.9 & Dem & none\\
+Dem Num N A & 40 & 22.1 & Num, Dem & none\\
+N A Dem Num & 36 & 14.8 & Dem & open argument\\
+Num N A Dem & 67 & 14.5 & Num & stopping\\
+Dem N Num A & 12 & 9.8 & Num, Dem & open argument\\
+N Dem A Num & 13 & 9.0 & Dem & open argument\\
+N Num A Dem & 11 & 9.0 & Num & stopping, open argument\\
+N Dem Num A & 8 & 5.7 & Num, Dem & open argument\\
+Dem A N Num & 12 & 5.3 & A, Dem & stopping\\
+Num A N Dem & 8 & 4.0 & A, Num & stopping\\
+A N Num Dem & 5 & 3.0 & A & stopping\\
+A N Dem Num & 5 & 2.5 & A, Dem & stopping, open argument\\
+\bottomrule
+\end{tabular}
+\caption{The 14 orders. Frequencies from \citet{dryer2018}.}
+\label{tab:orders}
+\end{table}
+
+The exceptions are Num N Dem A (5 languages), Dem A Num N (3), Num Dem A N (2) and N Num Dem A (1). \citet{cinque2025} argues that none of them is convincing (cited in \citealp{an2026}). \citet{an2007} note that dropping one of their conditions on movement would add exactly Num N Dem A and N Num Dem A.
+
+\section{Verb clusters}
+\label{sec:clusters}
+\subsection{Orders of verbs}
+\label{sec:sand}
+
+If we replace Dem, Num, A and N by verbs 1 to 4, where verb 4 is the main verb, we get exactly the 14 cluster orders that \citet{abels2016} expects and reports, some of them only with causative let, with particles or as alternates. He also reports 4-2-1-3 at low frequency in one Austrian sample, and this order is excluded by the rules. The basic order is now 4-3-2-1, and lifting all the way gives 1-2-3-4. In Standard Dutch 1-4-2-3, verb 3 is lifted to take verb 2 before it combines with verb 4.
+
+The Syntactic Atlas of the Dutch Dialects (SAND; \citealp{barbiers2008}) covers clusters of two and three verbs in 267 dialects. With three verbs, the rules allow five of the six orders and exclude 2-1-3. This is also what the dialects show. All five orders are found, and the only two reports of 2-1-3 turned out to be errors (\citealp{vc2019}). These are the approximate numbers of dialects with each order, read off a figure in that paper:
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Cluster & 1-2-3 & 1-3-2 & 3-2-1 & 2-3-1 & 3-1-2\\
+\midrule
+must can swim & 242 & 34 & 37 & 0 & 83\\
+must have fixed & 91 & 163 & 48 & 0 & 186\\
+is go swim & 165 & 1 & 47 & 128 & 19\\
+had can call & 185 & 7 & 18 & 18 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The costs do not fare as well here. They lead one to expect that 2-3-1, which stops, and 3-1-2, which has a lift past an open argument, should be rarer than the other three. It is true that 1-2-3 is the most common order in three of the four clusters, and that 2-3-1 is absent in two of them. But 3-1-2 is the most common order when the main verb is a participle, and the second most common one with two modals. \citet{barbiers2018} suggest that the main verb in 3-1-2 is not a verb, but an adjective or a noun.
+
+This suggestion can be stated in the types. Suppose that a main verb which is really an adjective or a noun has type $p$, and that the verb above it has type $p\wants n_1$. Since $p$ is not a verb phrase, it cannot be lifted to take a verb, and hence it must precede the verb that wants it. It follows that 1-2-3 is impossible. If the higher verb takes $p$ before it is lifted, the order is 1-3-2, and if it is lifted first, the order is 3-1-2.
+
+Thus, where the main verb is an adjective or a noun, the only rivals of 3-1-2 are 1-3-2 and 3-2-1. This helps, but 3-1-2 still involves a lift past an open argument. Hence, the costs explain neither why it is the most common order with participles, nor why 2-3-1 is common with \word{go}.
+
+It should be added that the numbers do not constitute a full test. For the last cluster, speakers translated a Standard Dutch sentence, which favours the order of that sentence. The order 2-1-3 was not offered to speakers, because earlier surveys had not found it. Moreover, neighbouring dialects are alike, and one dialect can have several orders. I leave a proper test on the raw data for future work.
+
+\subsection{Verbs and their arguments}
+\label{sec:args}
+
+So far, I have left the arguments of the verbs out of consideration. In Dutch, these come first, and both series run outermost first: A\textsubscript{1} A\textsubscript{2} A\textsubscript{3} V\textsubscript{1} V\textsubscript{2} V\textsubscript{3}, where A\textsubscript{1} belongs to V\textsubscript{1}, and so on. Suppose that the arguments have simple types $a_1, a_2, \dots$, and that each verb first wants the verb phrase below it, and then its own argument. Then V\textsubscript{1} is $v_2\wants(a_1\wants v_1)$, and the innermost of two verbs, V\textsubscript{2}, is $a_2\wants v_2$. Suppose, furthermore, that the arguments wait, and that they land before the finished cluster. The Dutch order with two verbs is then derived as follows:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Step & Type & Waiting & Main\\
+\midrule
+V\textsubscript{2} & $a_2\wants v_2$ & & V\textsubscript{2}\\
+A\textsubscript{2} waits, \basic & $v_2$ & A\textsubscript{2} & V\textsubscript{2}\\
+V\textsubscript{1}, \lifted & $a_1\wants v_1$ & A\textsubscript{2} & V\textsubscript{1} V\textsubscript{2}\\
+A\textsubscript{1} waits, \basic & $v_1$ & A\textsubscript{1} A\textsubscript{2} & V\textsubscript{1} V\textsubscript{2}\\
+\textsc{land} & $v_1$ & & A\textsubscript{1} A\textsubscript{2} V\textsubscript{1} V\textsubscript{2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If V\textsubscript{1} is added by the basic rule instead, the result is the German order, A\textsubscript{1} A\textsubscript{2} V\textsubscript{2} V\textsubscript{1}. The arguments keep their order, because principle~\ref{prin:functors} holds in the waiting part as elsewhere. Note also that each argument is supplied to its own verb. In Swiss German, verbs determine the case of their arguments, and this is what makes the language non-context-free (\citealp{shieber1985}). In the present system, the case can be written on $a_i$, so that it has to match.
+
+\begin{proposition}
+\label{prop:dutch}
+For any number of verbs, the cross-serial order and the nested order are derived, and no phrase needs to have more than two open arguments. In every order derived, the arguments come before the verbs, and in the order of their verbs, outermost first.
+\end{proposition}
+
+\begin{proof}
+V\textsubscript{n} takes A\textsubscript{n}, which gives $(A_n\,;\,V_n)$ of type $v_n$. Now take a phrase $(A_{i+1}\dots A_n\,;\,W)$ of type $v_{i+1}$. V\textsubscript{i} is added before $W$ if the phrase is lifted, and after $W$ if not. The result wants only $a_i$. A\textsubscript{i} waits, and as an argument it comes first, which gives $A_i\dots A_n$. Lifting at every step gives the cross-serial order, and lifting at none gives the nested order.
+
+For the second part, take $i<j$. The verb V\textsubscript{i} wants a verb phrase that contains V\textsubscript{j}, and only then $a_i$. Any open arguments that this phrase still has come before $a_i$ in the list, and the first argument in the list is supplied first. So $a_i$ is supplied to a phrase that already contains A\textsubscript{j}. That phrase does not have the type of a word, since V\textsubscript{i} itself wants a verb phrase. So the basic rule applies, and A\textsubscript{i} comes before A\textsubscript{j} in the waiting part.
+\end{proof}
+
+It follows that the inverse orders, V\textsubscript{3} V\textsubscript{2} V\textsubscript{1} A\textsubscript{3} A\textsubscript{2} A\textsubscript{1} and A\textsubscript{3} A\textsubscript{2} A\textsubscript{1} V\textsubscript{3} V\textsubscript{2} V\textsubscript{1}, are excluded. This is in line with the claim in \citet{abels2007} that inverse patterns are not found without a limit. If a phrase can have at most three open arguments, three verbs have exactly the five orders of section~\ref{sec:sand}, all of them with the arguments in front. If it can have at most two, the order 3-1-2 is missing. Appendix~\ref{app:clusters} lists all orders of three and four verbs, and \script{clusters.py} derives them.
+
+There is a clear gap in this analysis. An embedding verb cannot be followed directly by its own argument, as it is in English \word{saw John help Mary}. In other words, V\textsubscript{1} A\textsubscript{1} V\textsubscript{2} A\textsubscript{2} is not derived.
+
+\subsection{Why waiting is needed}
+\label{sec:power}
+
+One might wonder whether waiting is really necessary, given that the two rules can derive the Dutch order without it. In that case, V\textsubscript{2} is lifted past its open argument A\textsubscript{2}, which is then passed up:
+
+\begin{center}\derivdutch\end{center}
+
+But then the number of open arguments grows with the number of verbs, and this comes at a price. It is often thought that natural languages are mildly context-sensitive. One standard way of making this notion precise is in terms of multiple context-free grammars (\citealp{seki1991}).
+
+\begin{proposition}
+\label{prop:power}
+(a) Without waiting and without a limit on open arguments, the two rules define languages that are not multiple context-free. (b) With a limit on open arguments but without waiting, they define only context-free languages. (c) With a limit on open arguments and with waiting, they define only multiple context-free languages, with two parts.
+\end{proposition}
+
+\begin{proof}
+(a) Take a lexicon with an innermost verb $V: v$, verbs with two cases, $V_a: v\wants(a\wants v)$ and $V_b: v\wants(b\wants v)$, and arguments $A_a: a$ and $A_b: b$. Look at strings that end in $V$, and read them from the right. A phrase that contains $V$ has only $a$ and $b$ as open arguments, and it grows to the left one word at a time. A word $A_a$ or $A_b$ can only supply the first open argument in the list, and a verb adds its open argument at the end. (Two or more verbs together want more than one argument, so they do not have the type of a word and cannot be taken by a lift.) So the list is a queue. Now consider only strings of the form
+\[ A_b\,A_a^*\;(V_b\,A_b\,(V_a\,A_a)^*)^*\;V_b\,V_a^*\,V. \]
+Each block in the middle takes the whole queue round once, so all blocks have the same size $n$. With $k$ blocks in the middle, there are $n(k+1)$ words $V_a$ and $k+1$ words $V_b$. This set of numbers is not semilinear. Multiple context-free languages are semilinear, and they are closed under intersection with a regular language, so the language is not one of them.
+
+(b) With a limit on open arguments, there are finitely many types, and each rule joins two neighbouring strings. This is a context-free grammar.
+
+(c) There are again finitely many types, and each phrase has two parts. Every step joins parts without copying or deleting any. This is a multiple context-free grammar.
+\end{proof}
+
+By (b), a grammar with a limit but no waiting cannot describe Swiss German, and by (a), a grammar with no limit is too strong. If we have both a limit and waiting, on the other hand, proposition~\ref{prop:dutch} holds for any number of verbs with only two open arguments. It was already known that combinatory grammars become stronger when there is no limit on composition (\citealp{wj1988}).
+
+There is one other way out. If a lifted phrase could take more than a word, it would be sufficient to pass on at most two open arguments at a time in order to derive the Dutch order without waiting (I have checked this for up to six verbs). This is close to the analysis in \citet{steedman2000}, where verbs are also composed before they combine with their arguments. But then 22 orders of the noun phrase are derived, rather than 14 (section~\ref{sec:assumed}). Hence, one has to choose between waiting, on the one hand, and a wider class of orders in the noun phrase, on the other.
+
+In sum, two things have to be assumed for clusters in addition to what is needed for the noun phrase. The arguments wait, and land before the cluster, and there is a limit on open arguments.
+
+\section{Holmberg's Generalization}
+\label{sec:holmberg}
+\subsection{The generalization}
+
+Holmberg's Generalization concerns the interplay between object shift and verb movement in the Scandinavian languages. In Norwegian, a weak object pronoun can only precede negation if the main verb does so too:
+\begin{exe}
+\ex \begin{xlist}
+\ex[]{\gll Jeg så 'n ikke.\\ I saw him not\\}
+\ex[]{\gll Jeg har ikke sett 'n.\\ I have not seen him\\}
+\ex[*]{\gll Jeg har 'n ikke sett.\\ I have him not seen\\}
+\end{xlist}
+\end{exe}
+
+In \citet{nilsen2003}, this was derived by means of remnant movement: a constituent containing the finite verb and the pronoun moves around each adverb. In other words, the object cannot cross the verb, because it is a constituent containing the verb that moves. Here, I will argue that the core of the generalization follows from No 213 (section~\ref{sec:proof}), and that nothing has to move.
+
+Suppose that a verb wants its object, but that objects are always lifted, as English nouns are. Then the object is a functor that wants the verb, in the same way as a lifted noun wants the adjective. Suppose, furthermore, that adverbs are above objects in the hierarchy. Then an object, an adverb and a verb, in that order, form a 2-1-3 pattern, and there is no phrase that can have this order. Hence, an object can precede an adverb only if the verb does so too. In section~\ref{sec:corollary}, I prove this, and show what happens if objects are not lifted.
+
+\subsection{The types}
+\label{sec:types}
+
+From the inside outwards, the levels are the verb ($v$), its object ($o$), adverbs ($a$), the subject ($s$), the finite auxiliary ($f$) and the finished clause ($c$). Let $e$ be the simple type of an object. The verb \word{så} `saw' wants one of these, so $v$ is short for $e\wants o$. The adverb \word{ikke} `not' is $o\wants a$, and an auxiliary takes what is below it, for example $a\wants f$. As in the noun phrase, levels can be skipped.
+
+\emph{Noun phrases and weak pronouns.} I assume that a full noun phrase such as \word{Ola} has a lifted type in the lexicon, $(e\wants o)\wants o$, while a weak pronoun such as \word{'n} is only $e$. The pronoun is also lifted over the verb, and to the same type, but by an inference in the derivation. The idea that noun phrases are always lifted goes back to \citet{montague1973}, and \citet{cs1999} argue that weak pronouns lack something that full noun phrases have. The difference between the two only matters if we make one additional assumption about lifting:
+
+\begin{quote}
+\textbf{One lift.} If an open argument was introduced by an inference \lift, no other lift can pass it on.
+\end{quote}
+
+Since \word{Ola} wants a verb from the start, \word{ikke Ola} can be a phrase that still wants the verb. \word{'n}, on the other hand, only wants a verb because it has been lifted, and hence \word{ikke 'n} cannot be such a phrase. Note that this assumption has no effect on the noun phrase or on verb clusters, where an inference \lift{} never introduces an argument that remains open.
+
+Some further assumptions are needed. First, a subject next to an auxiliary or a complementiser is either as high as shown here, or among the adverbs. Otherwise it stands next to the verb, and after a fronted verb it can do so too. Second, an indirect object is between the subject and the object. After a fronted verb, however, the low subject may also be above the indirect object, which is needed for one example from \citet{nilsen2005}, where an indirect object is fronted together with the verb. Third, an auxiliary that is not in second position can also be low, next to the verb. Fourth, the arguments of a verb are supplied in order, from the inside outwards. Finally, a topic waits, and lands at the edge of the clause (section~\ref{sec:topics}). In the derivations below, a subject in first position is written as the outermost word, $f\wants c$, in order to keep them simple.
+
+\subsection{The generalization as a corollary}
+\label{sec:corollary}
+
+I can now state exactly when an object must obey the generalization. Let V be a verb that wants the objects $e_1,\dots,e_n$, in that order, and then gives $o$. For \word{så}, $n$ is 1, and for a verb like \word{ga} `gave', $e_1$ is the indirect object and $e_2$ the direct one. Let X stand for any word above the objects in the hierarchy, such as an adverb, a high subject or a high auxiliary. An object is \emph{lifted} if it wants the verb, whether this is due to the lexicon or to an inference. It is \emph{not lifted} if it is only ever an argument.
+
+\begin{proposition}[Objects and verbs]
+\label{prop:objects}
+Suppose that no word waits, except perhaps the verb.
+\begin{enumerate}
+\item[(a)] If the objects are lifted, no order contains an object, X and the verb, in that sequence.
+\item[(b)] If the objects are not lifted, they precede the verb, unless the verb waits. The orders with an object, any number of words X and then the verb are derived.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The first object wants V, and gives a verb phrase that lacks one object less. The next object wants that phrase, and so on up to $o$, which is what the lowest X wants. So the objects and the words X are related to the verb in the same way as modifiers are related to a noun, and V has the largest number. It remains to be shown that the verb cannot make use of its own open arguments in some other way. If X combines with V before an object does, the result still wants $e_1$, but it gives what X gives. No object wants such a phrase, since objects want a verb phrase that X has not been added to, and there is no unlifted object that could supply $e_1$. So theorem~\ref{thm:213} applies. An object, X and the verb are a 2-1-3 pattern, because X is above the object and the object is above the verb. If V waits, it lands first in its phrase, and since it has the largest number, no pattern arises, as in the corollary in section~\ref{sec:waiting}.
+
+(b) An object of type $e_i$ is an argument, and by principle~\ref{prin:functors} it precedes the phrase that wants it. Only V introduces an open argument $e_i$, so that phrase contains V. If V has not waited, or has landed, the object therefore precedes it. For the second part, let the words X combine with V one by one, each of them before what has been built so far. This only takes lifted steps, and the open arguments of V are passed on. The objects are then supplied, and each of them comes first.
+\end{proof}
+
+\begin{corollary}[Holmberg's Generalization]
+\label{cor:hg}
+If objects are lifted and do not wait, an object precedes an adverb only if the verb does so too.
+\end{corollary}
+
+Nothing in the proof is specific to adverbs. An object that precedes a high subject or a high auxiliary must also have the verb in front of it, as in *\word{at 'n jeg så} (that him I saw). Nor is the generalization weaker than it should be. With one object and one adverb, the corollary excludes one order out of six, and if the object is lifted in the lexicon, all of the other five are derived. Which of them are found in Norwegian depends on the conditions in section~\ref{sec:conditions}. A topic does wait, and this is why it is exempt (section~\ref{sec:topics}).
+
+The pronoun has to be lifted over the verb. If it could be lifted for any result whatsoever, so that it wanted a phrase such as \word{ikke så}, the corollary would still hold, but the adverbs could come in the wrong order. I have checked this, and both parts of the proposition, by listing all orders of a verb with one or two objects and up to three other words (\script{objects.py}).
+
+What is assumed is thus that objects are above the verb and below the adverbs, and that Norwegian objects are lifted. The generalization follows from this and No 213. If objects are not lifted, part (b) says that they behave in the opposite way: they can precede an adverb without the verb, but they cannot follow the verb unless it waits. In section~\ref{sec:clitics}, I argue that this is what we find in French and Italian. This leads to a prediction. If a weak pronoun can follow a verb that does not wait, the same pronoun should not be able to precede an adverb that the verb follows. I have not tested this on languages other than those discussed here.
+
+\subsection{Derivations}
+\label{sec:derivations}
+
+Consider first \word{jeg har ikke sett 'n}, which is derived in the same way as \word{these three red books}. The phrase \word{sett 'n} is lifted, and takes everything else on its left:
+
+\begin{center}\derivaux\end{center}
+
+Embedded clauses work in the same way, with a complementiser at the top. This is illustrated with \word{at jeg ikke så 'n} `that I did not see him':
+
+\begin{center}\derivembedded\end{center}
+
+In \word{jeg så 'n ikke} `I didn't see him', the phrase \word{så 'n} is not lifted, and hence \word{ikke} follows it, as modifiers do in Yoruba. It is only then that the whole is lifted, in order to take the topic:
+
+\begin{center}\derivshift\end{center}
+
+In \word{jeg så ikke Ola} `I didn't see Ola', \word{Ola} is lifted past its own open argument, so that it takes \word{ikke} first and the verb afterwards:
+
+\begin{center}\derivfull\end{center}
+
+\word{Ola} can do this because it wants a verb already in the lexicon. The pronoun does not, so *\word{jeg så ikke 'n} is not derived. In other words, no adverb can intervene between the verb and the pronoun.
+
+A participle can also be fronted without its object, as in \word{Kysset har jeg 'a ikke} `kissed her I haven't'. In \citet{nilsen2003}, I analysed \word{jeg 'a} as a remnant verb phrase which moves around \word{ikke}. On the present account, it is still a phrase, but nothing has moved out of it. It simply wants a verb. Suppose that the subject is low, next to the verb. It then wants a verb and gives back something that still wants an object, so its type is $v\wants v$, with $v$ short for $e\wants o$:
+
+\begin{center}\derivremnant\end{center}
+
+Here, the pronoun is lifted, and its argument is supplied by \word{jeg}. What remains open, and is passed on when the phrase is lifted to take \word{har}, is the argument of \word{jeg}, which comes from the lexicon. In *\word{Kysset har jeg ikke 'a}, on the other hand, the phrase \word{ikke 'a} would have to be lifted past the open argument of the pronoun itself, and hence it is excluded. The same reasoning applies if the subject is a full noun phrase: \word{Kysset har ikke Marit 'a} (kissed has not Marit her) is derived, with the phrase \word{Marit 'a}, and it is indeed fine.
+
+A low auxiliary behaves in the same way as a low subject. In \word{Kysset tror jeg ikke at han har 'a} (kissed think I not that he has her), \word{har 'a} is a phrase that still wants a verb, and this open argument is that of \word{har}. The phrase can therefore be lifted all the way up to the main clause, provided that the hierarchy continues from the embedded clause into the main clause. The argument stays open until it is supplied by \word{kysset}.
+
+\subsection{Topics}
+\label{sec:topics}
+
+In \word{Ola har jeg ikke sett} `Ola, I haven't seen', the object, the adverb and the verb form a 2-1-3 pattern, so the two rules alone do not derive it. If words can wait, however, they do. Suppose that \word{Ola} has the same type as before, but waits:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Step & Type & Waiting & Main\\
+\midrule
+\word{sett} & $v$ & & \word{sett}\\
+\word{Ola} waits, \basic & $o$ & \word{Ola} & \word{sett}\\
+\word{ikke}, \lifted & $a$ & \word{Ola} & \word{ikke sett}\\
+\word{jeg}, \lifted & $s$ & \word{Ola} & \word{jeg ikke sett}\\
+\word{har}, \lifted & $f$ & \word{Ola} & \word{har jeg ikke sett}\\
+\textsc{land} & $c$ & & \word{Ola har jeg ikke sett}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A main clause lands one waiting word, and this turns $f$ into $c$. There is no landing place lower down. Hence, *\word{Jeg har 'n ikke sett} and *\word{at jeg 'n ikke så} are still excluded, because the pronoun would have to land before \word{ikke}. I have tested this on a small set of ten sentences (\script{pairs.py}), with objects, adverbs, subjects and verbs in first position, and all ten come out right. If objects were not lifted, as I assumed for Dutch and German in section~\ref{sec:args}, three of them would be wrong.
+
+\subsection{What the grammar does not derive}
+\label{sec:conditions}
+
+Let us now consider how much of the Norwegian pattern has been derived, and how much has to be stipulated. No 213, the hierarchy, the order of the arguments and the verb-second frame (one topic or fronted verb, which does not take its subject along, and one place for the subject) exclude 12 of the 21 ungrammatical examples coded from \citet{nilsen2003}. The types of pronouns and noun phrases, together with one lift, exclude five more. For the rest, I have to assume six conditions for Norwegian:
+\begin{enumerate}
+\item A phrase is not lifted to take an argument, so the verb precedes its objects.
+\item A phrase that contains a verb is lifted to take an adverb, an auxiliary or a high subject. (The fronted verb itself is not.)
+\item A finite main verb comes before the adverbs, unless a focus particle such as \word{bare} `just' precedes it.
+\item An object does not follow a verb and its particle phrase, unless the verb is fronted.
+\item A fronted verb does not leave a full object behind.
+\item A finite main verb can wait, if its objects are weak pronouns that are not lifted. It lands just above an adverb.
+\end{enumerate}
+
+The fourth condition is needed for one example only, *\word{Jeg har aldri lagt på bordet dem} (I have never put on the-table them). The coded examples show that the first and the third condition are needed as well. None of them shows that the second one is, but without it, *\word{at jeg så Ola ikke} (that I saw Ola not) would be derived. Since the phrase \word{jeg 'a} does not contain a verb, \word{ikke} can follow it. The phrase \word{ha 'a}, on the other hand, does contain one, so *\word{Kysset vil jeg ha 'a ikke} (kissed will I have her not) should be excluded, while \word{Kysset vil jeg ikke ha 'a} should be fine. Both predictions were made before the judgements were known, and both of them are right.
+
+The fifth and the sixth condition are needed for examples from \citet{nilsen2005}. A fronted verb can leave a weak pronoun behind, but not a full object: *\word{Lagt på bordet har jeg den boka ikke} (put on table-the have I that book not). In that paper, I suggested that the operation behind this is like clitic climbing in Romance. Subjects are not affected, as shown by \word{Kysset har ikke Marit 'a} (kissed has not Marit her).
+
+The sixth condition concerns \word{Hvorfor fortalte du det meg ikke?} (why told you it me not), where the pronouns are in the reverse order. This is possible with \word{ikke}, but not without it. The Romance clitics in section~\ref{sec:clitics} suggest an analysis. If the verb waits, and the pronouns are not lifted, each pronoun precedes what it combines with. The verb wants the indirect object first, and hence that pronoun comes last:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+& Type & Waiting & Main\\
+\midrule
+\word{fortalte} & $d\wants(e\wants o)$ & \word{fortalte} & \\
+\word{meg} & $e\wants o$ & \word{fortalte} & \word{meg}\\
+\word{det} & $o$ & \word{fortalte} & \word{det meg}\\
+\word{du} & $s$ & \word{fortalte} & \word{du det meg}\\
+\word{ikke} & $a$ & \word{fortalte} & \word{du det meg ikke}\\
+\textsc{land} & $a$ & & \word{fortalte du det meg ikke}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the sixth condition as well.
+
+With these conditions, the grammar gets all 51 judgements from that chapter right, but it should be kept in mind that it was constructed in order to fit them. The ten judgements from \citet{nilsen2005} come out right as well, but two of them only because of the last two conditions, which I added after seeing the errors. This should not be counted as evidence for the analysis. Every sentence is listed in appendix~\ref{app:norwegian}, with the grammar's verdict and, if it is excluded, with what excludes it. The derivations are produced by \script{typed_clauses.py}, which uses the types of section~\ref{sec:types}, and each inference in them is checked separately.
+
+As an alternative to one lift, one could stipulate that a phrase that starts with a weak pronoun is not lifted to take an adverb. This would give the same results, but it would leave us with no answer to the question of why weak pronouns should be special. On the present account, the reason is that they are not lifted in the lexicon. This leads one to expect that a stressed pronoun should be able to follow the adverb, if it has the type of a full noun phrase. This is correct: \word{Jeg så ikke HAM} is fine with stress on the pronoun. The judgements on this sentence, and those on \word{'a} in this section and in section~\ref{sec:derivations}, are my own.
+
+No 213 also accounts for the fact that two objects keep their order. *\word{Jeg ga boka ikke Ola} (I gave the book not Ola) has an object, an adverb and an indirect object, which is again a 2-1-3 pattern. A full object may precede the adverb, as in \word{Jeg så Ola ikke}. This is acceptable as long as \word{ikke} carries some emphasis, but the grammar does not have anything to say about why this should be so.
+
+\subsection{Parasitic gaps}
+\label{sec:gaps}
+
+\citet{nilsen2003} observes that a fronted verb can bring along an adverbial clause with a parasitic gap, and that the gap is then obligatory:
+\begin{enumerate}
+\item[(163a)] \word{Kysset uten å danse med} \_ \word{først har jeg henne aldri}\\(kissed without to dance with \_ first have I her never)
+\item[(163b)] *\word{Kysset uten å danse med henne først har jeg henne aldri}
+\end{enumerate}
+
+The obligatory gap is left unexplained there. Suppose that an adverbial clause with a gap wants a verb phrase that still wants its object, and returns one that does, $(e\wants o)\wants(e\wants o)$. The two missing objects are then supplied by the same pronoun. That one pronoun counts for both is a fact about the meaning of \word{uten}, so each argument is still used once in the syntax. Suppose also that a clause without a gap wants a verb phrase that already has its object.
+
+In (163a), \word{kysset} still wants its object, and hence the gap is possible. In (163b), the clause has no gap, so it wants an object that is not there yet. If the clause comes last, as in *\word{Kysset har jeg henne aldri uten å danse med} \_ \word{først} (162), the pronoun has already been supplied, and there is no open argument left for the gap. The same is true of ordinary pronoun shift, where a gap is impossible (161). These five examples come out right (appendix~\ref{app:norwegian}), but the two types were chosen with them in view. I have not looked at other parasitic gaps, or at how the types of such clauses are built from their words.
+
+\subsection{Remnant movement}
+\label{sec:shows}
+
+It is often thought that if there is only one basic direction, one is forced to assume a large number of movements, including remnant movements. In my view, the main problem with these is not what triggers them. One could assume that movement is free, as in Move $\alpha$, and that there are constraints which filter the results. The problem is what these constraints should be. If any constituent can move anywhere to the left, all 24 orders of the noun phrase can be derived. Hence, one needs a typology of remnant movements, which says which of them are allowed and which are not. \citet{abels2007} proposes such a typology. Types of movement are ordered, and a phrase affected by a later type cannot then undergo an earlier one. This rules out the analysis in \citet{nilsen2003}, where two types of movement feed each other.
+
+The present grammar does not need such a typology, since base order does not involve displacement at all. Topics wait, but they do not interact with the rest of the order. This does not mean that nothing has to be stipulated, as the conditions in section~\ref{sec:conditions} show. I have not counted what the account in \citet{nilsen2003} would have to assume.
+
+\section{Romance clitics}
+\label{sec:clitics}
+
+I have assumed that weak pronouns are not lifted in the lexicon, but that they can be lifted in the derivation. One might ask what would happen if they could not be lifted at all. In that case, a weak pronoun is only ever an argument, and by principle~\ref{prin:functors}, it must precede the verb, unless the verb waits. For Norwegian, one could assume that the verb does wait, and lands in front of the pronoun. But then a phrase with a waiting verb can be lifted to take \word{ikke}, which gives *\word{jeg så ikke 'n}. If this is excluded by stipulation, 55 of the 61 judgements come out right in the version I have tested. I have therefore assumed that Norwegian has both options, and that the verb only waits in special cases (section~\ref{sec:conditions}). I will now argue that French and Italian clitics are never lifted, and that the verb waits in some cases there, too. If this is correct, proposition~\ref{prop:objects} divides objects into three kinds:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Lifted & Example & Follows the verb & Precedes an adverb\\
+ & & & without the verb\\
+\midrule
+In the lexicon & full noun phrases, \word{moi} & yes & no\\
+In the derivation & Norwegian \word{'n} & yes & no\\
+Never & French \word{le}, Italian \word{lo} & only if the verb waits & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Before the verb}
+
+In French \word{je vois Marie} (I see Marie), the full noun phrase is lifted, and hence it follows the verb. In \word{je le vois} (I him see), the clitic is not lifted, and hence it precedes it. The clitic does not have to be next to the verb that wants it. The verb can keep its argument open while it combines with an adverb and an auxiliary, just as in the noun phrase. This gives \word{je (ne) l'ai pas vu} `I haven't seen him', where I leave out \word{ne}:
+
+\begin{center}\derivfrench\end{center}
+
+Since the clitic is not a functor that wants the verb, it does not form a 2-1-3 pattern with the adverb and the verb. In other words, this is part (b) of proposition~\ref{prop:objects}. Holmberg's Generalization is expected to hold only where weak pronouns are lifted, and in French the clitic does precede \word{pas} although the participle does not. That clitics precede the finite verb, and that they are exempt from the generalization, are thus two sides of the same fact. Full noun phrases are lifted in both languages, so corollary~\ref{cor:hg} excludes them from the same position: *\word{je Marie ai pas vu}.
+
+Climbing in Italian is the same thing. In \word{lo voglio vedere} (him I-want see), the infinitive keeps its argument open, and \word{voglio} passes it on. In HPSG, climbing has been analysed as argument composition (\citealp{ms1997}), which seems to be the same idea.
+
+\subsection{After the verb}
+
+In Italian, clitics follow an infinitive, as in \word{voglio vederlo} `I want to see him'. \citet{kayne1991} proposes that the verb moves to the left of its clitics. \citet{mp2022} point out that if the verb picks up its clitics one by one as it moves, their order should be reversed, but it normally stays the same: \word{me lo porta} `he brings it to me', \word{portarmelo} `to bring it to me'. Suppose that Italian infinitives wait. The verb \word{dare} `give' wants an accusative $e$ and then a dative $d$. Its clitics are put together in the main part, and the verb lands in front of them:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+& Type & Waiting & Main\\
+\midrule
+\word{dare} & $e\wants(d\wants o)$ & \word{dare} & \\
+\word{lo} & $d\wants o$ & \word{dare} & \word{lo}\\
+\word{me} & $o$ & \word{dare} & \word{me lo}\\
+\textsc{land} & $o$ & & \word{dare me lo}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The clitics have the same order as in \word{me lo dà} `he gives it to me', because they are combined in the same way. This holds in general:
+
+\begin{proposition}[The order of clitics]
+\label{prop:clitics}
+Let V want $e_1,\dots,e_n$, in that order, and suppose that no word waits, except perhaps the verb. If its clitics are not lifted, they come in the order $e_n\dots e_1$, wherever the verb is, and whether or not it waits. If they are lifted over the verb by an inference, they come in the order $e_1\dots e_n$, and follow the verb.
+\end{proposition}
+
+\begin{proof}
+Suppose that they are not lifted. When a phrase is combined with a functor, its open arguments are passed on in the same order, and the first one in the list is supplied first. So $e_i$ is supplied before $e_{i+1}$. As an argument, $e_{i+1}$ precedes the phrase that wants it, which contains $e_i$. If the verb waits, the clitics are in the main part, where the same reasoning applies. Landing puts the verb in front of the main part, and does not change the order within it.
+
+Suppose now that they are lifted. Then $e_{i+1}$ wants a verb phrase that has $e_i$, but still lacks $e_{i+1}$. This holds as well if other words are first combined with $e_{i+1}$ and pass its open argument on. The lifted type is not that of a word, so neither $e_{i+1}$ nor such a phrase can take a lifted phrase. The verb phrase therefore comes first, and $e_{i+1}$ follows both V and $e_i$.
+\end{proof}
+
+The order of the clitics thus shows whether they are lifted. If the clitics after the verb have the same order as those before it, the verb has waited. If they have the opposite order, they are lifted. Italian \word{darmelo} is of the first kind. If its clitics were lifted, we would get *\word{darlome}, and \word{darmelo} would not be derived. Norwegian has both kinds: \word{Hvorfor fortalte du meg det?} has lifted pronouns, while in \word{Hvorfor fortalte du det meg ikke?} the verb waits (section~\ref{sec:conditions}). This seems to me to be a good argument for waiting.
+
+French has both options in the affirmative imperative. In \word{donne-me-le} (give me it), which Manzini and Pescarini give as an alternative to \word{donne-le-moi} (give it me), the order is the one before the verb, as in \word{il me le donne}. This is expected if the verb waits. In \word{donne-le-moi}, the verb waits as well, but \word{moi} is a strong form. If it is lifted like a full noun phrase, it must follow.
+
+\subsection{How high?}
+\label{sec:high}
+
+As it stands, the grammar also derives orders like Italian *\word{ho lo visto} (I-have him seen) and French *\word{le je vois}, since nothing says where an open argument is supplied. I adopt two assumptions, both of which correspond to claims in the literature:
+\begin{enumerate}
+\item \emph{One host.} All the clitics of a verb are supplied together, at the edge of a verb that can host them. In Italian, these are finite verbs and waiting infinitives. In French, they are finite verbs, infinitives and waiting imperatives. Participles are not hosts in either language. Hence, clitics cannot be separated from their host, or from each other: *\word{lo non vedo} (him not I-see), *\word{mi vuole darlo} (me he-wants give-it). On the second point, see \citet{kayne2000} and \citet{mp2022}, who take clitics to be merged as a group with a head of the clause.
+\item \emph{Blocking.} Some words do not pass on the argument of a clitic. Italian \word{non} is one of them. This excludes *\word{lo voglio non vedere} (him I-want not see). \citet{sola2002} gives the corresponding facts for Catalan, and attributes to \citet{kayne1989} the view that negation is a head that intervenes. French \word{vouloir} is another, given *\word{je le veux voir}. Kayne links this difference between French and Italian to null subjects.
+\end{enumerate}
+
+I have checked 49 Italian strings and 33 French ones (appendix~\ref{app:clitics}, \script{romance.py}), given the first two conditions in section~\ref{sec:conditions}. Without the two assumptions, six ungrammatical Italian strings are derived. The first assumption excludes five of them, and the second excludes three, including the one that remains. With both, all 49 come out right. For French, 32 of 33 do. The exception is *\word{je pas le vois}, which is derived because nothing here makes the finite verb precede the adverb. This is what the third condition does in Norwegian. It should be emphasized that this is a fit, rather than a test, since the assumptions were chosen with the errors in view.
+
+It is worth noting which parts do the work. That clitics precede the verb, that they climb, and that their order is the same before and after the verb follows from propositions~\ref{prop:objects} and~\ref{prop:clitics}, if clitics are not lifted and the verb may wait. That they climb to a verb, and no further, does not. Moreover, the order of the clitics is written into the type of the verb. French \word{me le} and \word{le lui} (it to-him) have different orders, so French verbs need two types. Which verbs wait is also stipulated: Italian infinitives do, while French infinitives do not, as \word{le voir} shows.
+
+\section{Waiting and base order}
+\label{sec:out}
+
+No 213 is a claim about words that do not wait. I have proposed four uses of waiting, and they differ with respect to what waits, and where it lands:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+& What may wait & Where it lands\\
+\midrule
+Noun phrase & only the noun, if anything & anywhere, with no effect\\
+Dutch and German arguments & every argument & before the verb cluster\\
+Norwegian topics & any one word & main clause edge\\
+Verbs with pronouns & the verb & before the pronouns\\
+& & (Norwegian: over an adverb)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Clearly, these are stipulations. What is missing is a single statement that covers all four. Such a statement would also have to explain why the modifiers of a noun do not wait, although a Norwegian adverb can.
+
+\emph{Scrambling.} In Dutch \word{dat ik het boek niet gelezen heb} (that I the book not read have), the object, the negation and the participle form a 2-1-3 pattern. If the object waits and lands above the negation, the order is derived. It is therefore possible that Dutch and Norwegian differ in whether there is a landing place inside the clause. If there is one, objects can precede an adverb without the verb. If there is not, the result is Holmberg's Generalization. This is only a suggestion, and it does not extend to scrambling that changes the order of the arguments themselves, which is excluded in section~\ref{sec:args}.
+
+\emph{Wh-movement} should work in the same way as topicalization, but I have not worked this out. Waiting across more than one clause raises questions of locality. Given that a phrase only has two parts, words that wait at the same time form a group and land together. This might turn out to be a source of islands, but I have not tested this either.
+
+\emph{Fronted verbs} do not have to wait, even when they come from an embedded clause (section~\ref{sec:derivations}). Since the verb is innermost, fronting it never gives rise to a 2-1-3 pattern.
+
+The account leads one to expect that any order of modifiers with a 2-1-3 pattern involves waiting. This prediction only has content if there is independent evidence for waiting, for example from effects on interpretation or from dependencies across a clause. Otherwise, every counterexample could be explained away in this manner. The rare noun phrase orders outside the 14 constitute a test: they should turn out to be marked, or to have been wrongly analysed, as \citet{cinque2025} argues.
+
+It is also worth emphasizing that No 213 holds of words as they are pronounced. If the participle counted as standing after \word{ikke}, where it is in \word{Jeg har ikke kysset 'a}, then \word{'a}, \word{ikke} and the participle would form a 2-1-3 pattern.
+
+\section{Comparison with other accounts}
+\label{sec:comparison}
+\subsection{How to count assumptions}
+\label{sec:count}
+
+Counting assumptions is only meaningful if the same rules apply to everyone. I use the following:
+\begin{enumerate}
+\item An assumption counts if the set of derived orders changes when it is dropped, or replaced by its opposite.
+\item If dropping it makes no difference, it is \emph{idle}. Ockham's Razor says that it should go.
+\item What all the accounts share is not counted. They all assume a hierarchy, in which the demonstrative is outside the numeral, which is outside the adjective, which is outside the noun. They also assume that each language makes some choice among the orders.
+\item A mechanism counts as one assumption, whether it is movement, a stack, lifting or composition.
+\end{enumerate}
+
+The first two can be checked by computer, and I have done so (\script{razor.py}). The method has clear limits, however. How many assumptions there are depends to some extent on how they are formulated, since two statements can always be joined by an \emph{and}. A difference of one should therefore not be taken too seriously. What is more informative, in my view, is which part of each account does which job, and whether any part does none. It is also relevant whether a mechanism is needed for other reasons, such as movement in questions. I return to this in section~\ref{sec:total}.
+
+\subsection{Does it matter that functors follow?}
+\label{sec:versions}
+
+\citet{kayne1994} notes that nothing in his system apparently prevents c-command from being mapped to the opposite of precedence. The same question arises here: why should functors follow? One could also assume that they precede, that each language makes its own choice, or that each word does. In the last case, words have \emph{sides}, as in \citet{steedman2000,steedman2020}, and nothing has to be lifted in order to change the order.
+
+The answer depends on the limit. In section~\ref{sec:limit}, the limit was that a \emph{lifted} phrase combines with one word at a time, while a modifier that is a functor can be a whole phrase, such as Num Dem. It could also have been the other way around, so that a modifier which is a functor must be a single word, whereas a lifted phrase can take a whole phrase of modifiers. This is how many orders of four words are derived (\script{directions.py}):
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+& Limit on lifted phrases & Limit on modifiers & No limit\\
+\midrule
+Functors follow & Cinque's 14 & mirror images & 22\\
+Functors precede & mirror images & Cinque's 14 & 22\\
+Each language chooses & 20 & 20 & 22\\
+Words with sides & 22 & 8 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 22 orders are the same everywhere, namely those of \citet{steedman2020}. Hence, without a limit, the direction makes no difference to which orders can be derived. The mirror images of Cinque's orders include six that are found in only five languages in \citet{dryer2018}, and four of these six are not found at all. But if functors precede and the limit is changed as well, the result is Cinque's 14 once more. In both cases, the steps that are allowed amount to the following:
+
+\begin{quote}
+\textbf{The asymmetry.} A modifier that \emph{precedes} what it modifies is a single word. A modifier that \emph{follows} can be a phrase.
+\end{quote}
+
+This is what does the work. Principle~\ref{prin:functors} does not exclude any orders by itself, and neither does the limit. They only do so together, and the opposite of both gives the same result. If each language chooses a direction, and the limit changes along with it, the choice cannot be seen from the order of words, and it is therefore idle. All the derivations in the preceding sections have a counterpart with functors first and the same order (\script{flip.py}). But the arguments in verb clusters must then all be lifted, and clitics must be functors, for a reason that I return to in section~\ref{sec:total}. In what follows, I set these two alternatives aside.
+
+\subsection{Movement and stacks}
+\label{sec:rivals}
+
+\emph{\citet{cinque2005}} assumes that modifiers are merged before the noun, and that phrases move to the left. What moves must contain the noun. \emph{\citet{an2012}} assume the same kind of movement, but the modifiers can be merged on either side. As they point out, the fixed base order does not do any work, and dropping it does not change the result. This means that the part of the account that comes from antisymmetry is idle as far as the noun phrase is concerned, except for the ban on movement to the right. \citeauthor{kayne1994}'s \citeyearpar{kayne1994} theory holds out the promise of deriving the universal absence of certain word orders, but it does not do so by itself, since any order can be derived if what moves is not constrained (section~\ref{sec:shows}).
+
+\emph{\citet{medeiros2018}} assumes that words are put on a stack as they are heard, and that they leave it from the innermost to the outermost. Only the word on top can leave. Here, the difference between left and right comes from time: words are heard from left to right, and the noun has to leave first.
+
+Beyond the noun phrase, \citet{abels2016} applies the approach of Abels and Neeleman to the order of verbs in clusters, with the same restrictions, and \citet{medeiros2024} treats cross-serial dependencies with a stack. I have not been able to read the full version of the latter. \citet{cinque2005}, \citet{an2012} and \citet{medeiros2018} do not discuss Holmberg's Generalization or clitics, and I have not tried to guess what they would say. The count below is therefore limited to the noun phrase.
+
+\emph{\citet{steedman2020}} has words with sides, but without the asymmetry. He takes the 22 orders to be the possible ones, and hence he does not need it. The eight orders that he adds to the 14 are found in six languages in \citet{dryer2018}, and five of them are not found at all.
+
+\subsection{The count for the noun phrase}
+\label{sec:ledger}
+
+The assumptions of each account can now be listed according to the job they do. If modifiers can stand on either side of what they modify, but every modifier is added on its own, eight orders are derived. These cover 480 of the 576 languages. The other six are the following, and none of them can be built by adding one modifier at a time to the edge of the phrase: N A Dem Num, N Num A Dem, N Dem A Num, N Dem Num A, Dem N Num A and A N Dem Num. They cover 85 languages, and they require something more. Finally, something must exclude the other ten.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllp{4.9cm}r@{}}
+\toprule
+Account & Eight orders & Six more & What excludes ten orders & Count\\
+\midrule
+Cinque & movement & movement & leftward; contains the noun & 3\\
+Abels and Neeleman & (free) & movement & leftward; contains the noun & 3\\
+Medeiros & stack & stack & only the top; innermost first & 3\\
+Functors follow & lifting & composition & functors follow; a lifted phrase takes one word & 4\\
+Functors precede & lifting & composition & functors precede; a modifier that is a functor is one word & 4\\
+Each language chooses & lifting & composition & one or the other, by language & 5\\
+Words with sides & sides & composition & a phrase of modifiers follows & 3\\
+\bottomrule
+\end{tabular}
+\caption{What each account assumes in order to derive the 14 orders. Cinque's fixed base order is idle, and is not counted.}
+\label{tab:ledger}
+\end{table}
+
+Table~\ref{tab:ledger} shows the result. For every assumption that is counted, the orders change if it is dropped. If what moves need not contain the noun, for instance, all 24 orders are derived. The same happens if a word can leave the stack from any position. If words have sides and a phrase of modifiers can precede, there are 22.
+
+Three things can be concluded. First, no account gets the 14 orders for free. All of them have a mechanism for the six orders, and all of them have a restriction that treats left and right differently. None of them explains why the difference goes in the direction it does, although Medeiros relates it to time, and \citet{an2023} to parsing.
+
+Second, some parts are idle: the fixed base order in Cinque's account, and the choice of a direction for each language. Whether functors follow or precede is also a choice without consequences for the noun phrase, since it only affects how the asymmetry is divided between the direction and the limit.
+
+Third, as far as the noun phrase is concerned, the present grammar assumes one thing more than its rivals. It might be objected that lifting and composition do not have to be assumed, because they are theorems of linear logic. But then one has to assume that nothing else that linear logic allows is used, since all 24 orders are derived otherwise (proposition~\ref{prop:chaos}). In that case the count is three. By Ockham's Razor, there is thus no reason to prefer lifting to sides on the basis of the noun phrase, and perhaps a weak reason to do the opposite.
+
+\subsection{Words with sides}
+\label{sec:sides}
+
+The closest alternative to the present grammar is one where every word says on which side it wants its argument. For the noun phrase, all 22 orders are then derived, unless one assumes the asymmetry directly: a phrase of modifiers must follow. This is one statement, where the present grammar has a direction and a limit. On the other hand, it has to mention left and right, whereas the limit on lifting does not.
+
+\emph{Noun phrases and clusters.} The two grammars are closer than they may seem. Take \word{red books}. If functors follow, \word{books} is lifted, and takes \word{red}. If words have sides, \word{red} wants a noun on its right, and takes \word{books}. In both cases, two phrases are joined in the same order, with the same meaning and with the same open arguments. This holds for every step in the noun phrase, so the derivations are the same, step by step, and theorem~\ref{thm:213} holds for both. The same is true of verb clusters. If the arguments wait, and each verb wants its argument on its left, all 19 orders in appendix~\ref{app:clusters} are derived in the same steps, with the same number of open arguments (\script{flip.py}), and propositions~\ref{prop:dutch} and~\ref{prop:power} hold as well.
+
+\emph{Norwegian.} I have written a grammar with sides for the clauses, and another one for the clitics (\script{words.py}, \script{words_romance.py}). They derive the same judgements. Verbs want their objects on the right. Auxiliaries, subjects and adverbs want a nonfinite verb phrase on their right, and an adverb can also want a finite main verb with its objects on its left. Holmberg's Generalization then follows from the side of the verb: since the verb wants its object on the right, the object can only precede \word{ikke} if the verb does so too. Lifting has not disappeared, but it is no longer used in order to change the order. It is what allows \word{Ola} to be combined with \word{ikke} in \word{jeg så ikke Ola}. According to the count in appendix~\ref{app:sides}, sides need eight statements for Norwegian, and lifting needs nine.
+
+\emph{Romance.} With sides, clitics are functors, which want a verb phrase on their right that is still missing an object. This has to be assumed. Otherwise, the two grammars need the same four things: some verbs wait, clitics have one host, some words block climbing, and a finite verb precedes \word{pas}. This makes five for sides and four for lifting.
+
+\subsection{What the comparison shows}
+\label{sec:total}
+
+These differences in number are too small to decide anything, especially since a statement can often be divided in more than one way. If we look at what the assumptions do, however, some conclusions can be drawn.
+
+\emph{What can go.} A fixed base order and a choice of direction for each language do not do any work.
+
+\emph{What cannot go.} Every account needs a mechanism for the six orders that cannot be built one modifier at a time, and a restriction that treats left and right differently. For movement, it can be argued that the mechanism is needed in any case, for questions and topics. Waiting plays that role here, but it is not what derives the six orders. That is due to composition, which is needed for clusters and climbing as well. In this respect, too, the accounts are even.
+
+\emph{What Holmberg's Generalization shows.} Corollary~\ref{cor:hg} does not depend on the direction. What it needs is No 213, and the assumption that objects are above the verb and below the adverbs. Any account which excludes 2-1-3 patterns in the clause as well as in the noun phrase therefore has the same consequence, whether it does so by means of lifting, sides, movement or a stack. The generalization is thus not an argument for lifting. It is an argument for No 213, and for the view that Universal 20 and Holmberg's Generalization are due to the same restriction.
+
+\emph{What Romance clitics show.} Here, the direction does matter. If functors follow, something that is only an argument has to precede the phrase that wants it. It follows that an object which is not lifted precedes the verb, unless the verb waits, and that it can precede an adverb without the verb (proposition~\ref{prop:objects}). These are the properties of French and Italian clitics. If functors precede, on the other hand, an object that is only an argument has to follow the verb. Clitics must then be functors, and this has to be assumed. If words have sides, it has to be stated separately that clitics precede the verb. In the grammar in section~\ref{sec:sides}, this is also done by making them functors. This is an argument for principle~\ref{prin:functors}, but it is a modest one, since what is saved is a single assumption.
+
+\emph{Lifting or sides?} In the noun phrase and in verb clusters, lifting does nothing that a choice of side cannot do, and it costs one assumption more in the noun phrase. In Norwegian, it costs one more as well. What speaks in favour of lifting is Romance, as we have just seen. Lifting also offers a possible answer to the question of why weak pronouns are special: they lack the lifted type that full noun phrases have. Norwegian pronouns and Romance clitics then differ only in whether they are lifted in the derivation (propositions~\ref{prop:objects} and~\ref{prop:clitics}). With sides, the difference can also be stated in one place, since clitics are functors and Norwegian pronouns are arguments. If one does not find the answer convincing, sides are therefore the simpler alternative.
+
+\emph{Movement or not?} For the noun phrase, the accounts of \citet{an2012} and \citet{medeiros2018} need three assumptions, just like words with sides, and none of them has idle parts. Ockham's Razor does not choose between them.
+
+\section{Why some orders are common}
+\label{sec:common}
+\subsection{Two costs}
+\label{sec:costs}
+
+The theorem says which orders are possible, but not why some of them are more common than others. A lifted phrase is one that is preceded by its modifier. Given that lifting is what distinguishes the orders from each other, one might expect every lift to have a cost. This turns out to be wrong. The number of lifts correlates only 0.23 with adjusted frequency (rank correlation, with a fitted weight), because the English order has three lifts and is nevertheless the second most common one. There are, however, two properties of derivations that do make an order less common:
+\begin{itemize}
+\item \textbf{Stopping}, when a phrase is lifted to take one modifier, but a higher modifier then follows it: about 0.3 times as common.
+\item \textbf{Lifting past an open argument:} about 0.4 times as common.
+\end{itemize}
+
+The four most common orders have neither property. Either nothing is lifted, or lifting carries on to the top once it has started. It does not matter where it starts: it starts at the noun in Dem Num A N, at the adjective in Dem Num N A and at the numeral in Dem N A Num. A possible reason for this is that a lifted phrase takes a modifier and returns something which wants another modifier, so that it takes an extra step to stop.
+
+With these weights, the predicted ranking correlates 0.82 with adjusted frequency (rank correlation). Shuffled frequencies fitted as well in 6 of 1,500 trials. For comparison, Dryer's five principles reach 0.86. It should be kept in mind that I noticed the costs in the same data, so the fit does not constitute independent evidence. When each order was predicted from the others alone, the correlation was 0.68.
+
+The costs are related to earlier proposals. \citet{an2023} rank the 14 orders by three preferences: harmony, then noun before adjective, then no movement. A lift past an open argument corresponds to a movement. Stopping, on the other hand, is not the same as a lack of harmony: Dem N A Num and Dem Num N A are not harmonic, but their lifts do not stop. Their ranking correlates 0.95 with adjusted frequency, and it does so without fitted weights, although it was also proposed with the frequencies known.
+
+\subsection{A learning simulation}
+
+In order to avoid fitting weights, I replaced the costs by assumptions about learning and speech. The general idea is not new. \citet{an2023}, following \citet{kirby1999}, propose that structures which are hard to parse are lost over time, because children take in fewer of them. In the simulation, a child hears between 5 and 300 random phrases from one of the 14 languages, chooses the grammar that best explains them, and passes it on. What is predicted is the long-run share of each order. All settings, such as the number of phrases and the error rate, were drawn at random over wide ranges in 2,000 runs, and none of them was fitted to the frequencies. The assumptions were the following:
+
+\begin{itemize}
+\item \textbf{Carrying on:} the child expects a lift that has started to carry on to the top.
+\item \textbf{Undoing:} speakers sometimes supply the open argument of a phrase before the phrase is lifted, and say the resulting order.
+\item \textbf{Habit:} the child expects modifiers to pattern alike.
+\item \textbf{Relative clauses:} the child expects adjectives to stand on the same side of the noun as relative clauses. These follow the noun in 579 of 720 languages (\citealp{dryer2013}).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Assumptions & Correlation with\\
+ & adjusted frequency\\
+\midrule
+None & $-0.11$\\
+Undoing & 0.33\\
+Habit, undoing & 0.59\\
+Habit, undoing, relative clauses & 0.67\\
+Carrying on & 0.64\\
+Carrying on, undoing & 0.75 ($p=0.001$)\\
+Carrying on, undoing, relative clauses & 0.77\\
+Carrying on, undoing, habit & 0.61\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As the table shows, learning alone does not explain anything here. Most of the work is done by carrying on, and undoing adds to it, but I have no independent evidence for either of them. Adding habit makes the fit worse. So does a cost on every single lift (0.31), since the English order has three. Two further points of caution are in order. First, all of these assumptions were tried with the frequencies known, and the p-value does not take that into account. Second, the predicted shares are too even: N A Num Dem is predicted at 17\%, but its real share is 20\%, and Dem Num A N at 11\%, rather than 16\%.
+
+\subsection{Is there anything special about adjectives?}
+
+Of the 148 languages in \citet{dryer2018} that put the adjective before the noun, 118 put all three modifiers there. Hence, adjectives seem to resist coming first on their own. But once we assume that stopping has a cost, there is little left to explain. If lifting starts at the noun and carries on, the result is the English order. If it starts at the noun and stops, the result is rare, as are most orders in which a lift stops. An additional cost for lifting the noun itself only lowers the misfit from 33.6 to 31.2, and it predicts orders from the others less well (0.45).
+
+\subsection{The frequencies do not decide}
+\label{sec:others}
+
+It is only fair to give the other accounts the same opportunities. \citet{cinque2005} already predicts frequencies, by ranking movements as unmarked, marked or very marked. The number of marked steps for each order, taken from \citet[Table 11]{dryer2018}, correlates 0.79 with adjusted frequency. If one instead counts the marked options in Cinque's own text, the result is 0.62 to 0.74, depending on how much heavier the more marked options count. \citet{an2007} show that their account can be paired with an equally successful theory of markedness, and conclude that the frequencies do not decide between the two. \citet{medeiros2017} calls these conditions ad hoc, and suggests instead that N A Num Dem and Dem Num A N are common because a child can learn them without knowing the hierarchy.
+
+The learning assumptions can also be added to the other accounts. I let each account keep habit and the link to relative clauses, and gave it one ingredient of its own. The correlations are 0.79 for Abels and Neeleman's grammar with movement sometimes undone (which is not their own proposal), 0.67 for the present grammar, 0.55 for Cinque's marked movements as a learning bias, and 0.57 for Medeiros's own idea. Stack-sorting with waiting sometimes undone gives the same result as the present grammar, because it allows the same orders. If there is no grammar at all, and words are sometimes put back next to the noun in closest-first order, the correlation is 0.78.
+
+With a cost on stopping added as well, the best results are 0.77 for the present grammar, 0.88 with no grammar and 0.87 for Abels and Neeleman's grammar. All of these combinations were picked for their fit, so the figures are flattering to all of them.
+
+One might suspect that the correlations stop where they do because of the size of the sample, but this is not the case. Resampling from Dryer's counts suggests that a model which knew the true share of every order would reach about 0.94 (95\% range 0.85 to 0.99). \citeauthor{an2023}'s \citeyearpar{an2023} ranking already fits about as well as the sample allows. That ranking is not tied to their grammar, however. If every account ranks orders by harmony first, then noun before adjective, then its own cost, the present grammar also reaches 0.95, and so does stack-sorting, because their costs single out the same six orders.
+
+The conclusion must be that the frequencies do not favour any of these accounts over the others. What a grammar does is to rule orders out. Over all 24 orders, every account that limits them reaches 0.86 to 0.92, against 0.65 with no grammar.
+
+\section{Related work}
+\begin{itemize}
+\item Types without direction are not new. \citet{curry1961} separates the combination of meanings from the order of words, and \citet{oehrle1994}, \citet{degroote2001} and \citet{muskens2001} build grammars on linear lambda terms, in which each word says how its string is put together. In the present proposal, the lambda terms do not mention strings. Instead, principle~\ref{prin:functors} determines the order, and the limit is on the proofs.
+\item \citet{medeiros2017,medeiros2018,medeiros2024} has already derived Cinque's 14 orders without movement by stack-sorting, and applied the idea to verb clusters. The abstract of \citet{medeiros2024} also names Germanic cross-serial dependencies. He also suggests why the two most common orders are common. \citet{medeiros2021} gives the same system as a grammar, in which trees are generated freely and read off in two ways, so a derivation without movement is not new here. He leaves open how learning selects orders for each language. Note also that his title, \emph{*231 in neutral word order}, states the same ban, counted from the innermost word, and the same restriction to neutral orders. The present proposal differs from his in that the orders are derived from the types of single words, and there is no separate stack.
+\item \citet{an2007,an2012,an2023} allow free base order and only leftward movement. In the 2023 paper the ban on rightward movement comes from parsing: a predicted noun must not be left waiting while other words arrive. They then rank the possible orders by frequency (section~\ref{sec:costs}). What I add to this is a derivation without movement and an explicit simulation of learning.
+\item \citet{steedman2020} derives 22 orders in a categorial grammar. His set excludes Num N Dem A, which Dryer reports in five languages, but includes orders that are unattested in Dryer's sample. The present rules are close to his composition rules, but without the direction of the slashes. The alternative in section~\ref{sec:sides} has the direction as well. Section~\ref{sec:versions} says what separates 14 from 22.
+\item \citet{stabler2008} extends the pregroups of \citet{lambek1999} with tuples, and already uses a silent piece and a waiting piece for \word{who}. The waiting part comes from there. He also proves that a restricted form of tupled pregroup grammar defines exactly the multiple context-free languages. In the present grammar, the types have no direction, and principle~\ref{prin:functors} orders both parts.
+\item \citet{fp2005} derive Holmberg's Generalization from orders fixed domain by domain: an object cannot shift if that would reverse the order already fixed in the verb phrase. No 213 covers much of the same ground. In their 2003 handout they also treat fronted participles, as in \word{Kysst har jag henne inte} (kissed have I her not), as remnant verb phrases that the object has left.
+\item \citet{tc2026} treat Dutch and German clusters with one setting in Path Grammars, but do not discuss the noun phrase.
+\item \citet{vc2019} analyse verb clusters in 185 Dutch dialects from SAND (section~\ref{sec:clusters}). They reduce much of the variation to three choices per dialect: whether clusters run 1-2-3 or 3-2-1, whether participles can be verbs, and whether infinitives can be nouns. As here, nothing moves, but linear order is added after syntax. They do not try to derive how many dialects have each order.
+\end{itemize}
+
+\section{Limits}
+\begin{itemize}
+\item The hierarchy and the asymmetry between left and right (section~\ref{sec:versions}) are assumed, not explained.
+\item The counts depend on how the assumptions are formulated (section~\ref{sec:count}).
+\item The clause grammar uses the same rules as the noun phrase grammar, but it needs six conditions of its own, a second position for the subject and for auxiliaries, and a landing place for topics. The low positions of subjects and auxiliaries were added after the judgements on weak pronouns in section~\ref{sec:derivations} were known, so those judgements do not constitute a test of them. The two sentences with \word{vil} in section~\ref{sec:conditions} do. One lift is an additional assumption. The derivations in appendix~\ref{app:norwegian} use full types, but the conditions and the verb-second frame are stated over phrases, not derived from the types.
+\item What may wait, and where it lands, is stipulated for each case (section~\ref{sec:out}). So is the limit on open arguments: at least one for the noun phrase, and three for clusters of three verbs.
+\item The account of Romance clitics (section~\ref{sec:clitics}) takes two assumptions from the literature, and they were chosen to fit. It leaves out \word{si}, subject clitics and dialects where clitics can be separated from the verb.
+\item Objects are lifted in Norwegian, but not in Dutch and German (section~\ref{sec:args}). Whether this difference between languages is real has not been tested.
+\item An embedding verb followed directly by its own argument is not derived (section~\ref{sec:args}).
+\item The costs should be tested on other data, such as the raw data on verb clusters in SAND or longer noun phrases.
+\item The simulation starts from the 14 possible languages, so it says nothing about why the other ten are impossible.
+\end{itemize}
+
+\section{Conclusion and future work}
+
+I have presented a grammar where the types of words do not mention left or right, and where whatever wants an argument follows it. With a limit on lifting, the orders of the noun phrase that it derives are exactly Cinque's 14. The same rules give the orders of verb clusters. If words can wait, they also give cross-serial dependencies with any number of verbs, while the grammar stays within the multiple context-free languages.
+
+Holmberg's Generalization is a corollary of No 213, given that objects are lifted. If they are not, they precede the verb unless it waits, and keep their order, as clitics in French and Italian do. The first of these results is an argument for No 213, however it is derived. The second is an argument for the principle that functors follow. A good deal remains to be stipulated, in particular the six conditions on Norwegian, how high clitics go, and what may wait.
+
+As for the noun phrase, the accounts turn out to be more alike than they seem. In all of them, eight orders are derived if modifiers can stand on either side, six more require movement, a stack or composition, and ten are excluded by a restriction that treats left and right differently. Whether this restriction should be derived from a direction and a limit on lifting, or stated about words that have sides, is not decided by the noun phrase or by verb clusters.
+
+It is often claimed that an account excludes an order, when all that has been shown is that no derivation has been found. Here, there is a proof that none exists. Of course, the proof only holds for the rules and the types as stated, so those are what one should take issue with.
+
+I leave five questions for future work:
+\begin{itemize}
+\item \textbf{A-movement.} It is possible that passive and raising are closer to this system than topicalization is. In \word{Ola ble ikke sett} (Ola was not seen), an object that stood at the object level would precede an adverb and the verb, which is a 2-1-3 pattern. Suppose instead that the passive changes the type of the verb, so that its argument enters the hierarchy as a subject. Then nothing moves and the order is an ordinary one. A raising verb could combine with a phrase whose subject is still an open argument. I have not worked out either of these ideas.
+\item \textbf{Landing places.} What decides which words may wait, and where they land? Can the answer also explain locality, and why waiting is rare in the noun phrase?
+\item \textbf{The other accounts beyond the noun phrase.} How would those who propose movement or a stack for the noun phrase treat Holmberg's Generalization and Romance clitics, and does the connection between the two follow there as well?
+\item \textbf{The asymmetry.} Can it be derived from something more basic, such as a limit on what a child or a listener keeps open? The two costs may have the same source.
+\item \textbf{Formal properties.} Proposition~\ref{prop:power} gives an upper bound. Whether the grammar defines all multiple context-free languages with two parts is open, as is the number of derivations of each order.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Norwegian sentences}
+\label{app:norwegian}
+
+The table lists the 61 sentences from \citet{nilsen2003}, numbered from 119 to 194, and \citet{nilsen2005}, numbered from 2 to 7 and n.~7 for footnote 7. The judgements are from there. A sentence marked \% is good for some speakers only, and I count it as good. The example in footnote 7 is given there with \word{ikke} before or after the object, and with an optional relative clause. Only the order with \word{ikke} last, and without the relative clause, is included. In (189), the last word, \word{kald} `cold', was left out when the examples were coded.
+
+The last column says \emph{derived}, or else what excludes the sentence: a condition from section~\ref{sec:conditions}, one lift or the order of arguments from section~\ref{sec:types}, or \emph{types}, if the types, the two rules and the verb-second frame are enough. If any one of several assumptions is sufficient, they are separated by \emph{or}. In these derivations, the verb also wants its subject when the subject is low, so what is written $v\wants v$ in section~\ref{sec:derivations} is $(n\wants v)\wants v$, where $n$ is the simple type of a subject.
+
+To print every derivation, run \texttt{python3 typed\_clauses.py show}. They can also be seen on the \href{https://ollienilsen.github.io/universal-20/web/\#check}{web page}.
+
+\tablenorwegian
+
+The examples with parasitic gaps in section~\ref{sec:gaps} are not counted among the 61. The gap is written \word{pg}, as in \citet{nilsen2003}.
+
+\tablegaps
+
+\section{Italian and French clitics}
+\label{app:clitics}
+
+These are the strings behind the numbers in section~\ref{sec:clitics}. They are written word by word, so \word{vuole dare me lo} is \word{vuole darmelo}, and \word{je le ai vu} is \word{je l'ai vu}. \emph{Types} here includes the first two conditions of section~\ref{sec:conditions}. The derivations are printed by \texttt{python3 romance.py show}.
+
+\subsection*{Italian}
+\tableitalian
+
+\subsection*{French}
+\tablefrench
+
+\section{Verb clusters}
+\label{app:clusters}
+
+All orders of three and four verbs, where verb 1 is the highest. Each verb has an argument of its own, and the arguments wait and land in front, as in section~\ref{sec:args}. \emph{Open} is the smallest limit on open arguments that gives the order, not counting what a single word wants. For the other orders, the table gives one 2-1-3 pattern that they contain. No conditions are needed. The derivations are printed by \texttt{python3 clusters.py show}.
+
+\tableclusters
+
+\section{Norwegian clauses with sides}
+\label{app:sides}
+
+This is the count behind the comparison in section~\ref{sec:sides}. There is a statement about weak pronouns that can be used in both grammars:
+
+\begin{quote}
+\textbf{Leaning.} A weak pronoun directly follows a verb or a noun phrase.
+\end{quote}
+
+This also explains why weak pronouns are not topics in Norwegian. With lifting, it can replace one lift, and with sides, it can replace three statements about weak pronouns. One more statement is needed for sentences with a particle phrase: an object does not directly follow it. Otherwise, *\word{Ola la på bordet boka ikke} `Ola put on the table the book not' would be derived. This is condition 4 in section~\ref{sec:conditions}, and it has to be added to the grammar with sides. All the judgements are still derived. For the 16 sets of words where I compared all orders, the change makes no difference with lifting, and with sides, it only affects orders with a particle phrase. Table~\ref{tab:clauses} shows what then has to be said in each grammar. The verb-second frame and the landing of topics are the same in both, and have been left out.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{6.4cm}ll@{}}
+\toprule
+Fact & Functors follow & Words with sides\\
+\midrule
+Objects follow the verb & condition 1 & side of the verb\\
+Auxiliaries, subjects and adverbs precede a nonfinite verb & condition 2 & side of these words\\
+Adverbs follow a finite main verb & condition 3 & side of the adverb\\
+\dots\ except after a focus particle & (part of condition 3) & (part of the above)\\
+\word{ikke Ola}, \word{'a ikke} are phrases & follows & either side\\
+Holmberg's Generalization & follows & follows\\
+The arguments come in order & assumed & follows\\
+Low subjects & assumed & follows\\
+Weak pronouns lean & assumed & assumed\\
+No object directly after a particle phrase & condition 4 & assumed\\
+No full object is left by a fronted verb & condition 5 & assumed\\
+\word{det meg ikke} & condition 6 & assumed\\
+\midrule
+Count & 9 & 8\\
+\bottomrule
+\end{tabular}
+\caption{What has to be said about Norwegian clauses with lifting and with sides.}
+\label{tab:clauses}
+\end{table}
+
+Both grammars were made to fit the same judgements, and the second one was made with the first one in view. With leaning, there is no longer any work for lifting to do with respect to weak pronouns in Norwegian, apart from the conditions that mention them in both grammars. But a separate statement about weak pronouns leaves us without an answer to the question of why they should be special.
+
+Without leaning, the grammar with sides also derives all 61 judgements, the five with parasitic gaps, all 49 Italian strings and all 33 French ones. For 25 sets of Norwegian words, I have compared all possible orders, and the two grammars agree on nearly all of them. The exceptions mostly concern prepositional phrases, where I do not have judgements.
+
+\section*{Draft status (remove before sharing)}
+\begin{itemize}
+\item This version replaces the pregroup types of the Google Docs draft of 23 December 2026 with types without direction. The derivations are generated by \texttt{derivations.py}.
+\item The details of all references were checked by web search on 23 December 2026. Still missing are the pages of \citet{an2026} and the last page of \citet{nilsen2005}. The pages of \citet{stabler2008} come from a secondary source.
+\item What is said about \citet{curry1961}, \citet{oehrle1994}, \citet{degroote2001}, \citet{muskens2001}, \citet{steedman2000,steedman2020}, \citet{shieber1985}, \citet{morrill2011} and \citet{kayne1994} agrees with abstracts and citing papers, but the works themselves have not been read for this draft. That \citet{hawkins1983} reports the Yoruba order is taken from \citet{cinque2005} and was not checked.
+\item The rankings are taken from the manuscript of \citet{an2023}. A paper by the same authors on the same topic has since been published (\citealp{an2026}), and should be read and cited instead if it contains them.
+\item The parts of \citet{an2007,an2023} and of Cinque's December 2004 manuscript that deal with frequency have been read. The published versions, \citet{an2012} and \citet{cinque2005}, have not been checked, and \citet{kirby1999} is cited through \citet{an2023}.
+\item The noun phrase and learning sections of \citet{medeiros2021} and the Holmberg section of Fox and Pesetsky's 2003 handout have been read. The published \citet{fp2005} has not.
+\item SAND (\citealp{barbiers2008}) and \citet{barbiers2018} are cited through \citet{vc2019}. The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
+\item \citet{abels2007} was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
+\item \citet{cinque2025} is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
+\item \citet{lambek1999} is cited through \citet{stabler2008}, read in its 2004 draft.
+\item \citet{medeiros2018,medeiros2024} was consulted only through summaries. \citet{medeiros2024} lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.
+\item The Norwegian examples in appendix~\ref{app:norwegian} have been checked against the text of \citet{nilsen2003,nilsen2005}. The grammar does not allow a weak pronoun as a topic, as in *\word{'n har jeg ikke sett}. This judgement remains to be confirmed, and so do *\word{Gitt henne har jeg boka ikke}, *\word{Kysset vil jeg ikke ha Marit} and \word{Gitt Ola har jeg den ikke}, which the fifth condition predicts.
+\item Most of the French and Italian judgements in section~\ref{sec:clitics} are standard ones given from memory, and they need references or a native speaker. Colloquial \word{donne-moi-le} should be checked, since it is not derived. The relevant parts of \citet{mp2022} and \citet{sola2002} have been read. \citet{kayne1989,kayne1991,kayne2000} is cited through them, and \citet{ms1997} through abstracts and citing papers.
+\item \citet{montague1973} and \citet{cs1999} have not been reread for this draft. Their bibliographic details were checked by web search, except the last page of Cardinaletti and Starke, given as 233 or 234.
+\item \citet{seki1991} and \citet{wj1988} have not been read. The facts about multiple context-free languages in section~\ref{sec:power} are standard, but need exact references.
+\item The claims of novelty, above all relative to \citet{medeiros2024} and \citet{steedman2020}, have not been checked against the full papers.
+\end{itemize}
+
+\end{document}

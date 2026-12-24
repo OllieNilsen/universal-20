@@ -1,0 +1,201 @@
+% Written by derivations.py. Do not edit by hand.
+\newcommand{\derivyoruba}{%
+\AxiomC{\word{books}}
+\noLine\UnaryInfC{$n_0$}
+\AxiomC{\word{red}}
+\noLine\UnaryInfC{$n_0\wants n_1$}
+\RightLabel{\elim}\BinaryInfC{$n_1$}
+\AxiomC{\word{three}}
+\noLine\UnaryInfC{$n_1\wants n_2$}
+\RightLabel{\elim}\BinaryInfC{$n_2$}
+\AxiomC{\word{these}}
+\noLine\UnaryInfC{$n_2\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}
+\DisplayProof}
+\newcommand{\derivenglish}{%
+\AxiomC{\word{these}}
+\noLine\UnaryInfC{$n_2\wants n_3$}
+\AxiomC{\word{three}}
+\noLine\UnaryInfC{$n_1\wants n_2$}
+\AxiomC{\word{red}}
+\noLine\UnaryInfC{$n_0\wants n_1$}
+\AxiomC{\word{books}}
+\noLine\UnaryInfC{$(n_0\wants n_1)\wants (n_1\wants n_2)\wants (n_2\wants n_3)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$(n_1\wants n_2)\wants (n_2\wants n_3)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$(n_2\wants n_3)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}
+\DisplayProof}
+\newcommand{\derivlater}{%
+\AxiomC{\word{these}}
+\noLine\UnaryInfC{$n_2\wants n_3$}
+\AxiomC{\word{books}}
+\noLine\UnaryInfC{$n_0$}
+\AxiomC{\word{red}}
+\noLine\UnaryInfC{$n_0\wants n_1$}
+\RightLabel{\elim}\BinaryInfC{$n_1$}
+\AxiomC{\word{three}}
+\noLine\UnaryInfC{$n_1\wants n_2$}
+\RightLabel{\elim}\BinaryInfC{$n_2$}
+\RightLabel{\lift}\UnaryInfC{$(n_2\wants n_3)\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}
+\DisplayProof}
+\newcommand{\derivopen}{%
+\AxiomC{\word{books}}
+\noLine\UnaryInfC{$n_0$}
+\AxiomC{\word{red}}
+\noLine\UnaryInfC{$n_0\wants n_1$}
+\RightLabel{\elim}\BinaryInfC{$n_1$}
+\AxiomC{\word{these}}
+\noLine\UnaryInfC{$n_2\wants n_3$}
+\AxiomC{\word{three}}
+\noLine\UnaryInfC{$(n_2\wants n_3)\wants n_1\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_1\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}
+\DisplayProof}
+\newcommand{\derivopenb}{%
+\AxiomC{\word{books}}
+\noLine\UnaryInfC{$n_0$}
+\AxiomC{\word{these}}
+\noLine\UnaryInfC{$n_2\wants n_3$}
+\AxiomC{\word{red}}
+\noLine\UnaryInfC{$n_0\wants n_1$}
+\AxiomC{\word{three}}
+\noLine\UnaryInfC{$n_1\wants n_2$}
+\RightLabel{\comp}\UnaryInfC{$(n_0\wants n_1)\wants n_0\wants n_2$}
+\RightLabel{\elim}\BinaryInfC{$n_0\wants n_2$}
+\RightLabel{\lift}\UnaryInfC{$(n_2\wants n_3)\wants n_0\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_0\wants n_3$}
+\RightLabel{\elim}\BinaryInfC{$n_3$}
+\DisplayProof}
+\newcommand{\derivdutch}{%
+\AxiomC{\word{\textup{A\textsubscript{1}}}}
+\noLine\UnaryInfC{$a_1$}
+\AxiomC{\word{\textup{A\textsubscript{2}}}}
+\noLine\UnaryInfC{$a_2$}
+\AxiomC{\word{\textup{V\textsubscript{1}}}}
+\noLine\UnaryInfC{$v_2\wants a_1\wants v_1$}
+\AxiomC{\word{\textup{V\textsubscript{2}}}}
+\noLine\UnaryInfC{$(v_2\wants a_1\wants v_1)\wants a_2\wants a_1\wants v_1$}
+\RightLabel{\elim}\BinaryInfC{$a_2\wants a_1\wants v_1$}
+\RightLabel{\elim}\BinaryInfC{$a_1\wants v_1$}
+\RightLabel{\elim}\BinaryInfC{$v_1$}
+\DisplayProof}
+\newcommand{\derivgerman}{%
+\AxiomC{\word{\textup{A\textsubscript{1}}}}
+\noLine\UnaryInfC{$a_1$}
+\AxiomC{\word{\textup{A\textsubscript{2}}}}
+\noLine\UnaryInfC{$a_2$}
+\AxiomC{\word{\textup{V\textsubscript{2}}}}
+\noLine\UnaryInfC{$a_2\wants v_2$}
+\RightLabel{\elim}\BinaryInfC{$v_2$}
+\AxiomC{\word{\textup{V\textsubscript{1}}}}
+\noLine\UnaryInfC{$v_2\wants a_1\wants v_1$}
+\RightLabel{\elim}\BinaryInfC{$a_1\wants v_1$}
+\RightLabel{\elim}\BinaryInfC{$v_1$}
+\DisplayProof}
+\newcommand{\derivaux}{%
+\AxiomC{\word{jeg}}
+\noLine\UnaryInfC{$f\wants c$}
+\AxiomC{\word{har}}
+\noLine\UnaryInfC{$a\wants f$}
+\AxiomC{\word{ikke}}
+\noLine\UnaryInfC{$o\wants a$}
+\AxiomC{\word{sett}}
+\noLine\UnaryInfC{$e\wants o$}
+\AxiomC{\word{'n}}
+\noLine\UnaryInfC{$e$}
+\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\RightLabel{\elim}\BinaryInfC{$o$}
+\RightLabel{\lift}\UnaryInfC{$(o\wants a)\wants a$}
+\RightLabel{\elim}\BinaryInfC{$a$}
+\RightLabel{\lift}\UnaryInfC{$(a\wants f)\wants f$}
+\RightLabel{\elim}\BinaryInfC{$f$}
+\RightLabel{\lift}\UnaryInfC{$(f\wants c)\wants c$}
+\RightLabel{\elim}\BinaryInfC{$c$}
+\DisplayProof}
+\newcommand{\derivembedded}{%
+\AxiomC{\word{at}}
+\noLine\UnaryInfC{$s\wants c$}
+\AxiomC{\word{jeg}}
+\noLine\UnaryInfC{$a\wants s$}
+\AxiomC{\word{ikke}}
+\noLine\UnaryInfC{$o\wants a$}
+\AxiomC{\word{så}}
+\noLine\UnaryInfC{$e\wants o$}
+\AxiomC{\word{'n}}
+\noLine\UnaryInfC{$e$}
+\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\RightLabel{\elim}\BinaryInfC{$o$}
+\RightLabel{\lift}\UnaryInfC{$(o\wants a)\wants a$}
+\RightLabel{\elim}\BinaryInfC{$a$}
+\RightLabel{\lift}\UnaryInfC{$(a\wants s)\wants s$}
+\RightLabel{\elim}\BinaryInfC{$s$}
+\RightLabel{\lift}\UnaryInfC{$(s\wants c)\wants c$}
+\RightLabel{\elim}\BinaryInfC{$c$}
+\DisplayProof}
+\newcommand{\derivshift}{%
+\AxiomC{\word{jeg}}
+\noLine\UnaryInfC{$f\wants c$}
+\AxiomC{\word{så}}
+\noLine\UnaryInfC{$e\wants o$}
+\AxiomC{\word{'n}}
+\noLine\UnaryInfC{$e$}
+\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\RightLabel{\elim}\BinaryInfC{$o$}
+\AxiomC{\word{ikke}}
+\noLine\UnaryInfC{$o\wants a$}
+\RightLabel{\elim}\BinaryInfC{$a$}
+\RightLabel{\lift}\UnaryInfC{$(f\wants c)\wants c$}
+\RightLabel{\elim}\BinaryInfC{$c$}
+\DisplayProof}
+\newcommand{\derivfull}{%
+\AxiomC{\word{jeg}}
+\noLine\UnaryInfC{$f\wants c$}
+\AxiomC{\word{så}}
+\noLine\UnaryInfC{$e\wants o$}
+\AxiomC{\word{ikke}}
+\noLine\UnaryInfC{$o\wants a$}
+\AxiomC{\word{Ola}}
+\noLine\UnaryInfC{$(o\wants a)\wants (e\wants o)\wants a$}
+\RightLabel{\elim}\BinaryInfC{$(e\wants o)\wants a$}
+\RightLabel{\elim}\BinaryInfC{$a$}
+\RightLabel{\lift}\UnaryInfC{$(f\wants c)\wants c$}
+\RightLabel{\elim}\BinaryInfC{$c$}
+\DisplayProof}
+\newcommand{\derivfrench}{%
+\AxiomC{\word{je}}
+\noLine\UnaryInfC{$f\wants c$}
+\AxiomC{\word{l'}}
+\noLine\UnaryInfC{$e$}
+\AxiomC{\word{ai}}
+\noLine\UnaryInfC{$a\wants f$}
+\AxiomC{\word{pas}}
+\noLine\UnaryInfC{$o\wants a$}
+\AxiomC{\word{vu}}
+\noLine\UnaryInfC{$(o\wants a)\wants (a\wants f)\wants e\wants f$}
+\RightLabel{\elim}\BinaryInfC{$(a\wants f)\wants e\wants f$}
+\RightLabel{\elim}\BinaryInfC{$e\wants f$}
+\RightLabel{\elim}\BinaryInfC{$f$}
+\RightLabel{\lift}\UnaryInfC{$(f\wants c)\wants c$}
+\RightLabel{\elim}\BinaryInfC{$c$}
+\DisplayProof}
+\newcommand{\derivremnant}{%
+\AxiomC{\word{kysset}}
+\noLine\UnaryInfC{$v$}
+\AxiomC{\word{har}}
+\noLine\UnaryInfC{$a\wants f$}
+\AxiomC{\word{jeg}}
+\noLine\UnaryInfC{$v\wants v$}
+\AxiomC{\word{'a}}
+\noLine\UnaryInfC{$e$}
+\RightLabel{\lift}\UnaryInfC{$v\wants o$}
+\RightLabel{\comp}\UnaryInfC{$(v\wants v)\wants v\wants o$}
+\RightLabel{\elim}\BinaryInfC{$v\wants o$}
+\AxiomC{\word{ikke}}
+\noLine\UnaryInfC{$o\wants a$}
+\RightLabel{\comp}\UnaryInfC{$(v\wants o)\wants v\wants a$}
+\RightLabel{\elim}\BinaryInfC{$v\wants a$}
+\RightLabel{\lift}\UnaryInfC{$(a\wants f)\wants v\wants f$}
+\RightLabel{\elim}\BinaryInfC{$v\wants f$}
+\RightLabel{\elim}\BinaryInfC{$f$}
+\DisplayProof}
