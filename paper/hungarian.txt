@@ -1,0 +1,92 @@
+\subsection{Hungarian}
+\label{sec:hungarian}
+
+Koopman and Szabolcsi (2000) describe the order of infinitives in Hungarian, and derive it with movement of phrases. Their data make a good test case, since they list the orders that are possible and say that all others are bad. The question here is what has to be added to the two rules in order to get the same orders.
+
+\emph{The data.} Many Hungarian verbs have a prefix, such as \word{be} `in' in \word{be menni} `go in'. A sequence of verbs is numbered as before, from the finite verb down, and the prefix of the lowest verb gets the last number:
+\begin{center}
+\begin{tabular}{ccccc}
+\word{fogok} & \word{kezdeni} & \word{akarni} & \word{menni} & \word{be}\\
+will-1sg & begin-inf & want-inf & go-inf & in\\
+1 & 2 & 3 & 4 & 5
+\end{tabular}
+\end{center}
+If the clause contains negation or a focused phrase, there are three orders:
+\begin{exe}
+\ex\label{ex:hu} \begin{xlist}
+\ex[]{\word{Nem fogok kezdeni akarni be menni.} \hfill 1-2-3-5-4}
+\ex[]{\word{Nem fogok kezdeni be menni akarni.} \hfill 1-2-5-4-3}
+\ex[]{\word{Nem fogok be menni akarni kezdeni.} \hfill 1-5-4-3-2\\ `I will not begin to want to go in.'}
+\end{xlist}
+\end{exe}
+In a neutral clause, without negation or focus, there is only one order, and the prefix is in front of the finite verb:
+\begin{exe}
+\ex\label{ex:huneutral} \word{Be fogok kezdeni akarni menni.} \hfill 5-1-2-3-4\\ `I will begin to want to go in.'
+\end{exe}
+Finally, infinitives can be focused, and then they are also in front of the finite verb, as in \word{BE MENNI fogok kezdeni akarni} (5-4-1-2-3).
+
+\emph{After the finite verb.} The prefix is not a verb phrase. As in the case of participles that are really adjectives (section~\ref{sec:sand}), it can therefore not be lifted to take a verb, and must precede the verb that wants it. This excludes *1-2-3-4-5. No 213 excludes *1-3-2-5-4, where a verb precedes the one above it and leaves its own prefix behind. But the two rules still derive nine orders that begin with the finite verb, and only three of them are possible. One more assumption is needed:
+
+\begin{quote}
+\textbf{Units.} In a Hungarian verb cluster, a basic step combines two units. A unit is a word, or the result of a basic step, and nothing in it is waiting.
+\end{quote}
+
+In other words, the basic steps come first, and once a phrase has been lifted, all the steps that follow are lifted as well. The only choice is when to start. If lifting starts at verb 3, the result is 1-2-3-5-4, if it starts at verb 2, it is 1-2-5-4-3, and if only the finite verb is taken by a lifted phrase, it is 1-5-4-3-2:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Step & Phrase & Unit\\
+\midrule
+\word{be} and \word{menni}, \basic & \word{be menni} & yes\\
+\word{akarni}, \basic & \word{be menni akarni} & yes\\
+\word{kezdeni}, \lifted & \word{kezdeni be menni akarni} & no\\
+\word{fogok}, \lifted & \word{fogok kezdeni be menni akarni} & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The orders *1-3-5-4-2 and *1-2-5-3-4 are now excluded. In the first, \word{akarni be menni} was made by a lifted step, so \word{kezdeni} cannot follow it. In the second, \word{akarni menni} was made by a lifted step, so it cannot follow the prefix.
+
+If the lowest verb has no prefix, as in \word{úszni} `swim', it is a verb phrase and can be lifted. Hence it may also come last: \word{Nem fogok kezdeni akarni úszni} (1-2-3-4) is possible, together with 1-2-4-3 and 1-4-3-2. This is the difference between prefixes and infinitives that Koopman and Szabolcsi report.
+
+The same assumption accounts for noun phrases. In \word{Nem fogom szét szedni akarni a rádiót} (not I-will apart take want the radio), the object follows the whole cluster, and it cannot stand inside it: *\word{Nem fogom szét szedni a rádiót akarni}. A full noun phrase is lifted, so \word{szét szedni a rádiót} is not a unit.
+
+\emph{Before the finite verb.} For the other two types of clause, waiting is needed. Suppose that the finite verb always waits, and lands in front of its phrase, and that one more unit may wait and land in front of the finite verb. In a clause with a focused infinitive, any unit can do so. In a neutral clause, something has to, and it must be the lowest word: the prefix, or the lowest verb if it has none. The neutral order is then derived as follows, where the landing of the finite verb is not shown separately:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Step & Waiting & Main\\
+\midrule
+\word{be} waits, \word{menni}, \basic & \word{be} & \word{menni}\\
+\word{akarni}, \lifted & \word{be} & \word{akarni menni}\\
+\word{kezdeni}, \lifted & \word{be} & \word{kezdeni akarni menni}\\
+\word{fogok}, \lifted & \word{be} & \word{fogok kezdeni akarni menni}\\
+\textsc{land} & & \word{be fogok kezdeni akarni menni}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A phrase in which something waits is not a unit, so all the steps after the first one are lifted. This is why the remaining verbs must be in the order 1-2-3-4 when a prefix or an infinitive has been fronted. *\word{Be fogok menni akarni kezdeni} is excluded, and \word{BE MENNI fogok kezdeni akarni} can only mean `begin to want', and not `want to begin'. It also follows that what is focused cannot itself contain a lifted step: *\word{AKARNI BE MENNI fogok kezdeni} (3-5-4-1-2). A single verb from the middle can be focused, and then the verbs below it have the same options as before:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Clause & Orders derived with four verbs and a prefix\\
+\midrule
+Negation or focus elsewhere & 1-2-3-5-4, 1-2-5-4-3, 1-5-4-3-2\\
+Neutral & 5-1-2-3-4\\
+Focused prefix or infinitive & 5-1-2-3-4, 5-4-1-2-3, 5-4-3-1-2, 5-4-3-2-1,\\
+& 2-1-3-5-4, 2-1-5-4-3, 3-1-2-5-4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I have compared all 120 orders of the five words with the book (\script{hungarian.py}). For the first two types of clause, the orders derived are exactly those that Koopman and Szabolcsi allow. For focus they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
+
+\emph{Verbs that do not take part.} Verbs like \word{utálni} `hate' also want an infinitive, but the infinitive always follows them, and its prefix stays where it is. Suppose that such a verb wants a finished clause, which is lifted, and in which nothing waits. In a neutral clause, \word{utálni} is then itself the lowest word that can wait: \word{Utálni fogok be menni} (hate I-will in go). One fact does not require anything further. Although \word{utálni} can be fronted in this way, it cannot precede the infinitive above it: *\word{Nem fogok utálni akarni be menni} (not I-will hate want in go). Koopman and Szabolcsi (2000, 105) call this combination of properties puzzling, and add a statement for it. Here, it is a 2-1-3 pattern: \word{utálni} is below \word{akarni} and above \word{menni}, and it has not landed in front of the finite verb.
+
+\emph{What is not derived.} Prepositional phrases such as \word{a szobában} `in the room' behave like prefixes in most respects, but \word{a szobában maradni} (the room-in stay) cannot precede a higher infinitive: *\word{Nem fogok a szobában maradni akarni}. The present account wrongly allows this. Koopman and Szabolcsi have to stipulate it as well. A subject can stand between the infinitives in (\ref{ex:hu}a), but not inside \word{be menni akarni}. The second half of this follows if the subject is lifted, but the first half is not derived. I have not looked at infinitives that contain a focused phrase or negation of their own, nor at the part of the book that deals with Dutch and German.
+
+The assumptions were made with the data known, so the fit is not independent evidence. Units, the landing place before the finite verb and the type of \word{utálni} are stipulated for Hungarian. It is nevertheless interesting that the statement about units describes something that is needed elsewhere. In section~\ref{sec:costs}, I argue that noun phrase orders are less common if a phrase stops lifting, or is lifted past an open argument. The four most common orders in table~\ref{tab:orders} do neither. With four verbs and no prefix, the Hungarian orders after negation or focus are three of these four. The fourth, 4-3-2-1, is not possible because the finite verb comes first. What is only a tendency in noun phrases thus appears to be a requirement in Hungarian verb clusters.
