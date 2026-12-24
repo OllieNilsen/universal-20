@@ -29,6 +29,11 @@ python3 typed_clauses.py show       # the 61 Norwegian sentences, each with its 
 python3 romance.py show             # the same for 82 Italian and French strings with clitics
 python3 hungarian.py               # Hungarian verbal complexes: every order of four verbs and a prefix, compared with Koopman and Szabolcsi (2000)
 python3 objects.py                  # Holmberg's Generalization as a corollary of No 213, and the order of clitics: all orders, for objects that are lifted or not
+python3 deficiency.py               # the three kinds of objects as strong, weak and clitic pronouns, and Greenberg's Universal 25
+python3 clitic_orders.py            # the order of two clitics in 27 varieties of Romance, Greek and Albanian: what is derived and what is not
+python3 corsican.py                 # Corsican u and lu: why the order of clitics changes in imperatives and after negation
+python3 coding.py > ../CODING.md   # the examples behind the 27 varieties and the Corsican patterns, in a table for checking
+python3 me_se.py                    # Spanish and Catalan me se and se me: se as an argument, a lifter or a modifier
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
@@ -43,6 +48,8 @@ python3 one_rule_costs.py           # the two costs: stopping a lift, and liftin
 cd ../sim
 cargo run --release --example one_rule   # the learning simulation with this grammar
 ```
+
+[CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
 
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 

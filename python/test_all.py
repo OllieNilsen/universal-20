@@ -1,4 +1,5 @@
 """python3 -m unittest -v    (about a minute, on all processors)"""
+import os
 import unittest
 
 import numpy as np
@@ -11,7 +12,11 @@ import directions
 import flip
 import application
 import clauses
+import clitic_orders
+import coding
+import corsican
 import crossing
+import deficiency
 import holmberg
 import hungarian
 import lambek
@@ -29,6 +34,7 @@ import participles
 import pieces
 import romance
 import power
+import me_se
 import movement
 import objects
 import razor
@@ -38,7 +44,7 @@ import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from judgements import D, NEW
+from judgements import D, GAPS, NEW, PREDICTED
 
 
 class NounPhrase(unittest.TestCase):
@@ -365,6 +371,80 @@ class Holmberg(unittest.TestCase):
                 self.assertTrue(all(objects.before(p, *o) for p in never))
                 self.assertEqual(all(objects.before(p, 'O1', 'V') for p in never), not waits)
                 self.assertIn((*o, *reversed(x), 'V'), never)
+
+    def test_deficiency(self):
+        """deficiency.py: the three kinds of nominals as strong, weak and clitic pronouns, and Universal 25."""
+        frames = {0: ('V N', 'N V'), 1: ('V N X', 'V X N', 'N V X', 'N X V', 'X N V', 'X V N')}
+        for kind in deficiency.SCALE:                                                           # the parser finds the orders of objects.py
+            for k, strings in frames.items():
+                want = {' '.join({'V': 'V', 'O1': 'N', 'X1': 'X'}[w] for w in o) for o in objects.orders((kind,), k)}
+                self.assertEqual({s for s in strings if deficiency.derivable(s, kind, applied=False)}, want)
+        coordination = {k for k in product(deficiency.SCALE, repeat=2) if deficiency.derivable('V N and N', k)}
+        self.assertEqual(coordination, {('lexicon', 'lexicon')})
+        self.assertEqual([deficiency.derivable('V only N', k) for k in deficiency.SCALE], [False, False, True])
+        self.assertTrue(deficiency.derivable('V N and N', 'inference', applied=False))
+        for sentence, good, string, kinds in deficiency.JUDGED:
+            self.assertEqual(deficiency.derivable(string, kinds), bool(good), sentence)
+        fails = lambda arguments, column: {(p, n) for p, n, scale, *holds in deficiency.universal_25(arguments) if scale and not holds[column]}
+        self.assertEqual([fails(a, 0) for a in (True, False)], [set(), set()])
+        self.assertEqual(fails(True, 1), set())
+        self.assertTrue(all(('V', 'O1') in objects.orders((k,), 0, True) for k in deficiency.SCALE))   # a waiting verb can precede every kind of object
+        waiting = lambda which: {(p, n) for p, n, _, can, _ in deficiency.universal_25_waiting(which) if not can}
+        self.assertEqual((waiting('every object'), waiting('pronouns')), (set(), {(p, 'never') for p in deficiency.SCALE}))
+        self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
+        self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
+
+    def test_coding(self):
+        """CODING.md has an example for every coded order, and is up to date."""
+        self.assertEqual({(v, o) for v, _, orders, _ in clitic_orders.DATA for o in orders}, set(coding.EXAMPLES))
+        self.assertEqual({r[:1] + r[2:5] for r in corsican.DATA}, set(coding.CORSICAN))
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CODING.md'), encoding='utf-8') as f:
+            self.assertEqual(f.read(), coding.markdown())
+
+    def test_loro(self):
+        """deficiency.py, a counterexample: Non dirò mai loro tutto needs a pronoun lifted in the lexicon, which can then be coordinated."""
+        self.assertEqual([k for k in deficiency.SCALE if deficiency.derivable('V X N', k)], ['lexicon'])
+        self.assertTrue(deficiency.derivable('V X N and N', 'lexicon'))
+
+    def test_clitic_orders(self):
+        """clitic_orders.py: deficient pronouns have one order before the verb and two after it. Seven varieties have two before it."""
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, False) if o.endswith('V')}, {'A D V'})
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, True) if o[0] == 'V'}, {'V A D'})
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, False) if o[0] == 'V'}, {'V A D', 'V D A'})
+        self.assertTrue(all(o.index('A') < o.index('D') for o in clitic_orders.derived('D', 'A', 1, True)))      # split or not
+        done = clitic_orders.results()
+        failed = {name for name, r in done.items() if isinstance(r, list)}
+        before = {name for name, _, orders, _ in clitic_orders.DATA if sum(o.endswith('V') for o in orders) > 1}
+        self.assertEqual(failed, before)
+        self.assertEqual((len(done), len(failed), sum(r == 'weak' for r in done.values())), (27, 7, 8))
+        self.assertEqual([clitic_orders.single(o) for o in clitic_orders.BORGOMANERO[0]], [{True}] * 3)
+
+    def test_corsican(self):
+        """corsican.py: lu is lifted in the lexicon, and u is not. Only lu can be second, and only where the accusative is wanted last."""
+        self.assertEqual([corsican.orders('A', lifted, waits) for lifted in (False, True) for waits in (False, True)],
+                         [{'A D V'}, {'V A D'}, {'A D V', 'D A V'}, {'V A D', 'V D A'}])
+        self.assertEqual([corsican.orders('D', lifted, waits) for lifted in (False, True) for waits in (False, True)], [{'D A V'}, {'V D A'}] * 2)
+        for last, kinds, names in (('A', ('never', 'lexicon'), 'DA'), ('D', ('lexicon', 'never'), 'AD')):       # objects.py derives these too
+            name = {'V': 'V', 'O1': names[0], 'O2': names[1]}
+            for waits in (False, True):
+                self.assertLessEqual(corsican.orders(last, True, waits), {' '.join(name[w] for w in o) for o in objects.orders(kinds, 0, waits)})
+        self.assertEqual([len(corsican.failures(a)) for a in ('lexicon', 'weak', 'mood')], [0, 11, 10])
+        self.assertFalse(any(r[3] == 'u' and r[4] in ('D A V', 'V D A') for r in corsican.DATA if r[1] == 'A'))
+
+    def test_me_se(self):
+        """me_se.py: inherent se is a modifier. It can precede or follow the dative before the verb, and only precede it after the verb."""
+        self.assertEqual([me_se.modifier(p) for p in ('never', 'may', 'must')], [{'S D V', 'V S D'}, {'S D V', 'D S V', 'V S D'}, {'D S V'}])
+        self.assertEqual({a: sum(bool(me_se.settings(a, k)) for k in me_se.DATA) for a in me_se.ACCOUNTS}, dict(argument=6, lifter=2, modifier=9))
+        self.assertIn('V D S', me_se.modifier('may', landing=False))
+        self.assertIn('D V S', me_se.modifier('may', host=False))
+        self.assertEqual((sum(me_se.HEAP.values()), me_se.HEAP['me se', 'se te']), (234, 0))
+        self.assertTrue(all(a / b < c / d for a, b, c, d in me_se.COSER))                       # te se is always more common than me se
+
+    def test_predicted(self):
+        """Four judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
+        for sentence, good, w in PREDICTED:
+            self.assertEqual((typed_clauses.derivable(w), words.derive(w)), (bool(good), bool(good)), sentence)
+        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)]])
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
