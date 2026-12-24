@@ -127,6 +127,11 @@ def chain(n, prefix, clause, **kw):
     return {''.join(o).replace(f'{n}p', str(n + 1)) for o in orders(names, (n,) if prefix else (), clause=clause, **kw)}
 
 
+def renumber(order):
+    """K&S keep the number of a verb when others are left out: 154 is 132."""
+    return ''.join(str(sorted(order).index(x) + 1) for x in order)
+
+
 def costless(n):
     """Orders of n words that need neither of the paper's two costs: basic steps first, then only lifted ones."""
     out = set()

@@ -260,10 +260,10 @@ class Holmberg(unittest.TestCase):
         for (clause, kind), book in hungarian.BOOK.items():
             for size in {len(o) for o in book}:
                 n = size - (kind == 'prefix')
-                got, listed = hungarian.chain(n, kind == 'prefix', clause), {o for o in book if len(o) == size}
+                got, listed = hungarian.chain(n, kind == 'prefix', clause), {hungarian.renumber(o) for o in book if len(o) == size}
                 self.assertEqual(got, listed, (clause, kind, size))
             if kind == 'prefix':
-                self.assertFalse(got & set(hungarian.BAD[clause]))
+                self.assertFalse(hungarian.chain(4, True, clause) & set(hungarian.BAD[clause]))
         for n in (2, 3, 4):                                    # the bare rules, where the finite verb is like the others
             self.assertEqual(hungarian.bare(n) - {''.join(map(str, range(n + 1, 0, -1)))}, hungarian.chain(n, True, 'nonneutral'))
         self.assertEqual(sum(o[0] == '1' for o in hungarian.bare(4, unit=False)), 9)
