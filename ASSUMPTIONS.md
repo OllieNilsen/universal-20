@@ -56,7 +56,7 @@ An account of the first question alone would leave the second untouched, and als
 
 ### Waiting
 
-The paper has five separate statements about waiting. `python/waiting.py` tests whether one will do:
+Section 6 of the paper lists five uses of waiting. `python/waiting.py` tests whether one statement will do:
 
 1. **A phrase lands when it is complete**, that is, when it is a level and wants nothing more.
 2. **A step of the hierarchy only waits for the edge of the clause.** A step is a word that wants a level, such as a modifier or an auxiliary. Below the clause edge, only other words can wait: arguments, lifted objects, and the innermost word.
@@ -68,11 +68,11 @@ The paper has five separate statements about waiting. `python/waiting.py` tests 
 | Norwegian topics | anything, also a step (*Ikke har jeg sett Ola*) | clause edge | all ten core sentences right |
 | Italian infinitives | the verb | its complete verb phrase | only *dare me lo*. If it could land before it is complete: also *\*me dare lo* |
 | Dutch and German arguments | arguments | the complete cluster | cross-serial and nested orders only |
-| Hungarian | the finite verb (a step) and one unit | clause edge | fits the statement, but was not rerun with this parser |
+| Hungarian | the finite verb (a step) and one unit | clause edge | fits the statement, but not tested with this parser. The same holds for the waiting verb in Norwegian |
 
-- **Why modifiers of a noun do not wait, although a Norwegian adverb can.** The noun phrase has no clause edge. The paper leaves this question open. The answer has a price: it predicts that if a noun phrase does have such an edge, for focus say, the orders outside the 14 should be found there.
+- **Why modifiers of a noun do not wait, although a Norwegian adverb can.** The noun phrase has no clause edge. The answer has a price: it predicts that if a noun phrase does have such an edge, for focus say, the orders outside the 14 should be found there.
 - **No 213 is safe below the clause edge.** If no step waits, the innermost word can only land first, and it has the largest number, so it never creates a 2-1-3 pattern. The proof is the one for the noun phrase.
-- **Norwegian has no landing place above the adverbs.** Adding one derives *\*Jeg har 'n ikke sett*. Holmberg's Generalization thus depends on this gap, as the paper suggests.
+- **Norwegian has no landing place above the adverbs.** Adding one derives *\*Jeg har 'n ikke sett*. Holmberg's Generalization thus depends on this gap.
 
 **Some things that seemed to need waiting do not.** Suppose that arguments have a simple type and do not wait.
 
@@ -85,9 +85,9 @@ What separates Standard Dutch from Flemish and Swiss German is then whether argu
 **What is left over.**
 
 - The Norwegian rule that a waiting verb only lands above an adverb still stands alone, and still rests on one sentence.
-- **A possible counterexample to No 213.** Salzmann argues that Swiss German has a true verb cluster with the order 2-1-3. The paper says that this order is not found. It should discuss his claim.
+- **A possible counterexample to No 213.** Salzmann argues that Swiss German has a true verb cluster with the order 2-1-3. Section 6.2 of the paper says so, and leaves it open.
 
-The Swiss German and West Flemish facts come from search summaries of Haeberli and Pintzuk (2012), Wurmbrand's survey and Salzmann's papers. None of these could be opened from here, so they must be checked before they are used in the paper.
+The Swiss German and West Flemish facts come from search summaries of Haeberli and Pintzuk (2012), Wurmbrand's survey and Salzmann's papers. None of these could be opened from here, so they must be checked before section 6.2 is final.
 
 ## 3. Properties of words and languages
 

@@ -476,6 +476,7 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(waiting.norwegian({'f': 'c'}), [])
         self.assertEqual(waiting.norwegian({'f': 'c', 'a': 'a'}), ["jeg har 'n ikke sett", "at jeg 'n ikke så"])
         self.assertEqual(waiting.cluster(2, False, True), {('A2', 'V2', 'V1'), ('A2', 'V1', 'V2'), ('V1', 'A2', 'V2')})        # Swiss German, all three
+        self.assertEqual(len(waiting.cluster(3, False, True)), 9)
         for order in waiting.cluster(3, False):
             place = {w: i for i, w in enumerate(order)}
             self.assertTrue(place['A1'] < place['A2'] < place['A3'] and all(place[f'A{i}'] < place[f'V{i}'] for i in (1, 2, 3)))
