@@ -7,7 +7,7 @@ not lifted (a lifted phrase takes one step of the hierarchy at a time, section 2
 
   unit      a basic step joins two units. A unit is a word, or the result of a basic step, with nothing waiting in it.
             So a phrase made by a lifted step, or by a lifted noun phrase, is never the argument or the functor of a basic step.
-  finite    the finite verb is always the first word of the main part (it waits, and lands there).
+  finite    the finite verb is always the first word of the main part (it does not wait: the phrase below it is always lifted to take it. With one verb, it waits for its prefix).
   front     at most one unit waits, and it lands in front of the finite verb. It waits as an argument, or as the word that a lifted phrase takes.
             In a focused clause any unit can do this. In a neutral clause it has to be the verbal modifier: the lowest word.
   closed    a verb like 'hate' (K&S: nonauxiliary) wants a finished phrase, in which nothing waits, and which is lifted.

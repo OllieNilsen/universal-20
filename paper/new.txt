@@ -506,7 +506,7 @@ The fifth condition concerns \word{Hvorfor fortalte du det meg ikke?} (why told 
 \end{tabular}
 \end{center}
 
-If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well.
+If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well. The grammar also excludes *\word{Hvorfor fortalte ikke du det meg?} (why told not you it me), which I only judged afterwards.
 
 With these conditions, the grammar gets all 51 judgements from that chapter right, but it should be kept in mind that it was constructed in order to fit them. The ten judgements from Nilsen (2005) come out right as well, but two of them only because of the last two conditions, which I added after seeing the errors. This should not be counted as evidence for the analysis. Every sentence is listed in appendix~\ref{app:norwegian}, with the grammar's verdict and, if it is excluded, with what excludes it. The derivations are produced by \script{typed_clauses.py}, which uses the types of section~\ref{sec:types}, and each inference in them is checked separately.
 
@@ -667,8 +667,7 @@ No 213 is a claim about words that do not wait. I have proposed five uses of wai
 \midrule
 Noun phrase & only the noun, if anything & anywhere, with no effect\\
 Dutch and German arguments & every argument & before the verb cluster\\
-Hungarian infinitives & the finite verb & clause edge\\
-& one word or unit & before the finite verb\\
+Hungarian infinitives & one word or unit & clause edge\\
 Norwegian topics & any one word (not weak) & main clause edge\\
 Verbs with pronouns & the verb & before the pronouns\\
 & & (Norwegian: over an adverb)\\
@@ -689,7 +688,7 @@ Recall that a step is a single word that wants a level, such as an adjective, an
 \textbf{Clause edge.} A step can only wait for the edge of a clause.
 \end{quote}
 
-What a language has to choose is which levels are landing places, and which words wait. All five uses conform to the two conditions. A topic may be an adverb, as in \word{Ikke har jeg sett Ola} (not have I seen Ola), and the finite verb in Hungarian is a step, but both of them land at the edge of the clause. In the other three cases, what waits is a noun, an argument or a main verb. I have tested the conditions by computer on the noun phrase, clusters with arguments, topics and Italian infinitives (\script{waiting.py}), but not on Hungarian, or on the Norwegian verb that waits.
+What a language has to choose is which levels are landing places, and which words wait. All five uses conform to the two conditions. A topic may be an adverb, as in \word{Ikke har jeg sett Ola} (not have I seen Ola), and a focused infinitive in Hungarian may be a step (as in 2-1-3-5-4), but both of them land at the edge of the clause. In the other three cases, what waits is a noun, an argument or a main verb. I have tested the conditions on all five by computer (\script{waiting.py}, \script{waiting_tests.py}). Hungarian needs a landing place at the clause edge and nowhere else: if there were others, *2-1-5-3-4 would be derived. But it does not provide evidence for the second condition, since the same orders are derived without it.
 
 The first condition is needed for Italian infinitives. If \word{dare} could land before it had both of its clitics, \word{me} could be added in front of it, and *\word{me dare lo} (me give it) would be derived. With the condition, only \word{dare me lo} is.
 
@@ -1049,7 +1048,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item SAND (Barbiers et al. 2008) and Barbiers et al. (2018) are cited through Van Craenenbroeck et al. (2019). The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
 \item Abels (2007) was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
 \item Cinque (2025) is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
-\item Haeberli and Pintzuk (2012), Haegeman and van Riemsdijk (1986) and Salzmann (2012, 2019) are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. That Hungarian and the waiting verb in Norwegian fit the two conditions in section~\ref{sec:landing} was seen from the analysis, and not tested by computer.
+\item Haeberli and Pintzuk (2012), Haegeman and van Riemsdijk (1986) and Salzmann (2012, 2019) are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. The test of the waiting verb in Norwegian (section~\ref{sec:landing}) uses a small grammar where the subject is an argument of the verb and weak pronouns lean on the word before them, and not the grammar in section~\ref{sec:conditions}.
 \item Lambek (1958) and Girard (1987) are cited for the origin of the framework, and have not been reread for this draft.
 \item Lambek (1999) is cited through Stabler (2008), read in its 2004 draft.
 \item Medeiros (2018, 2024) was consulted only through summaries. Medeiros (2024) lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.

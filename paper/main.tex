@@ -423,7 +423,7 @@ Finally, infinitives can be focused, and then they are also in front of the fini
 \emph{After the finite verb.} The prefix is not a level of the hierarchy. As in the case of participles that are really adjectives (section~\ref{sec:sand}), it can therefore not be lifted to take a verb, and must precede the verb that wants it, given that the lexicon does not lift it either. This excludes *1-2-3-4-5. No 213 excludes *1-3-2-5-4, where a verb precedes the one above it and leaves its own prefix behind. But the two rules still derive nine orders that begin with the finite verb, and only three of them are possible. One more assumption is needed:
 
 \begin{quote}
-\textbf{Units.} In a Hungarian verb cluster, a basic step combines two units. A unit is a word, or the result of a basic step, and nothing in it is waiting.
+\textbf{Units.} In a Hungarian verb cluster, a basic step combines two units. A unit is a word, or the result of a basic step that does not want anything more, and nothing in it is waiting.
 \end{quote}
 
 In other words, the basic steps come first, and once a phrase has been lifted, all the steps that follow are lifted as well. The only choice is when to start. If lifting starts at verb 3, the result is 1-2-3-5-4, if it starts at verb 2, it is 1-2-5-4-3, and if only the finite verb is taken by a lifted phrase, it is 1-5-4-3-2:
@@ -447,7 +447,7 @@ If the lowest verb has no prefix, as in \word{úszni} `swim', it is a verb phras
 
 The same assumption accounts for noun phrases. In \word{Nem fogom szét szedni akarni a rádiót} (not I-will apart take want the radio), the object follows the whole cluster, and it cannot stand inside it: *\word{Nem fogom szét szedni a rádiót akarni}. A full noun phrase is lifted, so \word{szét szedni a rádiót} is not a unit.
 
-\emph{Before the finite verb.} For the other two types of clause, waiting is needed. Suppose that the finite verb always waits, and lands in front of its phrase, and that one more unit may wait and land in front of the finite verb. In a clause with a focused infinitive, any unit can do so. In a neutral clause, something has to, and it must be the lowest word: the prefix, or the lowest verb if it has none. The neutral order is then derived as follows, where the landing of the finite verb is not shown separately:
+\emph{Before the finite verb.} For the other two types of clause, waiting is needed. Suppose that one unit may wait, and that it lands when the clause is finished. In a clause with a focused infinitive, any unit below the finite verb can do so. In a neutral clause, something has to, and it must be the lowest word: the prefix, or the lowest verb if it has none. The finite verb does not wait. Instead, I assume that the phrase below it is always lifted to take it. The finite verb is then the first word of the main part, and the unit that lands comes right before it. The neutral order is derived as follows:
 
 \begin{center}
 \begin{tabular}{lll}
@@ -478,13 +478,15 @@ Focused prefix or infinitive & 5-1-2-3-4, 5-4-1-2-3, 5-4-3-1-2, 5-4-3-2-1,\\
 \end{tabular}
 \end{center}
 
-I have compared all 120 orders of the five words with the book (\script{hungarian.py}). For the first two types of clause, the orders derived are exactly those that Koopman and Szabolcsi allow. For focus they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
+The finite verb could not wait as well. Since everything that waits in a phrase lands together, the prefix would then end up after it, and *1-5-2-3-4 would be derived instead of 5-1-2-3-4. The only exception is a clause where the finite verb is the only verb, as in \word{Nem megy be} (not goes in). Here, the verb has to wait for its prefix, and land before it.
+
+I have compared all 120 orders of the five words with the book, in two different ways (\script{hungarian.py}, \script{waiting_tests.py}). For the first two types of clause, the orders derived are exactly those that Koopman and Szabolcsi allow. For focus they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
 
 \emph{Verbs that do not take part.} Verbs like \word{utálni} `hate' also want an infinitive, but the infinitive always follows them, and its prefix stays where it is. Suppose that such a verb wants a finished clause, which is lifted, and in which nothing waits. A finished clause is a level, so it can be lifted. In a neutral clause, \word{utálni} is then itself the lowest word that can wait: \word{Utálni fogok be menni} (hate I-will in go). One fact does not require anything further. Although \word{utálni} can be fronted in this way, it cannot precede the infinitive above it: *\word{Nem fogok utálni akarni be menni} (not I-will hate want in go). \citet[105]{ks2000} call this combination of properties puzzling, and add a statement for it. Here, it is a 2-1-3 pattern: \word{utálni} is below \word{akarni} and above \word{menni}, and it has not landed in front of the finite verb.
 
 \emph{What is not derived.} Prepositional phrases such as \word{a szobában} `in the room' behave like prefixes in most respects, but \word{a szobában maradni} (the room-in stay) cannot precede a higher infinitive: *\word{Nem fogok a szobában maradni akarni}. The present account wrongly allows this. Koopman and Szabolcsi have to stipulate it as well. A subject can stand between the infinitives in (\ref{ex:hu}a), but not inside \word{be menni akarni}. The second half of this follows if the subject is lifted, but the first half is not derived. I have not looked at infinitives that contain a focused phrase or negation of their own, nor at the part of the book that deals with Dutch and German.
 
-The assumptions were made with the data known, so the fit is not independent evidence. Units, the landing place before the finite verb and the type of \word{utálni} are stipulated for Hungarian. It is nevertheless interesting that the statement about units describes something that is needed elsewhere. In section~\ref{sec:costs}, I argue that noun phrase orders are less common if a phrase stops lifting, or is lifted past an open argument. The four most common orders in table~\ref{tab:orders} do neither. With four verbs and no prefix, the Hungarian orders after negation or focus are three of these four. The fourth, 4-3-2-1, is not possible because the finite verb comes first. What is only a tendency in noun phrases thus appears to be a requirement in Hungarian verb clusters.
+The assumptions were made with the data known, so the fit is not independent evidence. Units, the lifting of the phrase below the finite verb, the landing place and the type of \word{utálni} are stipulated for Hungarian. It is nevertheless interesting that the statement about units describes something that is needed elsewhere. In section~\ref{sec:costs}, I argue that noun phrase orders are less common if a phrase stops lifting, or is lifted past an open argument. The four most common orders in table~\ref{tab:orders} do neither. With four verbs and no prefix, the Hungarian orders after negation or focus are three of these four. The fourth, 4-3-2-1, is not possible because the finite verb comes first. What is only a tendency in noun phrases thus appears to be a requirement in Hungarian verb clusters.
 
 \section{Holmberg's Generalization}
 \label{sec:holmberg}
@@ -639,7 +641,7 @@ The fifth condition concerns \word{Hvorfor fortalte du det meg ikke?} (why told 
 \end{tabular}
 \end{center}
 
-If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well.
+If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well. The grammar also excludes *\word{Hvorfor fortalte ikke du det meg?} (why told not you it me), which I only judged afterwards.
 
 With these conditions, the grammar gets all 51 judgements from that chapter right, but it should be kept in mind that it was constructed in order to fit them. The ten judgements from \citet{nilsen2005} come out right as well, but two of them only because of the last two conditions, which I added after seeing the errors. This should not be counted as evidence for the analysis. Every sentence is listed in appendix~\ref{app:norwegian}, with the grammar's verdict and, if it is excluded, with what excludes it. The derivations are produced by \script{typed_clauses.py}, which uses the types of section~\ref{sec:types}, and each inference in them is checked separately.
 
@@ -800,8 +802,7 @@ No 213 is a claim about words that do not wait. I have proposed five uses of wai
 \midrule
 Noun phrase & only the noun, if anything & anywhere, with no effect\\
 Dutch and German arguments & every argument & before the verb cluster\\
-Hungarian infinitives & the finite verb & clause edge\\
-& one word or unit & before the finite verb\\
+Hungarian infinitives & one word or unit & clause edge\\
 Norwegian topics & any one word (not weak) & main clause edge\\
 Verbs with pronouns & the verb & before the pronouns\\
 & & (Norwegian: over an adverb)\\
@@ -822,7 +823,7 @@ Recall that a step is a single word that wants a level, such as an adjective, an
 \textbf{Clause edge.} A step can only wait for the edge of a clause.
 \end{quote}
 
-What a language has to choose is which levels are landing places, and which words wait. All five uses conform to the two conditions. A topic may be an adverb, as in \word{Ikke har jeg sett Ola} (not have I seen Ola), and the finite verb in Hungarian is a step, but both of them land at the edge of the clause. In the other three cases, what waits is a noun, an argument or a main verb. I have tested the conditions by computer on the noun phrase, clusters with arguments, topics and Italian infinitives (\script{waiting.py}), but not on Hungarian, or on the Norwegian verb that waits.
+What a language has to choose is which levels are landing places, and which words wait. All five uses conform to the two conditions. A topic may be an adverb, as in \word{Ikke har jeg sett Ola} (not have I seen Ola), and a focused infinitive in Hungarian may be a step (as in 2-1-3-5-4), but both of them land at the edge of the clause. In the other three cases, what waits is a noun, an argument or a main verb. I have tested the conditions on all five by computer (\script{waiting.py}, \script{waiting_tests.py}). Hungarian needs a landing place at the clause edge and nowhere else: if there were others, *2-1-5-3-4 would be derived. But it does not provide evidence for the second condition, since the same orders are derived without it.
 
 The first condition is needed for Italian infinitives. If \word{dare} could land before it had both of its clitics, \word{me} could be added in front of it, and *\word{me dare lo} (me give it) would be derived. With the condition, only \word{dare me lo} is.
 
@@ -1182,7 +1183,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item SAND (\citealp{barbiers2008}) and \citet{barbiers2018} are cited through \citet{vc2019}. The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
 \item \citet{abels2007} was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
 \item \citet{cinque2025} is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
-\item \citet{hp2012}, \citet{hr1986} and \citet{salzmann2012,salzmann2019} are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. That Hungarian and the waiting verb in Norwegian fit the two conditions in section~\ref{sec:landing} was seen from the analysis, and not tested by computer.
+\item \citet{hp2012}, \citet{hr1986} and \citet{salzmann2012,salzmann2019} are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. The test of the waiting verb in Norwegian (section~\ref{sec:landing}) uses a small grammar where the subject is an argument of the verb and weak pronouns lean on the word before them, and not the grammar in section~\ref{sec:conditions}.
 \item \citet{lambek1958} and \citet{girard1987} are cited for the origin of the framework, and have not been reread for this draft.
 \item \citet{lambek1999} is cited through \citet{stabler2008}, read in its 2004 draft.
 \item \citet{medeiros2018,medeiros2024} was consulted only through summaries. \citet{medeiros2024} lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.

@@ -34,7 +34,7 @@ These are not facts about single words. They are what a richer system should der
 | Functors follow | order | everything | direction only matters for clitics; see `pronoun_order.py` |
 | One step: a single word | hierarchy | 14 orders and not 22; clusters | strong |
 | One step: wants a level | arguments | objects and clitics; *at Jens ikke fiskekaker liker* is out | strong |
-| Arguments are supplied in order | arguments | 8 of the 38 bad Norwegian sentences | strong |
+| Arguments are supplied in order | arguments | 9 of the 39 bad Norwegian sentences | strong |
 | One lift: a weak pronoun's argument is not passed on | arguments | 4 sentences: *\*Jeg så ikke 'n* | strong, but the mark itself is lexical |
 | Modifiers take a lifted phrase if it has a verb (condition 1) | hierarchy | 2 sentences: *\*at jeg så Ola ikke* | probably Norwegian, see below |
 | Limit on open arguments | arguments | 2 give Dutch and German, 3 give all five clusters | keeps the grammar mildly context-sensitive |
@@ -45,7 +45,7 @@ These are not facts about single words. They are what a richer system should der
 | No object after a particle phrase (condition 3) | order | 1 sentence: *\*Jeg har aldri lagt på bordet dem* | weak |
 | Units (Hungarian) | hierarchy | 28 orders without it, 4 with it | one language, made to fit |
 
-The numbers for Norwegian are from `python/ledger.py`: 79 sentences, 38 of them bad. The types and the verb-second frame exclude 15. Each condition is needed for at least one of the rest, as long as the others stay.
+The numbers for Norwegian are from `python/ledger.py`: 80 sentences, 39 of them bad. The types and the verb-second frame exclude 15. Each condition is needed for at least one of the rest, as long as the others stay.
 
 Most of these fall under two questions:
 
@@ -68,7 +68,7 @@ Section 6 of the paper lists five uses of waiting. `python/waiting.py` tests whe
 | Norwegian topics | anything, also a step (*Ikke har jeg sett Ola*) | clause edge | all ten core sentences right |
 | Italian infinitives | the verb | its complete verb phrase | only *dare me lo*. If it could land before it is complete: also *\*me dare lo* |
 | Dutch and German arguments | arguments | the complete cluster | cross-serial and nested orders only |
-| Hungarian | one unit | clause edge | all seven groups of orders in Koopman and Szabolcsi, if the finite verb does **not** wait (see below) |
+| Hungarian | one unit | clause edge | all seven groups of orders in Koopman and Szabolcsi, the finite verb does **not** wait (see below) |
 | Norwegian *fortalte du det meg ikke* | the verb | above an adverb | derived, and *\*fortalte du det meg* is not (see below) |
 
 - **Why modifiers of a noun do not wait, although a Norwegian adverb can.** The noun phrase has no clause edge. The answer has a price: it predicts that if a noun phrase does have such an edge, for focus say, the orders outside the 14 should be found there.
@@ -77,12 +77,13 @@ Section 6 of the paper lists five uses of waiting. `python/waiting.py` tests whe
 
 **Hungarian and the Norwegian waiting verb** (`python/waiting_tests.py`)
 
-- **Hungarian: the paper's wording is wrong.** Section 3.4 says that the finite verb waits and lands first, and that a unit then lands in front of it. But a landing puts everything that waits in front at once. If the finite verb waits, the neutral order 5-1-2-3-4 is lost and *\*1-5-2-3-4* is derived. It is enough to say that the finite verb is always taken by a lifted phrase. It only waits when it is the sole verb (*nem megy be*), and then it is the innermost word and not a step.
-- **Hungarian: a unit must be complete.** Otherwise *\*5-1-2-4-3* is derived. With these two changes, the orders are the same as in `hungarian.py` for two to five verbs.
+- **Hungarian: the finite verb does not wait.** A landing puts everything that waits in front at once. If the finite verb waited together with the fronted unit, the neutral order 5-1-2-3-4 would be lost and *\*1-5-2-3-4* derived. Instead, the phrase below the finite verb is always lifted to take it. It only waits when it is the sole verb (*nem megy be*), and then it is the innermost word and not a step.
+- **Hungarian: a unit must be complete.** Otherwise *\*5-1-2-4-3* is derived. The orders are the same as in `hungarian.py` for two to five verbs.
 - **Hungarian does not test the condition on steps.** Dropping it changes nothing. What matters is that the clause edge is the only landing place: with others, *\*2-1-5-3-4* is derived.
-- **Norwegian needs completeness.** If the verb could land before it has all its pronouns, *\*du fortalte det meg ikke* and two similar orders would be derived.
-- **Norwegian also needs two things that the paper has not combined:** *du* is a plain argument of the verb like the other two pronouns, and weak pronouns lean (the statement in the appendix on sides). Without them, up to seven more orders are derived.
-- **An open prediction:** *Hvorfor fortalte ikke du det meg?* is derived too, but `typed_clauses.py`, which is the grammar in the paper, excludes it. It has not been judged, so it would decide between the two.
+- **Norwegian needs completeness with a full subject.** If the verb could land before it has all its arguments, *\*Hvorfor Jens fortalte det meg ikke?* and two similar orders would be derived. With *du*, leaning already excludes them.
+- **Norwegian also needs two things that the paper has not combined:** the subject is a plain argument of the verb like the two pronouns, and weak pronouns, *du* included, lean (the statement in the appendix on sides).
+- ***\*Hvorfor fortalte ikke du det meg?* is bad.** The grammar in the paper (`typed_clauses.py`) excluded it before it was judged. Here it is only excluded if *du* leans as well.
+- **An open prediction:** with a full subject, *Hvorfor fortalte ikke Jens det meg?*, this small grammar derives the order and the one in the paper excludes it. It has not been judged, so it would decide between the two.
 - That the verb only lands above an adverb is still stipulated.
 
 **Some things that seemed to need waiting do not.** Suppose that arguments have a simple type and do not wait.

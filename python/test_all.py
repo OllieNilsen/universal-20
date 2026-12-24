@@ -438,10 +438,10 @@ class Holmberg(unittest.TestCase):
         self.assertTrue(all(a / b < c / d for a, b, c, d in me_se.COSER))                       # te se is always more common than me se
 
     def test_predicted(self):
-        """Four judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
+        """Five judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
         for sentence, good, w in PREDICTED:
             self.assertEqual((typed_clauses.derivable(w), words.derive(w)), (bool(good), bool(good)), sentence)
-        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)]])
+        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)], [('steps', 'in order'), ('one lift', 'in order')]])
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
@@ -491,18 +491,20 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(waiting_tests.cluster(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
 
     def test_waiting_norwegian(self):
-        """fortalte du det meg ikke. The second order has not been judged."""
+        """*fortalte ikke du det meg is bad: du leans, too. With Jens, the grammar in the paper excludes the second order. It has not been judged."""
         full, short = 'fortalte du det meg ikke', 'fortalte du det meg'
-        self.assertEqual(waiting_tests.told(full, ('a',)), {full, 'fortalte ikke du det meg'})
+        self.assertEqual(waiting_tests.told(full, ('a',)), {full})
+        self.assertEqual(waiting_tests.told(full.replace('du', 'Jens'), ('a',)), {'fortalte Jens det meg ikke', 'fortalte ikke Jens det meg'})
         self.assertEqual(waiting_tests.told(short, ('a',)), set())
         self.assertIn(short, waiting_tests.told(short, waiting_tests.CHAIN))
-        self.assertIn('du fortalte det meg ikke', waiting_tests.told(full, ('a',), complete=False))
+        self.assertEqual(waiting_tests.told(full, ('a',), complete=False), {full})                  # leaning is enough here, but not with Jens
+        self.assertIn('Jens fortalte det meg ikke', waiting_tests.told(full.replace('du', 'Jens'), ('a',), complete=False))
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""
         wrong, types, by = ledger.ledger()
         self.assertEqual((wrong, len(types)), ([], 15))
-        self.assertEqual({c: len(n) for c, n in by.items()}, {'steps': 1, 'modifiers': 2, 'second': 2, 'one lift': 4, 'in order': 8, 'particle': 1, 'stranded': 3, 'landing': 1})
+        self.assertEqual({c: len(n) for c, n in by.items()}, {'steps': 1, 'modifiers': 2, 'second': 2, 'one lift': 4, 'in order': 9, 'particle': 1, 'stranded': 3, 'landing': 1})
 
     def judgements(self, rule):
         with Pool() as pool:
