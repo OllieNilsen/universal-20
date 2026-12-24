@@ -103,8 +103,7 @@
 \AxiomC{\word{sett}}
 \noLine\UnaryInfC{$e\wants o$}
 \AxiomC{\word{'n}}
-\noLine\UnaryInfC{$e$}
-\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\noLine\UnaryInfC{$(e\wants o)^{\circ}\wants o$}
 \RightLabel{\elim}\BinaryInfC{$o$}
 \RightLabel{\lift}\UnaryInfC{$(o\wants a)\wants a$}
 \RightLabel{\elim}\BinaryInfC{$a$}
@@ -123,8 +122,7 @@
 \AxiomC{\word{så}}
 \noLine\UnaryInfC{$e\wants o$}
 \AxiomC{\word{'n}}
-\noLine\UnaryInfC{$e$}
-\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\noLine\UnaryInfC{$(e\wants o)^{\circ}\wants o$}
 \RightLabel{\elim}\BinaryInfC{$o$}
 \RightLabel{\lift}\UnaryInfC{$(o\wants a)\wants a$}
 \RightLabel{\elim}\BinaryInfC{$a$}
@@ -139,8 +137,7 @@
 \AxiomC{\word{så}}
 \noLine\UnaryInfC{$e\wants o$}
 \AxiomC{\word{'n}}
-\noLine\UnaryInfC{$e$}
-\RightLabel{\lift}\UnaryInfC{$(e\wants o)\wants o$}
+\noLine\UnaryInfC{$(e\wants o)^{\circ}\wants o$}
 \RightLabel{\elim}\BinaryInfC{$o$}
 \AxiomC{\word{ikke}}
 \noLine\UnaryInfC{$o\wants a$}
@@ -187,8 +184,7 @@
 \AxiomC{\word{jeg}}
 \noLine\UnaryInfC{$v\wants v$}
 \AxiomC{\word{'a}}
-\noLine\UnaryInfC{$e$}
-\RightLabel{\lift}\UnaryInfC{$v\wants o$}
+\noLine\UnaryInfC{$v^{\circ}\wants o$}
 \RightLabel{\comp}\UnaryInfC{$(v\wants v)\wants v\wants o$}
 \RightLabel{\elim}\BinaryInfC{$v\wants o$}
 \AxiomC{\word{ikke}}

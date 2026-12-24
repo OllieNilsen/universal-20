@@ -13,22 +13,23 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 | Folder | Contents |
 |---|---|
 | `web/` | The browser version |
-| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex` |
+| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex` |
 | `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
 | `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
 | `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
 
 ## The grammar
 
-Types say what a word wants and what it then gives, but nothing about left and right. **Functors follow:** whatever wants an argument comes after that argument, in every language and in every phrase. There are two rules: a phrase is taken by its next modifier, or it is lifted and takes the modifier. A lifted word has its lifted type from the lexicon, as nouns do in English. A phrase is lifted by a step in the derivation. The orders derived are exactly those without a 2-1-3 pattern (No 213). They cover 565 of Dryer's 576 languages. A phrase can also have a waiting part, which is pronounced later. That gives Dutch cross-serial order and Norwegian topics. [FORMAL.md](FORMAL.md) has the grammar and the proofs.
+Types say what a word wants and what it then gives, but nothing about left and right. **Functors follow:** whatever wants an argument comes after that argument, in every language and in every phrase. There are two rules: a phrase is taken by its next modifier, or it is lifted and takes the modifier. A lifted word has its lifted type from the lexicon, as nouns do in English. A phrase is lifted by a step in the derivation. A lifted phrase takes one step of the hierarchy at a time: a single word that wants a level. The orders derived are exactly those without a 2-1-3 pattern (No 213). They cover 565 of Dryer's 576 languages. A phrase can also have a waiting part, which is pronounced later. That gives Dutch cross-serial order and Norwegian topics. [FORMAL.md](FORMAL.md) has the grammar and the proofs.
 
 ```sh
 cd python
 python3 simple.py                   # the two rules: which orders they derive
 python3 typed_clauses.py show       # the 61 Norwegian sentences, each with its derivation or what excludes it
 python3 romance.py show             # the same for 82 Italian and French strings with clitics
+python3 hungarian.py               # Hungarian verbal complexes: every order of four verbs and a prefix, compared with Koopman and Szabolcsi (2000)
 python3 objects.py                  # Holmberg's Generalization as a corollary of No 213, and the order of clitics: all orders, for objects that are lifted or not
-python3 deficiency.py               # the three kinds of objects as strong, weak and clitic pronouns, and Greenberg's Universal 25
+python3 deficiency.py               # three kinds of objects as strong, weak and clitic pronouns, and Greenberg's Universal 25
 python3 clitic_orders.py            # the order of two clitics in 27 varieties of Romance, Greek and Albanian: what is derived and what is not
 python3 corsican.py                 # Corsican u and lu: why the order of clitics changes in imperatives and after negation
 python3 coding.py > ../CODING.md   # the examples behind the 27 varieties and the Corsican patterns, in a table for checking

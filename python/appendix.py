@@ -10,7 +10,7 @@ import romance
 import typed_clauses as typed
 from judgements import D, GAPS, NEW, SENTENCES, SOME
 
-SHORT = {'arguments': 'condition 1', 'modifiers': 'condition 2', 'second': 'condition 3', 'particle': 'condition 4', 'one lift': 'one lift', 'in order': 'arguments in order', 'stranded': 'condition 5', 'landing': 'condition 6',
+SHORT = {'steps': 'one step', 'modifiers': 'condition 1', 'second': 'condition 2', 'particle': 'condition 3', 'one lift': 'one lift', 'in order': 'arguments in order', 'stranded': 'condition 4', 'landing': 'condition 5',
          'one host': 'one host', 'blocking': 'blocking'}
 
 

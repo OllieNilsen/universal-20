@@ -18,6 +18,7 @@ import corsican
 import crossing
 import deficiency
 import holmberg
+import hungarian
 import lambek
 import lifting
 import one_rule_clauses
@@ -261,6 +262,18 @@ class Holmberg(unittest.TestCase):
         self.assertIn('vuole dare me lo', lost)
         self.assertIn('vuole dare lo me', wrong)
 
+    def test_hungarian(self):
+        for (clause, kind), book in hungarian.BOOK.items():
+            for size in {len(o) for o in book}:
+                n = size - (kind == 'prefix')
+                got, listed = hungarian.chain(n, kind == 'prefix', clause), {hungarian.renumber(o) for o in book if len(o) == size}
+                self.assertEqual(got, listed, (clause, kind, size))
+            if kind == 'prefix':
+                self.assertFalse(hungarian.chain(4, True, clause) & set(hungarian.BAD[clause]))
+        for n in (2, 3, 4):                                    # the bare rules, where the finite verb is like the others
+            self.assertEqual(hungarian.bare(n) - {''.join(map(str, range(n + 1, 0, -1)))}, hungarian.chain(n, True, 'nonneutral'))
+        self.assertEqual(sum(o[0] == '1' for o in hungarian.bare(4, unit=False)), 9)
+
     def test_typed_clauses(self):
         """The 61 Norwegian judgements with full types: every derivation is a proof whose lines are all checked."""
         wrong, alone = [], []
@@ -350,10 +363,10 @@ class Holmberg(unittest.TestCase):
         for n, k in objects.SIZES[:5]:
             o, x = [f'O{i}' for i in range(n, 0, -1)], [f'X{i}' for i in range(1, k + 1)]
             for waits in (False, True):
-                self.assertEqual(objects.orders(('lexicon',) * n, k, waits), objects.no_213(n, k))
-                self.assertLessEqual(objects.orders(('inference',) * n, k, waits), objects.no_213(n, k))
+                lifted = objects.orders(('lexicon',) * n, k, waits)
+                self.assertEqual(lifted, {p for p in objects.no_213(n, k) if objects.before(p, 'V', *reversed(o))})            # after the verb, in order
                 self.assertTrue(all(objects.holmberg(p, n, k) for p in objects.no_213(n, k)))
-                self.assertTrue(all(objects.holmberg(p, n, k) for p in objects.orders(('inference',) * n, k, waits, any_result=True)))
+                self.assertTrue(all(objects.holmberg(p, n, k) for p in objects.orders(('lexicon',) * n, k, waits, any_result=True)))
                 never = objects.orders(('never',) * n, k, waits)
                 self.assertTrue(all(objects.before(p, *o) for p in never))
                 self.assertEqual(all(objects.before(p, 'O1', 'V') for p in never), not waits)
@@ -364,21 +377,17 @@ class Holmberg(unittest.TestCase):
         frames = {0: ('V N', 'N V'), 1: ('V N X', 'V X N', 'N V X', 'N X V', 'X N V', 'X V N')}
         for kind in deficiency.SCALE:                                                           # the parser finds the orders of objects.py
             for k, strings in frames.items():
-                want = {' '.join({'V': 'V', 'O1': 'N', 'X1': 'X'}[w] for w in o) for o in objects.orders((kind,), k)}
+                want = {' '.join({'V': 'V', 'O1': 'N', 'X1': 'X'}[w] for w in o) for o in objects.orders(('never' if kind == 'clitic' else 'lexicon',), k)}
                 self.assertEqual({s for s in strings if deficiency.derivable(s, kind, applied=False)}, want)
         coordination = {k for k in product(deficiency.SCALE, repeat=2) if deficiency.derivable('V N and N', k)}
-        self.assertEqual(coordination, {('lexicon', 'lexicon')})
+        self.assertEqual(coordination, {('strong', 'strong')})
         self.assertEqual([deficiency.derivable('V only N', k) for k in deficiency.SCALE], [False, False, True])
-        self.assertTrue(deficiency.derivable('V N and N', 'inference', applied=False))
+        self.assertTrue(deficiency.derivable('V N and N', 'weak', applied=False))
         for sentence, good, string, kinds in deficiency.JUDGED:
             self.assertEqual(deficiency.derivable(string, kinds), bool(good), sentence)
-        fails = lambda arguments, column: {(p, n) for p, n, scale, *holds in deficiency.universal_25(arguments) if scale and not holds[column]}
-        self.assertEqual([fails(a, 0) for a in (True, False)], [set(), set()])
-        self.assertEqual(fails(True, 1), set())
-        self.assertTrue(all(('V', 'O1') in objects.orders((k,), 0, True) for k in deficiency.SCALE))   # a waiting verb can precede every kind of object
-        waiting = lambda which: {(p, n) for p, n, _, can, _ in deficiency.universal_25_waiting(which) if not can}
-        self.assertEqual((waiting('every object'), waiting('pronouns')), (set(), {(p, 'never') for p in deficiency.SCALE}))
-        self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
+        fails = lambda waits: {(p, n) for p, n, _, holds in deficiency.universal_25(waits) if not holds}
+        self.assertEqual([fails(w) for w in (None, 'every object')], [{('strong', 'clitic')}, set()])
+        self.assertEqual(fails('pronouns'), {('clitic', 'clitic'), ('strong', 'clitic')})           # only if noun phrases are plain
         self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
 
     def test_coding(self):
@@ -390,8 +399,8 @@ class Holmberg(unittest.TestCase):
 
     def test_loro(self):
         """deficiency.py, a counterexample: Non dirò mai loro tutto needs a pronoun lifted in the lexicon, which can then be coordinated."""
-        self.assertEqual([k for k in deficiency.SCALE if deficiency.derivable('V X N', k)], ['lexicon'])
-        self.assertTrue(deficiency.derivable('V X N and N', 'lexicon'))
+        self.assertEqual([k for k in deficiency.SCALE if deficiency.derivable('V X N', k)], ['strong'])
+        self.assertTrue(deficiency.derivable('V X N and N', 'strong'))
 
     def test_clitic_orders(self):
         """clitic_orders.py: deficient pronouns have one order before the verb and two after it. Seven varieties have two before it."""
@@ -407,15 +416,11 @@ class Holmberg(unittest.TestCase):
         self.assertEqual([clitic_orders.single(o) for o in clitic_orders.BORGOMANERO[0]], [{True}] * 3)
 
     def test_corsican(self):
-        """corsican.py: lu is lifted in the lexicon, and u is not. Only lu can be second, and only where the accusative is wanted last."""
+        """corsican.py: lu can take the dative, and u cannot. Only lu can be second, and only where the accusative is wanted last."""
         self.assertEqual([corsican.orders('A', lifted, waits) for lifted in (False, True) for waits in (False, True)],
                          [{'A D V'}, {'V A D'}, {'A D V', 'D A V'}, {'V A D', 'V D A'}])
         self.assertEqual([corsican.orders('D', lifted, waits) for lifted in (False, True) for waits in (False, True)], [{'D A V'}, {'V D A'}] * 2)
-        for last, kinds, names in (('A', ('never', 'lexicon'), 'DA'), ('D', ('lexicon', 'never'), 'AD')):       # objects.py derives these too
-            name = {'V': 'V', 'O1': names[0], 'O2': names[1]}
-            for waits in (False, True):
-                self.assertLessEqual(corsican.orders(last, True, waits), {' '.join(name[w] for w in o) for o in objects.orders(kinds, 0, waits)})
-        self.assertEqual([len(corsican.failures(a)) for a in ('lexicon', 'weak', 'mood')], [0, 11, 10])
+        self.assertEqual([len(corsican.failures(a)) for a in ('pair', 'weak', 'mood')], [0, 11, 10])
         self.assertFalse(any(r[3] == 'u' and r[4] in ('D A V', 'V D A') for r in corsican.DATA if r[1] == 'A'))
 
     def test_me_se(self):

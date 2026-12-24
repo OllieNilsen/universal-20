@@ -2,8 +2,8 @@
 
 Before the verb, some varieties have both me se and se me. After it, they only have se me. Three accounts of se:
   argument   se is a pronoun that the verb wants. Neither it nor the dative is lifted, or they are weak (clitic_orders.py)
-  lifter     as an argument, but the outer pronoun is lifted in the lexicon, like Corsican lu (corsican.py)
-  modifier   inherent se is no argument. It takes a verb phrase and gives one, o -o o, and stands before it, like lu
+  lifter     as an argument, but the outer pronoun can want the inner one, like Corsican lu (corsican.py)
+  modifier   inherent se is no argument. It takes a verb phrase and gives one, o -o o, and stands before it. o is a level, so the verb phrase can be lifted to take se
 A modifier can pass on the open argument of the verb, as adverbs do. Languages differ in whether se does (never, may, must), and for which persons.
 Two conditions are used that are already in the grammar:
   landing    a waiting verb lands as soon as a modifier is added (typed_clauses.py, for adverbs)
@@ -64,7 +64,7 @@ def argument():
     for first, last in ('DS', 'SD'):
         name = {'V': 'V', 'O1': first, 'O2': last}
         for after in ('waits', 'weak'):
-            got = objects.orders(('never',) * 2, 0) | (objects.orders(('never',) * 2, 0, True) if after == 'waits' else objects.orders(('inference',) * 2, 0))
+            got = objects.orders(('never',) * 2, 0) | (objects.orders(('never',) * 2, 0, True) if after == 'waits' else objects.orders(('lexicon',) * 2, 0))
             words = {' '.join(name[w] for w in o) for o in got}
             out[f'{last} outside, {after}'] = {o for o in words if o[2] != 'V'}                # not split by the verb
     return out

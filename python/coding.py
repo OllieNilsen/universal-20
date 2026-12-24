@@ -66,7 +66,7 @@ D is the dative, A the accusative, S the reflexive *se*, V the verb, and X a wor
 - **SB**: Savoia and Baldi (2024)
 - **O**: Ordóñez (2002), who cites other works for most of these data
 
-**Result** says what the grammar needs. *Clitics*: neither pronoun is lifted. *Lifted*: one or both are lifted by an inference. *Not derived*: both orders are found before the verb.
+**Result** says what the grammar needs. *Clitics*: neither pronoun is lifted. *Lifted*: one or both are lifted in the lexicon. *Not derived*: both orders are found before the verb.
 
 ## The 27 varieties
 

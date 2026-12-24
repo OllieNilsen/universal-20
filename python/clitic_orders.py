@@ -9,9 +9,9 @@ Every order is taken from the literature. The coding has not been checked by any
   O     Ordóñez (2002), Some clitic combinations in the syntax of Romance, with the sources cited there
 
 Assumptions: within a variety, a verb wants its two pronouns in one order. The verb may wait, as in romance.py. A pronoun is
-  clitic    never lifted            or   weak    lifted over the verb by an inference.
+  clitic    never lifted            or   weak    lifted over the verb in the lexicon.
 Then the grammar derives one order before the verb, and both after it: V waits for clitics, which keep their order, and weak pronouns are reversed.
-The four Corsican varieties that this does not derive are derived in corsican.py, where lu is lifted in the lexicon.
+The four Corsican varieties that this does not derive are derived in corsican.py, where lu can want the dative.
 The three with me se are derived in me_se.py, where se is no argument.
 It allows, but does not explain, which adverbs a Borgomanero clitic follows (mija, già, piö) and which it precedes, and that the verb there must land last.
 
@@ -58,7 +58,7 @@ INTERPOLATION = {'O X V': 'MP 29: Portuguese, Cosentino, Triestino'}
 @cache
 def derived(first, last, size, clitics):
     """{order} for a verb that wants its pronouns in the order first, last. clitics: neither pronoun is lifted. Otherwise each may be."""
-    kinds = [('never', 'never')] if clitics else product(('never', 'inference'), repeat=2)
+    kinds = [('never', 'never')] if clitics else product(('never', 'lexicon'), repeat=2)
     name = {'V': 'V', 'O1': first, 'O2': last, 'X1': 'X'}
     return {' '.join(name[w] for w in o) for k in kinds for waits in (False, True) for o in objects.orders(k, int(size), waits)}
 
