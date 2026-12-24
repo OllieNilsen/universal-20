@@ -41,3 +41,7 @@ SOME = {'4a', '6', '7b'}
 GAPS = [('161a', 0, 'S v9 Ow a4 G'.split()), ('161b', 1, 'S v9 Ow a4 U'.split()), ('162', 0, 'v9 v1 S Ow a4 G'.split()), ('163a', 1, 'v9 G v1 S Ow a4'.split()), ('163b', 0, 'v9 U v1 S Ow a4'.split())]
 SENTENCES |= dict(zip([n for n, _, _ in GAPS], """Jeg kysset henne aldri uten_å_danse_med_pg_først|Jeg kysset henne aldri uten_å_danse_med_henne_først|Kysset har jeg henne aldri uten_å_danse_med_pg_først
 Kysset uten_å_danse_med_pg_først har jeg henne aldri|Kysset uten_å_danse_med_henne_først har jeg henne aldri""".replace('\n', '|').split('|')))
+
+# Judged by Øystein Nilsen after the grammar had given its verdict, so not among the 61: 'n har jeg ikke sett, Gitt henne har jeg boka ikke, Kysset vil jeg ikke ha Marit, Gitt Ola har jeg den ikke
+PREDICTED = [("*'n har jeg ikke sett", 0, 'Ow v1 S a4 v9'.split()), ('*Gitt henne har jeg boka ikke', 0, 'v9 Iw v1 S O a4'.split()),
+             ('*Kysset vil jeg ikke ha Marit', 0, 'v9 v1 S a4 v2 O'.split()), ('Gitt Ola har jeg den ikke', 1, 'v9 I v1 S Ow a4'.split())]

@@ -43,7 +43,7 @@ import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from judgements import D, GAPS, NEW
+from judgements import D, GAPS, NEW, PREDICTED
 
 
 class NounPhrase(unittest.TestCase):
@@ -423,6 +423,12 @@ class Holmberg(unittest.TestCase):
         self.assertIn('D V S', me_se.modifier('may', host=False))
         self.assertEqual((sum(me_se.HEAP.values()), me_se.HEAP['me se', 'se te']), (234, 0))
         self.assertTrue(all(a / b < c / d for a, b, c, d in me_se.COSER))                       # te se is always more common than me se
+
+    def test_predicted(self):
+        """Four judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
+        for sentence, good, w in PREDICTED:
+            self.assertEqual((typed_clauses.derivable(w), words.derive(w)), (bool(good), bool(good)), sentence)
+        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)]])
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
