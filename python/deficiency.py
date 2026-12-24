@@ -81,6 +81,16 @@ def universal_25(arguments):
     return out
 
 
+
+def universal_25_waiting(which, arguments=True):
+    """The same for a verb that waits and lands in front of its objects. which: 'every object', or 'pronouns' only. Then what lands is first, whatever the kind."""
+    out = []
+    for pronoun, noun in product(SCALE, repeat=2):
+        n = {'V N'} if which == 'every object' else sides(noun, arguments)
+        out.append((pronoun, noun, SCALE.index(pronoun) <= SCALE.index(noun), 'V N' in n, 'N V' not in n))
+    return out
+
+
 if __name__ == '__main__':
     for applied in (True, False):
         print(f'\nWhere each kind can stand, {"with" if applied else "without"} the assumption that a phrase lifted by an inference is applied')
@@ -93,7 +103,10 @@ if __name__ == '__main__':
         print(f"  {'' if good else '*'}{sentence}: {'derived' if derivable(string, kinds) else 'not derived'}")
     print('\nUniversal 25: if the pronoun follows the verb, so does the noun phrase')
     for arguments in (True, False):
-        print(f'  a phrase is {"not " if arguments else ""}lifted to take an argument')
+        print(f'  the verb does not wait, and a phrase is {"not " if arguments else ""}lifted to take an argument')
         for pronoun, noun, scale, can, dominant in universal_25(arguments):
             print(f'    pronoun {NAME[pronoun]:7} noun phrase {NAME[noun]:7} {"on the scale " if scale else "off the scale"} '
                   f'{"can follow: holds" if can else "can follow: FAILS"} | {"dominant order: holds" if dominant else "dominant order: FAILS"}')
+    for which in ('every object', 'pronouns'):
+        rows = universal_25_waiting(which)
+        print(f'  the verb waits with {which}: a noun phrase can follow in {sum(r[3] for r in rows)} of 9, and in {sum(r[3] for r in rows if r[2])} of the 6 on the scale')

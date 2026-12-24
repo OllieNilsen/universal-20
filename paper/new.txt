@@ -621,6 +621,21 @@ The analysis makes predictions that can be tested. No variety should have \word{
 
 \emph{Strong, weak and clitic.} The three kinds of objects are reminiscent of the strong, weak and clitic pronouns of Cardinaletti and Starke (1999), but they are not the same. In the manuscript of that paper, Italian \word{loro} is classified as weak. It cannot be coordinated, but it follows an adverb in \word{Non dirò mai loro tutto} (not I-will-say never to-them everything) (Cardinaletti and Starke 1994). In the present grammar, that position requires a pronoun which is lifted in the lexicon, and such a pronoun should allow coordination. Corsican \word{lu} raises the same problem, as it has the type of a full noun phrase but is a clitic. What lifting accounts for is thus where a pronoun can stand, and not everything that distinguishes the three classes.
 
+\subsection{Universal 25}
+\label{sec:u25}
+
+Universal 25 in Greenberg (1963) says that if the pronominal object follows the verb, so does the nominal object. Does this follow from the three kinds of objects? By proposition~\ref{prop:objects}, an object can follow the verb for two reasons.
+
+First, the verb may wait and land in front of its objects. If the verb waits no matter what its objects are, it lands in front of noun phrases as well as pronouns. In this case, nothing has to be assumed about how pronouns and noun phrases differ.
+
+Second, the pronoun may be lifted. Here an assumption is needed. Suppose that no language lifts its pronouns more freely than its noun phrases, where being lifted in the lexicon is more than being lifted by an inference, and that is more than never being lifted. If the pronoun can follow the verb, the noun phrase is then lifted as well, and can follow it too. Without this assumption, a language could have lifted pronouns and noun phrases that are only arguments, and Universal 25 would be violated (\script{deficiency.py}).
+
+This shows that a noun phrase \emph{can} follow the verb if a pronoun can. Greenberg's statement is about the dominant order, and this is not derived in general. A noun phrase that is lifted in the lexicon may still take the verb on its right. The first condition in section~\ref{sec:conditions} excludes this, since it says that a phrase is not lifted to take an argument. In languages where it holds, Universal 25 follows in Greenberg's sense, too. If it does not hold, noun phrases may precede the verb while pronouns follow it.
+
+Two languages have been described in this way. In Äiwoo, some verbs have nominal objects before them and pronominal objects after them, according to Næss (2010). Tokizaki and Kuwana (2020), through whom I cite this, attribute the order to focus. In Persian, both noun phrases and full pronouns precede the verb, while a bound pronoun can follow it: \word{u-râ did-im}, \word{did-im-aš} `we saw him/her' (Samvelian and Tseng 2010). Samvelian and Tseng argue that the bound forms are suffixes. If so, they do not bear on the order of words. Otherwise, Persian is a counterexample to Universal 25, but not to the grammar.
+
+Universal 25 is thus not a corollary in the way that Holmberg's Generalization is. The part that concerns waiting follows, and the rest depends on an assumption about pronouns which comes close to stating the universal itself.
+
 \section{Waiting and base order}
 \label{sec:out}
 
@@ -970,6 +985,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item The Norwegian examples in appendix~\ref{app:norwegian} have been checked against the text of Nilsen (2003, 2005).
 \item Most of the French and Italian judgements in section~\ref{sec:clitics} are standard ones given from memory, and they need references or a native speaker. Colloquial \word{donne-moi-le} should be checked, since it is not derived. The relevant parts of Manzini and Pescarini (2022) and Solà (2002) have been read. Kayne (1989, 1991, 2000) is cited through them, and Miller and Sag (1997) through abstracts and citing papers.
 \item The 27 varieties in section~\ref{sec:varieties} were coded by Claude from the works cited there, and the coding has not been checked by anyone else. The examples are listed in \texttt{CODING.md}. The Greek, Occitan, Spanish, Catalan and Judeo-Spanish data are cited through Ordóñez (2002). Of Cardinaletti and Starke (1994), only the passages on \word{loro}, \word{moi} and coordination have been read, and it should be checked that the published version says the same. Savoia and Manzini (2015) was read in the accepted manuscript.
+\item Greenberg (1963) is cited for the wording of Universal 25, which was taken from later works. Næss (2010) has not been read, and Tokizaki and Kuwana (2020) is a conference abstract. Of Samvelian and Tseng (2010), only the description of the data has been read.
 \item Montague (1973) and Cardinaletti and Starke (1999) have not been reread for this draft. Their bibliographic details were checked by web search, except the last page of Cardinaletti and Starke, given as 233 or 234.
 \item Seki et al. (1991) and Weir and Joshi (1988) have not been read. The facts about multiple context-free languages in section~\ref{sec:power} are standard, but need exact references.
 \item The claims of novelty, above all relative to Medeiros (2024) and Steedman (2020), have not been checked against the full papers.

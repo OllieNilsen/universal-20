@@ -375,6 +375,9 @@ class Holmberg(unittest.TestCase):
         fails = lambda arguments, column: {(p, n) for p, n, scale, *holds in deficiency.universal_25(arguments) if scale and not holds[column]}
         self.assertEqual([fails(a, 0) for a in (True, False)], [set(), set()])
         self.assertEqual(fails(True, 1), set())
+        self.assertTrue(all(('V', 'O1') in objects.orders((k,), 0, True) for k in deficiency.SCALE))   # a waiting verb can precede every kind of object
+        waiting = lambda which: {(p, n) for p, n, _, can, _ in deficiency.universal_25_waiting(which) if not can}
+        self.assertEqual((waiting('every object'), waiting('pronouns')), (set(), {(p, 'never') for p in deficiency.SCALE}))
         self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
         self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
 

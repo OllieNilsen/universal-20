@@ -33,7 +33,11 @@ Greenberg: if a pronominal object follows the verb, so does a nominal object. As
 - **If a pronoun can follow the verb, a noun phrase can too.** This follows. It fails only in languages that are off the scale.
 - **The same for dominant orders** follows only if a phrase is not lifted to take an argument, as in Norwegian. Otherwise a language may settle on *noun phrase – verb – pronoun*. That order has been reported for Äiwoo, but the analysis is disputed.
 
+- **If the verb waits**, the scale is not needed. A waiting verb lands in front of noun phrases and pronouns alike, unless a language lets it wait with pronouns only.
+
 The scale is an assumption, so the first point is mostly a restatement of it. What is gained is that the scale is the one that weak pronouns need anyway.
+
+**Persian** also has noun phrases before the verb and a pronoun after it: *did-im-aš* (saw-we-him). Samvelian and Tseng (2010) argue that *-aš* is a suffix, and the full pronoun precedes the verb, *u-râ did-im*. If *-aš* counts as a pronominal object, Universal 25 is false for Persian, but the order is still derived.
 
 ## Two clitics
 
@@ -117,6 +121,7 @@ The examples were taken from the works below and coded by Claude. The coding has
 - Ordóñez (2002), Some clitic combinations in the syntax of Romance. The Greek, Occitan, Murcian, Judeo-Spanish, Catalan and Valencian data are cited from there, not from the original works
 - Savoia and Baldi (2024), Mesoclisis and enclisis of object clitics in some Northern Italian dialects
 - Savoia and Manzini (2015), L'ordre des clitiques objets dans les variétés corses (accepted manuscript)
+- Samvelian and Tseng (2010), Persian object clitics and the syntax-morphology interface. Only the description of the data was read
 - Tortora (2002), Romance enclisis, prepositions, and aspect
 
 Not read for these notes: Cardinaletti and Starke (1999, the published version), Greenberg (1963), and Partee and Rooth (1983), who are followed on what can be coordinated. The report on Äiwoo (Næss 2010) is known only from a conference abstract by Tokizaki.
