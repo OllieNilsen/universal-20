@@ -1,5 +1,5 @@
 \begin{abstract}
-Of the 24 logically possible orders of demonstrative, numeral, adjective and noun, Cinque (2005) derives 14, and nearly all languages use one of them. In this paper, I derive the same 14 orders without movement, in a grammar where words have types, but the types do not mention left or right. Order is determined by a single principle: whatever wants an argument comes after it. Orders differ because a phrase can be lifted, so that it wants its modifier, rather than the other way around. With a limit on lifting, the orders derived are exactly those without a 2-1-3 pattern. I then show that the same rules extend to other areas. They derive the possible orders of Germanic verb clusters, and, if words can wait to be pronounced, cross-serial and nested dependencies for any number of verbs. With a few assumptions about Hungarian, they also derive the orders of its infinitives. Holmberg's Generalization follows as a corollary: an object that is lifted can only precede an adverb if the verb does so too. This suggests that Universal 20 and Holmberg's Generalization are due to the same restriction. An object that is not lifted precedes the verb instead, unless the verb waits, and this is what we find with clitics in French and Italian. The order of such clitics is the same whether or not the verb waits. In each area, I try to separate what follows from what has to be assumed. Finally, I compare the grammar to accounts of the noun phrase with movement and with a stack, and to a grammar where words choose sides. They fit the facts about equally well, and need about the same number of assumptions.
+Of the 24 logically possible orders of demonstrative, numeral, adjective and noun, Cinque (2005) derives 14, and nearly all languages use one of them. In this paper, I derive the same 14 orders without movement, in a grammar where words have types, but the types do not mention left or right. Order is determined by a single principle: whatever wants an argument comes after it. Orders differ because a phrase can be lifted, so that it wants its modifier, rather than the other way around. With a limit on lifting, the orders derived are exactly those without a 2-1-3 pattern. I then show that the same rules extend to other areas. They derive the possible orders of Germanic verb clusters, and, if words can wait to be pronounced, cross-serial and nested dependencies for any number of verbs. With a few assumptions about Hungarian, they also derive the orders of its infinitives. Holmberg's Generalization follows as a corollary: an object that is lifted can only precede an adverb if the verb does so too. This suggests that Universal 20 and Holmberg's Generalization are due to the same restriction. An object that is not lifted precedes the verb instead, unless the verb waits, and this is what we find with clitics in French and Italian. The order of such clitics is the same whether or not the verb waits. The aim is not to derive everything, but to find out what has to be assumed in a system that allows the orders we find, and no others. In each area, I therefore try to separate what follows from what does not. Finally, I compare the grammar to accounts of the noun phrase with movement and with a stack, and to a grammar where words choose sides. They fit the facts about equally well, and need about the same number of assumptions.
 \end{abstract}
 
 \section{Introduction}
@@ -10,7 +10,7 @@ The grammar has functors, which want something, and arguments, which are what fu
 
 For the noun phrase, this is no better than the alternatives. The 14 orders cover 565 of the 576 languages in Dryer (2018), and this is of course the same for every account that derives them. The question is therefore what else the grammar can do. I will argue that the same rules, with the same limit, account for the order of verbs in Germanic and Hungarian clusters, for cross-serial dependencies, for the core of Holmberg's Generalization in Norwegian, and for the position and order of clitics in French and Italian. In particular, it turns out that Holmberg's Generalization and the position of Romance clitics are two sides of the same fact. An object either wants the verb, and then it cannot precede an adverb without the verb, or it is only wanted by the verb, and then it precedes the verb, unless the verb waits to be pronounced.
 
-Not everything follows from the rules. Each of these areas requires assumptions of its own, above all the Norwegian clauses, and I will try to be clear about which they are. Towards the end of the paper, I ask what the grammar has to assume in comparison with other accounts of the noun phrase, and with one where words choose sides, as in Steedman (2000, 2020). Since they all fit the facts, what remains is Ockham's Razor: other things being equal, one should prefer the account that assumes the least.
+I do not try to derive everything here. The question is rather what one has to assume in order to set up a system that defines all and only the orders that are found. The two rules and the hierarchy take us part of the way, but not all of it. The limit on lifting has to be assumed, and each of these areas requires assumptions of its own, above all the Norwegian clauses. I will try to be clear about which they are, and section~\ref{sec:conclusion} lists them. Why they should hold is a different question, which I leave for separate work. Towards the end of the paper, I ask what the grammar has to assume in comparison with other accounts of the noun phrase, and with one where words choose sides, as in Steedman (2000, 2020). Since they all fit the facts, what remains is Ockham's Razor: other things being equal, one should prefer the account that assumes the least.
 
 The paper is organized as follows. Section~\ref{sec:grammar} presents the grammar and proves which orders it derives. Section~\ref{sec:clusters} is devoted to verb clusters, section~\ref{sec:holmberg} to Holmberg's Generalization, and section~\ref{sec:clitics} to Romance clitics. Section~\ref{sec:out} addresses words that wait. In section~\ref{sec:comparison}, the grammar is compared to the alternatives, and in section~\ref{sec:common}, I discuss why some orders are more common than others. There is an interactive version of the grammar on the \href{https://ollienilsen.github.io/universal-20/web/}{web page}, and the code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}. The appendices list the sentences and orders behind the numbers in sections~\ref{sec:clusters} to~\ref{sec:clitics}, and the web page shows the derivation of each.
 
@@ -894,17 +894,50 @@ The conclusion must be that the frequencies do not favour any of these accounts 
 \end{itemize}
 
 \section{Conclusion and future work}
+\label{sec:conclusion}
 
 I have presented a grammar where the types of words do not mention left or right, and where whatever wants an argument follows it. With a limit on lifting, the orders of the noun phrase that it derives are exactly Cinque's 14. The same rules give the orders of verb clusters. In Hungarian, the possible orders are those where the basic steps come before the lifted ones. If words can wait, they also give cross-serial dependencies with any number of verbs, while the grammar stays within the multiple context-free languages.
 
-Holmberg's Generalization is a corollary, given that objects are lifted. It follows from No 213, and also directly from the limit on lifting. If they are not, they precede the verb unless it waits, and keep their order, as clitics in French and Italian do. In 20 of 27 varieties, the order of two clitics is as expected, and the other seven need further assumptions. The first of these results is an argument for No 213, however it is derived. The second is an argument for the principle that functors follow. A good deal remains to be stipulated, in particular the five conditions on Norwegian, which words are lifted in the lexicon, how high clitics go, and what may wait.
+Holmberg's Generalization is a corollary, given that objects are lifted. It follows from No 213, and also directly from the limit on lifting. If they are not, they precede the verb unless it waits, and keep their order, as clitics in French and Italian do. In 20 of 27 varieties, the order of two clitics is as expected, and the other seven need further assumptions. The first of these results is an argument for No 213, however it is derived. The second is an argument for the principle that functors follow.
 
 As for the noun phrase, the accounts turn out to be more alike than they seem. In all of them, eight orders are derived if modifiers can stand on either side, six more require movement, a stack or composition, and ten are excluded by a restriction that treats left and right differently. Whether this restriction should be derived from a direction and a limit on lifting, or stated about words that have sides, is not decided by the noun phrase or by verb clusters.
 
 It is often claimed that an account excludes an order, when all that has been shown is that no derivation has been found. Here, there is a proof that none exists. Of course, the proof only holds for the rules and the types as stated, so those are what one should take issue with.
 
-I leave six questions for future work:
+The purpose of the paper has been to single out what has to be assumed, and not to derive it. The hierarchy, which is itself assumed, and the two rules allow the orders that are found, or nearly all of them. In order to exclude the others, the following are the main things that have to be assumed as well:
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{9.6cm}l@{}}
+\toprule
+Assumption & Section\\
+\midrule
+\emph{In every area}\\
+Functors follow & \ref{sec:grammar}\\
+Only \lift{} and \comp{} are used & \ref{sec:limit}\\
+One step: a lifted phrase takes a single word that wants a level & \ref{sec:limit}\\
+What may wait, and where it lands & \ref{sec:out}\\
+\midrule
+\emph{In some areas}\\
+A limit on the number of open arguments & \ref{sec:power}\\
+Units, in Hungarian & \ref{sec:hungarian}\\
+The order in which a verb takes its arguments & \ref{sec:types}, \ref{sec:high}\\
+Norwegian clauses: verb second, low subjects and five conditions & \ref{sec:types}, \ref{sec:conditions}\\
+One host and blocking, for Romance clitics & \ref{sec:high}\\
+No language lifts its pronouns but not its noun phrases & \ref{sec:u25}\\
+\midrule
+\emph{In the lexicon}\\
+Which words are lifted & \ref{sec:limit}, \ref{sec:types}\\
+The mark on weak pronouns, with One lift & \ref{sec:types}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These differ in kind. What is listed under the lexicon is a matter of how words and languages differ, and one does not expect it to follow from anything. The assumptions made in every area are the ones that call for an explanation. Those in between may turn out to be special cases of something more general, or facts about single languages. I hope that it is useful to have them stated separately, so that they can be pursued one by one.
+
+I leave seven questions for future work:
 \begin{itemize}
+\item \textbf{The limit on lifting.} Can One step, or the whole limit, be derived in a logic with more than one arrow, as suggested in section~\ref{sec:limit}?
 \item \textbf{A-movement.} It is possible that passive and raising are closer to this system than topicalization is. In \word{Ola ble ikke sett} (Ola was not seen), an object that stood at the object level would precede an adverb and the verb, which is a 2-1-3 pattern. Suppose instead that the passive changes the type of the verb, so that its argument enters the hierarchy as a subject. Then nothing moves and the order is an ordinary one. A raising verb could combine with a phrase whose subject is still an open argument. I have not worked out either of these ideas.
 \item \textbf{Clitics.} Is there a variety with \word{me se} after the verb? Do speakers who only have \word{me se} before the verb reject \word{caérseme}?
 \item \textbf{Landing places.} What decides which words may wait, and where they land? Can the answer also explain locality, and why waiting is rare in the noun phrase?
