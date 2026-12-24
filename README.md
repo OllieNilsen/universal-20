@@ -46,6 +46,8 @@ cd ../sim
 cargo run --release --example one_rule   # the learning simulation with this grammar
 ```
 
+[CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
+
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 
 ## The earlier grammar
