@@ -376,6 +376,11 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
         self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
 
+    def test_loro(self):
+        """deficiency.py, a counterexample: Non dirò mai loro tutto needs a pronoun lifted in the lexicon, which can then be coordinated."""
+        self.assertEqual([k for k in deficiency.SCALE if deficiency.derivable('V X N', k)], ['lexicon'])
+        self.assertTrue(deficiency.derivable('V X N and N', 'lexicon'))
+
     def test_clitic_orders(self):
         """clitic_orders.py: deficient pronouns have one order before the verb and two after it. Seven varieties have two before it."""
         self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, False) if o.endswith('V')}, {'A D V'})

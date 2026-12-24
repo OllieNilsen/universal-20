@@ -2,7 +2,7 @@
 
 Notes on what the grammar in [FORMAL.md](FORMAL.md) says about pronouns. The scripts are `python/deficiency.py`, `python/clitic_orders.py`, `python/corsican.py` and `python/me_se.py`. They build on `python/objects.py`, where Holmberg's Generalization is a corollary for objects that are lifted.
 
-**In short.** A pronoun can be lifted in the lexicon, lifted by an inference, or not lifted at all. This looks like Cardinaletti and Starke's strong, weak and clitic pronouns. It gives one order of two clitics before the verb, and up to two after it. That holds in 20 of 27 varieties. The other seven can be derived if Corsican *l-* is a lifter and inherent *se* is a modifier. These two analyses were made with the data known, so they are not tests.
+**In short.** A pronoun can be lifted in the lexicon, lifted by an inference, or not lifted at all. This looks like Cardinaletti and Starke's strong, weak and clitic pronouns, but Italian *loro* does not fit. It gives one order of two clitics before the verb, and up to two after it. That holds in 20 of 27 varieties. The other seven can be derived if Corsican *l-* is a lifter and inherent *se* is a modifier. These two analyses were made with the data known, so they are not tests.
 
 ## The three kinds
 
@@ -18,6 +18,13 @@ Notes on what the grammar in [FORMAL.md](FORMAL.md) says about pronouns. The scr
 - \**Jeg så bare 'n* (I saw only him)
 
 Both were judged by Øystein Nilsen after the program had excluded them. The type of *og* and *bare* is an assumption. It was chosen with Cardinaletti and Starke's pattern in mind.
+
+**A counterexample: Italian *loro*.** Cardinaletti and Starke classify it as weak. It cannot be coordinated, but it follows an adverb after the verb:
+
+- *Non dirò mai loro tutto* (not I.will.say never to.them everything)
+- \**Non metterò mai loro e loro il cappuccio* (not I.will.put never to.them and to.them the cap)
+
+The first order needs a pronoun that is lifted in the lexicon, and then the second is wrongly allowed. So the types do not explain in general why deficient pronouns cannot be coordinated. They do so for *'n*.
 
 ## Universal 25
 
@@ -40,7 +47,7 @@ Let a verb want its two pronouns in one order, the same in every context. The ve
 So the order before the verb cannot vary, and the order after it can. Of 27 varieties of Romance, Greek and Albanian:
 
 - **12 need only clitics.** Italian has *me lo dà* and *darmelo*. In Firmo Albanian the plural ending can split the clitics, but they keep their order: *m-ni-ɛ* (me-PL-it).
-- **8 need a lifted pronoun**, since the order is reversed after the verb. In French the reversed form is *moi*, not *me*. Greek has both orders in imperatives, and no difference in form is reported.
+- **8 need a lifted pronoun**, since the order is reversed after the verb. In French the reversed form is *moi*, not *me*, and Cardinaletti and Starke also take this *moi* to be weak. Greek has both orders in imperatives, and no difference in form is reported.
 - **7 are not derived.** All seven have two orders before the verb.
 
 Four of the 12 have only one order in the data, so they test nothing. Of the 23 varieties with more than one order, 16 are derived.
@@ -86,7 +93,7 @@ This gives 9 of 9 patterns. With *se* as an argument it is 6, and as a lifter 2.
 
 ## What is still stipulated
 
-- **Type and size are not the same.** *Lu* has the type of a noun phrase, but it is still a clitic. So the three types cannot be all there is to Cardinaletti and Starke's distinction.
+- **Type and size are not the same.** *Lu* has the type of a noun phrase, but it is still a clitic. *Loro* needs that type too, but cannot be coordinated. So the three types cannot be all there is to Cardinaletti and Starke's distinction.
 - **When the verb lands.** It lands when *se* is added, but not when *lu* is. One is a modifier and the other supplies an argument, but nothing explains why that matters.
 - **Too many orders.** *Lu* allows both orders everywhere, and several Corsican varieties are reported with only one. Valencian is predicted to have *se me* before the verb too, and this is not mentioned.
 - **Reversal without a special form.** In Greek, Occitan, the Auvergne and Valencian, nothing but the order shows that a pronoun is lifted.
@@ -104,6 +111,7 @@ This gives 9 of 9 patterns. With *se* as an argument it is 6, and as a lifter 2.
 The examples were taken from the works below and coded by Claude. The coding has not been checked by anyone else.
 
 - Baldi and Savoia (2020), Clitics in imperative: proclisis, enclisis and mesoclisis in Albanian and in Italo-Romance varieties of Lausberg area
+- Cardinaletti and Starke (1994), The typology of structural deficiency (manuscript). Only the passages on *loro*, *moi* and coordination were read
 - Heap (2008), Morphosyntactic theory needs Iberian linguistic geography (and vice-versa)
 - Manzini and Pescarini (2022), The clitic string as a Pair Merge sequence (accepted manuscript)
 - Ordóñez (2002), Some clitic combinations in the syntax of Romance. The Greek, Occitan, Murcian, Judeo-Spanish, Catalan and Valencian data are cited from there, not from the original works
@@ -111,4 +119,4 @@ The examples were taken from the works below and coded by Claude. The coding has
 - Savoia and Manzini (2015), L'ordre des clitiques objets dans les variétés corses (accepted manuscript)
 - Tortora (2002), Romance enclisis, prepositions, and aspect
 
-Not read for these notes: Cardinaletti and Starke (1999), Greenberg (1963), and Partee and Rooth (1983), who are followed on what can be coordinated. The report on Äiwoo (Næss 2010) is known only from a conference abstract by Tokizaki.
+Not read for these notes: Cardinaletti and Starke (1999, the published version), Greenberg (1963), and Partee and Rooth (1983), who are followed on what can be coordinated. The report on Äiwoo (Næss 2010) is known only from a conference abstract by Tokizaki.

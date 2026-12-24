@@ -10,6 +10,9 @@ Assumptions beyond the two rules:
   scale      clitic < weak < strong, and in no language is a pronoun higher on the scale than a full noun phrase
   arguments  (a choice for each language) a phrase is not lifted to take an argument, as in Norwegian. Then a lifted object follows the verb
 
+A counterexample to the match with their classes: Italian loro is weak for them, but follows an adverb after the verb, Non dirò mai loro tutto (their 53a).
+Here that order needs a pronoun lifted in the lexicon, and such a pronoun is wrongly allowed in a coordination, *mai loro e loro (their 11b).
+
 python3 deficiency.py"""
 from itertools import product
 
