@@ -11,6 +11,7 @@ import directions
 import flip
 import application
 import clauses
+import clitic_orders
 import crossing
 import deficiency
 import holmberg
@@ -372,6 +373,19 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(fails(True, 1), set())
         self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
         self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
+
+    def test_clitic_orders(self):
+        """clitic_orders.py: deficient pronouns have one order before the verb and two after it. Seven varieties have two before it."""
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, False) if o.endswith('V')}, {'A D V'})
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, True) if o[0] == 'V'}, {'V A D'})
+        self.assertEqual({o for o in clitic_orders.derived('D', 'A', 0, False) if o[0] == 'V'}, {'V A D', 'V D A'})
+        self.assertTrue(all(o.index('A') < o.index('D') for o in clitic_orders.derived('D', 'A', 1, True)))      # split or not
+        done = clitic_orders.results()
+        failed = {name for name, r in done.items() if isinstance(r, list)}
+        before = {name for name, _, orders, _ in clitic_orders.DATA if sum(o.endswith('V') for o in orders) > 1}
+        self.assertEqual(failed, before)
+        self.assertEqual((len(done), len(failed), sum(r == 'weak' for r in done.values())), (27, 7, 8))
+        self.assertEqual([clitic_orders.single(o) for o in clitic_orders.BORGOMANERO[0]], [{True}] * 3)
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
