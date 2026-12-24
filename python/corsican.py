@@ -10,6 +10,7 @@ Two other accounts of lu are compared:
   weak   lu is lifted over the verb by an inference, like Norwegian 'n (clitic_orders.py)
   mood   lu is a plain e, but imperatives, infinitives and negated verbs want their pronouns in the opposite order (in Corsican only)
 Sartè and Macà have unn u after negation. Savoia and Manzini (p. 391) derive the second n in Sartè from l-, and Macà is coded in the same way here.
+Quenza has the reversed order in un ɖi l ani, with l before a vowel. It is coded as lu, but u is elided to l as well (l ani), so the form does not show which it is.
 
 The analysis was made with these data known. It does not say why lu is only found in these contexts, why it is no stressed word although its type is that
 of a noun phrase, or which of its two orders a variety uses.

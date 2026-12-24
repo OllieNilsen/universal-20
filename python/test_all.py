@@ -1,4 +1,5 @@
 """python3 -m unittest -v    (about a minute, on all processors)"""
+import os
 import unittest
 
 import numpy as np
@@ -12,6 +13,7 @@ import flip
 import application
 import clauses
 import clitic_orders
+import coding
 import corsican
 import crossing
 import deficiency
@@ -375,6 +377,13 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(fails(True, 1), set())
         self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
         self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
+
+    def test_coding(self):
+        """CODING.md has an example for every coded order, and is up to date."""
+        self.assertEqual({(v, o) for v, _, orders, _ in clitic_orders.DATA for o in orders}, set(coding.EXAMPLES))
+        self.assertEqual({r[:1] + r[2:5] for r in corsican.DATA}, set(coding.CORSICAN))
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'CODING.md'), encoding='utf-8') as f:
+            self.assertEqual(f.read(), coding.markdown())
 
     def test_loro(self):
         """deficiency.py, a counterexample: Non dirò mai loro tutto needs a pronoun lifted in the lexicon, which can then be coordinated."""

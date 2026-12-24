@@ -1,7 +1,7 @@
 """The order of two clitics in Romance, Greek and Albanian varieties, against what objects.py derives.
 
 A accusative, D dative, S reflexive se, V verb, X something between or around them: a negation, an adverb, an auxiliary, or the Albanian plural ending -ni.
-Every order is taken from the literature. The sources were read for this, but the coding has not been checked by anyone else.
+Every order is taken from the literature. The coding has not been checked by anyone else. coding.py lists it with the examples.
   MP    Manzini and Pescarini (2022), The clitic string as a Pair Merge sequence (accepted manuscript)
   SM    Savoia and Manzini (2015), L'ordre des clitiques objets dans les variétés corses
   BS    Baldi and Savoia (2020), Clitics in imperatives
@@ -29,11 +29,11 @@ DATA = [                                                       # variety, pronou
     ('Lo Cheso', 'DA', {'A D V': 'O 48', 'V A D': 'O 49'}, None),
     ('Mallorcan', 'DA', {'A D V': 'O 51a', 'V A D': 'O 50'}, None),
     ('Auvergne (Ambert)', 'DA', {'A D V': 'SM p. 372', 'V D A': 'SM p. 372'}, None),
-    ('Trecate', 'DA', {'V D A': 'SB 3b', 'V X D A': 'SB 5a'}, None),
+    ('Trecate', 'DA', {'V D A': 'SB 3b', 'V X D A': 'SB 5a', 'V D A X': "SB 5a'"}, None),
     ('Galliate', 'DA', {'V D A': 'SB 4b'}, None),
     ('Gjirokastër', 'DA', {'D A V': "BS 3g'", 'V D A': 'BS 3c', 'V D A X': 'BS 3d'}, None),
     ('Firmo', 'DA', {'D A V': "BS 4g'", 'V D A': 'BS 4c', 'V D X A': "BS 4d'", 'V X D A': 'BS 4d'}, None),
-    ('San Costantino', 'DA', {'D A V': 'BS 8', 'V D A': 'BS 5c', 'V D X A': "BS 5c'"}, None),
+    ('San Costantino', 'DA', {'D A V': 'BS 8', 'V D A': 'BS 5c', 'V D X A': "BS 5c'", 'V X D A': "BS 5d'"}, None),
     ('Greci', 'DA', {'V D X A': 'BS 6c'}, None),
     ('Shkodër', 'DA', {'D A V': "BS 7c'", 'V D A': 'BS 7c', 'V X D A': 'BS 7d', 'V D A X': 'BS 7d'}, None),
     ('Franco-Provençal', 'DA', {'D X V A': 'O 28'}, None),

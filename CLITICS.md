@@ -74,7 +74,7 @@ The accusative is wanted last. So *u* always comes first, but *lu* can also be a
 | weak | 28 |
 | a clitic, but the verb wants its pronouns in another order in imperatives, infinitives and after negation | 29 |
 
-- **Form and order go together.** The order is reversed in 16 patterns, always with *lu* and never with *u*. In one of them, from Sartè, the form is *nn u*. It counts as *lu* only if the second *n* comes from *l-*, as Savoia and Manzini suggest.
+- **Form and order go together.** The order is reversed in 16 patterns, always with *lu* and never with *u*. Two of the 16 are unclear. In Sartè the form is *nn u*. It counts as *lu* only if the second *n* comes from *l-*, as Savoia and Manzini suggest. In Quenza it is elided to *l* before a vowel, and *u* is elided in the same way.
 - **The south of Italy.** Terranova, Oriolo and Modica have the same two forms, but the order never changes. This follows, because the accusative is wanted first there.
 
 ## *Me se* and *se me*
@@ -108,7 +108,7 @@ This gives 9 of 9 patterns. With *se* as an argument it is 6, and as a lifter 2.
 
 ## Sources, and how they were used
 
-The examples were taken from the works below and coded by Claude. The coding has not been checked by anyone else.
+The examples were taken from the works below and coded by Claude. The coding has not been checked by anyone else. [CODING.md](CODING.md) lists every example.
 
 - Baldi and Savoia (2020), Clitics in imperative: proclisis, enclisis and mesoclisis in Albanian and in Italo-Romance varieties of Lausberg area
 - Cardinaletti and Starke (1994), The typology of structural deficiency (manuscript). Only the passages on *loro*, *moi* and coordination were read
