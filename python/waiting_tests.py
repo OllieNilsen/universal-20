@@ -5,7 +5,8 @@ HUNGARIAN. The same data as hungarian.py, by a different route: a chart over set
   whole     the result of a basic step is only a unit if it is complete, that is, if it wants nothing
   front     at most one unit waits: as an argument, or as the word that a lifted phrase takes. In a neutral clause it is the lowest word
   finite    'lifted': the finite verb is always taken by a lifted phrase, and does not wait. 'waits': it always waits, as the paper first had it
-NORWEGIAN. fortalte 'told' waits, wants d and then e, and its pronouns are plain arguments. du 'you' is weak too, and leans.
+NORWEGIAN. fortalte 'told' waits, wants d and then e, and its pronouns are plain arguments. A phrase in which
+the verb waits is not lifted. Without this, fortalte ikke du (or Jens) det meg is derived, and it is bad.
 
 Found: all seven Hungarian groups come out right if the finite verb is lifted over and does not wait, and a unit is complete. If it waits, it lands together
 with the fronted unit, and 5-1-2-3-4 is lost. With one verb, the finite verb is the innermost word, and waits for its prefix (nem megy be).
@@ -83,13 +84,13 @@ CHAIN = ('o', 's', 'a')
 TOLD = {'fortalte': ('d', ('e', 'o')), 'du': ('o', 's'), 'Jens': ('o', 's'), 'det': 'e', 'meg': 'd', 'ikke': ('s', 'a')}
 
 
-def told(words, places, complete=True, leaning=True, subject='argument'):
+def told(words, places, complete=True, leaning=False, subject='argument', lift=False):
     """All orders that begin with the verb, which waits. leaning: a weak pronoun directly follows a verb or a noun phrase (the appendix on sides in the paper).
     subject: 'argument' (the verb wants it last, and it is plain too) or 'high' (a word that takes the verb phrase)."""
     lex = {w: TOLD[w] for w in words.split()}
     if subject == 'argument':
         lex |= {'fortalte': ('d', ('e', ('n', 'o')))} | {w: 'n' for w in ('du', 'Jens') if w in lex}
-    got = orders(lex, 'a', {p: p for p in places}, CHAIN, ('complete', 'steps') if complete else ('steps',), waits=(), must={'fortalte'}, exact=True)
+    got = orders(lex, 'a', {p: p for p in places}, CHAIN, ('complete', 'steps') if complete else ('steps',), waits=(), must={'fortalte'}, exact=True, lift=lift)
     lean = lambda o: all(o[i - 1] in ('fortalte', 'du', 'Jens', 'det', 'meg') for i, w in enumerate(o) if w in ('du', 'det', 'meg'))
     return {' '.join(o) for o in got if not leaning or lean(o)}
 
@@ -101,8 +102,8 @@ if __name__ == '__main__':
         for key, (missing, extra) in rows.items():
             if missing or extra:
                 print('   ', key, 'missing', missing, 'too many', extra)
-    for options in (dict(), dict(subject='high'), dict(leaning=False), dict(complete=False), dict(places=CHAIN)):
+    for options in (dict(), dict(subject='high'), dict(lift=True), dict(lift=True, leaning=True), dict(complete=False), dict(places=CHAIN)):
         o = {'places': ('a',)} | options
-        print('Norwegian', options or 'lands at a, complete, leaning, subject an argument')
+        print('Norwegian', options or 'lands at a, complete, not lifted while the verb waits, subject an argument')
         for words in ('fortalte du det meg ikke', 'fortalte du det meg', 'fortalte Jens det meg ikke'):
             print('   ', words, '->', sorted(told(words, **o)))

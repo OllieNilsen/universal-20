@@ -80,10 +80,9 @@ Section 6 of the paper lists five uses of waiting. `python/waiting.py` tests whe
 - **Hungarian: the finite verb does not wait.** A landing puts everything that waits in front at once. If the finite verb waited together with the fronted unit, the neutral order 5-1-2-3-4 would be lost and *\*1-5-2-3-4* derived. Instead, the phrase below the finite verb is always lifted to take it. It only waits when it is the sole verb (*nem megy be*), and then it is the innermost word and not a step.
 - **Hungarian: a unit must be complete.** Otherwise *\*5-1-2-4-3* is derived. The orders are the same as in `hungarian.py` for two to five verbs.
 - **Hungarian does not test the condition on steps.** Dropping it changes nothing. What matters is that the clause edge is the only landing place: with others, *\*2-1-5-3-4* is derived.
-- **Norwegian needs completeness with a full subject.** If the verb could land before it has all its arguments, *\*Hvorfor Jens fortalte det meg ikke?* and two similar orders would be derived. With *du*, leaning already excludes them.
-- **Norwegian also needs two things that the paper has not combined:** the subject is a plain argument of the verb like the two pronouns, and weak pronouns, *du* included, lean (the statement in the appendix on sides).
-- ***\*Hvorfor fortalte ikke du det meg?* is bad.** The grammar in the paper (`typed_clauses.py`) excluded it before it was judged. Here it is only excluded if *du* leans as well.
-- **An open prediction:** with a full subject, *Hvorfor fortalte ikke Jens det meg?*, this small grammar derives the order and the one in the paper excludes it. It has not been judged, so it would decide between the two.
+- **Norwegian needs completeness.** If the verb could land before it has all its arguments, *\*Hvorfor du fortalte det meg ikke?* and two similar orders would be derived.
+- **Norwegian: a phrase in which the verb waits is not lifted to take an adverb.** Without this, *\*Hvorfor fortalte ikke du det meg?* is derived, and the same with *Jens*. Both are bad, and the grammar in the paper excluded both before they were judged. The statement was built into `typed_clauses.py` without being listed, so the ledger does not count it. It is now part of condition 5. Leaning would only exclude the sentence with *du*.
+- This cannot hold in Hungarian, where a phrase with a waiting prefix is always lifted.
 - That the verb only lands above an adverb is still stipulated.
 
 **Some things that seemed to need waiting do not.** Suppose that arguments have a simple type and do not wait.

@@ -491,14 +491,17 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(waiting_tests.cluster(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
 
     def test_waiting_norwegian(self):
-        """*fortalte ikke du det meg is bad: du leans, too. With Jens, the grammar in the paper excludes the second order. It has not been judged."""
-        full, short = 'fortalte du det meg ikke', 'fortalte du det meg'
-        self.assertEqual(waiting_tests.told(full, ('a',)), {full})
-        self.assertEqual(waiting_tests.told(full.replace('du', 'Jens'), ('a',)), {'fortalte Jens det meg ikke', 'fortalte ikke Jens det meg'})
-        self.assertEqual(waiting_tests.told(short, ('a',)), set())
-        self.assertIn(short, waiting_tests.told(short, waiting_tests.CHAIN))
-        self.assertEqual(waiting_tests.told(full, ('a',), complete=False), {full})                  # leaning is enough here, but not with Jens
-        self.assertIn('Jens fortalte det meg ikke', waiting_tests.told(full.replace('du', 'Jens'), ('a',), complete=False))
+        """A phrase in which the verb waits is not lifted: *fortalte ikke du det meg, *fortalte ikke Jens det meg. Both were judged after typed_clauses.py excluded them."""
+        told, bad = waiting_tests.told, 'fortalte ikke {} det meg'
+        for subject in ('du', 'Jens'):
+            full, short = f'fortalte {subject} det meg ikke', f'fortalte {subject} det meg'
+            self.assertEqual(told(full, ('a',)), {full})
+            self.assertEqual(told(short, ('a',)), set())
+            self.assertIn(short, told(short, waiting_tests.CHAIN))
+            self.assertIn(bad.format(subject), told(full, ('a',), lift=True))
+            self.assertIn(f'{subject} fortalte det meg ikke', told(full, ('a',), complete=False))
+        self.assertIn(bad.format('Jens'), told(full, ('a',), lift=True, leaning=True))              # leaning is not enough
+        self.assertTrue(typed_clauses.derivable('x v9 a4 S Iw Ow'.split()))                       # fortalte ikke Jens meg det
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""

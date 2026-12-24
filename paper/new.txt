@@ -480,7 +480,7 @@ Let us now consider how much of the Norwegian pattern has been derived, and how 
 \item A finite main verb comes before the adverbs, unless a focus particle such as \word{bare} `just' precedes it.
 \item An object does not follow a verb and its particle phrase, unless the verb is fronted.
 \item A fronted verb does not leave a full object behind.
-\item A finite main verb can wait, if its objects are weak pronouns. The pronouns then have the simple type $e$, which they do not have elsewhere. The verb lands just above an adverb.
+\item A finite main verb can wait, if its objects are weak pronouns. The pronouns then have the simple type $e$, which they do not have elsewhere. The verb lands just above an adverb, and a phrase where it waits is not lifted to take one.
 \end{enumerate}
 
 It also follows from One step that a prepositional phrase such as \word{på bordet} comes after the verb, although it is a functor. It is not a single word, so the verb phrase cannot be lifted to take it. Something more has to be said about particles of one word, such as \word{ut} `out', and I have not looked at these.
@@ -506,7 +506,7 @@ The fifth condition concerns \word{Hvorfor fortalte du det meg ikke?} (why told 
 \end{tabular}
 \end{center}
 
-If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well. The grammar also excludes *\word{Hvorfor fortalte ikke du det meg?} (why told not you it me), which I only judged afterwards.
+If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well. Finally, *\word{Hvorfor fortalte ikke du det meg?} (why told not you it me) is excluded, and so is the same sentence with \word{Jens} instead of \word{du}. I only judged these two afterwards. What excludes them is the last part of the fifth condition: \word{du det meg} would have to be lifted to take \word{ikke} while the verb waits. With the ordinary order of the pronouns, the verb does not wait, and \word{Hvorfor fortalte ikke Jens meg det?} is derived.
 
 With these conditions, the grammar gets all 51 judgements from that chapter right, but it should be kept in mind that it was constructed in order to fit them. The ten judgements from Nilsen (2005) come out right as well, but two of them only because of the last two conditions, which I added after seeing the errors. This should not be counted as evidence for the analysis. Every sentence is listed in appendix~\ref{app:norwegian}, with the grammar's verdict and, if it is excluded, with what excludes it. The derivations are produced by \script{typed_clauses.py}, which uses the types of section~\ref{sec:types}, and each inference in them is checked separately.
 
@@ -670,7 +670,7 @@ Dutch and German arguments & every argument & before the verb cluster\\
 Hungarian infinitives & one word or unit & clause edge\\
 Norwegian topics & any one word (not weak) & main clause edge\\
 Verbs with pronouns & the verb & before the pronouns\\
-& & (Norwegian: over an adverb)\\
+& & (Norwegian: over a basic adverb)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1048,7 +1048,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item SAND (Barbiers et al. 2008) and Barbiers et al. (2018) are cited through Van Craenenbroeck et al. (2019). The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
 \item Abels (2007) was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
 \item Cinque (2025) is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
-\item Haeberli and Pintzuk (2012), Haegeman and van Riemsdijk (1986) and Salzmann (2012, 2019) are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. The test of the waiting verb in Norwegian (section~\ref{sec:landing}) uses a small grammar where the subject is an argument of the verb and weak pronouns lean on the word before them, and not the grammar in section~\ref{sec:conditions}.
+\item Haeberli and Pintzuk (2012), Haegeman and van Riemsdijk (1986) and Salzmann (2012, 2019) are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. The test of the waiting verb in Norwegian (section~\ref{sec:landing}) uses a small grammar where the subject is an argument of the verb, and nothing is lifted while the verb waits, and not the grammar in section~\ref{sec:conditions}.
 \item Lambek (1958) and Girard (1987) are cited for the origin of the framework, and have not been reread for this draft.
 \item Lambek (1999) is cited through Stabler (2008), read in its 2004 draft.
 \item Medeiros (2018, 2024) was consulted only through summaries. Medeiros (2024) lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.

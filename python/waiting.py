@@ -17,10 +17,11 @@ ALL = ('complete', 'steps')
 EDGE = ('f', 'c')
 
 
-def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=(), exact=False):
+def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=(), exact=False, lift=True):
     """All orders. lexicon {word: type}; chain: the levels, lowest first; places: {level: level it becomes} where a phrase lands;
     waits: the words that may wait (None: all); must: those that have to; most: how many words can wait together;
-    exact: a lower level does not count as the landing place."""
+    exact: a lower level does not count as the landing place;
+    lift: a phrase in which something waits can be lifted."""
     rank = {l: i for i, l in enumerate(chain)}
     fit = lambda a, b: a == b or a in rank and b in rank and rank[a] <= rank[b] if isinstance(a, str) and isinstance(b, str) else a == b
     step = lambda t: isinstance(t, tuple) and t[0] in rank
@@ -60,7 +61,7 @@ def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=(), ex
                         if fit(x, ft[0]) and (ft[0] in rank or not any(isinstance(a, str) and a not in rank for a in s)):
                             t = wants(s, ft[1])
                             add(mask, (t, gw + fw, gm + fm))                                     # basic
-                            if sub in single and ft == lexicon[words[sub.bit_length() - 1]] and ft[0] in rank:
+                            if sub in single and ft == lexicon[words[sub.bit_length() - 1]] and ft[0] in rank and (lift or not gw):
                                 add(mask, (t, fw + gw, fm + gm))                                 # lifted
             sub = (sub - 1) & mask
     return {m for t, w, m in table.get(full, ()) if not w and isinstance(t, str) and fit(t, goal)}
