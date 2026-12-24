@@ -670,7 +670,7 @@ Dutch and German arguments & every argument & before the verb cluster\\
 Hungarian infinitives & one word or unit & clause edge\\
 Norwegian topics & any one word (not weak) & main clause edge\\
 Verbs with pronouns & the verb & before the pronouns\\
-& & (Norwegian: over a basic adverb)\\
+& & (Norwegian: over an adverb)\\
 \bottomrule
 \end{tabular}
 \end{center}
