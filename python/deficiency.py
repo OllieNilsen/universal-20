@@ -24,6 +24,9 @@ WORDS = dict(V=VERB, X=('l0', 'l1'), only=(LIFTED, LIFTED), **{'and': (LIFTED, (
 TYPE = dict(never='e', inference=((('weak', 'e'), 'l0'), 'l0'), lexicon=LIFTED)
 FRAMES = ('V N', 'N V', 'V N X', 'V X N', 'N X V', 'X N V', 'V only N', 'V N and N', 'V X N and N')
 
+# Judged by Øystein Nilsen after the program had excluded them: (sentence, good, string, kind of each N)
+JUDGED = [("Jeg så 'n og Ola", 0, 'V N and N', ('inference', 'lexicon')), ("Jeg så bare 'n", 0, 'V only N', ('inference',))]
+
 
 def marked(t):
     return isinstance(t, tuple) and (t[0] == 'weak' or marked(t[0]) or marked(t[1]))
@@ -82,6 +85,9 @@ if __name__ == '__main__':
         print(' ' * 13 + ''.join(f'{NAME[k]:8}' for k in SCALE))
         for s in FRAMES:
             print(f'{s:13}' + ''.join(f'{"yes" if s in rows[k] else "-":8}' for k in SCALE))
+    print('\nJudgements')
+    for sentence, good, string, kinds in JUDGED:
+        print(f"  {'' if good else '*'}{sentence}: {'derived' if derivable(string, kinds) else 'not derived'}")
     print('\nUniversal 25: if the pronoun follows the verb, so does the noun phrase')
     for arguments in (True, False):
         print(f'  a phrase is {"not " if arguments else ""}lifted to take an argument')

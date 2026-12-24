@@ -365,6 +365,8 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(coordination, {('lexicon', 'lexicon')})
         self.assertEqual([deficiency.derivable('V only N', k) for k in deficiency.SCALE], [False, False, True])
         self.assertTrue(deficiency.derivable('V N and N', 'inference', applied=False))
+        for sentence, good, string, kinds in deficiency.JUDGED:
+            self.assertEqual(deficiency.derivable(string, kinds), bool(good), sentence)
         fails = lambda arguments, column: {(p, n) for p, n, scale, *holds in deficiency.universal_25(arguments) if scale and not holds[column]}
         self.assertEqual([fails(a, 0) for a in (True, False)], [set(), set()])
         self.assertEqual(fails(True, 1), set())
