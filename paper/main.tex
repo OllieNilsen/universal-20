@@ -56,6 +56,8 @@ For the noun phrase, this is no better than the alternatives. The 14 orders cove
 
 Not everything follows from the rules. Each of these areas requires assumptions of its own, above all the Norwegian clauses, and I will try to be clear about which they are. Towards the end of the paper, I ask what the grammar has to assume in comparison with other accounts of the noun phrase, and with one where words choose sides, as in \citet{steedman2000,steedman2020}. Since they all fit the facts, what remains is Ockham's Razor: other things being equal, one should prefer the account that assumes the least.
 
+The formalism is not my own invention. The types and the inferences are those of linear logic, which is due to \citet{girard1987}, and which I was introduced to by Michael Moortgat. It also owes a great debt to three people. \citet{lambek1958} invented the whole paradigm, where grammatical categories are logical types and a derivation is a proof. \citet{moortgat1997} has developed it into a general framework for grammar. \citet{steedman2000} is behind Combinatory Categorial Grammar, where composition and lifting do much of the work that they do here.
+
 The paper is organized as follows. Section~\ref{sec:grammar} presents the grammar and proves which orders it derives. Section~\ref{sec:clusters} is devoted to verb clusters, section~\ref{sec:holmberg} to Holmberg's Generalization, and section~\ref{sec:clitics} to Romance clitics. Section~\ref{sec:out} addresses words that wait. In section~\ref{sec:comparison}, the grammar is compared to the alternatives, and in section~\ref{sec:common}, I discuss why some orders are more common than others. There is an interactive version of the grammar on the \href{https://ollienilsen.github.io/universal-20/web/}{web page}, and the code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}. The appendices list the sentences and orders behind the numbers in sections~\ref{sec:clusters} to~\ref{sec:clitics}, and the web page shows the derivation of each.
 
 \section{The grammar}
@@ -63,7 +65,7 @@ The paper is organized as follows. Section~\ref{sec:grammar} presents the gramma
 
 \subsection{Types without direction}
 
-A type says what an expression is, or else what it wants and what it then gives. Consider \word{Mary sleeps}. Let $d$ be the type of names and noun phrases, and $s$ the type of sentences. Then \word{Mary} is a $d$, and the verb \word{sleeps} is $d\wants s$: it wants a $d$ and gives an $s$. The types are closed under this operation, so that if $x$ and $y$ are types, $x\wants y$ is a type as well. The arrow is the implication of linear logic, in which everything is used exactly once. Note that it does not say anything about left or right.
+A type says what an expression is, or else what it wants and what it then gives. Consider \word{Mary sleeps}. Let $d$ be the type of names and noun phrases, and $s$ the type of sentences. Then \word{Mary} is a $d$, and the verb \word{sleeps} is $d\wants s$: it wants a $d$ and gives an $s$. The types are closed under this operation, so that if $x$ and $y$ are types, $x\wants y$ is a type as well. The arrow is the implication of linear logic (\citealp{girard1987}), in which everything is used exactly once. Note that it does not say anything about left or right.
 
 In the noun phrase, the type says how much has been added so far. Suppose that a bare noun is $n_0$, that a phrase which is complete up to the adjective is $n_1$, and that $n_2$ and $n_3$ are complete up to the numeral and the demonstrative, respectively. Since modifiers can be left out, a lower type can stand wherever a higher one is wanted: $n_0\leq n_1\leq n_2\leq n_3$. Every modifier wants the phrase below it, and gives the next one up:
 
@@ -1135,6 +1137,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item SAND (\citealp{barbiers2008}) and \citet{barbiers2018} are cited through \citet{vc2019}. The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
 \item \citet{abels2007} was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
 \item \citet{cinque2025} is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
+\item \citet{lambek1958} and \citet{girard1987} are cited for the origin of the framework, and have not been reread for this draft.
 \item \citet{lambek1999} is cited through \citet{stabler2008}, read in its 2004 draft.
 \item \citet{medeiros2018,medeiros2024} was consulted only through summaries. \citet{medeiros2024} lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.
 \item The Norwegian examples in appendix~\ref{app:norwegian} have been checked against the text of \citet{nilsen2003,nilsen2005}.

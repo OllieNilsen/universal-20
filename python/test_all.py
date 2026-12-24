@@ -26,9 +26,11 @@ import one_rule_clauses
 import one_rule_costs
 import one_rule_web
 import open_lifting
+from open_lifting import avoids_213
 import pairs
 import plain
 import typed_clauses
+import waiting
 import weak_pronouns
 import words
 import words_romance
@@ -466,6 +468,18 @@ class Holmberg(unittest.TestCase):
         """ASSUMPTIONS.md: what follows from plain lifting, and which half of the limit does what."""
         got = {x: ''.join('y' if ok else '-' for ok, _ in plain.facts(on).values()) for x, on in plain.LIMITS.items()}
         self.assertEqual(got, {'plain': '-----yy---', 'word': 'yyy--yyy--', 'level': '--yyyyyy--', 'both': 'yyyyyyyy--', 'comp': 'yyyyyyyyyy'})
+
+    def test_waiting(self):
+        """ASSUMPTIONS.md: one statement about waiting, and what follows if arguments do not wait."""
+        self.assertEqual((len(waiting.noun_phrase()), len(waiting.noun_phrase(('complete',)))), (14, 24))
+        self.assertEqual((waiting.clitics(), len(waiting.clitics(('steps',)))), ({('dare', 'me', 'lo')}, 3))
+        self.assertEqual(waiting.norwegian({'f': 'c'}), [])
+        self.assertEqual(waiting.norwegian({'f': 'c', 'a': 'a'}), ["jeg har 'n ikke sett", "at jeg 'n ikke så"])
+        self.assertEqual(waiting.cluster(2, False, True), {('A2', 'V2', 'V1'), ('A2', 'V1', 'V2'), ('V1', 'A2', 'V2')})        # Swiss German, all three
+        for order in waiting.cluster(3, False):
+            place = {w: i for i, w in enumerate(order)}
+            self.assertTrue(place['A1'] < place['A2'] < place['A3'] and all(place[f'A{i}'] < place[f'V{i}'] for i in (1, 2, 3)))
+            self.assertTrue(avoids_213(tuple(int(w[1]) for w in order if w[0] == 'V')))
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""

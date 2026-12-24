@@ -38,7 +38,7 @@ These are not facts about single words. They are what a richer system should der
 | One lift: a weak pronoun's argument is not passed on | arguments | 4 sentences: *\*Jeg så ikke 'n* | strong, but the mark itself is lexical |
 | Modifiers take a lifted phrase if it has a verb (condition 1) | hierarchy | 2 sentences: *\*at jeg så Ola ikke* | probably Norwegian, see below |
 | Limit on open arguments | arguments | 2 give Dutch and German, 3 give all five clusters | keeps the grammar mildly context-sensitive |
-| Who waits, and where it lands | waiting | Dutch arguments, topics, infinitives, imperatives, Hungarian | five separate statements |
+| A phrase lands when it is complete, and a step only waits for the clause edge | waiting | Dutch arguments, topics, infinitives, imperatives, Hungarian | one statement for five uses, see Waiting below |
 | A waiting verb lands above an adverb (part of condition 5) | waiting | 1 sentence: *\*Hvorfor fortalte du det meg*; also *me se* | weak |
 | One host for all clitics | arguments | 3 Italian and 5 French strings | also in the literature |
 | A fronted verb leaves no full object (condition 4) | arguments | 3 sentences, 2 of them predicted | good |
@@ -50,9 +50,44 @@ The numbers for Norwegian are from `python/ledger.py`: 79 sentences, 38 of them 
 Most of these fall under two questions:
 
 1. **What may be passed on, and past what?** Arguments in order, One lift, one host, stranding, and the limit on open arguments are all about arguments, not about the steps of a hierarchy.
-2. **What may wait, and where does it land?** There is no single statement for this yet, and nothing in section 1 bears on it.
+2. **What may wait, and where does it land?** One statement covers most of it, see below. Nothing in section 1 bears on it.
 
 An account of the first question alone would leave the second untouched, and also the word half of One step, which is about the hierarchy.
+
+### Waiting
+
+The paper has five separate statements about waiting. `python/waiting.py` tests whether one will do:
+
+1. **A phrase lands when it is complete**, that is, when it is a level and wants nothing more.
+2. **A step of the hierarchy only waits for the edge of the clause.** A step is a word that wants a level, such as a modifier or an auxiliary. Below the clause edge, only other words can wait: arguments, lifted objects, and the innermost word.
+3. **Languages differ in which levels are landing places, and in which words wait.** This part is listed.
+
+| Use | What waits | Where it lands | Result |
+|---|---|---|---|
+| Noun phrase | the noun, which is not a step | any level | 14 orders. If steps could wait: 24 |
+| Norwegian topics | anything, also a step (*Ikke har jeg sett Ola*) | clause edge | all ten core sentences right |
+| Italian infinitives | the verb | its complete verb phrase | only *dare me lo*. If it could land before it is complete: also *\*me dare lo* |
+| Dutch and German arguments | arguments | the complete cluster | cross-serial and nested orders only |
+| Hungarian | the finite verb (a step) and one unit | clause edge | fits the statement, but was not rerun with this parser |
+
+- **Why modifiers of a noun do not wait, although a Norwegian adverb can.** The noun phrase has no clause edge. The paper leaves this question open. The answer has a price: it predicts that if a noun phrase does have such an edge, for focus say, the orders outside the 14 should be found there.
+- **No 213 is safe below the clause edge.** If no step waits, the innermost word can only land first, and it has the largest number, so it never creates a 2-1-3 pattern. The proof is the one for the noun phrase.
+- **Norwegian has no landing place above the adverbs.** Adding one derives *\*Jeg har 'n ikke sett*. Holmberg's Generalization thus depends on this gap, as the paper suggests.
+
+**Some things that seemed to need waiting do not.** Suppose that arguments have a simple type and do not wait.
+
+- Dutch scrambling follows: *ik het boek niet gelezen heb*. An argument precedes the verb at any height, just as a climbing clitic does.
+- With two verbs and an object, exactly three orders are derived: O V2 V1, O V1 V2 and V1 O V2. Haeberli and Pintzuk (2012) give these three as good in Swiss German. The third is known as verb projection raising.
+- With three verbs and an object of the lowest one, nine orders are derived. The object always precedes its own verb. West Flemish is reported to have V2 O V3 V1, which is one of the nine. Swiss German is reported not to, so more has to be said there.
+
+What separates Standard Dutch from Flemish and Swiss German is then whether arguments **have to** wait. The price is that cross-serial orders without waiting need more open arguments the more verbs there are.
+
+**What is left over.**
+
+- The Norwegian rule that a waiting verb only lands above an adverb still stands alone, and still rests on one sentence.
+- **A possible counterexample to No 213.** Salzmann argues that Swiss German has a true verb cluster with the order 2-1-3. The paper says that this order is not found. It should discuss his claim.
+
+The Swiss German and West Flemish facts come from search summaries of Haeberli and Pintzuk (2012), Wurmbrand's survey and Salzmann's papers. None of these could be opened from here, so they must be checked before they are used in the paper.
 
 ## 3. Properties of words and languages
 
@@ -60,6 +95,7 @@ These are expected to be listed, and a richer system need not derive them.
 
 - Which words are lifted in the lexicon: Norwegian objects are, Romance clitics are not, French *moi* is.
 - Which pronouns carry the mark that One lift refers to.
+- Which levels are landing places, and whether arguments have to wait (Dutch) or do not (Flemish, Swiss German).
 - Which verb forms wait or host clitics: Italian infinitives wait, French ones do not.
 - Which words block climbing: Italian *non*, French *vouloir* (one string each).
 - The order in which a verb wants its clitics: French *me le*, *le lui*.
