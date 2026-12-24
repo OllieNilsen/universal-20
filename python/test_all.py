@@ -20,12 +20,14 @@ import deficiency
 import holmberg
 import hungarian
 import lambek
+import ledger
 import lifting
 import one_rule_clauses
 import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import plain
 import typed_clauses
 import weak_pronouns
 import words
@@ -459,6 +461,17 @@ class Holmberg(unittest.TestCase):
             self.assertTrue(one_rule_clauses.report(frozenset(one_rule_clauses.CONDITIONS) - {name})[0], name)
         for bad in ('C v9 S O a2', 'v9 v1 O S a4', 'x v1 a4 Sw v9 Ow', 'v9 O v1 S v2 a4'):
             self.assertFalse(one_rule_clauses.grammatical(bad.split()), bad)
+
+    def test_plain_lifting(self):
+        """ASSUMPTIONS.md: what follows from plain lifting, and which half of the limit does what."""
+        got = {x: ''.join('y' if ok else '-' for ok, _ in plain.facts(on).values()) for x, on in plain.LIMITS.items()}
+        self.assertEqual(got, {'plain': '-----yy---', 'word': 'yyy--yyy--', 'level': '--yyyyyy--', 'both': 'yyyyyyyy--', 'comp': 'yyyyyyyyyy'})
+
+    def test_ledger(self):
+        """Every Norwegian condition is needed, two of them for one sentence only."""
+        wrong, types, by = ledger.ledger()
+        self.assertEqual((wrong, len(types)), ([], 15))
+        self.assertEqual({c: len(n) for c, n in by.items()}, {'steps': 1, 'modifiers': 2, 'second': 2, 'one lift': 4, 'in order': 8, 'particle': 1, 'stranded': 3, 'landing': 1})
 
     def judgements(self, rule):
         with Pool() as pool:
