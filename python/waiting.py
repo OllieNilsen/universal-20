@@ -17,9 +17,10 @@ ALL = ('complete', 'steps')
 EDGE = ('f', 'c')
 
 
-def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=()):
+def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=(), exact=False):
     """All orders. lexicon {word: type}; chain: the levels, lowest first; places: {level: level it becomes} where a phrase lands;
-    waits: the words that may wait (None: all); must: those that have to; most: how many words can wait together."""
+    waits: the words that may wait (None: all); must: those that have to; most: how many words can wait together;
+    exact: a lower level does not count as the landing place."""
     rank = {l: i for i, l in enumerate(chain)}
     fit = lambda a, b: a == b or a in rank and b in rank and rank[a] <= rank[b] if isinstance(a, str) and isinstance(b, str) else a == b
     step = lambda t: isinstance(t, tuple) and t[0] in rank
@@ -37,7 +38,7 @@ def orders(lexicon, goal, places, chain, on=ALL, waits=None, most=9, must=()):
             return
         for place, new in places.items():
             low = end(t) if 'complete' not in on else t
-            if low in rank and fit(low, place) and (place in EDGE or 'steps' not in on or not any(step(lexicon[x]) for x in w)):
+            if low in rank and (low == place if exact else fit(low, place)) and (place in EDGE or 'steps' not in on or not any(step(lexicon[x]) for x in w)):
                 s = next(s for s, x in tails(t) if x == low)
                 add(mask, (wants(s, new if rank[new] > rank[low] else low), (), w + m))
     for i, w in enumerate(words):

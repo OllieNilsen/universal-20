@@ -31,6 +31,7 @@ import pairs
 import plain
 import typed_clauses
 import waiting
+import waiting_tests
 import weak_pronouns
 import words
 import words_romance
@@ -481,6 +482,21 @@ class Holmberg(unittest.TestCase):
             place = {w: i for i, w in enumerate(order)}
             self.assertTrue(place['A1'] < place['A2'] < place['A3'] and all(place[f'A{i}'] < place[f'V{i}'] for i in (1, 2, 3)))
             self.assertTrue(avoids_213(tuple(int(w[1]) for w in order if w[0] == 'V')))
+
+    def test_waiting_hungarian(self):
+        """By a different route than hungarian.py. The finite verb cannot wait, and a unit has to be complete."""
+        fit = lambda **k: sum(r == ([], []) for r in waiting_tests.compare(**k).values())
+        self.assertEqual((fit(), fit(whole=False), fit(finite='waits'), fit(places='all')), (7, 4, 4, 6))
+        for n, prefix, clause in product((2, 3, 4, 5), (True, False), hungarian.CLAUSES):
+            self.assertEqual(waiting_tests.cluster(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
+
+    def test_waiting_norwegian(self):
+        """fortalte du det meg ikke. The second order has not been judged."""
+        full, short = 'fortalte du det meg ikke', 'fortalte du det meg'
+        self.assertEqual(waiting_tests.told(full, ('a',)), {full, 'fortalte ikke du det meg'})
+        self.assertEqual(waiting_tests.told(short, ('a',)), set())
+        self.assertIn(short, waiting_tests.told(short, waiting_tests.CHAIN))
+        self.assertIn('du fortalte det meg ikke', waiting_tests.told(full, ('a',), complete=False))
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""
