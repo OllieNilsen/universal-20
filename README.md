@@ -1,4 +1,4 @@
-# Base order and Ockham's Razor
+# From Universal 20 to Holmberg's Generalization
 
 Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar that allows exactly Cinque's 14 of the 24 orders. The same grammar is used for verb clusters, cross-serial dependencies, Holmberg's Generalization and Romance clitics. Several other accounts derive the same 14 orders, and `python/razor.py` compares what each of them has to assume. There is also a simulation of language learning that asks why some of the 14 are more common than others.
 
