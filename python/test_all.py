@@ -28,6 +28,7 @@ import participles
 import pieces
 import romance
 import power
+import movement
 import razor
 import rivals
 import simple
@@ -300,6 +301,13 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(len(clusters_), 19)
         for w, x in clusters_:
             self.assertEqual(x[1:], ([], w))
+
+    def test_movement(self):
+        """Movement, version 1 and version 3b derive every judgement with the statement on leaning, and every rule of each does some work."""
+        for f, on in ((movement.derivable, movement.ALL), (movement.lifting, typed_clauses.ALL - {'one lift', 'particle'}), (movement.sides, words.ALL - {'passed', 'weak first', 'weak topic'})):
+            self.assertEqual(movement.wrong(on, f), [])
+            for r in on:
+                self.assertTrue(movement.wrong(on - {r}, f), r)
 
     def test_words(self):
         """The same data with a direction for every word instead of lifting."""
