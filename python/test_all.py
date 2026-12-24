@@ -12,6 +12,7 @@ import flip
 import application
 import clauses
 import crossing
+import deficiency
 import holmberg
 import lambek
 import lifting
@@ -37,7 +38,7 @@ import stops
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from judgements import D, NEW
+from judgements import D, GAPS, NEW
 
 
 class NounPhrase(unittest.TestCase):
@@ -352,6 +353,23 @@ class Holmberg(unittest.TestCase):
                 self.assertTrue(all(objects.before(p, *o) for p in never))
                 self.assertEqual(all(objects.before(p, 'O1', 'V') for p in never), not waits)
                 self.assertIn((*o, *reversed(x), 'V'), never)
+
+    def test_deficiency(self):
+        """deficiency.py: the three kinds of nominals as strong, weak and clitic pronouns, and Universal 25."""
+        frames = {0: ('V N', 'N V'), 1: ('V N X', 'V X N', 'N V X', 'N X V', 'X N V', 'X V N')}
+        for kind in deficiency.SCALE:                                                           # the parser finds the orders of objects.py
+            for k, strings in frames.items():
+                want = {' '.join({'V': 'V', 'O1': 'N', 'X1': 'X'}[w] for w in o) for o in objects.orders((kind,), k)}
+                self.assertEqual({s for s in strings if deficiency.derivable(s, kind, applied=False)}, want)
+        coordination = {k for k in product(deficiency.SCALE, repeat=2) if deficiency.derivable('V N and N', k)}
+        self.assertEqual(coordination, {('lexicon', 'lexicon')})
+        self.assertEqual([deficiency.derivable('V only N', k) for k in deficiency.SCALE], [False, False, True])
+        self.assertTrue(deficiency.derivable('V N and N', 'inference', applied=False))
+        fails = lambda arguments, column: {(p, n) for p, n, scale, *holds in deficiency.universal_25(arguments) if scale and not holds[column]}
+        self.assertEqual([fails(a, 0) for a in (True, False)], [set(), set()])
+        self.assertEqual(fails(True, 1), set())
+        self.assertEqual(fails(False, 1), {('inference', 'lexicon'), ('lexicon', 'lexicon')})   # noun phrase V pronoun
+        self.assertEqual([n for n, good, w in D + NEW + GAPS if typed_clauses.derivable(w, typed_clauses.APPLIED) != bool(good)], [])
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""

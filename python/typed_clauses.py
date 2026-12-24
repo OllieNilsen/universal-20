@@ -31,6 +31,7 @@ CONDITIONS = {
     'landing': 'a waiting verb lands just above an adverb',
 }
 ALL = frozenset(CONDITIONS)
+APPLIED = ALL - {'one lift'} | {'applied'}                    # a broader statement instead of 'one lift': see deficiency.py
 ENTITY = {'S': 'n', 'I': 'd', 'O': 'e'}
 bare = lambda x: x[1] if isinstance(x, tuple) and x[0] == 'weak' else x
 strip = lambda t: (strip(bare(t[0])), strip(t[1])) if isinstance(t, tuple) else t
@@ -184,6 +185,8 @@ def derive(words, on=ALL, best=True):
     def basic(i, k, j, s, x, lk, rk):
         if skips(s, x):
             return False
+        if 'applied' in on and any(isinstance(a, tuple) and a[0] == 'weak' for a in s):
+            return False
         if words[k] == words_fin:
             return fronted and i == 0 and j == n and not s and has_verb(i, k) and not any(w[0] == 'S' for w in words[:k])     # the fronted verb
         if {'fin', 'comp'} & (lk | rk):
@@ -198,7 +201,7 @@ def derive(words, on=ALL, best=True):
         kind = next(iter(lk))
         if skips(s, x):
             return False
-        if 'one lift' in on and any(isinstance(a, tuple) and a[0] == 'weak' for a in s):
+        if {'one lift', 'applied'} & on and any(isinstance(a, tuple) and a[0] == 'weak' for a in s):
             return False
         if kind in ('arg', 'weak', 'particle'):
             return 'arguments' not in on

@@ -27,6 +27,7 @@ python3 simple.py                   # the two rules: which orders they derive
 python3 typed_clauses.py show       # the 61 Norwegian sentences, each with its derivation or what excludes it
 python3 romance.py show             # the same for 82 Italian and French strings with clitics
 python3 objects.py                  # Holmberg's Generalization as a corollary of No 213, and the order of clitics: all orders, for objects that are lifted or not
+python3 deficiency.py               # the three kinds of objects as strong, weak and clitic pronouns, and Greenberg's Universal 25
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
