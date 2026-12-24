@@ -29,6 +29,7 @@ import pieces
 import romance
 import power
 import movement
+import objects
 import razor
 import rivals
 import simple
@@ -337,6 +338,20 @@ class Holmberg(unittest.TestCase):
             for bound in range(1, n + 1):
                 self.assertEqual({tuple(r['text'].split()) for r in rows[key] if r['tree'] and r['open'] <= bound}, pairs.clusters(n, bound))
             self.assertEqual({r['label'] for r in rows[key] if not r['tree']}, {'-'.join(map(str, o)) for o in permutations(range(1, n + 1)) if not open_lifting.avoids_213(o)})
+
+    def test_objects(self):
+        """objects.py: an object that is lifted obeys Holmberg's Generalization. One that is not precedes the verb, and such objects keep their order."""
+        for n, k in objects.SIZES[:5]:
+            o, x = [f'O{i}' for i in range(n, 0, -1)], [f'X{i}' for i in range(1, k + 1)]
+            for waits in (False, True):
+                self.assertEqual(objects.orders(('lexicon',) * n, k, waits), objects.no_213(n, k))
+                self.assertLessEqual(objects.orders(('inference',) * n, k, waits), objects.no_213(n, k))
+                self.assertTrue(all(objects.holmberg(p, n, k) for p in objects.no_213(n, k)))
+                self.assertTrue(all(objects.holmberg(p, n, k) for p in objects.orders(('inference',) * n, k, waits, any_result=True)))
+                never = objects.orders(('never',) * n, k, waits)
+                self.assertTrue(all(objects.before(p, *o) for p in never))
+                self.assertEqual(all(objects.before(p, 'O1', 'V') for p in never), not waits)
+                self.assertIn((*o, *reversed(x), 'V'), never)
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
