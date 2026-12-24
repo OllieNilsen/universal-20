@@ -11,6 +11,7 @@ Every order is taken from the literature. The sources were read for this, but th
 Assumptions: within a variety, a verb wants its two pronouns in one order. The verb may wait, as in romance.py. A pronoun is
   clitic    never lifted            or   weak    lifted over the verb by an inference.
 Then the grammar derives one order before the verb, and both after it: V waits for clitics, which keep their order, and weak pronouns are reversed.
+The four Corsican varieties that this does not derive are derived in corsican.py, where lu is lifted in the lexicon.
 It allows, but does not explain, which adverbs a Borgomanero clitic follows (mija, già, piö) and which it precedes, and that the verb there must land last.
 
 python3 clitic_orders.py"""

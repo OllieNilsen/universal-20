@@ -12,6 +12,7 @@ import flip
 import application
 import clauses
 import clitic_orders
+import corsican
 import crossing
 import deficiency
 import holmberg
@@ -386,6 +387,18 @@ class Holmberg(unittest.TestCase):
         self.assertEqual(failed, before)
         self.assertEqual((len(done), len(failed), sum(r == 'weak' for r in done.values())), (27, 7, 8))
         self.assertEqual([clitic_orders.single(o) for o in clitic_orders.BORGOMANERO[0]], [{True}] * 3)
+
+    def test_corsican(self):
+        """corsican.py: lu is lifted in the lexicon, and u is not. Only lu can be second, and only where the accusative is wanted last."""
+        self.assertEqual([corsican.orders('A', lifted, waits) for lifted in (False, True) for waits in (False, True)],
+                         [{'A D V'}, {'V A D'}, {'A D V', 'D A V'}, {'V A D', 'V D A'}])
+        self.assertEqual([corsican.orders('D', lifted, waits) for lifted in (False, True) for waits in (False, True)], [{'D A V'}, {'V D A'}] * 2)
+        for last, kinds, names in (('A', ('never', 'lexicon'), 'DA'), ('D', ('lexicon', 'never'), 'AD')):       # objects.py derives these too
+            name = {'V': 'V', 'O1': names[0], 'O2': names[1]}
+            for waits in (False, True):
+                self.assertLessEqual(corsican.orders(last, True, waits), {' '.join(name[w] for w in o) for o in objects.orders(kinds, 0, waits)})
+        self.assertEqual([len(corsican.failures(a)) for a in ('lexicon', 'weak', 'mood')], [0, 11, 10])
+        self.assertFalse(any(r[3] == 'u' and r[4] in ('D A V', 'V D A') for r in corsican.DATA if r[1] == 'A'))
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
