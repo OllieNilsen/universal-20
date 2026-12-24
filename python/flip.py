@@ -64,6 +64,28 @@ def lifted(p, out=None):
     return out
 
 
+def sides(p):
+    """The same derivation if every word has its own side (possibility 3b): a modifier in front of a lifted phrase is itself the functor, and looks right.
+    Returns (type, words waiting, words) with every step checked, or None if something still has to be lifted."""
+    if leaf(p):
+        return (p[0], [p[1]], []) if len(p) == 3 else (p[0], [], [p[1]])
+    t, rule, *q = p
+    if rule == 'comp':
+        return sides(q[0]) and (t, *sides(q[0])[1:])
+    if rule == 'land':
+        x = sides(q[0])
+        return x and (t, [], x[1] + x[2])
+    if rule == 'lift':
+        return None
+    a, f = q
+    if f[1] == 'lift':                                                             # M G: M takes G on its right, and passes on what G still wants
+        m, g = sides(a), sides(f[2])
+        ok = m and g and any(typed.fits(z, a[0][0]) and typed.chain(s, a[0][1]) == t for s, z in typed.tails(f[2][0]))
+        return (t, m[1] + g[1], m[2] + g[2]) if ok else None
+    g, m = sides(a), sides(f)                                                      # G F: F takes G on its left
+    return (t, g[1] + m[1], g[2] + m[2]) if g and m and typed.fits(a[0], f[0][0]) and f[0][1] == t else None
+
+
 def everything():
     for _, _, w in D + NEW + GAPS:
         yield from (('Norwegian', w, typed.proof(d)) for d in typed.derive(w).values())

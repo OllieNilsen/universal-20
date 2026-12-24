@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lifting: base word order without movement</title>
+<title>Base order and Ockham's Razor</title>
 <style>
 :root { color-scheme: light; --bg:#fff; --ink:#191919; --soft:#666; --line:#ddd; --dot:#257de0; --move:#f47230; --third:#00b894; --tint:#f5f5f5; }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#191919; --ink:#efefef; --soft:#9c9c9c; --line:#3a3a3a; --dot:#338ced; --move:#e76624; --third:#00a888; --tint:#242424; } }
@@ -34,8 +34,8 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 </style>
 </head>
 <body>
-<h1>Lifting: Base word order without movement</h1>
-<p>Languages put demonstrative, numeral, adjective and noun in different orders. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one principle:</p>
+<h1>Base order and Ockham's Razor</h1>
+<p>Languages put demonstrative, numeral, adjective and noun in different orders. Cinque (2005) derives 14 of the 24 possible orders, and there are now several accounts of the same 14, with and without movement. Since they fit the facts about equally well, the question is <a href="#razor">what each of them has to assume</a>. This page shows one of them in detail. In this grammar the type of a word says what it wants and what it then gives, but nothing about left and right. Order comes from one principle:</p>
 <p class="law"><b>Principle 1 (Functors follow).</b> Whatever wants an argument comes after that argument, in every language and in every phrase.</p>
 <p>So in Yoruba, where modifiers want a noun, the noun comes first (<i>books red three these</i>). English nouns have a lifted type in the lexicon: they want their modifiers, and come last (<i>these three red books</i>). Phrases can be lifted too. (Only words that wait, such as topics, are pronounced elsewhere. See below.) This gives exactly Cinque's 14 orders of the 24, and 565 of the 576 languages in Dryer (2018).</p>
 <p>But why are some of the 14 common and others rare? Below are 1,000 simulated languages, one dot each. In every generation, a child hears random phrases such as “Dem N” from its parents, works out a grammar, and passes it on. Do the common orders become common?</p>
@@ -101,7 +101,19 @@ table { border-collapse:collapse; font-variant-numeric:tabular-nums; } th { text
 <h2>What the rules exclude: No 213</h2>
 <p>Number the words from the outside in: Dem 1, Num 2, A 3, N 4. The grammar derives exactly the orders without a 2-1-3 pattern: a middle word, then a higher one, then a lower one. The words need not be neighbours. This is proved for hierarchies of any length (<a href="https://github.com/OllieNilsen/universal-20/blob/main/FORMAL.md">notes and proofs</a>). With four words, ten orders have the pattern:</p>
 <div class="wide"><table><thead><tr><th>Order</th><th>The pattern in it</th><th class="n">Languages</th></tr></thead><tbody id="banned"></tbody></table></div>
-<p><b>Antisymmetry.</b> By principle 1, no language, word or rule chooses a direction, and in base order, languages differ only in what is lifted. But the principle does not exclude any orders by itself: that takes the limit on lifting. If functors came first and the limit stayed the same, the 14 orders would be the mirror images of these. They would cover 485 of the 576 languages, and not 565. If the limit is moved as well, from lifted phrases to modifiers, the same 14 orders come back (<a href="https://github.com/OllieNilsen/universal-20/blob/main/python/directions.py">script</a>). What does the work is that a modifier before what it modifies is a single word, while one after it can be a phrase. If each word could choose its own direction, 22 orders would be derived without any lifting, unless the limit itself mentions left and right. The clusters, the Norwegian clauses and the Romance clitics can be derived with functors first, too (<a href="https://github.com/OllieNilsen/universal-20/blob/main/python/flip.py">script</a>), but other words then have to be lifted.</p>
+<h2 id="razor">What does each account have to assume?</h2>
+<p>All the accounts have the same parts. Eight orders, with 480 of the 576 languages, come from letting modifiers stand on either side. Six more need another mechanism. The other ten are excluded by something that treats left and right differently. An assumption is counted if the orders change when it is dropped (<a href="https://github.com/OllieNilsen/universal-20/blob/main/python/razor.py">script</a>):</p>
+<div class="wide"><table><thead><tr><th>Account</th><th>Eight orders</th><th>Six more</th><th>What excludes ten</th><th class="n">Count</th></tr></thead><tbody>
+<tr><td>Cinque</td><td>movement</td><td>movement</td><td>leftward; contains the noun</td><td class="n">3</td></tr>
+<tr><td>Abels and Neeleman</td><td>(free)</td><td>movement</td><td>leftward; contains the noun</td><td class="n">3</td></tr>
+<tr><td>Medeiros</td><td>stack</td><td>stack</td><td>only the top; innermost first</td><td class="n">3</td></tr>
+<tr><td>1. Functors follow (this page)</td><td>lifting</td><td>composition</td><td>functors follow; a lifted phrase takes one word</td><td class="n">4</td></tr>
+<tr><td>2. Functors precede</td><td>lifting</td><td>composition</td><td>functors precede; a modifier that is a functor is one word</td><td class="n">4</td></tr>
+<tr><td>3a. Each language chooses</td><td>lifting</td><td>composition</td><td>as 1 or 2, by language</td><td class="n">5</td></tr>
+<tr><td>3b. Each word chooses a side</td><td>sides</td><td>composition</td><td>a phrase of modifiers follows</td><td class="n">3</td></tr>
+</tbody></table></div>
+<p>Cinque's fixed base order does no work, and neither does the choice in 3a. In 1 and 2, what does the work is not the direction, but the direction and the limit together: a modifier before what it modifies is a single word, while one after it can be a phrase. In 3b, this is one statement. Without it, there are 22 orders, as in Steedman (2020). In the noun phrase and in verb clusters, 1 and 3b have the same derivations step by step, under different names.</p>
+<p>If verb clusters, Norwegian clauses and Romance clitics are included, 1 and 3b need 19 assumptions each, and 2 needs 20. Lifting needs one less for clitics, and sides need one less for the noun phrase. The numbers depend to some extent on how the assumptions are formulated, so small differences do not mean much. What movement and stacks would need beyond the noun phrase has not been counted. Scripts: <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/directions.py">directions</a>, <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/flip.py">functors first</a>, <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/words.py">Norwegian with sides</a>, <a href="https://github.com/OllieNilsen/universal-20/blob/main/python/words_romance.py">clitics with sides</a>.</p>
 <p>The same rules give the orders of Dutch and German verb clusters and the core of Holmberg's Generalization. In <i>*Jeg har 'n ikke sett</i> (I have him not seen), the object, the adverb and the verb are a 2-1-3 pattern.</p>
 
 <h2>Words that wait</h2>

@@ -1,6 +1,6 @@
-# Lifting: base word order without movement
+# Base order and Ockham's Razor
 
-Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. This repository has a small grammar that allows exactly Cinque's 14 of the 24 orders, and a simulation of language learning that asks why some of the 14 are more common than others. The same grammar is used for verb clusters, cross-serial dependencies and Holmberg's Generalization.
+Languages put demonstrative, numeral, adjective and noun in different orders. Some orders are common, some rare, and some unattested. Several accounts derive the same 14 orders of the 24. This repository compares what each of them has to assume (`python/razor.py`). It has a small grammar that allows exactly Cinque's 14 of the 24 orders, and a simulation of language learning that asks why some of the 14 are more common than others. The same grammar is used for verb clusters, cross-serial dependencies and Holmberg's Generalization.
 
 Code for work in progress by Øystein Nilsen, written with Claude (Anthropic).
 
@@ -26,6 +26,7 @@ cd python
 python3 simple.py                   # the two rules: which orders they derive
 python3 typed_clauses.py show       # the 61 Norwegian sentences, each with its derivation or what excludes it
 python3 romance.py show             # the same for 82 Italian and French strings with clitics
+python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
 python3 words_romance.py            # the same for Italian and French clitics

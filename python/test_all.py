@@ -28,6 +28,7 @@ import participles
 import pieces
 import romance
 import power
+import razor
 import rivals
 import simple
 import stops
@@ -285,6 +286,20 @@ class Holmberg(unittest.TestCase):
             self.assertEqual(directions.mixed(n), directions.orders(n, limit='neither'))        # each word has its own direction, and nothing is lifted
             self.assertEqual(directions.mixed(n, 'follow'), here)
         self.assertEqual([len(x) for x in (directions.orders(4, limit='neither'), directions.orders(4) | directions.orders(4, False), directions.mixed(4, 'words'))], [22, 20, 8])
+
+    def test_razor(self):
+        """Every counted assumption changes the orders if dropped, and every idle one does not. Clusters with sides need no lifting."""
+        self.assertEqual([len(drops) for _, _, drops, _ in razor.ROWS], [3, 3, 3, 4, 4, 5, 3])
+        for name, f, drops, idle in razor.ROWS:
+            self.assertEqual(f(), razor.CINQUE, name)
+            for what, g in drops:
+                self.assertNotEqual(g(), razor.CINQUE, what)
+            for what, g in idle:
+                self.assertEqual(g(), razor.CINQUE, what)
+        clusters_ = [(w, flip.sides(p)) for name, w, p in flip.everything() if name == 'Clusters']
+        self.assertEqual(len(clusters_), 19)
+        for w, x in clusters_:
+            self.assertEqual(x[1:], ([], w))
 
     def test_words(self):
         """The same data with a direction for every word instead of lifting."""
