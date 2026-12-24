@@ -18,6 +18,7 @@ RULES = {
     'emptied': 'a verb phrase can only move past an adverb if the verb then leaves it',
     'subject': 'the verb phrase does not move past the subject',
     'leaning': 'a weak pronoun directly follows a verb or a noun phrase',
+    'particle': 'an object does not directly follow a particle phrase',
     'stranded': 'a fronted verb does not leave a full object behind',
     'reversed': 'two weak pronouns can be reversed in front of an adverb if the verb has left them',
     'focus': 'a finite verb can stop below a focus particle, instead of moving to the second position',
@@ -28,6 +29,11 @@ ALL = frozenset(RULES)
 def leans(words):
     """No weak pronoun is first, or after an adverb or a particle phrase."""
     return not any(w[-1] == 'w' and (i == 0 or words[i - 1][0] in 'afxCPGU') for i, w in enumerate(words))
+
+
+def after_particle(words):
+    """Does an object directly follow a particle phrase? (*Ola la på bordet boka ikke)"""
+    return any(a[0] in 'PGU' and b[0] in 'IO' for a, b in zip(words, words[1:]))
 
 
 def orders(bag, on=ALL):
@@ -106,7 +112,7 @@ def orders(bag, on=ALL):
                                 for i, w in enumerate(r):
                                     if w[0] == 'f' and all(u[0] in 'af' for u in r[:i]):
                                         out.add(front + r[:i + 1] + (moved_verb,) + r[i + 1:])
-    return {o for o in out if 'leaning' not in on or leans(o)}
+    return {o for o in out if ('leaning' not in on or leans(o)) and ('particle' not in on or not after_particle(o))}
 
 
 def derivable(words, on=ALL):
@@ -119,16 +125,21 @@ from words import TESTS
 DATA = [(n, g, tuple(w)) for n, g, w in D + NEW] + [('extra', g, tuple(s.split())) for g, s in TESTS if 'G' not in s]
 # The generalization itself: no object shift if the verb stays in the verb phrase. (at jeg så 'n ikke, jeg har sett 'n ikke, jeg har sett Ola ikke)
 DATA += [('holmberg', 0, tuple(s.split())) for s in ('C S v9 Ow a4', 'C S v9 O a4', 'S v1 v9 Ow a4', 'S v1 v9 O a4')]
+DATA += [('particle', 0, tuple('S v9 P O a4'.split()))]                                      # Ola la på bordet boka ikke
 
 
-def lifting(words, on=typed.ALL - {'one lift', 'particle'}):
-    """Version 1 with the statement on leaning, which takes the place of two of its own."""
+VERSION_1 = typed.ALL - {'one lift'}
+VERSION_3B = words.ALL - {'passed', 'weak first', 'weak topic'} | {'particle'}
+
+
+def lifting(words, on=VERSION_1):
+    """Version 1 with the statement on leaning, which takes the place of one lift."""
     return leans(words) and bool(typed.derivable(tuple(words), on))
 
 
-def sides(ws, on=words.ALL - {'passed', 'weak first', 'weak topic'}):
-    """Version 3b with the statement on leaning, which takes the place of three of its own."""
-    return leans(ws) and bool(words.derive(ws, on))
+def sides(ws, on=VERSION_3B):
+    """Version 3b with the statement on leaning, which takes the place of three of its own, and the one on particle phrases."""
+    return leans(ws) and not ('particle' in on and after_particle(ws)) and bool(words.derive(ws, on - {'particle'}))
 
 
 def wrong(on=ALL, f=derivable):
@@ -139,7 +150,7 @@ if __name__ == '__main__':
     print(len(DATA) - len(wrong()), 'of', len(DATA), wrong())
     for r in RULES:
         print(f'without "{r}":', [y for y in wrong(ALL - {r}) if y not in wrong()][:7])
-    for name, f, on in ('version 1', lifting, typed.ALL - {'one lift', 'particle'}), ('version 3b', sides, words.ALL - {'passed', 'weak first', 'weak topic'}):
+    for name, f, on in ('version 1', lifting, VERSION_1), ('version 3b', sides, VERSION_3B):
         print(name, 'with leaning:', wrong(on, f), {r: len(wrong(on - {r}, f)) for r in sorted(on)})
     for bag in ('S v9 Ow a4', 'S v9 O a4', 'S v1 v9 Ow a4', 'S v1 v9 O a4', 'C S v9 Ow a4', 'x v9 S O a4', 'x v9 S Ow a4', 'S v1 v2 v9 Ow a4', 'x v9 S I O a4', 'S v1 v9 I O', 'O v1 S P v9 a4', 'S v9 f3 O a4', 'x v9 S Iw O a4', 'S v1 v9 I Ow a4', 'S v1 v9 P Ow a4', 'S v9 O P a4'):
         a, b = orders(bag.split()), {p for p in permutations(bag.split()) if typed.derivable(p)}

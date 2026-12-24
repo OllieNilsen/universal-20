@@ -304,7 +304,7 @@ class Holmberg(unittest.TestCase):
 
     def test_movement(self):
         """Movement, version 1 and version 3b derive every judgement with the statement on leaning, and every rule of each does some work."""
-        for f, on in ((movement.derivable, movement.ALL), (movement.lifting, typed_clauses.ALL - {'one lift', 'particle'}), (movement.sides, words.ALL - {'passed', 'weak first', 'weak topic'})):
+        for f, on in ((movement.derivable, movement.ALL), (movement.lifting, movement.VERSION_1), (movement.sides, movement.VERSION_3B)):
             self.assertEqual(movement.wrong(on, f), [])
             for r in on:
                 self.assertTrue(movement.wrong(on - {r}, f), r)
