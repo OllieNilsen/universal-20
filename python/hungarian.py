@@ -2,8 +2,8 @@
 
 Verb 1 is finite, verb 2 is the highest infinitive, and so on. The last number is the prefix (or other verbal modifier) of the lowest verb:
     1 fogok 'will'   2 kezdeni 'begin'   3 akarni 'want'   4 menni 'go'   5 be 'in'
-The two rules are those of the paper. Types: a verb wants the verb phrase below it, a prefix has type p, which is no verb phrase, so nothing lifts it over a verb
-(the paper says this about participles that are really adjectives, section 3.1). What is assumed for Hungarian:
+The two rules are those of the paper. Types: a verb wants the verb phrase below it, a prefix has type p, which is no level of the hierarchy, so it is
+not lifted (a lifted phrase takes one step of the hierarchy at a time, section 2.5; the same holds for participles that are really adjectives, section 3.1). What is assumed for Hungarian:
 
   unit      a basic step joins two units. A unit is a word, or the result of a basic step, with nothing waiting in it.
             So a phrase made by a lifted step, or by a lifted noun phrase, is never the argument or the functor of a basic step.

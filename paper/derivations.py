@@ -94,10 +94,10 @@ def wanted(t, k):
 
 
 def objects(d):
-    """A verb v wants its object: v = e -o o. A weak pronoun is e, and is lifted by an inference; a noun phrase is lifted in the lexicon."""
+    """A verb v wants its object: v = e -o o. Noun phrases and weak pronouns are lifted in the lexicon; tree() marks the argument of a weak pronoun."""
     full = lambda t: ('e', 'o') if t in ('v', 'u') else t if isinstance(t, str) else (full(t[0]), full(t[1]))
     if len(d) == 2:
-        return (full(d[0]), 'lift', ('e', d[1])) if d[1] in ("'n", "'a") else (full(d[0]), d[1])
+        return (full(d[0]), d[1])
     return (full(d[0]), d[1], *map(objects, d[2:]))
 
 
@@ -125,7 +125,8 @@ def check(d):
 
 def tree(d):
     if len(d) == 2:
-        return [f'\\AxiomC{{\\word{{{d[1]}}}}}', f'\\noLine\\UnaryInfC{{${show(d[0])}$}}']
+        kind = f'{show(d[0][0], True)}^{{\\circ}}\\wants {show(d[0][1])}' if d[1] in ("'n", "'a") else show(d[0])
+        return [f'\\AxiomC{{\\word{{{d[1]}}}}}', f'\\noLine\\UnaryInfC{{${kind}$}}']
     t, rule, *premises = d
     return sum(map(tree, premises), []) + [f'\\RightLabel{{\\{rule}}}\\{"Binary" if rule == "elim" else "Unary"}InfC{{${show(t)}$}}']
 

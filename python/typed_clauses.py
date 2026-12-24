@@ -2,11 +2,12 @@
 
 Entities n (subject), d (indirect object), e (object). Levels are numbers, and a lower level can stand where a higher one is wanted.
 A verb wants its arguments in order, innermost first: n -o (d -o (e -o o)).
-A full noun phrase is lifted in the lexicon, (e -o T) -o T. A weak pronoun is a plain e, lifted by an inference; the verb it then wants is marked,
-and a marked argument cannot be passed on by another lift (One lift).
+A full noun phrase is lifted in the lexicon, (e -o T) -o T. So is a weak pronoun, but the verb it wants is marked, and a marked argument cannot be passed on by a lift (One lift).
+A lifted phrase takes one step of the hierarchy at a time: a single word that wants a level. A verb that wants its object is no step, since e is no level,
+and a prepositional phrase is not a single word.
 A topic has its ordinary type, but it waits: it combines anywhere (functors follow), and lands at the front of a finite clause, f => c.
-Only a word that is lifted in the lexicon waits, so a weak pronoun is no topic. If a verb is fronted instead, nothing waits.
-A finite main verb can also wait, like an Italian infinitive (romance.py). Its weak pronouns are then not lifted, so they come in the reverse order:
+A weak pronoun is no topic. If a verb is fronted instead, nothing waits.
+A finite main verb can also wait, like an Italian infinitive (romance.py). Its weak pronouns then have the simple types e and d, so they come in the reverse order:
 fortalte du det meg ikke. The verb lands above an adverb. A pronoun is lifted, or the verb waits, but not both.
 G is an adverbial clause with a parasitic gap (uten å danse med _ først): it wants a verb phrase that still wants an object, and so does the result.
 U is one without a gap, and wants a verb phrase that has its object. See GAPS in judgements.py.
@@ -21,10 +22,10 @@ from itertools import combinations, permutations
 
 O, P2, F, CL = 10, 11, 39, 40                                 # verb phrase with its objects, with a particle phrase, finite clause, finished clause
 CONDITIONS = {
-    'arguments': 'a phrase is not lifted to take an argument',
+    'steps': 'a lifted phrase takes one step of the hierarchy at a time: a single word that wants a level',
     'modifiers': 'a phrase that contains a modifier, or a verb that is not a finite main verb, is lifted to take a modifier',
     'second': 'a finite main verb comes before the adverbs, unless a focus particle precedes it',
-    'one lift': 'an open argument that an inference LIFT introduced is not passed on by another lift',
+    'one lift': 'the open argument of a weak pronoun is not passed on by a lift',
     'in order': 'the arguments of a verb are supplied in order',
     'particle': 'an object does not follow a verb and its particle phrase',
     'stranded': 'a fronted verb does not leave a full object behind',
@@ -203,8 +204,8 @@ def derive(words, on=ALL, best=True):
             return False
         if {'one lift', 'applied'} & on and any(isinstance(a, tuple) and a[0] == 'weak' for a in s):
             return False
-        if kind in ('arg', 'weak', 'particle'):
-            return 'arguments' not in on
+        if 'steps' in on and (kind == 'particle' or not isinstance(x, (int, float))):          # not a single word, or what it wants is no level
+            return False
         if kind == 'fin':
             return has_verb(i, j) != fronted
         if 'second' in on and kind in ('adverb', 'focus') and finite and has_verb(i, j):
@@ -229,7 +230,7 @@ def proof(d):
     if len(d) == 3:
         t, w, kind = d
         t = strip(t)
-        return (t, 'lift', (t[0][0], w)) if kind == 'weak' else (t, w, 'waits') if kind == 'waits' else (t, w)
+        return (t, w, 'waits') if kind == 'waits' else (t, w)
     t, rule, k, left, right = d
     t, l, r = strip(t), proof(left), proof(right)
     if rule != 'lifted':

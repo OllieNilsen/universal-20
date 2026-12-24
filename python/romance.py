@@ -1,11 +1,11 @@
 """French and Italian clitics with the rules of the paper. Clitics are plain arguments (e accusative, d dative), so they come before the verb.
 
-A clitic is never lifted. Noun phrases, and French moi, are. A verb can keep an argument open past an auxiliary (climbing).
+A clitic is not lifted: e is no level of the hierarchy, so only the lexicon could lift it. Noun phrases, and French moi, are lifted there. A verb can keep an argument open past an auxiliary (climbing).
 Italian infinitives and French imperatives wait: (verb ; main part). They land in front of their clitics, which keep their order.
 Two assumptions are taken from the literature on clitics:
   one_host   all clitics of a verb are taken together, by a verb that can host them (Kayne 1991; Manzini and Pescarini 2022)
   blocking   negation, and in French also vouloir, does not pass on the argument of a clitic (Kayne 1989, Solà 2002)
-Conditions 1 and 2 of weak_pronouns.py also hold: no phrase is lifted to take a noun phrase, and a phrase is lifted to take an auxiliary.
+A lifted phrase takes one step of the hierarchy at a time, so no phrase is lifted to take a noun phrase or a clitic. Condition 1 of the paper also holds: a phrase is lifted to take an auxiliary.
 python3 romance.py show prints every sentence with its derivation, or what excludes it.
 clitics='lift' is the alternative in which clitics are lifted over an infinitive or imperative, instead of the verb waiting."""
 import sys
@@ -128,7 +128,7 @@ if __name__ == '__main__':
                     d = derive(s, language)
                     print(f"\n{star}{s}{'' if bool(d) != bool(star) else '    <-- WRONG'}")
                     print('\n'.join(typed_clauses.show(proof(d), name=name)) if d else
-                          '    not derived. Excluded by: ' + ', or '.join(' + '.join(c) or 'the types and conditions 1 and 2' for c in excluded_by(s, language)))
+                          '    not derived. Excluded by: ' + ', or '.join(' + '.join(c) or 'the types, the limit on lifting and condition 1' for c in excluded_by(s, language)))
         sys.exit()
     for language in ('it', 'fr'):
         print(language, len(GOOD[language]), 'good,', len(BAD[language]), 'bad')
