@@ -12,6 +12,7 @@ Assumptions: within a variety, a verb wants its two pronouns in one order. The v
   clitic    never lifted            or   weak    lifted over the verb by an inference.
 Then the grammar derives one order before the verb, and both after it: V waits for clitics, which keep their order, and weak pronouns are reversed.
 The four Corsican varieties that this does not derive are derived in corsican.py, where lu is lifted in the lexicon.
+The three with me se are derived in me_se.py, where se is no argument.
 It allows, but does not explain, which adverbs a Borgomanero clitic follows (mija, già, piö) and which it precedes, and that the verb there must land last.
 
 python3 clitic_orders.py"""

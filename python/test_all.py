@@ -31,6 +31,7 @@ import participles
 import pieces
 import romance
 import power
+import me_se
 import movement
 import objects
 import razor
@@ -399,6 +400,13 @@ class Holmberg(unittest.TestCase):
                 self.assertLessEqual(corsican.orders(last, True, waits), {' '.join(name[w] for w in o) for o in objects.orders(kinds, 0, waits)})
         self.assertEqual([len(corsican.failures(a)) for a in ('lexicon', 'weak', 'mood')], [0, 11, 10])
         self.assertFalse(any(r[3] == 'u' and r[4] in ('D A V', 'V D A') for r in corsican.DATA if r[1] == 'A'))
+
+    def test_me_se(self):
+        """me_se.py: inherent se is a modifier. It can precede or follow the dative before the verb, and only precede it after the verb."""
+        self.assertEqual([me_se.modifier(p) for p in ('never', 'may', 'must')], [{'S D V', 'V S D'}, {'S D V', 'D S V', 'V S D'}, {'D S V'}])
+        self.assertEqual({a: sum(bool(me_se.settings(a, k)) for k in me_se.DATA) for a in me_se.ACCOUNTS}, dict(argument=6, lifter=2, modifier=9))
+        self.assertIn('V D S', me_se.modifier('may', landing=False))
+        self.assertIn('D V S', me_se.modifier('may', host=False))
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
