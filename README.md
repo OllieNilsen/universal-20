@@ -29,7 +29,7 @@ python3 romance.py show             # the same for 82 Italian and French strings
 python3 objects.py                  # Holmberg's Generalization as a corollary of No 213, and the order of clitics: all orders, for objects that are lifted or not
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
-python3 movement.py                 # the Norwegian clauses with movement, but no remnant movement, and a simpler statement about weak pronouns
+python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
 python3 words_romance.py            # the same for Italian and French clitics
 python3 flip.py                     # every derivation again, with functors first
