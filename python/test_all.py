@@ -13,6 +13,7 @@ import application
 import clauses
 import crossing
 import holmberg
+import hungarian
 import lambek
 import lifting
 import one_rule_clauses
@@ -254,6 +255,18 @@ class Holmberg(unittest.TestCase):
         lost, wrong = romance.report('it', clitics='lift')                                      # the mirror order instead of darmelo
         self.assertIn('vuole dare me lo', lost)
         self.assertIn('vuole dare lo me', wrong)
+
+    def test_hungarian(self):
+        for (clause, kind), book in hungarian.BOOK.items():
+            for size in {len(o) for o in book}:
+                n = size - (kind == 'prefix')
+                got, listed = hungarian.chain(n, kind == 'prefix', clause), {o for o in book if len(o) == size}
+                self.assertEqual(got, listed, (clause, kind, size))
+            if kind == 'prefix':
+                self.assertFalse(got & set(hungarian.BAD[clause]))
+        for n in (2, 3, 4):                                    # the bare rules, where the finite verb is like the others
+            self.assertEqual(hungarian.bare(n) - {''.join(map(str, range(n + 1, 0, -1)))}, hungarian.chain(n, True, 'nonneutral'))
+        self.assertEqual(sum(o[0] == '1' for o in hungarian.bare(4, unit=False)), 9)
 
     def test_typed_clauses(self):
         """The 61 Norwegian judgements with full types: every derivation is a proof whose lines are all checked."""
