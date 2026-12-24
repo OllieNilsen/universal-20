@@ -8,6 +8,7 @@ from multiprocessing import Pool
 
 import adjective_detours
 import appendix
+import arrows
 import directions
 import flip
 import application
@@ -106,6 +107,38 @@ class NounPhrase(unittest.TestCase):
         w, rho, _ = fit(NAMES)
         self.assertEqual([round(x, 2) for x in w], [-0.94, -0.81, -1.71])
         self.assertEqual(round(rho, 2), 0.78)
+
+
+class Arrows(unittest.TestCase):
+    """arrows.py, for the second paper: two structural rules and two arrows instead of lifting, composition and the limit on lifting."""
+    def test_noun_phrase(self):
+        free = lambda n: {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)}
+        for n in (2, 3, 4):
+            self.assertEqual(arrows.noun(n), free(n))
+        for n in (3, 4, 5, 6):
+            self.assertEqual(arrows.reachable(n), free(n))
+
+    def test_variants_of_swap(self):
+        """Phrases that swap give the separable orders; a loose result gives all orders."""
+        self.assertEqual([len(arrows.reachable(n, True)) for n in (3, 4, 5)], [6, 22, 90])
+        self.assertEqual(set(permutations((1, 2, 3, 4))) - arrows.reachable(4, True), {(2, 4, 1, 3), (3, 1, 4, 2)})
+        self.assertEqual(len(arrows.reachable(4, result='o')), 24)
+
+    def test_objects(self):
+        """The same orders as the grammar of the first paper, for a verb, an object of each kind and one or two adverbs."""
+        verb = arrows.VERB
+        kinds = {'plain': 'e', 'lifted': arrows.under(verb, 'l0'), 'marked': arrows.under(verb, 'l0', '*')}
+        for adverbs in (('X1',), ('X2', 'X1')):
+            for kind, t in kinds.items():
+                got = arrows.orders({**{x: arrows.step(int(x[1])) for x in adverbs}, 'V': verb, 'O': t}, f'l{len(adverbs)}')
+                self.assertEqual(got, systems.orders((*adverbs, 'V', 'O'), 'follow', ('level',), (kind,)), (adverbs, kind))
+        for lexicon, good in arrows.CASES.values():
+            self.assertEqual(arrows.orders(lexicon, 'l1'), good)
+
+    def test_theorems(self):
+        """Composition is a theorem. An object cannot be lifted over its verb."""
+        self.assertTrue(arrows.proves((arrows.VERB, 'o', arrows.under('l0', 'l1')), arrows.under('e', 'l1')))
+        self.assertFalse(any(arrows.proves('e', arrows.under(arrows.VERB, 'l0', m)) for m in 'o*'))
 
 
 class Holmberg(unittest.TestCase):

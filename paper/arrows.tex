@@ -1,0 +1,188 @@
+% Work in progress: a second paper, on deriving the assumptions of the first one (main.tex). Written directly, not generated.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,array,booktabs}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\word}[1]{\emph{#1}}
+\newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
+\newcommand{\key}[1]{\langle #1\rangle}
+\newcommand{\lo}{\circ}                 % loose
+\newcommand{\ti}{\star}                 % tight
+\newcommand{\proj}{\Rightarrow}         % the projecting arrow
+\newcommand{\emb}{\rightarrow}          % the embedding arrow
+\newcommand{\embt}{\rightarrow_{\ti}}   % the embedding arrow, tight
+\newcommand{\rul}[2]{\dfrac{#1}{#2}}
+\title{Two arrows}
+\author{Øystein Nilsen}
+\date{Work in progress, December 2026}
+\begin{document}
+\maketitle
+
+\section{What is to be derived}
+
+In \emph{From Universal 20 to Holmberg's Generalization}, I tried to single out what one has to assume in order to define the orders that are found in noun phrases, verb clusters and clauses. Four of the assumptions are about the grammar itself:
+\begin{enumerate}
+\item Functors follow what they apply to.
+\item Phrases are combined by lifting and composition, and in no other way.
+\item One step: a lifted phrase takes a single word that wants a level of the hierarchy.
+\item One lift: a weak pronoun does not pass on its open argument.
+\end{enumerate}
+The third one is the least satisfactory. Lifting is a theorem of linear logic for every type, so the limit has to be added from the outside, and it mentions two things that seem to have little to do with each other: that what is taken is a single word, and that it wants a level. The question here is whether these assumptions can be replaced by something simpler, if there is more than one way of putting two phrases together. The tools are those of multimodal type-logical grammar \citep{moortgat1997,moortgat1999}.
+
+The idea is that a step up the hierarchy differs from taking an argument. A numeral that combines with a noun gives more of the same noun phrase. In the terms of \citet{grimshaw2005}, the two are in the same extended projection. A verb that combines with an object is in another projection than the object is. I will say that the numeral has a \emph{projecting} arrow, $l_1\proj l_2$, and the verb an \emph{embedding} one, $e\emb l_0$. The levels $l_0, l_1, \dots$ are numbered from below, and something of a lower level can be used where a higher one is wanted.
+
+\section{The system}
+\label{sec:system}
+
+Two phrases can be put together loosely, $A\lo B$, or tightly, $A\ti B$. Every functor wants its argument on its left. A word can carry a \emph{key}, written $\key{B}$. The arrows are abbreviations in the notation of Moortgat:
+\[
+\begin{array}{lll}
+A\proj B & = \Box(A\backslash_{\lo} B) & \text{projecting: carries a key, combines loosely}\\
+A\emb B & = A\backslash_{\lo} B & \text{embedding: no key, combines loosely}\\
+A\embt B & = A\backslash_{\ti} B & \text{embedding: no key, combines tightly}
+\end{array}
+\]
+The logical rules for these connectives are the usual ones. In particular, a type $\Box X$ can be used as an $X$ only if it is inside brackets. In addition, there are two structural rules. In each case, what is below the line can have any type that what is above it has:
+\[
+\text{\textsc{regroup}}\quad \rul{(A\lo B)\lo C}{A\lo(B\lo C)}
+\qquad\qquad
+\text{\textsc{swap}}\quad \rul{A\lo\key{B}}{\key{B}\ti A}
+\]
+Regroup keeps the order. Swap changes it, and only applies to something with a key. Since keys are put on words by the lexicon, and no rule puts one on a phrase, it is always a single word that swaps. The result is tight, and hence neither of the rules can apply to that combination again.
+
+Nothing is said about lifting and composition. Composition is a theorem: from $A\emb B$ and $B\emb C$ one can derive $A\emb C$, because of Regroup. What corresponds to a lifted phrase is a phrase that a word has swapped with.
+
+\emph{An example.} Let \word{books} be $l_0$, \word{red} $l_0\proj l_1$ and \word{three} $l_1\proj l_2$. The logical rules give the Yoruba order, $(\word{books}\lo\key{\word{red}})\lo\key{\word{three}}$. Swapping twice gives the English order, $\key{\word{three}}\ti(\key{\word{red}}\ti\word{books})$. If we swap \word{three} only, we get \word{three books red}. If we regroup first, we get $\word{books}\lo(\key{\word{red}}\lo\key{\word{three}})$, and then, with Swap, $\word{books}\lo(\key{\word{three}}\ti\key{\word{red}})$. The sixth order is \word{red three books}. It cannot be derived, since \word{red} would have to combine with \word{three books} by swapping, but \word{three books} is not something that \word{red} can follow.
+
+\section{Results}
+
+\subsection{The noun phrase}
+
+As before, words are numbered from the top of the hierarchy, so that the noun has the highest number.
+
+\begin{theorem}
+Let a noun have type $l_0$, and let its modifiers have types $l_0\proj l_1$, $l_1\proj l_2$ and so on. The orders that can be derived are exactly those without a 2-1-3 pattern.
+\end{theorem}
+
+\begin{proof}
+All the types are of first order, so whatever can be derived can be obtained by applying the structural rules to the structure given by the logical rules alone, in which every modifier follows the phrase that it modifies.
+
+\emph{Nothing else is derived.} In that structure, the following holds of every part: in $A\lo B$, every word in $A$ is lower in the hierarchy than every word in $B$, and in $\key{m}\ti A$, $m$ is higher than every word in $A$. Both rules preserve this. Now suppose that a derived order contains $x$, $y$ and $z$ in a 2-1-3 pattern, so that $y$ is the highest of the three and $z$ the lowest. Take the smallest part that contains them all. If $x$ and $y$ are on the left and $z$ on the right, the part is not loose, since $z$ is lower than $x$, and it is not tight, since there are two words on the left. If $x$ is on the left and $y$ and $z$ on the right, $x$ is lower than $y$, so the part is not tight, and it is higher than $z$, so it is not loose.
+
+\emph{All of these are derived.} I show by induction on the number of words that if $H$ is an order of neighbouring modifiers without a 2-1-3 pattern, then $H$ can be given a structure $T(H)$ such that $A\lo T(H)$ can be derived from the structure in which the modifiers follow $A$ one by one. Let $m$ be the first word of $H$. Every word after $m$ that is lower than $m$ precedes every word that is higher, since there would otherwise be a 2-1-3 pattern. So $H$ is $m\,L\,K$, where $L$ is lower than $m$ and $K$ is higher. By the induction hypothesis, we can derive $((A\lo T(L))\lo\key{m})\lo T(K)$. Regrouping twice gives $A\lo((T(L)\lo\key{m})\lo T(K))$, and Swap then gives $A\lo((\key{m}\ti T(L))\lo T(K))$. If $L$ or $K$ is empty, a step is left out. The same argument applies to an order with a noun. If it begins with the noun, then $A$ is the noun. If it begins with a modifier $m$, then $L$ contains the noun, and we get $(\key{m}\ti T(L))\lo T(K)$.
+\end{proof}
+
+A program that searches for proofs finds the same for two, three and four words, and one that applies the rules finds it for up to six (\script{arrows.py}).
+
+\subsection{What the key does}
+
+Swap can be changed in two ways. One is to let it leave a loose structure. Then all orders are derived. The other is to let whole phrases swap, and not only words. The number of orders of three, four and five words is then 6, 22 and 90, instead of 5, 14 and 42. For four words, the two that are missing are 2-4-1-3 and 3-1-4-2. These are the separable orders, which \citet{steedman2020} derives with combinators. So the difference between his 22 orders and Cinque's 14 comes down to one thing: whether a phrase can have a key, or only a word.
+
+\subsection{Objects and pronouns}
+
+An object has no level, so a verb that wants one has an embedding arrow, without a key. It follows that the two cannot change places. It does not have to be stated.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Type of the object & Orders with a verb V and an adverb X\\
+\midrule
+Clitic & $e$ & O V X, O X V, X O V\\
+Full object & $(e\emb l_0)\emb l_0$ & V O X, V X O, X V O\\
+Weak pronoun & $(e\emb l_0)\embt l_0$ & V O X, X V O\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the right orders. A clitic precedes the verb, and can be separated from it by an adverb. An object that is a functor in the lexicon follows the verb, as in \word{så ikke Ola}. In all three cases, X O V is only derived if the object is a clitic, which is Holmberg's Generalization. The weak pronoun differs from the full object only in that it combines tightly with the verb. Regroup then cannot apply, and *\word{så ikke 'n} is not derived. This replaces One lift. It is still a property of these words that has to be learned, but it is one that the system already provides: tight is what a verb and its weak pronoun are, and what a swapped word and its phrase are.
+
+The program has compared the system to the grammar of the first paper for a verb, an object of each kind, and one or two adverbs. The orders are the same in all six cases.
+
+\subsection{What has been gained}
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+In the first paper & Here\\
+\midrule
+Functors follow & The same\\
+Only lifting and composition & Two structural rules, Regroup and Swap\\
+A lifted phrase takes a single word & Follows: only words have keys\\
+A lifted phrase takes something that wants a level & A projecting arrow has a key, and an embedding one does not\\
+One lift & A weak pronoun has a tight arrow\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is progress, but it should not be overstated. That only the projecting arrow has a key is still assumed. If a verb had one, an object could stand on either side of it, contrary to fact. What has changed is that this is now a statement about types, and that it is about the difference between projecting and embedding, rather than about lifting. Similarly, Swap has to say that its result is tight. The next question is whether there is a reason why these things should be so.
+
+\section{Moortgat on Dutch}
+
+\citet{moortgat1999} uses the same tools for the position of the verb in Dutch, in the form of a discussion between a teacher and a class. Verbs carry a \emph{lock}, which has to be opened by a key, and there is one mode for complements and another for verb clusters. One of the students, Delta, proposes that all verbs select their complement to the left. Two rules then derive the cluster:
+\[
+\Diamond_0(A\bullet_0 B)\vdash \Diamond_0 B\bullet_0\Diamond_0 A
+\qquad\qquad
+A\bullet_1(B\bullet_0\Diamond_0 C)\vdash (A\bullet_1 B)\bullet_0\Diamond_0 C
+\]
+The first changes the order, and the second regroups. Delta's reason is a uniform lexicon, which is the reason for assuming that functors follow. So the combination of a uniform direction, a rule that changes the order of words with a key, and a rule that regroups, is not new. What I have not seen is that it gives the 14 orders of Universal 20, or the connection to the hierarchy.
+
+There are three differences. In Moortgat's fragment, the key comes from the clause as a whole, which says that it is verb-final, and is passed down to the verbs, so that the change of order is obligatory. Here, it is optional. Second, the uniformity is only a choice between two fragments that the teacher considers equally good. Third, regrouping also requires a key there, but not here. An obligatory swap is what one would want for a language with a fixed order, and I return to this in section~\ref{sec:open}.
+
+\section{Three neighbouring theories}
+
+This section is a plan more than a result. The books were not consulted for this draft, and what is said about them has to be checked.
+
+\subsection{Williams: Representation Theory}
+
+\citet{williams2003} contains a small categorial system for the order of verbs and morphemes, CAT, in which functors combine with their arguments, and two operations apply: one changes the order of two sisters, and the other regroups. This is very close to Swap and Regroup. According to \citet{steedman2020}, CAT allows the same permutations as his own system, that is, the separable ones. If that is right, the present system is CAT with a key: Williams's operations apply to phrases, and Swap only to words. The first thing to check is what CAT says about the size of what is reordered, and how it treats Hungarian, where the first paper had to assume Units.
+
+The other relevant part is his idea that clauses of different sizes are embedded at different points of the derivation. In the present terms, an embedding arrow wants a phrase of a certain level, and what has been embedded no longer projects. One can ask whether the locality that Williams derives from this follows from the fact that no rule can take a word out of a tight structure.
+
+\subsection{Borer: the exoskeletal model}
+
+According to \citet{borer2005}, content words have no grammatical properties. They are poured into a structure that functional items provide. The heads of this structure, D, \# and Cl in the noun phrase, have open values, which are assigned range by functional words, by inflection or by a moved noun (I rely on the review by \citealt{potts2008}). There are three points of contact:
+\begin{itemize}
+\item The projecting arrow belongs to the functional vocabulary. If content words have no types, they have no keys either, and the difference between the two arrows could be the difference between functional words and content words. It would then not have to be stated for each word. The problem is adjectives and adverbs, which are content words but behave like numerals.
+\item A single item can assign range to more than one value. For Borer, English \word{a} does so for both Cl and \#. Here, that would be a word of type $l_0\proj l_2$, which takes two steps at once.
+\item A noun without a category cannot simply have type $l_0$. It could be $l_0$ because of what it combines with, or have no type until it does.
+\end{itemize}
+
+\subsection{Starke: nanosyntax}
+
+In nanosyntax \citep{starke2009}, words spell out pieces of a tree, and a word can span several heads. This again means types like $l_0\proj l_2$, or a noun of type $l_1$. Two questions seem important:
+\begin{itemize}
+\item A lexical tree can spell out a structure that is smaller than itself. Here, a phrase of a low level can be used where a higher one is wanted. These are different statements, and one should find out if they make different predictions about which forms fill a gap in a paradigm.
+\item When a structure cannot be spelled out, it is repaired by movement, in a fixed order of preference, and prefixes require a separate derivation \citep{starke2018}. So whether something precedes or follows depends on what is stored in the lexicon, and not on a rule that applies freely. That might be the answer to what decides if a language swaps, which nothing in the present system does. In the first paper, the frequent orders were those with few changes between the two kinds of step. A preference among repairs could perhaps derive this.
+\end{itemize}
+
+All three theories thus have a view on what the system leaves open. For Borer, it is what distinguishes the words that have a key. For Starke, it is what makes a language choose one order. For Williams, it is what happens between projections.
+
+\section{What is not covered}
+\label{sec:open}
+
+\begin{itemize}
+\item \textbf{Waiting.} The first paper has phrases in two parts, for topics, Dutch arguments and some verbs. There is no counterpart here yet. In multimodal grammar, extraction is also done with keys, on what is moved. It remains to be seen whether waiting is the same thing as having such a key.
+\item \textbf{Obligatory order.} A given language has one order, or a few. Moortgat's keys on the clause are one way of saying so. The Norwegian condition that nonfinite verbs follow the adverbs is of this kind.
+\item \textbf{Units in Hungarian.} An inverted phrase of verbs has to be closed off. This could be a matter of tight and loose, but I have not tried it.
+\item \textbf{Fronted verbs.} In \word{kysset har jeg 'a ikke}, the pronoun is left behind. This depends on waiting.
+\item \textbf{Clauses.} A finished clause has a level, but the verb that wants it is in another projection. In the first paper it can be lifted. If verbs that embed clauses have an embedding arrow, it cannot be, and it then has to be a functor in the lexicon, like an object.
+\item \textbf{Why these rules?} Regroup only applies in one direction, and Swap only leaves tight structures. One would like to know if there are other small sets of rules that give attested sets of orders.
+\end{itemize}
+
+\section*{Status (remove before sharing)}
+\begin{itemize}
+\item Read for this draft: the text of \citet{moortgat1999}, but not its derivations, the parts of Moortgat's article \emph{Typelogical Grammar} in the Stanford Encyclopedia of Philosophy that deal with control, and most of \citet{potts2008}, in the author's version.
+\item Not read: \citet{moortgat1997}, whose section on multimodal systems could not be downloaded; \citet{williams2003}; \citet{borer2005}; \citet{starke2009,starke2018}; \citet{grimshaw2005}. What is said about these comes from abstracts, reviews and memory. What \citet{steedman2020} says about CAT comes from a search result.
+\item The pages and volume details of the new references have to be checked.
+\item Computation and drafting by Claude (Anthropic).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

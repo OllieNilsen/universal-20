@@ -13,7 +13,7 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 | Folder | Contents |
 |---|---|
 | `web/` | The browser version |
-| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex` |
+| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one |
 | `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
 | `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
 | `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
@@ -36,6 +36,7 @@ python3 coding.py > ../CODING.md   # the examples behind the 27 varieties and th
 python3 me_se.py                    # Spanish and Catalan me se and se me: se as an argument, a lifter or a modifier
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
+python3 arrows.py                   # for the second paper: a small multimodal prover, with two arrows and two structural rules instead of the limit on lifting
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
