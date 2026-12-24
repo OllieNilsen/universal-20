@@ -533,6 +533,8 @@ With these conditions, the grammar gets all 51 judgements from that chapter righ
 
 As an alternative to one lift, one could stipulate that a phrase that starts with a weak pronoun is not lifted to take an adverb. This would give the same results, but it would leave us with no answer to the question of why weak pronouns should be special. On the present account, the reason is that they are not lifted in the lexicon. This leads one to expect that a stressed pronoun should be able to follow the adverb, if it has the type of a full noun phrase. This is correct: \word{Jeg så ikke HAM} is fine with stress on the pronoun. The judgements on this sentence, and those on \word{'a} in this section and in section~\ref{sec:derivations}, are my own.
 
+One lift can also be generalized: what an inference has lifted is never itself an argument. All of the 61 judgements remain the same. Suppose that \word{og} `and' and \word{bare} `only', when they belong to an object, want something that is lifted in the lexicon. Then *\word{Jeg så 'n og Ola} (I saw him and Ola) and *\word{Jeg så bare 'n} (I saw only him) are excluded as well (\script{deficiency.py}). These judgements are my own, and I made them after the grammar had excluded the sentences. That weak pronouns cannot be coordinated is one of the main observations in \citet{cs1999}, but section~\ref{sec:varieties} shows that this explanation does not extend to all of their weak pronouns.
+
 No 213 also accounts for the fact that two objects keep their order. *\word{Jeg ga boka ikke Ola} (I gave the book not Ola) has an object, an adverb and an indirect object, which is again a 2-1-3 pattern. A full object may precede the adverb, as in \word{Jeg så Ola ikke}. This is acceptable as long as \word{ikke} carries some emphasis, but the grammar does not have anything to say about why this should be so.
 
 \subsection{Parasitic gaps}
@@ -615,7 +617,7 @@ Suppose now that they are lifted. Then $e_{i+1}$ wants a verb phrase that has $e
 
 The order of the clitics thus shows whether they are lifted. If the clitics after the verb have the same order as those before it, the verb has waited. If they have the opposite order, they are lifted. Italian \word{darmelo} is of the first kind. If its clitics were lifted, we would get *\word{darlome}, and \word{darmelo} would not be derived. Norwegian has both kinds: \word{Hvorfor fortalte du meg det?} has lifted pronouns, while in \word{Hvorfor fortalte du det meg ikke?} the verb waits (section~\ref{sec:conditions}). This seems to me to be a good argument for waiting.
 
-French has both options in the affirmative imperative. In \word{donne-me-le} (give me it), which Manzini and Pescarini give as an alternative to \word{donne-le-moi} (give it me), the order is the one before the verb, as in \word{il me le donne}. This is expected if the verb waits. In \word{donne-le-moi}, the verb waits as well, but \word{moi} is a strong form. If it is lifted like a full noun phrase, it must follow.
+French has both options in the affirmative imperative. In \word{donne-me-le} (give me it), which Manzini and Pescarini give as an alternative to \word{donne-le-moi} (give it me), the order is the one before the verb, as in \word{il me le donne}. This is expected if the verb waits. In \word{donne-le-moi}, the verb waits as well, but \word{moi} has the form of a strong pronoun. If it is lifted like a full noun phrase, it must follow. \citet[fn. 32]{cs1994} take this \word{moi} to be weak. If so, it is lifted by an inference, and the order is the same.
 
 \subsection{How high?}
 \label{sec:high}
@@ -629,6 +631,37 @@ As it stands, the grammar also derives orders like Italian *\word{ho lo visto} (
 I have checked 49 Italian strings and 33 French ones (appendix~\ref{app:clitics}, \script{romance.py}), given the first two conditions in section~\ref{sec:conditions}. Without the two assumptions, six ungrammatical Italian strings are derived. The first assumption excludes five of them, and the second excludes three, including the one that remains. With both, all 49 come out right. For French, 32 of 33 do. The exception is *\word{je pas le vois}, which is derived because nothing here makes the finite verb precede the adverb. This is what the third condition does in Norwegian. It should be emphasized that this is a fit, rather than a test, since the assumptions were chosen with the errors in view.
 
 It is worth noting which parts do the work. That clitics precede the verb, that they climb, and that their order is the same before and after the verb follows from propositions~\ref{prop:objects} and~\ref{prop:clitics}, if clitics are not lifted and the verb may wait. That they climb to a verb, and no further, does not. Moreover, the order of the clitics is written into the type of the verb. French \word{me le} and \word{le lui} (it to-him) have different orders, so French verbs need two types. Which verbs wait is also stipulated: Italian infinitives do, while French infinitives do not, as \word{le voir} shows.
+
+\subsection{Other varieties}
+\label{sec:varieties}
+
+Proposition~\ref{prop:clitics} makes a prediction. If a verb wants its clitics in the same order in every context, two clitics have one order before the verb. After the verb, they have the same order if they are not lifted, and may have the opposite order if they are. The order before the verb should thus not vary, while the order after it may.
+
+To test this, 27 varieties of Romance, Greek and Albanian were coded from \citet{ordonez2002}, \citet{sm2015}, \citet{bs2020}, \citet{mp2022} and \citet{sb2024} (\script{clitic_orders.py}). Of these, 20 are as expected: 12 have a single order, and eight have the opposite order after the verb. In four of the 12, only one context is reported, so they do not test anything. The other seven are not derived, because both orders are found before the verb. They are four Corsican varieties, Murcian Spanish, Judeo-Spanish and Ebro Catalan. I will suggest an analysis of each group. Both were found with the data known, so they should be seen as proposals and not as tests.
+
+\emph{Corsican.} The accusative clitic has two forms, and the opposite order is only found with one of them: \word{u mi} but \word{mi lu} (it me, me it). \citet{sm2015} identify \word{l-} with the base of the definite article. Suppose that \word{l-} does here what a determiner does in a noun phrase, so that \word{lu} is lifted in the lexicon, while \word{u} is not. As a clitic, \word{lu} precedes what it takes, which has to be stipulated, since a full noun phrase does not. The verb wants the accusative last. Then \word{u} always comes first, but \word{lu} can also be added before the dative is, and in that case it comes second. This accounts for all 39 patterns coded from their paper. If \word{lu} is lifted by an inference instead, 28 are derived. If the verb wants its clitics in a different order in imperatives, infinitives and negated clauses, 29 are (\script{corsican.py}). In some southern Italian dialects, there are two such forms as well, but the order does not change. This is expected, because the verb wants the accusative first there. However, the analysis allows both orders with \word{lu} everywhere, and several varieties are reported with only one of them.
+
+\emph{Me se and se me.} In the other three varieties, both orders are found before the verb, but only one after it. Nonstandard Spanish has \word{se me escapa} and \word{me se escapa} `it escapes me', but only \word{escapárseme}, and not *\word{escapármese} (\citealp{ordonez2002}). A lifted clitic would give both orders after the verb as well. Suppose instead that inherent \word{se} is not an argument, but a modifier of the verb, of type $o\wants o$. Before the verb, it can be added before or after the dative. After the verb, there is only one order, given two things that have been assumed already: a waiting verb lands when a modifier is added, as in Norwegian (section~\ref{sec:conditions}), and an infinitive only hosts clitics while it is waiting (section~\ref{sec:high}). Languages then differ in whether \word{se} can be added while the verb still wants its dative:
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\word{Se} added first & Before the verb & After the verb & Example\\
+\midrule
+Never & \word{se me} & \word{se me} & Standard Spanish\\
+Possible & \word{se me}, \word{me se} & \word{se me} & Murcian Spanish\\
+Required & \word{me se} & none & Italian (\word{mi si})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In Italian, \word{mi si} indeed has no counterpart after the verb: *\word{rivolgermisi} (\citealp{ordonez2002}). The nine patterns that I have coded are all derived in this way, compared to six if \word{se} is an argument (\script{me_se.py}).
+
+Two things are left unexplained. The verb has to land when \word{se} is added, but not when \word{lu} is. Moreover, person does not suffice to say which datives can precede \word{se}. In the atlas data reported by \citet{heap2008}, 47 of 234 places have \word{te se} but \word{se me}, and none has \word{me se} but \word{se te}. So this has to be stated for each clitic.
+
+The analysis makes predictions that can be tested. No variety should have \word{me se} after the verb. Speakers who only have \word{me se} before the verb should have neither order after it, and hence reject even \word{caérseme} `fall from me'. Heap's paper does not have the data to decide this.
+
+\emph{Strong, weak and clitic.} The three kinds of objects are reminiscent of the strong, weak and clitic pronouns of \citet{cs1999}, but they are not the same. In the manuscript of that paper, Italian \word{loro} is classified as weak. It cannot be coordinated, but it follows an adverb in \word{Non dirò mai loro tutto} (not I-will-say never to-them everything) (\citealp{cs1994}). In the present grammar, that position requires a pronoun which is lifted in the lexicon, and such a pronoun should allow coordination. Corsican \word{lu} raises the same problem, as it has the type of a full noun phrase but is a clitic. What lifting accounts for is thus where a pronoun can stand, and not everything that distinguishes the three classes.
 
 \section{Waiting and base order}
 \label{sec:out}
@@ -858,7 +891,7 @@ The conclusion must be that the frequencies do not favour any of these accounts 
 \item The counts depend on how the assumptions are formulated (section~\ref{sec:count}).
 \item The clause grammar uses the same rules as the noun phrase grammar, but it needs six conditions of its own, a second position for the subject and for auxiliaries, and a landing place for topics. The low positions of subjects and auxiliaries were added after the judgements on weak pronouns in section~\ref{sec:derivations} were known, so those judgements do not constitute a test of them. The two sentences with \word{vil} in section~\ref{sec:conditions} do. One lift is an additional assumption. The derivations in appendix~\ref{app:norwegian} use full types, but the conditions and the verb-second frame are stated over phrases, not derived from the types.
 \item What may wait, and where it lands, is stipulated for each case (section~\ref{sec:out}). So is the limit on open arguments: at least one for the noun phrase, and three for clusters of three verbs.
-\item The account of Romance clitics (section~\ref{sec:clitics}) takes two assumptions from the literature, and they were chosen to fit. It leaves out \word{si}, subject clitics and dialects where clitics can be separated from the verb.
+\item The account of Romance clitics (section~\ref{sec:clitics}) takes two assumptions from the literature, and they were chosen to fit. It leaves out subject clitics and dialects where clitics can be separated from the verb. The analyses of Corsican \word{lu} and of inherent \word{se} (section~\ref{sec:varieties}) were made with the data known, and they allow orders in some varieties that are not reported there.
 \item Objects are lifted in Norwegian, but not in Dutch and German (section~\ref{sec:args}). Whether this difference between languages is real has not been tested.
 \item An embedding verb followed directly by its own argument is not derived (section~\ref{sec:args}).
 \item The costs should be tested on other data, such as the raw data on verb clusters in SAND or longer noun phrases.
@@ -869,15 +902,16 @@ The conclusion must be that the frequencies do not favour any of these accounts 
 
 I have presented a grammar where the types of words do not mention left or right, and where whatever wants an argument follows it. With a limit on lifting, the orders of the noun phrase that it derives are exactly Cinque's 14. The same rules give the orders of verb clusters. If words can wait, they also give cross-serial dependencies with any number of verbs, while the grammar stays within the multiple context-free languages.
 
-Holmberg's Generalization is a corollary of No 213, given that objects are lifted. If they are not, they precede the verb unless it waits, and keep their order, as clitics in French and Italian do. The first of these results is an argument for No 213, however it is derived. The second is an argument for the principle that functors follow. A good deal remains to be stipulated, in particular the six conditions on Norwegian, how high clitics go, and what may wait.
+Holmberg's Generalization is a corollary of No 213, given that objects are lifted. If they are not, they precede the verb unless it waits, and keep their order, as clitics in French and Italian do. In 20 of 27 varieties, the order of two clitics is as expected, and the other seven need further assumptions. The first of these results is an argument for No 213, however it is derived. The second is an argument for the principle that functors follow. A good deal remains to be stipulated, in particular the six conditions on Norwegian, how high clitics go, and what may wait.
 
 As for the noun phrase, the accounts turn out to be more alike than they seem. In all of them, eight orders are derived if modifiers can stand on either side, six more require movement, a stack or composition, and ten are excluded by a restriction that treats left and right differently. Whether this restriction should be derived from a direction and a limit on lifting, or stated about words that have sides, is not decided by the noun phrase or by verb clusters.
 
 It is often claimed that an account excludes an order, when all that has been shown is that no derivation has been found. Here, there is a proof that none exists. Of course, the proof only holds for the rules and the types as stated, so those are what one should take issue with.
 
-I leave five questions for future work:
+I leave six questions for future work:
 \begin{itemize}
 \item \textbf{A-movement.} It is possible that passive and raising are closer to this system than topicalization is. In \word{Ola ble ikke sett} (Ola was not seen), an object that stood at the object level would precede an adverb and the verb, which is a 2-1-3 pattern. Suppose instead that the passive changes the type of the verb, so that its argument enters the hierarchy as a subject. Then nothing moves and the order is an ordinary one. A raising verb could combine with a phrase whose subject is still an open argument. I have not worked out either of these ideas.
+\item \textbf{Clitics.} Is there a variety with \word{me se} after the verb? Do speakers who only have \word{me se} before the verb reject \word{caérseme}?
 \item \textbf{Landing places.} What decides which words may wait, and where they land? Can the answer also explain locality, and why waiting is rare in the noun phrase?
 \item \textbf{The other accounts beyond the noun phrase.} How would those who propose movement or a stack for the noun phrase treat Holmberg's Generalization and Romance clitics, and does the connection between the two follow there as well?
 \item \textbf{The asymmetry.} Can it be derived from something more basic, such as a limit on what a child or a listener keeps open? The two costs may have the same source.
@@ -977,6 +1011,7 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item \citet{medeiros2018,medeiros2024} was consulted only through summaries. \citet{medeiros2024} lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.
 \item The Norwegian examples in appendix~\ref{app:norwegian} have been checked against the text of \citet{nilsen2003,nilsen2005}. The grammar does not allow a weak pronoun as a topic, as in *\word{'n har jeg ikke sett}. This judgement remains to be confirmed, and so do *\word{Gitt henne har jeg boka ikke}, *\word{Kysset vil jeg ikke ha Marit} and \word{Gitt Ola har jeg den ikke}, which the fifth condition predicts.
 \item Most of the French and Italian judgements in section~\ref{sec:clitics} are standard ones given from memory, and they need references or a native speaker. Colloquial \word{donne-moi-le} should be checked, since it is not derived. The relevant parts of \citet{mp2022} and \citet{sola2002} have been read. \citet{kayne1989,kayne1991,kayne2000} is cited through them, and \citet{ms1997} through abstracts and citing papers.
+\item The 27 varieties in section~\ref{sec:varieties} were coded by Claude from the works cited there, and the coding has not been checked by anyone else. The Greek, Occitan, Spanish, Catalan and Judeo-Spanish data are cited through \citet{ordonez2002}. Of \citet{cs1994}, only the passages on \word{loro}, \word{moi} and coordination have been read, and it should be checked that the published version says the same. \citet{sm2015} was read in the accepted manuscript.
 \item \citet{montague1973} and \citet{cs1999} have not been reread for this draft. Their bibliographic details were checked by web search, except the last page of Cardinaletti and Starke, given as 233 or 234.
 \item \citet{seki1991} and \citet{wj1988} have not been read. The facts about multiple context-free languages in section~\ref{sec:power} are standard, but need exact references.
 \item The claims of novelty, above all relative to \citet{medeiros2024} and \citet{steedman2020}, have not been checked against the full papers.
