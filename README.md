@@ -36,6 +36,7 @@ python3 coding.py > ../CODING.md   # the examples behind the 27 varieties and th
 python3 me_se.py                    # Spanish and Catalan me se and se me: se as an argument, a lifter or a modifier
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
+python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
 python3 words_romance.py            # the same for Italian and French clitics

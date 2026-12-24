@@ -727,7 +727,7 @@ The 22 orders are the same everywhere, namely those of Steedman (2020). Hence, w
 \textbf{The asymmetry.} A modifier that \emph{precedes} what it modifies is a single word. A modifier that \emph{follows} can be a phrase.
 \end{quote}
 
-This is what does the work. Principle~\ref{prin:functors} does not exclude any orders by itself, and neither does the limit. They only do so together, and the opposite of both gives the same result. If each language chooses a direction, and the limit changes along with it, the choice cannot be seen from the order of words, and it is therefore idle. All the derivations in the preceding sections have a counterpart with functors first and the same order (\script{flip.py}). But the arguments in verb clusters must then all be lifted, and clitics must be functors, for a reason that I return to in section~\ref{sec:total}. In what follows, I set these two alternatives aside.
+This is what does the work. Principle~\ref{prin:functors} does not exclude any orders by itself, and neither does the limit. They only do so together, and the opposite of both gives the same result. If each language chooses a direction, and the limit changes along with it, the choice cannot be seen from the order of words, and it is therefore idle. All the derivations in the preceding sections have a counterpart with functors first and the same order (\script{flip.py}). But the arguments in verb clusters must then all be lifted, and clitics must be functors, for a reason that I return to in section~\ref{sec:total}. I return to functors that precede in section~\ref{sec:leftover}, and set them aside until then.
 
 \subsection{Movement and stacks}
 \label{sec:rivals}
@@ -782,6 +782,46 @@ The closest alternative to the present grammar is one where every word says on w
 \emph{Norwegian.} I have written a grammar with sides for the clauses, and another one for the clitics (\script{words.py}, \script{words_romance.py}). They derive the same judgements. Verbs want their objects on the right. Auxiliaries, subjects and adverbs want a nonfinite verb phrase on their right, and an adverb can also want a finite main verb with its objects on its left. Holmberg's Generalization then follows from the side of the verb: since the verb wants its object on the right, the object can only precede \word{ikke} if the verb does so too. Lifting has not disappeared, but it is no longer used in order to change the order. It is what allows \word{Ola} to be combined with \word{ikke} in \word{jeg så ikke Ola}. According to the count in appendix~\ref{app:sides}, sides need eight statements for Norwegian, and lifting needs nine.
 
 \emph{Romance.} With sides, clitics are functors, which want a verb phrase on their right that is still missing an object. This has to be assumed. Otherwise, the two grammars need the same four things: some verbs wait, clitics have one host, some words block climbing, and a finite verb precedes \word{pas}. This makes five for sides and four for lifting.
+
+\subsection{What each version leaves to be assumed}
+\label{sec:leftover}
+
+The counts do not say what the assumptions are needed for. For the noun phrase, it hardly matters whether functors follow, precede, or have sides. Beyond it, the three versions leave different things to be assumed. In order to see which, I have taken a verb, an object and the words above them, tried every choice of types from a small set, together with every combination of four conditions on lifting, and looked for the smallest sets that derive the right orders and no others (\script{systems.py}). The part of each limit that is needed for No 213 was kept throughout. Table~\ref{tab:leftover} shows what is left.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Needed for & Functors follow & Functors precede & Words with sides\\
+\midrule
+No 213, in noun phrases and clusters & a lifted phrase takes one word & a modifier that is a functor is one word & a phrase of modifiers follows\\
+\addlinespace
+Full objects follow the verb, also in \word{så ikke Ola} & they are lifted; a step wants a level & they are functors, but do not take a verb phrase directly after them & the verb looks right; objects can be functors that look left\\
+\addlinespace
+Clitics, prefixes and adjectival participles precede & nothing more: they have a simple type & they are functors; a step wants a level & the verb looks left for them, or they are functors that look right\\
+\addlinespace
+Auxiliaries and most adverbs precede a nonfinite verb & condition 1 in section~\ref{sec:conditions} & the same, restated & they look right\\
+\addlinespace
+*\word{Kysset har jeg ikke 'a} & the mark on weak pronouns & the same & the same\\
+\addlinespace
+\word{mi lu} in Corsican & \word{lu} wants the dative & the dative wants \word{lu} & \word{lu} looks left for the dative\\
+\addlinespace
+Universal 25 & no lifted pronouns with simple noun phrases & no simple pronouns with noun phrases that are functors & a verb that looks right for pronouns does so for noun phrases\\
+\midrule
+The same in all three & \multicolumn{3}{>{\raggedright\arraybackslash}p{11.8cm}@{}}{the hierarchy, composition, what may wait, the limit on open arguments, Units in Hungarian, one host and blocking in Romance, and conditions 2 to 5 in Norwegian}\\
+\bottomrule
+\end{tabular}
+\caption{What has to be assumed in each version, and what it is needed for. The rows on No 213, objects, clitics and weak pronouns were checked by program. Those on auxiliaries, Corsican and Universal 25 were worked out by hand.}
+\label{tab:leftover}
+\end{table}
+
+\emph{If functors follow}, one condition is enough. That a step wants a level is what places full objects after the verb, and clitics, prefixes and participles before it. The difference between them is in the lexicon: some are lifted, and some are not.
+
+\emph{If functors precede}, no combination of the four conditions covers all the cases. In \word{så ikke Ola}, the verb has to be lifted over \word{ikke Ola}, which wants a verb and not a level. With clitics, this must be excluded, since they could otherwise follow the verb. So Norwegian and Romance need different conditions. There may of course be a condition that I have not thought of. Moreover, everything that is only an argument when functors follow has to be a functor here. The assumption behind Universal 25 is also turned around. It would have to say that pronouns do not have a simpler type than noun phrases, whereas Cardinaletti and Starke (1999) argue that they lack something that noun phrases have.
+
+\emph{If words have sides}, no condition on lifting is needed beyond the one for No 213. Instead, there is more to be said in the lexicon, since each verb, object and clitic has to choose a side. Nothing says that these choices go together. That clitics precede the verb and climb, for instance, follows from their type if functors follow, but here it depends on which side is chosen.
+
+The three versions thus divide the work differently between the grammar and the lexicon. With sides, the grammar assumes the least, and the lexicon the most. If functors follow, the grammar assumes one thing more, and in return, an object only has to be lifted or not. If functors precede, the grammar has to assume more than that. The order of the arguments and the low subjects in Norwegian also have to be assumed in the first two versions, but not with sides (appendix~\ref{app:sides}). Which assumptions one would then have to derive depends on this choice. In the first version, they are principle~\ref{prin:functors} and the limit on lifting. In the last one, they are the asymmetry, and the fact that some combinations of sides are common and others rare or absent.
 
 \subsection{What the comparison shows}
 \label{sec:total}
@@ -904,7 +944,7 @@ As for the noun phrase, the accounts turn out to be more alike than they seem. I
 
 It is often claimed that an account excludes an order, when all that has been shown is that no derivation has been found. Here, there is a proof that none exists. Of course, the proof only holds for the rules and the types as stated, so those are what one should take issue with.
 
-The purpose of the paper has been to single out what has to be assumed, and not to derive it. The hierarchy, which is itself assumed, and the two rules allow the orders that are found, or nearly all of them. In order to exclude the others, the following are the main things that have to be assumed as well:
+The purpose of the paper has been to single out what has to be assumed, and not to derive it. The hierarchy, which is itself assumed, and the two rules allow the orders that are found, or nearly all of them. In order to exclude the others, the following are the main things that have to be assumed as well. The list is for functors that follow, and table~\ref{tab:leftover} compares it to the alternatives:
 
 \begin{center}
 \small

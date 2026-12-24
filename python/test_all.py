@@ -41,6 +41,7 @@ import razor
 import rivals
 import simple
 import stops
+import systems
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
@@ -337,6 +338,19 @@ class Holmberg(unittest.TestCase):
             for p in permutations(bag.split()):
                 self.assertEqual(words.derive(p), typed_clauses.derivable(p), p)
         self.assertEqual((words_romance.wrong('it'), words_romance.wrong('fr')), ([], []))
+
+    def test_systems(self):
+        """systems.py: one set of conditions covers objects, weak pronouns and clitics if functors follow, or with sides, but not if functors precede."""
+        areas = list(systems.AREAS)
+        self.assertEqual([systems.smallest(areas, d) for d in ('follow', 'precede', 'sides')], [[('level',)], [], [()]])
+        full, weak, left, clitic = areas[1:]
+        self.assertEqual({a: [k for k, _ in systems.choices(a, 'follow', ('level',))] for a in (full, weak, clitic)},
+                         {full: [('lifted',), ('high',)], weak: [('marked',)], clitic: [('plain',)]})
+        self.assertEqual((systems.smallest([full], 'precede'), systems.smallest([clitic], 'precede')), ([('object',)], [('level',)]))
+        self.assertEqual(systems.smallest([full, weak, left], 'precede'), [('object',)])
+        for d in ('follow', 'precede'):
+            self.assertTrue(all('marked' in k for k, _ in systems.choices(left, d, ())))
+        self.assertEqual([systems.place(d, k) for d in ('follow', 'precede') for k in ('plain', 'lifted')], [{'O V'}, {'V O'}, {'V O'}, {'O V'}])
 
     def test_flip(self):
         """Every derivation has a counterpart with functors first, where Romance clitics and the arguments in clusters are always lifted."""
