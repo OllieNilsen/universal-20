@@ -92,11 +92,28 @@ So reaching past a goal is what composition was in the first paper. It is needed
 
 *The Galois connected operators.* They have done no work yet. A -> 0(A0) is lifting, so they may be a way to write "lifted", but what was needed here was polarity. That may be the better tool.
 
+**10. Pronouns: prediction works in simple clauses, and fails elsewhere** (`python/pronouns.py`).
+
+*Norwegian.* Suppose that a weak pronoun is an entity that the verb predicts. The mark can then be dropped, and in clauses where the verb is not fronted, all judgements come out as before. But five good sentences are lost, all with a verb in front, as in *Kysset har jeg 'a ikke*. The verb has looked for its object, but other words come in between. The mark on the pronoun, by contrast, only cares about what is just before the pronoun. So prediction gives adjacency to the verb, and what the data show is that no adverb may come in between. (The program checks the word before the pronoun. It does not derive the sentences from the types.) That a predicted pronoun must not precede its verb is a further assumption.
+
+*Romance.* Suppose that each verb form can predict its accusative, its dative, both or neither. The order after the verb is then always the mirror image of the one before it. Of the 23 varieties with more than one order in `clitic_orders.py`, this derives 3, and the first paper derives 16, including these 3. Italian *me lo dà, dare me lo* is the simplest counterexample. So verbs that wait are still needed, and polarity cannot replace them.
+
+*Universal 25.* If the polarity of entities is set once for a whole language, a simple pronoun can only follow the verb if a simple noun phrase can. But this is the same assumption as in the version of the first paper where words choose their sides. Lifted pronouns with simple noun phrases still have to be excluded.
+
+So the hope in finding 9 did not hold up: One lift, the waiting of verbs in Romance and Universal 25 do not have one source in polarity. For the levels, polarity still does its work. For pronouns, the mark is better.
+
+**11. What is new here?** As far as I can tell after a few searches, which cannot settle it:
+
+- Not new: focusing and polarity in type-logical grammar. Bastenhof (2011), and Greco, Richard, Moortgat and Tzimoulis (2020), use them for the Lambek-Grishin calculus. In Bastenhof, atoms are given a positive or negative bias, and the purpose is the semantics. Morrill has used focusing to avoid having several derivations with the same meaning.
+- Not new: that the bias of atoms decides between working forwards and backwards (Chaudhuri, Pfenning and Price 2006, known only from the abstract).
+- Not new: a stack for Universal 20 (Medeiros 2018), and proofs built from left to right (Johnson 1998, Morrill 2000). Finding 7 has a stack too, for goals. How it differs from Medeiros has to be worked out with care, since the orders are the same.
+- Not found: the polarity of atoms used to derive which word orders are possible, or Universal 20 derived in this way. This has to be checked with someone who knows the field before it is claimed.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
-3. The two catches in finding 9: a predicted object that cannot precede its verb, and supposing for clauses only. Try the first on Norwegian and on Romance clitics. If it holds up, One lift, the ban on weak topics and Universal 25 may have one source, the polarity of pronouns.
+3. Fronted verbs. They are behind the failure in Norwegian (finding 10), and three of the conditions in finding 8 make an exception for them. What is in front should perhaps not be a verb that has been found, but something that supposes a verb.
 4. The last split order with verbs that want a clause.
 5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
 6. Clitics (14) and Universal 25 (15).
@@ -110,6 +127,8 @@ So reaching past a goal is what composition was in the first paper. It is needed
 | Moortgat (1997), *Categorial type logics* | Not available here |
 | Morrill (1994), *Type Logical Grammar*, and later work on discontinuity | Not read |
 | Williams (2003), *Representation Theory* | Not available here. CAT is known only through Steedman |
+| Bastenhof (2011), *Polarized Montagovian semantics* (arXiv 1101.5757); Greco et al. (2020) (arXiv 2011.02895) | Abstracts and passages on polarity only |
+| Medeiros (2018) | Read for the first paper. Has to be compared with finding 7 |
 | Moortgat (2010), *Symmetric categorial grammar: residuation and Galois connections* | Most of it read. The Galois connected operators are used there for scope, and not for order |
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |

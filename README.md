@@ -42,6 +42,7 @@ python3 arrows_clusters.py          # verb clusters and Hungarian with two arrow
 python3 arrows_keys.py              # one arrow and one pair of unary operators: no set of rules gives No 213 (ARROWS.md)
 python3 incremental.py              # linear logic, one word at a time: No 213, objects and clusters without structural rules (ARROWS.md)
 python3 polarity.py                 # the same system: which types can be goals, with pronouns, topics and embedded clauses (ARROWS.md)
+python3 pronouns.py                 # can polarity replace the mark on weak pronouns, or verbs that wait? Mostly not (ARROWS.md)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

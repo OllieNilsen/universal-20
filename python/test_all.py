@@ -37,6 +37,7 @@ import words
 import words_romance
 import participles
 import polarity
+import pronouns
 import pieces
 import romance
 import power
@@ -186,6 +187,13 @@ class Arrows(unittest.TestCase):
         self.assertTrue(all(o[0] == 'O' for o in polarity.topics('lifted', ('clause',))))
         self.assertEqual(polarity.topics('marked', ('clause',)), set())
         self.assertEqual([len(polarity.clauses(b)) for b in (False, True)], [14, 11])
+
+    def test_pronouns(self):
+        wrong = [w for _, g, w in pronouns.DATA if pronouns.predicted(w) != bool(g)]
+        self.assertEqual(len(wrong), 6)
+        self.assertEqual([w for w in wrong if w[0] != 'v9'], ['x v9 S Ow Iw a4'.split()])
+        derived = {n for n, p, orders, _ in clitic_orders.DATA if len(orders) > 1 and not pronouns.missing(p, orders)}
+        self.assertEqual(derived, {'Auvergne (Ambert)', 'Macà', 'Valencian'})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
