@@ -53,6 +53,7 @@ python3 no_lowering.py              # a check of the proof that a numeral cannot
 python3 counting_groups.py          # why 'three two cats' is not three pairs, and 'three hundred cats' is fine (ARROWS.md)
 python3 demonstratives.py           # why nothing applies after a demonstrative (ARROWS.md)
 python3 complete.py                # arguments as the end of a projection: clusters stop at finite clauses (ARROWS.md)
+python3 finite.py                  # no verb clusters across finite clauses, from the hierarchy alone (ARROWS.md)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

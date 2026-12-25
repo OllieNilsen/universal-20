@@ -438,7 +438,7 @@ This covers the adjectives that do not depend on the noun, such as *red* and *de
 
 *Lost and not regained.* This is another case of finding 18. The demonstrative loses the noun, and with it what counts as one. *Of* brings the members back, and with a noun, silent or not, they can be counted again: *two of those cards*.
 
-**24. Arguments, and where a projection ends** (`python/complete.py`). Finding 18 said that a projection ends where a word brings things of its own. This cannot be all, as Øystein Nilsen points out: a verb with an infinitive under it brings events of its own, and the two form a cluster. With a finite clause under it, they do not. So there has to be a notion of a complete projection.
+**24. Arguments, and where a projection ends** (`python/complete.py`). *Finding 26 derives the list that is stipulated here.* Finding 18 said that a projection ends where a word brings things of its own. This cannot be all, as Øystein Nilsen points out: a verb with an infinitive under it brings events of its own, and the two form a cluster. With a finite clause under it, they do not. So there has to be a notion of a complete projection.
 
 *It is stipulated.* My first answer was a definition from meaning: a projection is complete when it refers to a thing or makes a claim (Frege's saturated expressions). But nothing in this says why it should matter for clusters, and it is easy to find a semantic notion that fits when the facts are known. *Two cats* does not refer, and is an argument all the same. So it was another name for the facts, and not a derivation. Nilsen's proposal is to stipulate it instead:
 
@@ -482,18 +482,56 @@ The first column is what we find with infinitives. A1 A2 V1 V2 is the Dutch orde
 
 - (a) Goals are met last in, first out, and what was found last is taken first.
 - (b) A word can reach past a goal.
-- (c) The list of arguments, with statements 1 to 3.
+- (c) The list of arguments, with statements 1 to 3. (Finding 26 replaces the list with lowering.)
 - (d) What can be kept for later (14), which is the finite verb in Norwegian.
 - (e) The two demands of a main clause (13), and two assumptions about silent phrases (12).
 
 (d) and (e) differ between languages. (a) to (c) are meant to hold for all. So far these have been tested in separate programs, and not as one grammar. Until that has been done, I cannot say that they fit together.
+
+**26. No verb clusters across a finite clause: from the hierarchy** (`python/finite.py`). In finding 24, this followed from a list which said that finite clauses are arguments. The list is not needed. It is enough to go back to an idea of Øystein Nilsen's from the beginning of this round: a projection ends where something is lowered.
+
+*Climbing and lowering.* A word climbs if it gives something at least as high as what it takes, in the same hierarchy. Otherwise it lowers. An adverb, an auxiliary and a numeral climb. A verb that takes a noun phrase lowers, since it goes from the top of one hierarchy to the bottom of another.
+
+> **Theorem.** A verb that takes a finite clause lowers.
+
+*Proof.* Finite tense is higher than all verbs, and it takes something below itself. Let the verb be *think*. Its clause has a tense of its own, and that tense takes the phrase of *think*. So what *think* gives is below tense. What it takes is a clause with tense, and so not below tense. Therefore it gives something lower than what it takes. ∎
+
+The same can be seen from adverbs and negation. In *Jeg har ikke tenkt at Per kom*, *ikke* belongs to *tenkt*, and it is below tense. So the phrase of *tenkt* must be below tense as well, although there is a tense inside it.
+
+A verb that takes an infinitive does not have to lower. The infinitive has no finite tense, so it can be a phrase from the bottom of the hierarchy, and *see* can take a verb phrase and give a verb phrase. Then the two verbs are in one hierarchy, as an auxiliary and its verb are.
+
+*In the grammar*, there are two conditions, and they mention only lowering:
+
+1. Only words that climb can predict.
+2. What a word that lowers takes is closed: nothing in it can have been taken across a goal that is still open.
+
+*Result.* Two verbs, each with a name. The two clauses have the same levels, and nothing marks one of them as an argument.
+
+| | Any word can predict | With 1 | With 1 and 2 |
+|---|---|---|---|
+| Over an infinitive | 3 orders, 1 split | 3, 1 split | 3, 1 split |
+| Over a finite clause | 9, 3 split | 6, 0 split | 6, 0 split |
+| Over an infinitive, with a higher adverb | 12, 5 split | 12, 5 split | 12, 5 split |
+| Over a finite clause, with a higher adverb | 43, 19 split | 30, 6 split | 24, 0 split |
+
+So clusters form over infinitives and never over finite clauses. The 14 orders of the noun phrase are unchanged. An object with a demonstrative is always in one piece, in exactly the same orders as with the list.
+
+*What is derived and what is assumed.* That finite clauses are a boundary is derived. The assumptions are that there is one hierarchy with finite tense above the verbs, that a verb has the same type in all its forms (inflection is added on top), and conditions 1 and 2. The conditions are still stipulated, but they are not about clauses or noun phrases, and were not made to fit this case alone: they cover both. "Argument" can now be defined: it is what a word that lowers takes. No meaning is involved, and so this does not depend on a choice of semantic theory.
+
+*What it leads us to expect.*
+
+- Infinitives do not all have the same size. If a verb takes an infinitive with something high in it, such as an adverb or a negation from above what the verb gives, it lowers, and there is no cluster. So a verb should not form a cluster with an infinitive that has its own high adverbs or negation. As far as I remember, this is what Wurmbrand and others have found for restructuring, but it has to be looked up.
+- Any clause with finite tense is a boundary, whatever the verb above it.
+- Binding is said to have similar domains. This is not tested.
+
+*Limits.* The verb after which this is called a cluster must be able to give a verb phrase of the same height as it takes. If the hierarchy did not allow *stay at the same level*, verbs over verbs could not be repeated. Topics that leave a finite clause use silent phrases (finding 12), and have not been combined with this yet.
 
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. One grammar with (a) to (e) of finding 25: noun phrases, clusters, Norwegian and topics together. Can topics leave a finite clause while clusters cannot? After that, binding as a test of the list of arguments.
+4. One grammar with (a) to (e) of finding 25: noun phrases, clusters, Norwegian and topics together. Can topics leave a finite clause while clusters cannot? After that, the size of infinitives (Wurmbrand) and binding, as tests of finding 26.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).

@@ -25,6 +25,7 @@ import hungarian
 import incremental
 import incremental_norwegian
 import complete
+import finite
 import counting_groups
 import demonstratives
 import individuation
@@ -312,6 +313,15 @@ class Arrows(unittest.TestCase):
             self.assertFalse(any(map(complete.apart, complete.noun_phrase(True, True, a))))
         noun = {4: 'l0', **{4 - i: complete.step(i) for i in (1, 2, 3)}}
         self.assertEqual(complete.orders(noun, 'l3'), {p for p in permutations(range(1, 5)) if open_lifting.avoids_213(p)})
+
+    def test_finite(self):
+        count = lambda got: (len(got), sum(map(finite.split, got)))
+        self.assertEqual([count(finite.sentences(f, a)) for a in (False, True) for f in (False, True)], [(3, 1), (6, 0), (12, 5), (24, 0)])
+        self.assertEqual([count(finite.sentences(True, True, r)) for r in ('all', 'climb')], [(43, 19), (30, 6)])
+        self.assertTrue(all(finite.climbs((f'l{i}', f'l{j}')) == (i <= j) for i in range(10) for j in range(10)))
+        self.assertFalse(any(ok and finite.climbs(('l9', f'l{i}')) for i, ok in finite.needs_lowering().items()))
+        for a in (False, True):
+            self.assertEqual(finite.with_object(a), complete.noun_phrase(True, True, a))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
