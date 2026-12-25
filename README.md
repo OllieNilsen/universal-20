@@ -37,6 +37,8 @@ python3 me_se.py                    # Spanish and Catalan me se and se me: se as
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?
 python3 arrows.py                   # for the second paper: a small multimodal prover, with two arrows and two structural rules instead of the limit on lifting
+python3 arrows_rules.py             # which small sets of structural rules give which orders (ARROWS.md)
+python3 arrows_clusters.py          # verb clusters and Hungarian with two arrows (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
@@ -52,6 +54,8 @@ cargo run --release --example one_rule   # the learning simulation with this gra
 ```
 
 [CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
+
+[ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
 
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 

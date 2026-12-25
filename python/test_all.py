@@ -3,12 +3,14 @@ import os
 import unittest
 
 import numpy as np
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from multiprocessing import Pool
 
 import adjective_detours
 import appendix
 import arrows
+import arrows_clusters
+import arrows_rules
 import directions
 import flip
 import application
@@ -134,6 +136,25 @@ class Arrows(unittest.TestCase):
                 self.assertEqual(got, systems.orders((*adverbs, 'V', 'O'), 'follow', ('level',), (kind,)), (adverbs, kind))
         for lexicon, good in arrows.CASES.values():
             self.assertEqual(arrows.orders(lexicon, 'l1'), good)
+
+    def test_rules(self):
+        """Of all sets of at most two rules, only Regroup and Swap give No 213."""
+        good = {p for p in permutations((1, 2, 3, 4)) if open_lifting.avoids_213(p)}
+        sets = [c for size in (1, 2) for c in combinations(arrows_rules.RULES, size) if arrows_rules.orders(4, c) == good]
+        self.assertEqual(sets, [(('R', 'o', 'o', 'o', 'o'), ('W', 'o', '*'))])
+
+    def test_clusters(self):
+        for n in (2, 3, 4):
+            got = arrows_clusters.clusters(n)
+            self.assertEqual({tuple(w for w in o if w[0] == 'A') for o in got}, {tuple(f'A{i}' for i in range(1, n + 1))})
+            self.assertEqual({tuple(int(w[1]) for w in o[n:]) for o in got if all(w[0] == 'A' for w in o[:n])},
+                             {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+
+    def test_hungarian(self):
+        for n in (2, 3, 4, 5):
+            for prefix in (True, False):
+                for clause in hungarian.CLAUSES:
+                    self.assertEqual(arrows_clusters.hungarian_orders(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
 
     def test_theorems(self):
         """Composition is a theorem. An object cannot be lifted over its verb."""
