@@ -44,6 +44,7 @@ import brackets
 import complete
 import finite
 import counting_groups
+import cut
 import demonstratives
 import displacement
 import domains
@@ -600,6 +601,11 @@ class Arrows(unittest.TestCase):
 
     def test_alternations(self):
         self.assertEqual([len(alternations.smallest(p)) for p in alternations.REPORTED.values()], [2, 2, 3, 3, 4, 5, 5, 5, 9, 9, 9, 9])
+
+    def test_cut(self):
+        for kind in ('plain', 'higher', 'box'):                 # compare fails if a phrase cannot replace a word
+            replaced, functors, waits = cut.compare(kind, 3, seed=1)
+            self.assertTrue(replaced and waits and (functors or kind != 'higher'))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

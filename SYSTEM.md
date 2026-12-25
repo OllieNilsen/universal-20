@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 47 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 48 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -52,6 +52,7 @@ Languages, and words, differ in four ways:
 | Holmberg's Generalization, if objects are not complete | proved (46) |
 | Orders of this kind within domains, and no mixing across them | from Domain (34, 44) |
 | The sequents and the two stores derive the same | proved (45) |
+| A phrase can stand wherever a word of the same type can (cut) | proved (48) |
 
 ## What is assumed
 
@@ -64,11 +65,14 @@ Languages, and words, differ in four ways:
 - The six orders of the noun phrase that need a complete phrase are never the only order in a language (42). Not settled: one description of Qiang has N A Dem Num alone (47).
 - A numeral can be split only if it is not a domain, and then other words can come in between as well (41).
 
+## Left out
+
+Topics, questions and other A-bar movement, and with them hypothetical reasoning.
+
 ## Open
 
 - Why some finite verbs can wait, and numerals cannot (39, 41).
 - What it is that a phrase lacks. The types only say that something is lacking (42).
 - Weak pronouns after a finite verb that waits: \**Jeg så ikke 'n* is derived (40).
 - Whether what is kept has an order. This only matters for words with two arguments, and so for scrambling (45).
-- Hypothetical reasoning, which topics need, and cut (45).
 - Which hierarchy there is, and why.

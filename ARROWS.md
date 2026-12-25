@@ -1358,7 +1358,7 @@ For domains, theorem 2 holds within each of them, since the haves outside cannot
 
 *Tested* with random types, in strings of three to six words, some with functors that want functors, some with words that can wait, and some with up to two domains. More than 200,000 strings gave the same result with both programs, and none a different one. At least a quarter of the strings of each kind are derived. Trying to prove it and testing it brought out two faults in the program for finding 44, which have been corrected.
 
-*Not covered:* Suppose (40), which topics need (12), and cut.
+*Not covered:* Suppose (40), which topics need (12). For cut, see finding 48.
 
 **46. No 2-1-3, with all kinds of phrases** (`python/no_213.py`). In finding 42, it was only checked that no grammar has 2-1-3, for up to five words. Here is a proof for any number of words, together with proofs of three other things that had only been checked. It uses the stores of finding 45, where needs are met last in, first out.
 
@@ -1425,13 +1425,40 @@ If there are languages where one of the six orders is the only one, the three wa
 
 *What I have not seen.* Dryer's list of languages, and Cinque's appendix with sources for each language, could not be opened. Grammars of other languages with these orders, such as Lisu, Akha, Lalo, Aghem, Luo and Lango, have not been read.
 
+**48. Cut** (`python/cut.py`). A string of words that makes an A should be able to stand wherever a word of type A can. If *big house* has the same type as *house*, it can take its place. In a sequent system, this is cut:
+
+> **Theorem.** If · ; Ω ⊢ A and · ; Γ, A, Γ′ ⊢ B, then · ; Γ, Ω, Γ′ ⊢ B.
+
+The rule is not part of the system. The theorem says that adding it would not derive anything new.
+
+*Proof.* I use the two stores, which derive the same (45). Call whatever a word or a met need puts in the hands of the listener an *item*.
+
+*Step 1.* Take a listener who hears Ω with A as the goal, and look at the last item. An item that opens a need gives rise to a later one when this need is met, and so does an item that meets any need but the goal. So the last item meets the goal, and is of type A. When it arises, every other need has been met, and no other have is left.
+
+*Step 2.* Now take the listener who hears Γ, A, Γ′, just before A. They have some haves H and some needs S. Let them hear Ω instead, and do what the first listener did, until the last item arises. All of this can still be done. The needs that are met are ones that were opened after S, and lie on top of it. The haves that are used are newer than H. And the conditions on what is left when a need is met, or when a domain ends, only concern haves that are newer than that need.
+
+*Step 3.* When the last item arises, the haves are H, the needs are S, and there is an A in hand. This is exactly the state in which the word A has just been heard. So the rest can go on as before. ∎
+
+*Remarks.*
+
+- If a level can be used where a lower or higher one is wanted, the last item may have another level than A. It then fits wherever A does, since this relation is transitive.
+- The same proof works if the haves are a stack, since those that are used are always on top of H.
+- It also holds for words that can wait. The mark is part of the type. A string that makes A ⊸ B can replace a word of that type, but not a verb of type !(A ⊸ B), unless the string makes that type.
+- If A is complete, it can also be cut in among what has been kept: from Δ ; Ω ⊢ A and Δ′, A ; Γ ⊢ B follows Δ, Δ′ ; Ω, Γ ⊢ B. The listener does the steps for Ω first, and keeps the A.
+
+*Tested* with random types: about 70,000 times, a word in a string was replaced by a string that makes its type. The result was always derived, by both programs.
+
+*What it means.* The type of a phrase says all that matters about it from outside. How it was put together makes no difference. This does not change any orders, but if it had failed, the types would not have been a good description of phrases.
+
+It does not hold the other way around. The words of a phrase can be mixed with others, as in N Dem A, where a single word in the place of N and A cannot be split. So the order of a sentence is not always the result of putting phrases in the place of words. This is where displacement comes in.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
 1. Is the store of haves a stack (44, 45), given what is known about scrambling?
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
-3. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
+3. The exact relation of the system to ordered linear logic (Polakow and Pfenning 1999).
 4. How strong the grammar is without a limit on open arguments (7).
 
 *Parked,* since it goes beyond the base orders:
