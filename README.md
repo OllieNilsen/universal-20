@@ -74,6 +74,7 @@ python3 memory.py                  # one stack, two stacks or no order in what a
 python3 two_stacks.py              # two stacks, with domains and with phrases that lack something (ARROWS.md, finding 44; 20 s)
 python3 equivalence.py             # the two stores and the sequents derive the same: a test with random types (ARROWS.md, finding 45; 30 s)
 python3 no_213.py                  # tests of the proofs that no grammar has 2-1-3 (ARROWS.md, finding 46)
+python3 alternations.py            # languages reported with two orders, and the smallest grammar for them (ARROWS.md, finding 47)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

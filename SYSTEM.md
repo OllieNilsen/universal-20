@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 46 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 47 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -61,7 +61,7 @@ Languages, and words, differ in four ways:
 
 ## Predictions to test
 
-- The six orders of the noun phrase that need a complete phrase are never the only order in a language (42).
+- The six orders of the noun phrase that need a complete phrase are never the only order in a language (42). Not settled: one description of Qiang has N A Dem Num alone (47).
 - A numeral can be split only if it is not a domain, and then other words can come in between as well (41).
 
 ## Open

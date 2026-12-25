@@ -36,6 +36,7 @@ import zones
 import heights
 import incremental
 import incremental_norwegian
+import alternations
 import at_once
 import base_orders
 import boxes
@@ -596,6 +597,9 @@ class Arrows(unittest.TestCase):
         for kind, waiting, adverbs in product(who_lacks.KINDS, ((), ('V',)), (1, 2, 3)):
             got = no_213.clauses(kind, adverbs, waiting)
             self.assertEqual(bool(holmberg_at_once.before_adverb(*got)), kind == 'complete')
+
+    def test_alternations(self):
+        self.assertEqual([len(alternations.smallest(p)) for p in alternations.REPORTED.values()], [2, 2, 3, 3, 4, 5, 5, 5, 9, 9, 9, 9])
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

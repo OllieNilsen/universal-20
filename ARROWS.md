@@ -1234,7 +1234,7 @@ So the eight orders that everyone derives without movement are those of grammars
 
 *Finding 14 again.* It had a licence that says which phrases a language can keep. The licence is not needed: a phrase can be kept if it is complete. If only the bare noun is complete and everything else lacks something, the orders are Dem Num A N, Dem Num N A, Dem N Num A and N Dem Num A, which is the second row of the table there.
 
-*A prediction.* The six orders should never be the only order of a language. In Dryer (2018), 480 languages have one of the eight, and 85 have one of the six. Each of these 85 should allow at least one other neutral order, if nothing else restricts the order. I have not checked this, and Dryer's list has one order for each language, so it does not say. It is easy to imagine that some of the 85 are rigid. If so, something else is needed, such as a word that can wait only until a certain other word has come.
+*A prediction* (not settled, see finding 47). The six orders should never be the only order of a language. In Dryer (2018), 480 languages have one of the eight, and 85 have one of the six. Each of these 85 should allow at least one other neutral order, if nothing else restricts the order. I have not checked this, and Dryer's list has one order for each language, so it does not say. It is easy to imagine that some of the 85 are rigid. If so, something else is needed, such as a word that can wait only until a certain other word has come.
 
 *What is stipulated.*
 
@@ -1392,12 +1392,45 @@ That all orders of this kind are derived, if every phrase is complete, is still 
 
 *What it rests on:* that needs are met last in, first out, which is what the sequents say (45); that each word is there once, and each type is wanted in one place; and the hierarchy.
 
+**47. The prediction about the six orders, and some of the literature** (`python/alternations.py`). In finding 42, I predicted that six orders are never the only order of a language: Dem N Num A, N Dem Num A, A N Dem Num, N Dem A Num, N Num A Dem and N A Dem Num. I have compared this with some of the literature.
+
+*How many languages.* Dryer (2018) has 85 of 576. His sample only has languages where one order is dominant (his note 1). Cinque (2025) has 374 of 2,281, given as canonical orders. Neither says whether other orders are possible, so the numbers do not decide the matter.
+
+*A possible counterexample.* LaPolla (2003: 575) gives one template for the noun phrase in Qiang: the noun, a simple adjective, the demonstrative or a definite marker, and then the numeral with its classifier. This is N A Dem Num, and no other order is mentioned. More complex adjectives come before the noun, as relative clauses. It is a short description, and it does not say that other orders are impossible. But according to finding 42, at least two more should be possible (Dem N A Num and Dem Num N A). I have no evidence that they are.
+
+*Languages that do alternate.* Cinque (2005) mentions several, from other sources. All the pairs can be derived, since the grammar where everything is complete has all 14 orders. The question is how much else comes along:
+
+| Language | Orders reported | Orders in the smallest grammar |
+|---|---|---|
+| Kunama | Dem N A Num, N A Num Dem | 2 |
+| Polish, Russian | Dem Num A N, Num A N Dem | 2 |
+| Bangla, Syrian Arabic | Dem Num A N, Dem A N Num | 3 |
+| Icelandic | Dem Num A N, A N Dem Num | 3 |
+| Romanian | Dem Num N A, N Dem Num A | 4 |
+| West Greenlandic | N A Num Dem, N A Dem Num | 5 |
+| Manam | N A Num Dem, N Num A Dem | 5 |
+| Gude | A N Num Dem, A N Dem Num | 5 |
+| Hualapai, Lahu | Dem N Num A, Dem N A Num | 9 |
+| Bai | N Dem Num A, A N Dem Num | 9 |
+| Koiari | N A Dem Num, A N Dem Num | 9 |
+| Noni, Nkore-Kiga | N Dem Num A, N Dem A Num | 9 |
+
+The first two fit exactly. The last four rows do not fit well, unless these languages are much freer than reported. Of course, two orders can also come from two kinds of words. In Koiari, the order depends on the adjective, and in Mehri on the numeral (Cinque 2025, after Shlonsky 2020). Then each kind has its own type, and a language is not one grammar in the sense of finding 42.
+
+*What this means.* Claims of this kind are often contested, and what I have seen is one short description and a number of notes that report the work of others. This is too little to decide the matter, and the system should not be changed to fit it. The theorems are not affected in any case: the 14 orders, the exclusion of 2-1-3 and Holmberg's Generalization do not depend on the prediction.
+
+If there are languages where one of the six orders is the only one, the three ways in finding 42 are too few. If a complete phrase can wait, it can also be found late, and there is no way of saying that it has to wait.
+
+*A way out that should not be used lightly.* A domain can give a functor (41). If the demonstrative and the numeral with its classifier were a domain, which goes with [N A], there could be one fixed order. But without independent evidence for such a domain, this could save any order.
+
+*What I have not seen.* Dryer's list of languages, and Cinque's appendix with sources for each language, could not be opened. Grammars of other languages with these orders, such as Lisu, Akha, Lalo, Aghem, Luo and Lango, have not been read.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
 1. Is the store of haves a stack (44, 45), given what is known about scrambling?
-2. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
+2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 4. How strong the grammar is without a limit on open arguments (7).
 
@@ -1447,6 +1480,8 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 | De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
 | Starke (2018), *Complex left branches, spellout, and prefixes* | Pages 239, 240, 242, 246–248, in the preview on Google Books. See finding 32 |
 | Starke (2009) | Not read |
+| Dryer (2018); Cinque (2005, 2025) on Universal 20 | Searched for languages with more than one order. The supplements could not be opened |
+| LaPolla (2003), *Qiang* | The noun phrase section |
 | Ionin and Matushansky (2006, 2018) on complex numerals; *Complex numerals in English: constituents or not?* (*English Language and Linguistics*, 2022) | Only the abstracts |
 | Polakow and Pfenning (1999), *Natural deduction for intuitionistic non-commutative linear logic*; Hodas (1992), *Specifying filler-gap dependency parsers in a linear-logic programming language* | Only the abstracts |
 | Cremers (1999), *A note on categorial grammar, disharmony and permutation*, aclanthology.org E99-1044 | Read (two pages). The collapse with crossed composition |
