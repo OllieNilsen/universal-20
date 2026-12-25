@@ -207,6 +207,19 @@ class Arrows(unittest.TestCase):
         self.assertNotIn("Derfor kysset på kinnet jeg 'a ikke", good)                         # judged ungrammatical by Øystein Nilsen
         self.assertNotIn("Kysset tror jeg 'a at Per ikke har", good)
 
+    def test_verb_first(self):
+        split = lambda s: s.split()
+        self.assertTrue(topics.question(split("v9 S Ow a4")) and topics.question(split("v1 S a4 v9 Ow")) and topics.wh_clause(split("S a4 v1 v9")))
+        self.assertFalse(topics.question(split("S v9 Ow a4")) or topics.wh_clause(split("v1 S a4 v9")))
+        for bag, topic in (('v9 S O a2 a4', 'S'), ('v9 S O a2 a4', 'O'), ('v1 S a4 v9 O', 'O'), ('v9 S I O a4', 'I')):
+            self.assertEqual(*topics.verb_first(bag, topic), (bag, topic))
+        main, questions = topics.verb_first('v9 S Ow a4', 'S')
+        self.assertEqual(questions - main, {('v9', 'a4', 'Ow')})
+        for bag in topics.PROJECTIONS:
+            self.assertTrue(topics.projection(bag)[2], bag)
+        data = [d for x in topics.SETS.values() for d in x]
+        self.assertEqual([n for n, _ in topics.wrong(data, topics.ALL - {'second'})], ['128b', '130b', '2b+ikke'])
+
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
         self.assertEqual(wrong, {'the 51 from 2003': [], 'the 10 from 2005': ['2b+ikke'], 'parasitic gaps': [], 'judged later': []})

@@ -21,8 +21,8 @@ Lexical, and expected to stay: which words are lifted, which verbs wait, which p
 | 7 | A limit on open arguments | 3.3 | **Open.** Not needed for the orders, but perhaps for generative power |
 | 8 | Units, in Hungarian | 3.4 | **Replaced** by a licence that comes from above (below) |
 | 9 | What may front in Hungarian | 3.4 | **Mostly follows** from the same licence (below) |
-| 10 | Norwegian 1: a phrase with a verb is lifted to take an adverb or auxiliary | 4.6 | **Candidate:** the same licence |
-| 11 | Norwegian 2, and the verb-second frame | 4.2, 4.6 | **Candidate:** Moortgat's rules for the position of the finite verb |
+| 10 | Norwegian 1: a phrase with a verb is lifted to take an adverb or auxiliary | 4.6 | **Reduced** to: nonfinite verb phrases are only predicted (finding 13) |
+| 11 | Norwegian 2, and the verb-second frame | 4.2, 4.6 | **Reduced** to two demands on the clause and the types of adverbs (finding 13) |
 | 12 | Topics wait, and land at the clause edge | 6 | **Follows** from the type of topics, with two assumptions about silent phrases (finding 12) |
 | 13 | Norwegian 3, 4 and 5 | 4.6 | **Open.** 4 and 5 depend on 12 |
 | 14 | One host, and blocking, in Romance | 5.3 | **Open.** Try: a clitic combines tightly with its host |
@@ -135,8 +135,8 @@ In *Kysset har jeg 'a ikke*, *har* gets its subject and looks for a verb phrase.
 | Still assumed | What needs it |
 |---|---|
 | The finite verb comes second, after one topic | not tested by switching it off |
-| *second* | 128b, 130b |
-| *strict* | none of the 65, but without it \**at jeg så Ola ikke* is derived |
+| *second* (replaced in finding 13) | 128b, 130b |
+| *strict* (restated in finding 13) | none of the 65, but without it \**at jeg så Ola ikke* is derived |
 | *particle*, for full objects | none of the 65 |
 | The two assumptions about silent phrases | weak pronouns and full objects after a fronted verb |
 
@@ -146,13 +146,38 @@ In *Kysset har jeg 'a ikke*, *har* gets its subject and looks for a verb phrase.
 
 *Not judged yet:* *Kysset vil jeg ikke ha 'a* (good, also in the first paper), \**Kysset vil jeg 'a ikke ha* (bad, also there), *Kysset tror jeg ikke at Per har 'a* (good) and \**Kysset tror jeg at Per ikke har Marit* (bad).
 
+**13. Verb second is verb first, with a position to fill** (`python/topics.py`). This is Øystein Nilsen's idea, from his thesis: the whole verbal projection demands that its finite verb comes first, and the clause has a further position that has to be filled, by a topic or a wh-phrase. A verb-second language is like a VSO language in which a topic position must be filled, usually by the subject. Order of the Universal 20 kind should then hold up to that position, but not of it.
+
+*Two demands.* I had first let the topic look for the finite verb. That cannot be right, since the two demands come apart:
+
+| | Finite verb first | Position filled |
+|---|---|---|
+| Main clause | yes | yes |
+| Yes/no question | yes | no |
+| Wh-clause under a verb | no | yes |
+| Clause with *at* | no | no |
+
+With the two demands kept apart, the program covers all four types.
+
+*Verb first.* The goal of the projection is a finite verb (fin). A focus particle is fin -o fin, and so can come before the verb. An adverb gives a level, or modifies a focus particle, but never gives a finite verb. This gives *Jens vanligvis bare svarer ikke* and excludes \**Jens vanligvis svarer ikke*, which was the condition *second*. It has become a matter of the types of adverbs and focus particles.
+
+*Main clauses are questions with one phrase in front.* For nine combinations of words and topic, I compared the main clauses with the yes/no questions from which the topic has been removed. In eight, the orders are exactly the same. The ninth is a weak object with the subject as topic. From *Så ikke jeg 'a* one would expect \**Jeg så ikke 'a*. It is excluded because the silent subject is used at once, right after the verb, and so the verb looks for its object before *ikke*. So this case tests the assumption that silent phrases are used at once, and the judgement (154b) supports it.
+
+*Universal 20 below the topic.* In six sets of words, the verbs and adverbs of the verbal projection never have the order 2-1-3. This holds by the way goals are met, so it is a check and not a discovery. But it means that the finite main verb needs no movement: in *kysset jeg vanligvis ikke*, the lowest word comes first and the others follow in the order of the hierarchy, 3-1-2, as in N Dem A. The topic position is another matter. *Vanligvis har jeg ikke kysset 'a* is 2-1-3-4, if the finite auxiliary is above the adverbs. It is a normal sentence, and only the topic makes it possible.
+
+*Strict.* It can be stated in the same terms as weak pronouns and silent phrases: *a phrase of the hierarchy is only predicted, unless it is the finite verb with its arguments*. Once a nonfinite verb has come, only its own arguments can follow until it has met its goal. So three kinds of things are only predicted. That is one notion, but what falls under it still has to be listed.
+
+*What is still assumed for Norwegian:* the two demands on the clause; what is only predicted; that silent phrases are used at once; and that a full object does not follow a particle phrase. Also, a weak subject can fill the position although a weak object cannot. If the subject fills it by default, and not as a topic, this is expected, but the program simply allows it.
+
+Islands are left for work on A-bar movement.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
-3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Then islands, *second* and *strict*, and verb second itself.
+3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
-5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
+5. What "only predicted" is. It covers weak pronouns, silent phrases and nonfinite verb phrases.
 6. Clitics (14) and Universal 25 (15).
 
 ## Reading
