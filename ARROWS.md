@@ -1283,11 +1283,56 @@ The first alone does nothing: the third listener has it too. The two together do
 
 *Only simple types.* The program covers words that want complete phrases. I have not worked out what the stores look like for phrases that lack something or ask for their functor (42), nor for domains.
 
+**44. Two stacks for everything so far** (`python/two_stacks.py`). The two stacks of finding 43 only covered words that want complete phrases. Here they are extended to the types of finding 42 and to domains.
+
+*What is heard* does one of these things:
+
+| | |
+|---|---|
+| Fit | it meets the last need, if it is just what is wanted |
+| Open | A ⊸ B opens a need for A, and gives B when this is met |
+| Keep | a complete phrase goes on the stack of haves |
+
+And the last have can meet the last need. What a need gives when it is met is treated in the same way as a word.
+
+*Verb and object.* The order comes from Fit. An object that lacks something is no complete phrase, so it cannot be kept, and can only fit a need that is there already: V O. An object that asks for the verb has a need itself, and the verb fits that: O V. A complete object can be kept, or meet a need after the verb: both orders.
+
+*Domains.* A domain is a listener who starts afresh. When one begins, the haves from before are out of reach, and so are the needs, until the domain is finished. When it is finished, nothing else is left from it. Nothing new is needed for this: it is what the two stacks are like at the beginning and at the end of a sentence. A sentence is a domain.
+
+*A finite verb that can wait* is kept among the haves, and opens its need later.
+
+> **Checked.** The orders are exactly the same as with the rules in findings 39 and 42 for all 117 grammars of three, four and five words that differ in who lacks what; for an adverb, a verb and its object, whether the verb can wait or not, and with each of the three kinds of object (so Holmberg's Generalization is as before); for [Dem Num A N] with a verb and an adverb (70, and 84 if the verb can wait); for two domains, one in the other (125); and for *twenty three* as a domain (10).
+
+*Words with more than one need* are the only cases that differ:
+
+| | Findings 39 and 42 | Two stacks |
+|---|---|---|
+| two verbs with a name each | 14 | 14, four of them different |
+| *twenty three* without a box, Dem, N | 16 | 14, two of them different |
+
+There are two reasons.
+
+1. With the stacks, something that was heard for one need could be left over and used for another (*V1 A1 A2 V2*). This never happens if, when a need is met, nothing is left that was kept after it was opened. In a sequent, this holds since each argument has a proof of its own. With this condition, the orders are 10 and 12, all of them among those of finding 39.
+2. The orders that are then missing are the ones where what was kept first is used first. They are derived if the haves are in no order. For the names, they are those where the arguments come in the reverse order, such as *A2 A1 V1 V2*. For the numeral, one of them is *three N twenty*, the order in Welsh (41). It would have to come from another type for *twenty*, which wants the noun first, n₀ ⊸ (u ⊸ n₁).
+
+So the condition in 1 should be added. If the haves are in no order, it gives the orders of finding 39, and one more, *A2 V1 A1 V2*, which I have not explained. Whether the haves are a stack is a question about scrambling, and nothing else in the base orders depends on it.
+
+*What is assumed now:*
+
+1. Haves and needs are kept apart, and what was needed last is met first.
+2. A need is there when its word is heard. Some finite verbs are exceptions, and this is lexical.
+3. Which words complete a domain. This is lexical.
+4. Which phrases are complete, lack something or ask for their functor. This is lexical.
+
+The first two are about memory, and there are no structural rules, sides, modalities for displacement or conditions on levels.
+
+*Not proved.* That the stacks and the rules in 39 and 42 are the same for words with one need has been checked for the cases above, and not proved.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. The two stacks of finding 43 for the types of finding 42 and for domains. Which of the two sets of 14 orders is right for two verbs with names?
+1. A proof that the two stacks (44) and the rules of findings 39 and 42 derive the same orders, if each word has one need. Is the store of haves a stack, given what is known about scrambling?
 2. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
 3. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 4. How strong the grammar is without a limit on open arguments (7).

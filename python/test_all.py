@@ -28,6 +28,7 @@ import holmberg_at_once
 import memory
 import own_domain
 import taken
+import two_stacks
 import who_lacks
 import zones
 import heights
@@ -546,6 +547,26 @@ class Arrows(unittest.TestCase):
         self.assertTrue({tuple('A1 A2 V1 V2'.split()), tuple('A1 A2 V2 V1'.split()), tuple('V1 A1 A2 V2'.split())} <= cluster)
         turned = {tuple('A2 A1 V1 V2'.split()), tuple('A2 A1 V2 V1'.split())}
         self.assertTrue(turned <= bag and not turned & cluster)
+
+    def test_two_stacks(self):
+        t = two_stacks
+        for name, (lexicon, goal, waiting) in t.CASES.items():
+            if name not in ('two verbs with a name each', 'twenty three without a box'):
+                self.assertEqual(t.orders(lexicon, goal, waiting), at_once.orders(lexicon, goal, waiting), name)
+
+    def test_two_stacks_order(self):
+        t = two_stacks
+        for n in (3, 4):
+            for kinds in product(who_lacks.KINDS, repeat=n - 1):
+                self.assertEqual(t.orders(who_lacks.grammar(kinds), 'c'), holmberg_at_once.orders(who_lacks.grammar(kinds), 'c'), kinds)
+        for lexicon in who_lacks.CLAUSE.values():
+            for waiting in ((), ('V',)):
+                self.assertEqual(t.orders(lexicon, 'l1', waiting), holmberg_at_once.orders(lexicon, 'l1', waiting))
+        for name, tidy in (('two verbs with a name each', 10), ('twenty three without a box', 12)):
+            lexicon, goal, _ = t.CASES[name]
+            before, stacks = at_once.orders(lexicon, goal), t.orders(lexicon, goal)
+            self.assertEqual((len(stacks), len(t.orders(lexicon, goal, tidy=True))), (14, tidy))
+            self.assertEqual(t.orders(lexicon, goal, tidy=True), stacks & before)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
