@@ -214,7 +214,7 @@ This is not a contradiction in the logic, but a contradiction with headedness. I
 
 *Not done.* The original idea was a limit on lifting: nothing is lifted over a functor that gives something lower than what it takes. If there are no such functors within a projection, there is nothing to lift over. What this does for the limit on lifting in the first paper has not been checked.
 
-**16. A word that lowers has no usable meaning** (`python/levels.py`). Øystein Nilsen asks why every projection should need its head, and suggests that nothing is wrong with such words in the syntax: they would always lead to something that cannot be interpreted, or in the terms of the Minimalist Program, to a crash at LF. This turns out to be a better way to put finding 15, and headedness is then not needed as an assumption.
+**16. A word that lowers has no usable meaning, if levels are stages** (`python/levels.py`). *The assumption about stages did not survive finding 17.* Øystein Nilsen asks why every projection should need its head, and suggests that nothing is wrong with such words in the syntax: they would always lead to something that cannot be interpreted, or in the terms of the Minimalist Program, to a crash at LF. This turns out to be a better way to put finding 15, and headedness is then not needed as an assumption.
 
 *Circularity is not enough.* With no noun, the lowering word can only apply to itself, and the meaning is circular. But if there is a noun, as in *N A Num* with a second, lowering numeral, the derivation is finite, and nothing is circular. So this only excludes noun phrases without a noun.
 
@@ -232,6 +232,34 @@ It would mean the same with *book* as with *cat*. It throws the noun away. If a 
 
 *Empty nouns*, as in *I'll take the red one* without *one*, are not a problem in themselves: there, the context supplies a noun meaning.
 
+**17. Real meanings: not stages, but narrowing** (`python/narrowing.py`). Finding 16 assumed that levels are stages of interpretation. I tested this with textbook meanings. A noun describes the groups made of cats, and is number-neutral. An adjective keeps the small ones (each member is small) or the heavy ones (the group is heavy). A numeral keeps the groups of two. A demonstrative keeps the one that is pointed at. The program goes through 7,920 small models.
+
+*The stages fail.* A numeral that lowers does have a meaning, and one that uses what it takes: *put together anything you like from the members of these groups*. This turns *two cats* back into *cats*, and gives something else for *dogs*. So it is not true that such a word can only ignore its noun. Finding 16 holds in the models with stages, but noun phrases do not seem to be like that. Hence, that a word has to use what it takes is not enough.
+
+*What does work.* All the words above do the same kind of thing: they give a part of the set that they take. They narrow it down. The lowering numeral does the opposite. The levels can also be told apart by their meaning:
+
+| | Kind of set |
+|---|---|
+| N, A N | cumulative: two groups of cats together are a group of cats |
+| Num N | quantized: no member is a proper part of another (Krifka's notion) |
+| Dem N | a single member |
+
+A part of a quantized set is always quantized, and a part of a single one is at most single. So:
+
+> If words within a projection only narrow, and the levels are these kinds of sets, then nothing can lower.
+
+There is no need for stages, for Löb's rule or for a condition on types. The ban on lowering follows from what modifiers do. And it does not mention numbers for levels.
+
+*Some of the hierarchy follows as well.* After a demonstrative, neither a numeral nor an adjective can add anything: the result is the same or empty. If every word has to add something, a demonstrative has to come last, and so it is the highest. (This holds for adjectives that restrict. Those that only comment are another matter.)
+
+*What does not follow:* that numerals are above adjectives. In these models, the order of the two makes no difference to the meaning, and either can add something after the other. So this part of the hierarchy still has to be assumed, or has another source.
+
+*Boundaries.* Widening is possible, but only where a new projection starts. In *two of those three cats*, *of* takes a single group and gives its parts, and a second numeral is then possible. This is a lowering meaning, and it does need a word of its own and a new noun phrase around it. A verb does not narrow a set of groups at all.
+
+*Problems.* (1) *Fake* and *alleged* do not narrow: a fake gun is not a gun, on the usual view. They do not lower either, since fake guns are still cumulative. So narrowing is too strong, and what is needed may only be that the kind of set is not undone. But then the ban is assumed again. (2) If singular nouns describe single cats, they are quantized from the start. (3) Nothing has been said about verbs, tense and aspect, where the hierarchy is longer. (4) The meanings were simplified, and chosen by me.
+
+*Is it new?* Quantized and cumulative are Krifka's notions. Zamparelli's *Layers in the Determiner Phrase* maps layers of the noun phrase to kinds of meaning, and must be read before anything is claimed.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -239,7 +267,7 @@ It would mean the same with *book* as with *cat*. It throws the noun away. If a 
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Levels as stages of interpretation (finding 16): is there independent evidence for this from the meanings of adjectives, numerals and demonstratives? Then lifting over functors that lower.
+6. Narrowing (finding 17): *fake* and *alleged*, why numerals are above adjectives, and whether anything like it holds of verbs, tense and aspect. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
@@ -257,6 +285,7 @@ It would mean the same with *book* as with *cat*. It throws the noun away. If a 
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
 | Svenonius, *The Workspace as a source of Hierarchy in Extended Projections* (Nordlyd) | Not read. septentrio.uit.no |
+| Zamparelli, *Layers in the Determiner Phrase* | Not read. Known through descriptions and a review |
 | Grimshaw (2005), *Extended projection* | Not read, known through others |
 | Nakano (2000); Atkey and McBride (2013), on guarded recursion | Known only through later papers, such as arXiv 1606.09455 |
 | Borer (2005), *In Name Only* | Only Potts's review |

@@ -46,6 +46,7 @@ import romance
 import power
 import me_se
 import movement
+import narrowing
 import objects
 import razor
 import rivals
@@ -240,6 +241,15 @@ class Arrows(unittest.TestCase):
         for takes, gives, size in product(range(4), range(4), (2, 3)):                         # a word can use what it takes only if it does not lower
             self.assertEqual(levels.meanings(takes, gives, size=size)[1] > 0, takes <= gives)
         self.assertGreater(levels.meanings(3, 0, closed=True)[1], 0)
+
+    def test_narrowing(self):
+        for noun, w in narrowing.models():
+            two = w['Num'](noun)
+            self.assertTrue(all(f(noun) <= noun for f in w.values()) and narrowing.cumulative(noun) and narrowing.quantized(two))
+            self.assertEqual(narrowing.forget(two), noun)                                      # a numeral that lowers has a meaning, but it does not narrow
+        names, matters, adds = narrowing.pairs()
+        self.assertFalse(matters or any(x == 'Dem' for x, _ in adds))
+        self.assertTrue({('A', 'Num'), ('Num', 'A')} <= adds)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

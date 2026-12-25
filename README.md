@@ -46,6 +46,7 @@ python3 pronouns.py                 # can polarity replace the mark on weak pron
 python3 topics.py                   # topics in Norwegian by hypothetical reasoning, with fronted verbs and long distance (ARROWS.md)
 python3 keeping.py                  # a general prover with one property, what can be kept: Norwegian, and noun phrases (ARROWS.md)
 python3 levels.py                   # extended projections, and what a word that lowers would do (ARROWS.md)
+python3 narrowing.py                # noun phrase meanings: what adjectives, numerals and demonstratives do to a set (ARROWS.md)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
