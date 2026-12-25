@@ -27,6 +27,7 @@ import heads
 import holmberg_at_once
 import own_domain
 import taken
+import who_lacks
 import zones
 import heights
 import incremental
@@ -510,6 +511,22 @@ class Arrows(unittest.TestCase):
         self.assertIn(('three', 'Dem', 'N', 'twenty'), at_once.orders(o.OPEN, 'd'))
         self.assertNotIn(('three', 'Dem', 'N', 'twenty'), at_once.orders(o.OUTSIDE, 'd'))
         self.assertEqual(at_once.orders(o.MODIFIERS, 'd'), at_once.orders(o.FOUR, 'd'))
+
+    def test_who_lacks(self):
+        w, found = who_lacks, lambda *a: {''.join(o) for o in holmberg_at_once.orders(*a)}
+        for suppose in (False, True):
+            for kind, still, waits in (('complete', 'OVX OXV VOX XOV XVO', 'OVX OXV VOX VXO XOV XVO'), ('lacking', 'VOX XVO', 'VOX VXO XVO'), ('asking', 'OVX XOV', 'OVX VOX VXO XOV XVO')):
+                self.assertEqual(found(w.CLAUSE[kind], 'l1', (), suppose), set(still.split()))
+                self.assertEqual(found(w.CLAUSE[kind], 'l1', ('V',), suppose), set(waits.split()))
+        for n in (3, 4, 5, 6):
+            alone = [holmberg_at_once.orders(w.grammar(k), 'c') for k in product(w.KINDS[1:], repeat=n - 1)]
+            self.assertEqual({len(g) for g in alone}, {1})
+            self.assertEqual(set().union(*alone), w.side_by_side(n))
+            if n < 6:
+                every = {k: holmberg_at_once.orders(w.grammar(k), 'c') for k in product(w.KINDS, repeat=n - 1)}
+                self.assertEqual(set().union(*every.values()), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+                self.assertTrue(all(len(g) > 1 for k, g in every.items() if 'complete' in k))
+        self.assertEqual(holmberg_at_once.orders(w.grammar(('lacking', 'lacking', 'complete')), 'c'), {(1, 2, 3, 4), (1, 2, 4, 3), (1, 4, 2, 3), (4, 1, 2, 3)})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

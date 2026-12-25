@@ -69,6 +69,7 @@ python3 zones.py                   # the same orders without structural rules: w
 python3 at_once.py                 # nothing waits that can act: head movement is a word that can wait (ARROWS.md, finding 39)
 python3 holmberg_at_once.py        # Holmberg's Generalization when nothing waits that can act (ARROWS.md, finding 40)
 python3 own_domain.py              # a numeral is a domain of its own (ARROWS.md, finding 41)
+python3 who_lacks.py               # order comes from which of a functor and its argument lacks something (ARROWS.md, finding 42)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

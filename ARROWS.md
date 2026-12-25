@@ -1190,11 +1190,60 @@ Welsh has an order of this kind, *tri afal ar ddeg* 'three apple on ten', 13 app
 
 *Compared with finding 32.* There, Starke's complex left branches were functors, and I said that this made them different from our domains. If a domain can give a functor, they can be both.
 
+**42. Order comes from who lacks what** (`python/who_lacks.py`). Finding 40 left open where the order of a verb and its object comes from, since functors need not precede or follow anything. With *nothing waits that can act* (39), it follows from the types. There are three possibilities for a functor F and the phrase that goes with it:
+
+| The phrase | Type of the phrase | Type of F | Order |
+|---|---|---|---|
+| is complete | A | A ⊸ B | either |
+| lacks something, and F takes it like that | x ⊸ A | (x ⊸ A) ⊸ B | after F |
+| asks for F | (A ⊸ B) ⊸ B | A ⊸ B | before F |
+
+*Why.* What is complete can wait, so it may come before F, or else after it, when F asks for it. What lacks something cannot wait. If it came first, it would ask for its x, which F does not give. So F has to be there already. What asks for F has to come first, since F cannot wait either. Nothing in the types or the rules mentions a side.
+
+*Verb and object,* with an adverb X:
+
+| Object | Verb cannot wait | Verb can wait |
+|---|---|---|
+| complete | O V X, O X V, V O X, X O V, X V O | all six |
+| lacks something | V O X, X V O | these, and V X O |
+| asks for the verb | O V X, X O V | all but O X V |
+
+- An object that lacks something gives the order V O. In finding 40, this was only possible without the rule for ⊸ on the right. Now it makes no difference whether there is such a rule, so topics (12) are no problem.
+- Holmberg's Generalization holds in the last two rows. O X V is derived only if the object is complete. So objects need not be lifted, as I said in finding 40. It is enough that they are not complete.
+- Nonfinite verbs need not wait. Only finite ones do, for V X O.
+
+*The noun phrase.* The same three possibilities hold for each modifier and the phrase that it goes with. For n words, there are 3ⁿ⁻¹ grammars.
+
+> **Checked** for three, four and five words. No grammar derives a 2-1-3 order, and all other orders are derived by some grammar.
+
+> **Checked** for up to six words. If no phrase is complete, a grammar has exactly one order. These orders are the ones where each modifier is next to the phrase that it goes with, on either side: 2ⁿ⁻¹, and so eight for Dem, Num, A and N. If some phrase is complete, there is always more than one order.
+
+*Why there is no 2-1-3* (sketch). Let b come before a, and a before c, with a < b < c. Since b cannot wait, it asks for its phrase, or, if that phrase asks for b, for something that only this phrase brings along. In both cases, a is heard before this has been found, and has to be used in finding it. But a gives a level that is not part of what b wants.
+
+So the eight orders that everyone derives without movement are those of grammars where nothing waits. The other six need a complete phrase:
+
+| Order | The least number of orders in a grammar that has it |
+|---|---|
+| Dem N Num A (1423), N Dem Num A (4123) | 4 |
+| A N Dem Num (3412), N Dem A Num (4132), N Num Dem A (4231), N A Dem Num (4312) | 3 |
+
+*Finding 14 again.* It had a licence that says which phrases a language can keep. The licence is not needed: a phrase can be kept if it is complete. If only the bare noun is complete and everything else lacks something, the orders are Dem Num A N, Dem Num N A, Dem N Num A and N Dem Num A, which is the second row of the table there.
+
+*A prediction.* The six orders should never be the only order of a language. In Dryer (2018), 480 languages have one of the eight, and 85 have one of the six. Each of these 85 should allow at least one other neutral order, if nothing else restricts the order. I have not checked this, and Dryer's list has one order for each language, so it does not say. It is easy to imagine that some of the 85 are rigid. If so, something else is needed, such as a word that can wait only until a certain other word has come.
+
+*What is stipulated.*
+
+1. Which of the three possibilities holds. This is lexical, and differs between languages. It takes over the work of the two slashes, so there are no fewer choices than with sides. What it adds is the third possibility, with free order, and the explanation of what can be displaced: only what can stand on either side.
+2. What the x is. The types only say that something is lacking. For objects, one might think of case: an object without case of its own needs a verb before it, and one that has case can wait. Languages with rich case do tend to have freer orders. But this is an interpretation and not a result, and I have nothing to say about what a noun phrase with a numeral would lack.
+3. *Nothing waits that can act* (39).
+
+*Still open:* weak pronouns do not have V X O when the finite verb waits (40).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Where the order of a verb and its object comes from, if functors need not follow (40). Should the logic have the rule for ⊸ on the right?
+1. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
 2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 3. How strong the grammar is without a limit on open arguments (7).
 
