@@ -378,9 +378,37 @@ A numeral that lowers therefore breaks condition (a) in finding 20, that a word 
 - A word that gives new things does not meet 1. *Pair* turns groups of two into things that can be counted, as in *three pairs*. In *three hundred cats*, *hundred* may do the same, if this is three groups of a hundred. Ionin and Matushansky build complex numerals by applying one numeral to the result of another. Such words often look like nouns: *hundreds of cats*.
 - A word that brings information does not meet 2, and is lexical.
 
-*Limits.* (1) After an adjective that is about groups, the members can differ, since one may be in more heavy pairs than another. There, the theorem does not hold as it stands. (2) Condition 2 is an assumption about numerals, and it is a usual one for logical words. (3) If a numeral can also turn groups into things, like *hundred*, something must say why *three two cats* is not three pairs of cats. (4) For aspect, the same reasoning gives less: a functional word could only give back everything that happens at the times in question (finding 18).
+*Limits.* (1) After an adjective that is about groups, the members can differ, since one may be in more heavy pairs than another. There, the theorem does not hold as it stands. (2) Condition 2 is an assumption about numerals, and it is a usual one for logical words. (3) If a numeral can also turn groups into things, like *hundred*, something must say why *three two cats* is not three pairs of cats. (See finding 22, where *hundred* gets another analysis.) (4) For aspect, the same reasoning gives less: a functional word could only give back everything that happens at the times in question (finding 18).
 
 The program confirms the theorem for all sets of up to five things: 291 phrases with a numeral, or a numeral and a demonstrative.
+
+**22. Why *three two cats* is not three pairs of cats** (`python/counting_groups.py`). This closes problem (3) of finding 21.
+
+*Groups of two overlap.* Counting needs things that do not overlap. In finding 18, this is what a criterion is: a division of what there is into separate things. *Two cats* is true of all groups of two cats, and these overlap. If they could be counted as they are, three cats would be enough for *three two cats*, since three cats make three groups of two: ab, ac and bc. So groups have to be made separate before they can be counted: somebody has to say which cats go together.
+
+> **Theorem.** A functional word cannot divide a set of k things into groups of n, unless n is 1 or k.
+
+*Proof.* Suppose that it does. Since n is more than 1, there are two things a and b in the same group, and since n is less than k, there is a thing c in another. Exchange b and c. The set of things is the same as before, so the division must be the same as well. But now a is together with c, and not with b. ∎
+
+So the second numeral has nothing to count, and a functional word cannot help. The word that is needed must say which things belong together, and this is what *pair*, *team* and *litter* do. They bring a criterion for groups. This is the same result as for the noun itself in finding 18: a criterion cannot come from nowhere. The two theorems also have the same proof, which is to exchange two things.
+
+*Three hundred.* There is one meaning that does not depend on which things go together: *groups that can be divided, in some way or other, into three groups of a hundred*. These are just the groups of three hundred. So numerals can be multiplied, and this meaning is functional. In finding 21, I suggested that *hundred* turns groups into new things, like *pair*. That is not needed for *three hundred cats*, though it may be right for *hundreds of cats*.
+
+*Why not* three two cats *for six cats, then?* As far as meaning goes, this is possible, and it would mean exactly the same as *six cats*. English has a word for this, and none for three hundred. Condition (b) of finding 20 excludes an extra step that makes no difference. So we expect multiplication only where there is no simpler word. This is close to what is known. Hurford's Packing Strategy says which numerals are multiplied, and has few exceptions. From memory, Welsh *deunaw* 'two nines' and Breton *triwec'h* 'three sixes' are both 18, so the multiplied numeral does not have to be a round number. This has not been looked up. (b) says less than Hurford's principle: it does not say why it is three hundreds, and not thirty tens.
+
+*Not new:* that counting needs things that do not overlap is the leading idea in work by Rothstein and Landman on mass and count nouns. Landman's Iceberg semantics is built on it. What I have not seen is the use of it for the order of words in the noun phrase.
+
+*The picture so far* for noun phrases:
+
+| Fact | Reason |
+|---|---|
+| The noun is lowest | only it brings a criterion, and counting needs one |
+| Numerals above adjectives | the other way takes an extra step for the same meaning |
+| Demonstratives highest | nothing can be added to one |
+| A numeral cannot lower | it would give everything back, or nothing |
+| No second numeral | groups overlap, and no functional word can separate them |
+
+The assumptions are that numerals are functional, that a word adds something, and that extra steps have to make a difference.
 
 ## Next
 
@@ -411,6 +439,8 @@ The program confirms the theorem for all sets of up to five things: 291 phrases 
 | Keenan (2013); Ionin and Matushansky (2004, 2006); Solt (2007), on adjectives and numerals | Known through others |
 | Fox, on Scope Economy | Not read for this |
 | Ionin and Matushansky (2006), *The composition of complex cardinals* | Only the abstract. typeset.io |
+| Hurford, *The Packing Strategy* | Known through a summary |
+| Rothstein (2010); Landman (2011), and Iceberg semantics | Known through summaries |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |

@@ -50,6 +50,7 @@ python3 narrowing.py                # noun phrase meanings: what adjectives, num
 python3 individuation.py            # nouns with a criterion of identity, and what a numeral, a demonstrative or aspect loses (ARROWS.md)
 python3 nominal_order.py            # why Dem > Num > A > N, and the 14 orders from kinds of meaning, without levels (ARROWS.md)
 python3 no_lowering.py              # a check of the proof that a numeral cannot lower (ARROWS.md)
+python3 counting_groups.py          # why 'three two cats' is not three pairs, and 'three hundred cats' is fine (ARROWS.md)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

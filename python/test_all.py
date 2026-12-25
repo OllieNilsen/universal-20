@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import incremental
 import incremental_norwegian
+import counting_groups
 import individuation
 import keeping
 import lambek
@@ -281,6 +282,14 @@ class Arrows(unittest.TestCase):
             self.assertEqual(no_lowering.lowered(phrase), {members, frozenset()})
             self.assertTrue(what == 'demonstrative' or members == noun)
         self.assertGreater(len(no_lowering.lowered(no_lowering.heavy_pairs())), 2)
+
+    def test_counting_groups(self):
+        self.assertEqual(counting_groups.overlapping(3, 2, range(6)), {3, 4, 5, 6})
+        for k in range(1, 7):
+            for n in range(1, k + 1):
+                self.assertEqual(bool(counting_groups.functional(n, range(k))), n in (1, k))
+        for m, n in ((2, 2), (2, 3), (3, 2), (1, 5)):
+            self.assertEqual(counting_groups.times(m, n, range(7)), counting_groups.groups(m * n, range(7)))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
