@@ -305,8 +305,11 @@ class Arrows(unittest.TestCase):
         self.assertEqual([splits(n, True) for n in (2, 3)], [[0, 2], [0, 4]])                  # finite clauses do not
         self.assertEqual([splits(2, True, c, True) for c in (False, True)], [[1, 5], [0, 4]])  # with an adverb: the condition on crossing is needed
         self.assertEqual(complete.nested(2, False, True, True), complete.nested(2, False, False, True))
-        self.assertFalse([o for o in complete.under('complete') if abs(o.index('C') - o.index('V')) > 1])
-        self.assertIn(('X', 'think', 'C', 'V'), complete.under('complete'))
+        self.assertFalse([o for o in complete.under('argument') if abs(o.index('C') - o.index('V')) > 1])
+        self.assertIn(('X', 'think', 'C', 'V'), complete.under('argument'))
+        for a in (False, True):                                                                # noun phrases as well: in one piece only if they are arguments
+            self.assertTrue(any(map(complete.apart, complete.noun_phrase(False, True, a))))
+            self.assertFalse(any(map(complete.apart, complete.noun_phrase(True, True, a))))
         noun = {4: 'l0', **{4 - i: complete.step(i) for i in (1, 2, 3)}}
         self.assertEqual(complete.orders(noun, 'l3'), {p for p in permutations(range(1, 5)) if open_lifting.avoids_213(p)})
 

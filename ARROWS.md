@@ -30,7 +30,7 @@ Lexical, and expected to stay: which words are lifted, which verbs wait, which p
 | 14 | One host, and blocking, in Romance | 5.3 | **Open.** Try: a clitic combines tightly with its host |
 | 15 | No lifted pronouns with simple noun phrases (Universal 25) | 5.5 | **Open.** Perhaps a matter of the lexicon |
 
-The last column is about the system with two arrows. Finding 7 describes a second system, which does without 1, 2, 3 and 6 as well as without the second arrow, but has assumptions of its own.
+The last column is about the system with two arrows. Finding 7 describes a second system, which does without 1, 2, 3 and 6 as well as without the second arrow, but has assumptions of its own. Finding 25 lists what is left.
 
 ## Findings
 
@@ -438,56 +438,62 @@ This covers the adjectives that do not depend on the noun, such as *red* and *de
 
 *Lost and not regained.* This is another case of finding 18. The demonstrative loses the noun, and with it what counts as one. *Of* brings the members back, and with a noun, silent or not, they can be counted again: *two of those cards*.
 
-**24. What a complete projection is** (`python/complete.py`). Finding 18 said that a projection ends where a word brings things of its own. This cannot be all, as Øystein Nilsen points out: a verb with an infinitive under it brings events of its own, and the two form a cluster. With a finite clause under it, they do not. So there has to be a notion of a complete projection.
+**24. Arguments, and where a projection ends** (`python/complete.py`). Finding 18 said that a projection ends where a word brings things of its own. This cannot be all, as Øystein Nilsen points out: a verb with an infinitive under it brings events of its own, and the two form a cluster. With a finite clause under it, they do not. So there has to be a notion of a complete projection.
 
-*Proposal.* This is Frege's distinction between what is saturated and what is not. Names and sentences are saturated, and concepts are not.
+*It is stipulated.* My first answer was a definition from meaning: a projection is complete when it refers to a thing or makes a claim (Frege's saturated expressions). But nothing in this says why it should matter for clusters, and it is easy to find a semantic notion that fits when the facts are known. *Two cats* does not refer, and is an argument all the same. So it was another name for the facts, and not a derivation. Nilsen's proposal is to stipulate it instead:
 
-> A projection is **incomplete** as long as it describes: it is true of some things, groups, events or times, and not of others. It is **complete** when it gives a particular thing, or makes a claim that is true or false.
+> There is a list of types that count as **arguments**. An extended projection ends where one of them is reached.
 
-| | Incomplete | Completed by | Complete |
+The list has names, noun phrases with a determiner, and finite clauses. It may differ between languages, and so may the types of single verbs, which would leave room for infinitives that do not form clusters.
+
+*What the grammar does with the list.* The other statements refer to it:
+
+1. A word that wants an argument cannot predict it. A word that wants anything else can. This was the polarity of finding 9: arguments are positive.
+2. An argument can be lifted, and then takes the word that wants it.
+3. An argument is closed. What was taken across a goal cannot be part of it, unless that goal has been met.
+
+*Result.* The words and the types are the same in each row, except that arguments can be lifted. The table gives the number of orders, and how many of them have words from outside in the lower clause or in the object.
+
+| | Not on the list | On the list, 1 and 2 | On the list, 1, 2 and 3 |
 |---|---|---|---|
-| Noun phrase | *cat*, *two small cats* | a demonstrative, pointing | *those two cats* |
-| Clause | *kiss Marit*, *have kissed Marit* | finite tense, now or then | *Per kissed Marit* |
+| 2 verbs with a name each, the lower clause | 3, 1 split | 2, 0 split | 2, 0 split |
+| 3 verbs | 12, 8 split | 4, 0 split | 4, 0 split |
+| 2 verbs, and an adverb with the highest | 12, 5 split | 5, 1 split | 4, 0 split |
+| *X think that V* | 14, 4 split | 14, 2 split | 12, 0 split |
+| An adverb, a verb, and Dem N | 14, 4 split | 14, 2 split | 12, 0 split |
+| An adverb, a verb, and Dem A N | 42, 17 split | 38, 8 split | 30, 0 split |
 
-There are tests that have nothing to do with word order. Can it be used alone to refer to something? Can it be true or false? *To kiss Marit* is neither true nor false. What completes the projection also ties it to the situation of speech. That demonstratives and tense are alike in this is well known. And what is complete no longer shows how it was described (finding 23), so nothing that depends on the description can apply after it.
+The first column is what we find with infinitives. A1 A2 V1 V2 is the Dutch order. In the last column, noun phrases and finite clauses are always in one piece. Statement 3 changes nothing for what is not on the list: the clusters are the same, and so are the 14 orders of the noun phrase. It also solves the split order that was left in finding 9.
 
-*In the grammar.* Finding 9 has two kinds of atoms: levels are negative and can be predicted, and entities are positive and cannot. This can now be restated: **descriptions can be predicted, and what is complete cannot.** A finite clause is then used like an object. It is found by its verb, or it is lifted and takes its verb. Nothing is said about clauses as such.
+*Not explained:* why just these are arguments. This is the stipulation. What we get for it is that three things go together: clusters stop there, words from outside cannot enter, and the phrase behaves like an object. Whether binding has the same boundary has not been looked at. It would be the first real test, since the list was not made for it.
 
-*Result.* Verbs with an argument each, one under the other. A split order is one where a lower clause has a word from a higher one inside it.
+**25. Back to the start: what does the formalism need?** We began with two arrows, Moortgat's operators, and later Löb's rule. This is where they stand.
 
-| | Lower ones incomplete (infinitives) | Lower ones complete (finite) |
+| | Needed? | Why |
 |---|---|---|
-| 2 verbs | 3 orders, 1 split: A1 A2 V1 V2, as in Dutch | 2 orders, 0 split |
-| 3 verbs | 12 orders, 8 split | 4 orders, 0 split |
+| A second arrow | **No** | It separated steps of the hierarchy from selection. That is now the difference between wanting something that is not on the list and wanting something that is. One arrow, and the list of arguments |
+| Rules that regroup or swap | **No** | The proof is built one word at a time (finding 7) |
+| Residuated operators (the diamond and the box) | **Not so far** | Keys on one arrow did not give No 213 (6). A box for clauses did less than the list (9). They could be used to *write* that something is an argument, or that it can be kept (14), but this would be notation. They would only earn their place if their logic gave statements 1 to 3 for free |
+| Galois connected operators | **Not so far** | They can express lifting, but nothing has needed that. Not tried: whether being an argument and being lifted are related through them. This is the one place where I would still look |
+| Polarity (focusing) | **Yes** | It decides what can be predicted (9) |
+| Löb's rule | **No** | It was to exclude words that lower. In full, it destroys the hierarchy (15), and for numerals there is now a proof from meaning (21) |
 
-So clusters form across infinitives and not across finite clauses, although the verbs have the same types in the two cases, apart from completeness.
+*What is left as structural assumptions:*
 
-*Adverbs* show that this is not enough. In *X think that V*, V X C *think* and *think* V X C are still derived, where the adverb of the higher clause is inside the lower one. Something was taken across a goal of the higher clause. One more condition removes this:
+- (a) Goals are met last in, first out, and what was found last is taken first.
+- (b) A word can reach past a goal.
+- (c) The list of arguments, with statements 1 to 3.
+- (d) What can be kept for later (14), which is the finite verb in Norwegian.
+- (e) The two demands of a main clause (13), and two assumptions about silent phrases (12).
 
-> What was taken across a goal cannot be completed before that goal has been met.
-
-In other words, only what belongs to the same projection can be crossed. With this condition, no order splits a finite clause. Nothing changes for incomplete projections: the noun phrase still has its 14 orders, and the clusters stay as they were. This also solves the last split order from finding 9, where the box did not suffice.
-
-*What this explains.*
-
-- Why extended projections matter for word order. It is not a separate notion in the grammar. Words that describe the same thing can predict and cross each other, and this ends when the description has become a thing or a claim.
-- Topics and questions can leave a finite clause, but clusters cannot be formed across one. In finding 12, topics work by supposing something silent, and not by crossing. So the two are different in kind. This has not been tested together.
-- *An expectation.* An incomplete noun phrase under a verb should behave as part of the verb's projection. In Hungarian, a bare noun, as in *újságot olvas* 'newspaper read', takes the position of the verbal prefix, which takes part in clusters. Such nouns are described as not referring to anything (Kiefer and Németh). This fits, but it was known to me beforehand.
-
-*Problems.*
-
-1. *Two cats* is not tied to anything, and yet it is an argument. It describes groups. Something has to pick one, perhaps silently, as is often assumed for indefinites. Without a test, this is only a way out.
-2. Not all infinitives form clusters. Those under *decide*, for example, usually do not. If they are complete, it is not because of tense. Wurmbrand's work is about this.
-3. Adverbs like *probably* are above tense, but do more than comment. If a finite clause makes a claim, *probably* takes a claim and gives a weaker one. By finding 23 it can do this only if claims are not used up in the way that things are.
-4. When are two claims the same? We may not need to know this, since completeness is about describing no longer, and not about identity.
-5. That polarity goes with completeness is assumed. The same holds for the condition on crossing, although it is now one condition for noun phrases and clauses.
+(d) and (e) differ between languages. (a) to (c) are meant to hold for all. So far these have been tested in separate programs, and not as one grammar. Until that has been done, I cannot say that they fit together.
 
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. Complete projections (finding 24) together with topics (12) and keeping (14): can topics leave a finite clause while clusters cannot, in one grammar? Then infinitives that do not form clusters, and indefinites.
+4. One grammar with (a) to (e) of finding 25: noun phrases, clusters, Norwegian and topics together. Can topics leave a finite clause while clusters cannot? After that, binding as a test of the list of arguments.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
