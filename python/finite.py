@@ -18,8 +18,9 @@ def height(t):
 
 
 def final(t):
+    """The phrase that a word builds in the end. A lifted phrase, (x -o y) -o y, counts as the x that it is."""
     while isinstance(t, tuple):
-        t = t[1]
+        t = t[0][0] if isinstance(t[0], tuple) else t[1]
     return t
 
 

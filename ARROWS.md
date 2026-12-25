@@ -514,7 +514,7 @@ A verb that takes an infinitive does not have to lower. The infinitive has no fi
 | Over an infinitive, with a higher adverb | 12, 5 split | 12, 5 split | 12, 5 split |
 | Over a finite clause, with a higher adverb | 43, 19 split | 30, 6 split | 24, 0 split |
 
-So clusters form over infinitives and never over finite clauses. The 14 orders of the noun phrase are unchanged. An object with a demonstrative is always in one piece, in exactly the same orders as with the list.
+So clusters form over infinitives and never over finite clauses. The 14 orders of the noun phrase are unchanged. An object with a demonstrative is always in one piece, in exactly the same orders as with the list. (For this, a lifted phrase has to count as the phrase that it is: a lifted determiner builds a noun phrase, and so it climbs, although it goes on to take the verb.)
 
 *What is derived and what is assumed.* That finite clauses are a boundary is derived. The assumptions are that there is one hierarchy with finite tense above the verbs, that a verb has the same type in all its forms (inflection is added on top), and conditions 1 and 2. The conditions are still stipulated, but they are not about clauses or noun phrases, and were not made to fit this case alone: they cover both. "Argument" can now be defined: it is what a word that lowers takes. No meaning is involved, and so this does not depend on a choice of semantic theory.
 
