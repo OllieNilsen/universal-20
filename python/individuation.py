@@ -1,4 +1,4 @@
-"""Research for the second paper: nouns with a criterion of identity (Geach, Gupta 1980, Baker 2003). See ARROWS.md, finding 18.
+"""Research for the second paper: nouns with a criterion of identity (Geach, Gupta 1980, Baker 2003). See ARROWS.md, findings 18 and 19.
 
 The domain is a set of stages: bits of the lives of things. A person on two flights is two passengers but one person.
   adjective   a set of stages. It says what is red, and not what counts as the same one
@@ -85,6 +85,23 @@ def back_to_events():
     return [s for s in subsets(names) if all(frozenset(p[e] for e in s) == s for p in same)]
 
 
+def properties(k):
+    """The properties of groups of k things that a word can have if it is not lexical: the sets of groups that no permutation of the things changes."""
+    groups = [g for g in subsets(range(k)) if g]
+    orbits = {frozenset(frozenset(p[x] for x in g) for p in permutations(range(k))) for g in groups}
+    return [frozenset(chain.from_iterable(c)) for c in subsets_of(orbits)]
+
+
+def subsets_of(xs):
+    xs = list(xs)
+    return chain.from_iterable(combinations(xs, n) for n in range(len(xs) + 1))
+
+
+def only_number(k):
+    """Does each of these properties depend only on how many things there are in a group?"""
+    return all(len({g in q for g in subsets(range(k)) if len(g) == n}) == 1 for q in properties(k) for n in range(1, k + 1))
+
+
 if __name__ == '__main__':
     everything = frozenset(STAGES)
     print('One set of stages, counted by different criteria:', sorted({len(things((everything, c))) for c in CRITERIA}))
@@ -101,3 +118,5 @@ if __name__ == '__main__':
     print('After a demonstrative, by the size of the group: criteria that can be given, and are they all trivial?', dem)
     print('Singing and dancing:', *(f'{k}: {sorted(aspect(k, {"sing1"}))} and {sorted(aspect(k, {"dance1"}))}' for k in ('progressive', 'perfect')))
     print('Back from times to events:', [sorted(s) for s in back_to_events()])
+    for k in (3, 4, 5):
+        print(f'Groups of {k} things: {len(properties(k))} properties for words that are not lexical; only about number:', only_number(k), '; about single things:', len({frozenset(g for g in q if len(g) == 1) for q in properties(k)}))

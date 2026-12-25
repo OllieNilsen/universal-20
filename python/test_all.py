@@ -262,6 +262,7 @@ class Arrows(unittest.TestCase):
                 self.assertTrue(yes == 0 or no == 0)
         for s in individuation.back_to_events():
             self.assertEqual('sing1' in s, 'dance1' in s)
+        self.assertTrue(all(individuation.only_number(k) and len(individuation.properties(k)) == 2 ** k for k in (3, 4, 5)))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

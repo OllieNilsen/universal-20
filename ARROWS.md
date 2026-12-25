@@ -309,6 +309,22 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 - Acquaviva also notes that *destruction* adds no concept of its own, and takes everything from its verb. This is what invariance says about an affix that is not lexical. But since destructions can be counted, events must have a criterion after all, as in problem (4). The table of categories then has to be changed: perhaps verbs have a criterion for events but do not make it available for counting.
 - Chatzikyriakidis and Luo discuss nouns with two criteria. *Book* has a physical and an informational one, and in *John mastered three heavy books* the adjective and the verb both have a say in which one is used. So an adjective does not always leave the criterion alone. It can choose from what the noun brings. It still cannot bring one, which is what matters here.
 
+**19. Kayne's silent nouns as criteria** (`python/individuation.py`). Øystein Nilsen points out a connection to Kayne (2005), where adjectives go with silent abstract nouns: *a red COLOR car*, *few NUMBER books*, and SIZE and others. Kayne's reasons are syntactic, and the list of nouns is stipulated.
+
+*What such a noun would mean.* An abstract noun like *colour* divides things into classes: two things are in the same class if they have the same colour. This is a partition, so it is the same kind of object as a criterion of identity, only coarser. *Red* picks one of the classes. So:
+
+> An adjective gives a value. The noun that it goes with says what it is a value of.
+
+This fits Baker's test. *Red* does occur in his frame, as in *this is the same red as that*, but it is colours that are the same, and not red things. *This is the same tall as that* is out, and one says *the same height*. So where an adjective seems to have a criterion, it is that of COLOR.
+
+*What is special about NUMBER.* It divides groups, not single things, so it needs the criterion of a noun first (finding 18). There is also a difference between NUMBER and the others that does not have to be stipulated. Take a word that is not lexical, in the sense of finding 18: it brings no information about particular things. What can it say about groups of things? The program lists all possibilities for up to five things. The only properties are those that depend on how many things there are in the group. About single things, it can say nothing at all. So numerals, *few*, *several* and plural can be functional words, while words for colour and size cannot. This is close to what is known about quantifiers that are logical, and the mathematics is not new.
+
+*The numeral and the adjective.* This gives a difference between them that was missing in finding 18: adjectives say something about things, and numerals about groups. A phrase of things becomes one of groups when it is counted. It does not yet follow that the adjective comes first, because an adjective could also apply to each thing in a group. It would follow if there is no such distribution without a word for it. *Those beautiful two weeks*, with an adjective above the numeral, should then be about the two weeks as a whole. That is a prediction, and is best checked in the literature before asking anyone.
+
+*A danger.* According to finding 18, a noun can replace what has been lost. If silent nouns are free, everything can be lowered, and nothing is excluded. The same holds for reasons why something is incoherent, if they are looked for afterwards. So the rule for our work should be: a silent noun or a criterion is only assumed where a test that has nothing to do with word order shows it, such as *the same ...* or counting. What that excludes is then a prediction.
+
+*Objections.* Her and Tsai argue against silent COLOR. I have only seen a summary of that paper.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -316,7 +332,7 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and why numerals are above adjectives. Read Ramchand and Svenonius first. Then lifting over functors that lower.
+6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and why numerals are above adjectives: is an adjective above a numeral always about the whole group (finding 19)? Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
@@ -334,6 +350,8 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
 | Svenonius, *The Workspace as a source of Hierarchy in Extended Projections* (Nordlyd) | Not read. septentrio.uit.no |
+| Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
+| Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
 | Gupta (1980), *The Logic of Common Nouns* | Not read, known through others |
 | Ramchand and Svenonius (2014), *Deriving the functional hierarchy* | Only the abstract. munin.uit.no/handle/10037/6890, which did not answer |
