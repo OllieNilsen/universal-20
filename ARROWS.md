@@ -628,12 +628,46 @@ This proof is shorter than that in finding 27, and needs no bookkeeping. No 213 
 
 *Is it new?* Brackets for domains are not. Morrill and Valentín use them for islands and subjects, and treat Dutch clusters in another way, with discontinuity. The combination with prediction and Universal 20 may be.
 
+**29. Williams (2003): CAT, and embedding as timing** (`python/williams_cat.py`). I have now read chapters 3, 7 and 8 of *Representation Theory*, and passages of 4 and 5. Two things in it matter here.
+
+*CAT gives the 22 orders.* In chapter 8, X that wants Y, and Y that wants Z, combine to X that wants Z, on either side. This is composition with free order. Williams shows that all these orders come from the basic one by Flip and Reassociate. The orders are the separable ones, that is, those of Steedman (2020) and of finding 2.
+
+- For four elements, the excluded orders are 2413 and 3142, as he says himself (p. 209).
+- He counted the excluded orders by hand, and says that he had not found a formula (p. 210). There is one: the number of orders in CAT is a Schröder number (1, 2, 6, 22, 90, 394, 1806, 8558, 41586). His figures are right for three to eight elements. For nine, he has 321,244, and it should be 321,294.
+- He applies CAT to inflection, to verb clusters in Germanic and to Hungarian. Universal 20 and Greenberg are not mentioned in the book.
+- The orders without 213 are a proper part of CAT: 14 of the 22. CAT has no lifting, and he sees this as an advantage, since it excludes *wh*-movement (p. 209).
+
+*His Hungarian.* The auxiliaries take a phrase to the right or a root to the left. The verbal modifier cannot be added without losing the predictions, and he concludes that it is moved by something else. To be compared with our Hungarian.
+
+*The Level Embedding Conjecture.* A clause is built up in levels, and "an item can be embedded exactly at the level at which it is defined, and no other" (p. 64). Small clauses are embedded early, *that*-clauses late, and the main clause must by then have been built up to the same level. So what is done early cannot reach into a finite clause: it is not there yet.
+
+*Can this replace ◇?*
+
+| | ◇ (finding 28) | Levels |
+|---|---|---|
+| Where is it stated? | In the type of the word that takes the phrase | In the same place: a verb is subcategorized for a complement of a level (pp. 64, 70) |
+| Why no clusters over a finite clause? | No rule reaches across a bracket | My inference, not his claim: the cluster is finished before the finite clause comes in |
+| Why does no verb take a finite clause without ◇? | Stipulated | Follows: a finite clause exists only at a late level |
+| Topics out of a finite clause | Excluded, wrongly | Allowed. They move at the late level, and never to a position lower than the one that they come from (p. 72) |
+| Noun phrases as domains | ◇d | **Do not follow.** Noun phrases are embedded at the first level, and at all later ones (p. 184) |
+| Universal 20 within the domain | 14 orders | Not discussed. With CAT, 22 |
+
+So the choice of what is a domain is still lexical, and in the same place. This is not a way of doing without the stipulation. What the levels add is that being closed comes in degrees, and that the degree is connected to size. That would give two things which we lack: finite clauses are always closed to clusters, and topics can still leave them. For noun phrases we need ◇ in any case, or another reason.
+
+His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase does not inherit what is open in it, and a verb that takes a word does. Dutch, West Flemish and Swiss German differ in this. It is close to a verb with or without ◇.
+
+*He has the same open question.* "I suppose the biggest mystery about language that these proposals turn on is where the functional hierarchy comes from in the first place" (p. 174). He takes it as an axiom. Findings 17 to 23 are a beginning of an answer for the noun phrase.
+
+*A proposal, not tested.* Give the diamond a height: ◇ᵢA. A bracket of height i is closed to everything that belongs below i, and open to what belongs at i or above. A finite clause has the height of the topic position. Then a topic can leave it, but only for another topic position, while adverbs and clusters cannot reach in. This has to be written as rules and run before anything is claimed.
+
+*Costs in his system.* French *tous* can leave a *que*-clause for a position below the subject, which he acknowledges as a counterexample to the strictest version (p. 80).
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. Topics in the system of finding 28, where a bracket is in the way: can they leave a finite clause while clusters cannot be formed across one? Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
+4. Topics in the system of finding 28, where a bracket is in the way: can they leave a finite clause while clusters cannot be formed across one? Try a diamond with a height (finding 29). Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
@@ -646,7 +680,7 @@ This proof is shorter than that in finding 27, and needs no bookkeeping. No 213 
 | Moortgat, *Typelogical Grammar* (Stanford Encyclopedia) | Sections on control read |
 | Moortgat (1997), *Categorial type logics* | Not available here |
 | Morrill (1994), *Type Logical Grammar*, and later work on discontinuity | Not read |
-| Williams (2003), *Representation Theory* | Not available here. CAT is known only through Steedman |
+| Williams (2003), *Representation Theory* | Chapters 3, 7 and 8 read, passages of 4 and 5. Chapters 1, 2, 6 and 9 not read. See finding 29 |
 | Bastenhof (2011), *Polarized Montagovian semantics* (arXiv 1101.5757); Greco et al. (2020) (arXiv 2011.02895) | Abstracts and passages on polarity only |
 | Medeiros (2018) | Read for the first paper. Has to be compared with finding 7 |
 | Moortgat (2010), *Symmetric categorial grammar: residuation and Galois connections* | Most of it read. The Galois connected operators are used there for scope, and not for order |

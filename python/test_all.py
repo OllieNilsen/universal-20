@@ -62,6 +62,7 @@ import rivals
 import simple
 import stops
 import systems
+import williams_cat
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
@@ -347,6 +348,15 @@ class Arrows(unittest.TestCase):
         dutch = ('A1', 'A2', 'V1', 'V2')
         self.assertIn(dutch, brackets.cluster(False))
         self.assertTrue(all(brackets.in_one_piece(o, ('A2', 'V2')) for o in brackets.cluster(True)))
+
+    def test_williams_cat(self):
+        for n in (3, 4, 5, 6):
+            orders = list(permutations(range(1, n + 1)))
+            cat = {p for p in orders if williams_cat.in_cat(p)}
+            self.assertEqual(cat, {p for p in orders if williams_cat.separable(p)})
+            self.assertEqual(len(cat), williams_cat.schroeder(n))
+            self.assertEqual(len(orders) - len(cat), williams_cat.EXCLUDED[n])
+            self.assertLess({p for p in orders if open_lifting.avoids_213(p)}, cat)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
