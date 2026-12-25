@@ -22,26 +22,26 @@ def argument(t, arguments):
     return isinstance(x, str) and x[:1] != '' and x[0] in arguments
 
 
-def arrive(t, over, s, arguments):
-    """As in polarity.py, but over counts the goals that something in this phrase was taken across, and that are still open.
-    An argument cannot have any. Items: ('f', type, over) found; ('g', wanted, given, over) goal."""
-    if argument(t, arguments) and over:
+def goals(s):
+    return sum(i[0] == 'g' for i in s)
+
+
+def arrive(t, base, s, arguments):
+    """As in polarity.py, but base says from how far back the words of this phrase come: the number of goals that were there before the first of them.
+    An argument is finished only if there are no other goals now. Items: ('f', type, base) found; ('g', wanted, given, base) goal."""
+    if argument(t, arguments) and base < goals(s):
         return
-    yield s + (('f', t, over),)
+    yield s + (('f', t, base),)
     if s and s[-1][0] == 'g' and s[-1][2] is not None and fits(t, s[-1][1]):
-        yield from arrive(s[-1][2], max(over - 1, 0) + s[-1][3], s[:-1], arguments)
+        yield from arrive(s[-1][2], min(base, s[-1][3]), s[:-1], arguments)
     if not isinstance(t, tuple):
         return
     x, y = t
-    past = 0
-    for i in range(len(s) - 1, -1, -1):
-        if s[i][0] == 'f':
-            if fits(s[i][1], x):
-                yield from arrive(y, max(over, s[i][2], past), s[:i] + s[i + 1:], arguments)
-            break
-        past += 1
+    i = next((i for i in range(len(s) - 1, -1, -1) if s[i][0] == 'f'), None)                  # what was found last, also past goals
+    if i is not None and fits(s[i][1], x):
+        yield from arrive(y, min(base, s[i][2]), s[:i] + s[i + 1:], arguments)
     if isinstance(x, str) and x[0] not in arguments:
-        yield s + (('g', x, y, over),)
+        yield s + (('g', x, y, base),)
 
 
 def orders(lexicon, goal, closing=True, arguments=ARGUMENTS):
@@ -52,7 +52,7 @@ def orders(lexicon, goal, closing=True, arguments=ARGUMENTS):
     for o in permutations(lexicon):
         states = {(('g', goal, None, 0),)}
         for w in o:
-            states = {n for s in states for n in arrive(lexicon[w], 0, s, arguments)}
+            states = {n for s in states for n in arrive(lexicon[w], goals(s), s, arguments)}
         if any(len(s) == 2 and s[1][0] == 'f' and fits(s[1][1], goal) for s in states):
             out.add(o)
     return out

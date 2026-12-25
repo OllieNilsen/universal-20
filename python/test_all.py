@@ -28,6 +28,7 @@ import complete
 import finite
 import counting_groups
 import demonstratives
+import domains
 import individuation
 import keeping
 import lambek
@@ -324,6 +325,16 @@ class Arrows(unittest.TestCase):
             self.assertEqual(finite.with_object(a), complete.noun_phrase(True, True, a))
         dutch = ('A1', 'A2', 'V1', 'V2')                                                       # the counterexample: lost if the infinitive is bigger
         self.assertEqual([dutch in finite.participle(i) for i in ('l0', 'l1')], [True, False])
+
+    def test_domains(self):
+        for name, case in domains.CASES.items():
+            if len(case[0]) < 7:                                                               # the largest takes three seconds: python3 domains.py
+                self.assertTrue(domains.check(*case)[2], name)
+        found, expected, _ = domains.nested()
+        self.assertEqual(found, expected)
+        dutch = ('A1', 'A2', 'V1', 'V2')
+        self.assertTrue(all(dutch in domains.cluster(i) for i in ('l0', 'l1', 'l5')))
+        self.assertNotIn(dutch, domains.cluster(None, True))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

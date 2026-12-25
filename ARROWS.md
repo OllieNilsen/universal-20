@@ -534,12 +534,51 @@ So clusters form over infinitives and never over finite clauses. The 14 orders o
 
 *What is left.* The theorem itself is right: a verb over a finite clause lowers. But lowering is not what makes a boundary, since it is also found where there is none. What makes one is that the phrase is of a certain kind, such as a finite clause or a noun phrase with a determiner. This is what the notions of CP and DP as domains contain, and here it is stipulated, as in finding 24. What can be derived is the order of words within such a domain.
 
+**27. Universal 20 orders within domains, and never across them** (`python/domains.py`). This is the system that finding 24 leads to, stated as a whole.
+
+*Stipulated:* which types are domains. Here they are noun phrases with a determiner, finite clauses and names.
+
+*The grammar.* The proof is built one word at a time. There is a list of phrases that have been found and of goals, the last one at the end.
+
+1. A word takes what it wants if it is the phrase that was found last. It can reach it past goals.
+2. If a word wants something that is not a domain, it can also predict it. This makes a goal, which is met when it is the last thing in the list.
+3. A domain can be lifted, and takes the word that wants it.
+4. A domain can only be finished if there are no open goals after the place where its first word came in.
+
+There is one arrow, and there are no structural rules and no unary operators.
+
+> **Claim.** A domain is always in one piece. Its own words come in the No 213 orders, where each domain inside it counts as one word.
+
+*Proof.* (a) *One piece.* Suppose that a word w stands between two words of a domain D, and is not part of D when D is finished. Then w is in the list after the place where D's first word came in, either as a goal or in a phrase that has been found. It cannot be a goal, or have left one, by 4. If it is in a phrase that has been found, that phrase was found later than the first part of D. A word can only take what was found last, and a goal can only be met if it is the last thing in the list. So what comes after w can only be put together with the first part of D if w's phrase has been used first, and then w is part of D. (b) *No 213.* Since D is in one piece, its proof does not use anything that was in the list before it. So it is as if D had been derived alone. Then the proof in finding 9 applies, with the domains inside D as words. ∎
+
+*Checked.* The orders were counted for all words together, and compared with what we get if each domain is ordered by itself and then put in as one word. They are not only equally many, but the same orders.
+
+| | Orders | |
+|---|---|---|
+| adverb, verb, [Dem Num A N] | 84 | 6 × 14 |
+| adverb, verb, [Dem Num A A N] | 252 | 6 × 42 |
+| auxiliary, adverb, verb, [Dem A N] | 90 | 18 × 5 |
+| adverb, *think*, [tense, auxiliary, adverb, verb] | 84 | 6 × 14 |
+| adverb, *think*, [tense, verb, [Dem Num N]] | 180 | 6 × 6 × 5 |
+
+If noun phrases are not domains, the first line has 132 orders, and the words mix.
+
+*Infinitives* are not domains, and so clusters are formed over them. The Dutch order A1 A2 V1 V2 is derived, also if the infinitive is bigger than the phrase that the verb above it gives. So the objection to finding 26 does not apply here. Over a finite clause, that order is not derived.
+
+*An error on the way.* Statement 4 was first implemented by counting the goals that had been crossed (finding 24). This went wrong when a phrase crossed two goals in two steps, and gave two orders too many with four words in the noun phrase. It only showed in this larger test. The numbers in finding 24 are the same with the corrected version.
+
+*What this does not say.*
+
+- Why these phrases are domains. That there is something more to be understood about when a projection is complete is clear from findings 24 and 26.
+- Why a language uses only some of these orders. The table has everything that the types allow, as Cinque's 14 do for the noun phrase. The objects here are free to stand before or after the verb. Norwegian needs the restrictions from findings 12 to 14 as well.
+- How topics leave a domain. They have to, and in finding 12 they do it with a silent phrase, without crossing. This has to be added to the system next, and it is the most serious test, since 4 must not get in the way.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. One grammar with (a) to (e) of finding 25: noun phrases, clusters, Norwegian and topics together. Can topics leave a finite clause while clusters cannot? After that, whether binding has the same domains as the list in finding 24.
+4. Topics in the system of finding 27: can they leave a finite clause while clusters cannot be formed across one? Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
