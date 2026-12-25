@@ -1244,13 +1244,53 @@ So the eight orders that everyone derives without movement are those of grammars
 
 *Still open:* weak pronouns do not have V X O when the finite verb waits (40).
 
+**43. What a listener has to remember** (`python/memory.py`). Does *nothing waits that can act* (39) follow from memory load? Not from the amount. But something equivalent follows from how memory is organized.
+
+*The amount does not matter.* A ⊸ B needs an A and has a B. Count the needs and haves that have not been linked yet, after each word:
+
+| Order | Open ends | |
+|---|---|---|
+| 2 1 3 | 3, 1, 0 | excluded |
+| 2 3 1 | 3, 2, 0 | derived |
+| 3 1 2 | 2, 2, 0 | derived |
+
+What is open after some words depends on the words alone, and not on whether a functor has been used or waits. And 2 1 3 is easier than 2 3 1. So no limit on the amount can exclude it.
+
+*The organization does.* Let a word A ⊸ B open a need for A when it is heard. There is a B once this need has been met. Nothing is said about when a functor is used. Three listeners:
+
+| Memory | Orders of 3, 4, 5, 6 words | Which |
+|---|---|---|
+| One stack for needs and haves | 4, 8, 16, 32 | every word next to its phrase (42) |
+| Two stacks, one for needs and one for haves | 5, 14, 42, 132 | all without 2-1-3 |
+| Needs can be met in any order | 6, 24, 120, 720 | all |
+
+The first row has the orders that are derived without movement in other accounts, and the second has Cinque's. So the six orders that need movement there need a second stack here.
+
+*Why 2-1-3 is out.* 2 opens a need for 3. Then 1 opens a need for what 2 gives, on top of it. But 2 gives nothing until its own need has been met, and that need is now below the one that waits for it. So neither can be met. In general, if b comes before a, and a before c, the need that b has for its phrase lies below the need that a has, and what a needs contains b.
+
+*What this says about the principle.* It had two parts, which can now be separated:
+
+1. A need is there when the word that has it is heard.
+2. What was needed last is met first.
+
+The first alone does nothing: the third listener has it too. The two together do the work of the principle. A functor that waits, with its need met later than those of words heard after it, is one whose need has been moved in the stack. A finite verb that can wait (39) is thus a word whose need is not put down when it is heard.
+
+*Is it a derivation?* It replaces a principle about how words are used by one about memory. Both stores work in the same way, last in, first out, and that they are two and not one is what allows displacement. This is simpler, and it is the kind of thing that can be true of listeners. But that memory is organized in this way is assumed. It is not shown to follow from anything, and I have not compared it with what is known about how people process sentences.
+
+*Stacks elsewhere.* The orders without 2-1-3 are known to be those that one stack can sort (Knuth), and Medeiros derives Cinque's orders in this way. There, the words themselves go on the stack. How the two are related has not been worked out.
+
+*Several arguments.* With two verbs and a name for each, two stacks give 14 orders, and so do the rules of finding 39, but not the same 14. With two stacks, *A1 A2 V1 V2* (as in Dutch) and *A1 A2 V2 V1* (as in German) are derived, and the same orders with the names reversed are not. If haves are in no order, the reversed ones are derived as well (20 orders). So whether arguments can be scrambled depends on the second store, as in 38. But *V1 A1 A2 V2* is also derived, which 39 excludes. Here, one need can be met with something that was heard for another, which a sequent does not allow.
+
+*Only simple types.* The program covers words that want complete phrases. I have not worked out what the stores look like for phrases that lack something or ask for their functor (42), nor for domains.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
-2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
-3. How strong the grammar is without a limit on open arguments (7).
+1. The two stacks of finding 43 for the types of finding 42 and for domains. Which of the two sets of 14 orders is right for two verbs with names?
+2. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
+3. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
+4. How strong the grammar is without a limit on open arguments (7).
 
 *Parked,* since it goes beyond the base orders:
 

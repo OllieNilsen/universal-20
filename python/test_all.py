@@ -25,6 +25,7 @@ import hungarian
 import fronted
 import heads
 import holmberg_at_once
+import memory
 import own_domain
 import taken
 import who_lacks
@@ -527,6 +528,24 @@ class Arrows(unittest.TestCase):
                 self.assertEqual(set().union(*every.values()), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
                 self.assertTrue(all(len(g) > 1 for k, g in every.items() if 'complete' in k))
         self.assertEqual(holmberg_at_once.orders(w.grammar(('lacking', 'lacking', 'complete')), 'c'), {(1, 2, 3, 4), (1, 2, 4, 3), (1, 4, 2, 3), (4, 1, 2, 3)})
+
+    def test_memory(self):
+        m = memory
+        lexicon, goal = base_orders.projection(3)
+        self.assertEqual([m.loads([lexicon[w] for w in o], goal) for o in ((2, 1, 3), (2, 3, 1), (3, 1, 2))], [[3, 1, 0], [3, 2, 0], [2, 2, 0]])
+        for n in (3, 4, 5, 6):
+            case, every = base_orders.projection(n), set(permutations(range(1, n + 1)))
+            self.assertEqual(m.orders(*case, m.one_stack), who_lacks.side_by_side(n))
+            for stack in (False, True):
+                self.assertEqual(m.orders(*case, m.two, stack=stack), {p for p in every if open_lifting.avoids_213(p)})
+            if n < 6:
+                self.assertEqual(m.orders(*case, m.two, free=True), every)
+        self.assertEqual(m.orders(*base_orders.ARGUMENT, m.two, stack=True), at_once.orders(*base_orders.ARGUMENT))
+        cluster, bag = m.orders(*base_orders.CLUSTER, m.two, stack=True), m.orders(*base_orders.CLUSTER, m.two)
+        self.assertEqual((len(cluster), len(bag)), (14, 20))
+        self.assertTrue({tuple('A1 A2 V1 V2'.split()), tuple('A1 A2 V2 V1'.split()), tuple('V1 A1 A2 V2'.split())} <= cluster)
+        turned = {tuple('A2 A1 V1 V2'.split()), tuple('A2 A1 V2 V1'.split())}
+        self.assertTrue(turned <= bag and not turned & cluster)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
