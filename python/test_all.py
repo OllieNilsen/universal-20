@@ -22,6 +22,7 @@ import crossing
 import deficiency
 import holmberg
 import hungarian
+import equivalence
 import fronted
 import heads
 import holmberg_at_once
@@ -520,14 +521,13 @@ class Arrows(unittest.TestCase):
             for kind, still, waits in (('complete', 'OVX OXV VOX XOV XVO', 'OVX OXV VOX VXO XOV XVO'), ('lacking', 'VOX XVO', 'VOX VXO XVO'), ('asking', 'OVX XOV', 'OVX VOX VXO XOV XVO')):
                 self.assertEqual(found(w.CLAUSE[kind], 'l1', (), suppose), set(still.split()))
                 self.assertEqual(found(w.CLAUSE[kind], 'l1', ('V',), suppose), set(waits.split()))
-        for n in (3, 4, 5, 6):
+        for n in (3, 4, 5):
             alone = [holmberg_at_once.orders(w.grammar(k), 'c') for k in product(w.KINDS[1:], repeat=n - 1)]
             self.assertEqual({len(g) for g in alone}, {1})
             self.assertEqual(set().union(*alone), w.side_by_side(n))
-            if n < 6:
-                every = {k: holmberg_at_once.orders(w.grammar(k), 'c') for k in product(w.KINDS, repeat=n - 1)}
-                self.assertEqual(set().union(*every.values()), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
-                self.assertTrue(all(len(g) > 1 for k, g in every.items() if 'complete' in k))
+            every = {k: holmberg_at_once.orders(w.grammar(k), 'c') for k in product(w.KINDS, repeat=n - 1)}
+            self.assertEqual(set().union(*every.values()), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+            self.assertTrue(all(len(g) > 1 for k, g in every.items() if 'complete' in k))
         self.assertEqual(holmberg_at_once.orders(w.grammar(('lacking', 'lacking', 'complete')), 'c'), {(1, 2, 3, 4), (1, 2, 4, 3), (1, 4, 2, 3), (4, 1, 2, 3)})
 
     def test_memory(self):
@@ -548,6 +548,18 @@ class Arrows(unittest.TestCase):
         turned = {tuple('A2 A1 V1 V2'.split()), tuple('A2 A1 V2 V1'.split())}
         self.assertTrue(turned <= bag and not turned & cluster)
 
+    def six_words(self, first):
+        found = [holmberg_at_once.orders(who_lacks.grammar((first, *k)), 'c') for k in product(who_lacks.KINDS[1:], repeat=4)]
+        self.assertEqual({len(g) for g in found}, {1})
+        end = 0 if first == 'lacking' else -1           # the highest word comes first, or last
+        self.assertEqual(set().union(*found), {o for o in who_lacks.side_by_side(6) if o[end] == 1})
+
+    def test_who_lacks_six_lacking(self):
+        self.six_words('lacking')
+
+    def test_who_lacks_six_asking(self):
+        self.six_words('asking')
+
     def test_two_stacks(self):
         t = two_stacks
         for name, (lexicon, goal, waiting) in t.CASES.items():
@@ -567,6 +579,14 @@ class Arrows(unittest.TestCase):
             before, stacks = at_once.orders(lexicon, goal), t.orders(lexicon, goal)
             self.assertEqual((len(stacks), len(t.orders(lexicon, goal, tidy=True))), (14, tidy))
             self.assertEqual(t.orders(lexicon, goal, tidy=True), stacks & before)
+            self.assertEqual(t.orders(lexicon, goal, bag=True, tidy=True), before)
+
+    def test_equivalence(self):
+        for kind in ('plain', 'higher', 'box'):                 # compare fails if there is a difference
+            strings, derived, light, unordered = equivalence.compare(kind, 3, seed=1)
+            self.assertTrue(strings > derived > 0 and light and unordered)
+        self.assertTrue(at_once.proves((), equivalence.NESTED, 'a') and two_stacks.derives(equivalence.NESTED, 'a', bag=True, tidy=True))
+        self.assertTrue(all(map(equivalence.never_negative, base_orders.projection(4)[0].values())))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

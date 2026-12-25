@@ -72,6 +72,7 @@ python3 own_domain.py              # a numeral is a domain of its own (ARROWS.md
 python3 who_lacks.py               # order comes from which of a functor and its argument lacks something (ARROWS.md, finding 42)
 python3 memory.py                  # one stack, two stacks or no order in what a listener remembers (ARROWS.md, finding 43)
 python3 two_stacks.py              # two stacks, with domains and with phrases that lack something (ARROWS.md, finding 44; 20 s)
+python3 equivalence.py             # the two stores and the sequents derive the same: a test with random types (ARROWS.md, finding 45; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

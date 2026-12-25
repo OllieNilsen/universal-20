@@ -27,7 +27,7 @@ put = lambda d, t: tuple(sorted((*d, t), key=repr))
 
 
 def boxes_in(t):
-    return {t} if is_box(t) else boxes_in(t[1]) if isinstance(t, tuple) else set()
+    return {t} | boxes_in(t[1]) if is_box(t) else boxes_in(t[1]) if isinstance(t, tuple) else set()
 
 
 @lru_cache(None)

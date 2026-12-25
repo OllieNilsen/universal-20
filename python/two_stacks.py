@@ -1,6 +1,6 @@
 """Research for the second paper: two stacks, for haves and for needs, with domains and with phrases that lack something. See ARROWS.md, finding 44.
 
-A need is what is wanted, and what there is when it has been met. The goal is the first need.
+A need is what is wanted, what there is when it has been met, how many haves are older than it, and how many are out of reach. The goal is the first need.
 Hear     a word, or what a met need gives, does one of these:
          Fit     it meets the last need, if it is just what is wanted
          Open    A -o B: a need for A, which gives B
@@ -24,6 +24,11 @@ from at_once import boxes_in, functor, marked
 from boxes import is_box, same
 
 
+def times(b, t):
+    """How many times a phrase of this type can complete the domain b."""
+    return isinstance(t, tuple) and (t == b) + times(b, t[1])
+
+
 def equal(have, want):
     return have == want or isinstance(have, str) and isinstance(want, str) and same(have, want)
 
@@ -38,14 +43,15 @@ def derives(words, goal, bag=False, tidy=False):
         if len(haves) > floor:
             for j in range(floor, len(haves)) if bag else (len(haves) - 1,):
                 h, rest = haves[j], haves[:j] + haves[j + 1:]
-                if equal(h, want) and meet(rest, needs, i):
+                older = tuple((w, t, b - (b > j), f) for w, t, b, f in needs)          # one have less that is older than these needs
+                if equal(h, want) and meet(rest, older, i):
                     return True
-                if marked(h) and hear(h[1], rest, needs, i):
+                if marked(h) and hear(h[1], rest, older, i):
                     return True
         if i == len(words):
             return False
         for b in set().union(*(boxes_in(t) for t in words[i:])):
-            if sum(n[0] == b for n in needs) < sum(b in boxes_in(t) for t in words[i:]) and not (want == b and len(haves) == floor == base):
+            if sum(n[0] == b for n in needs) < sum(times(b, t) for t in words[i:] + haves + tuple(n[1] for n in needs)):      # each of them needs a word that completes it
                 if go(haves, needs + ((b, b[1], len(haves), len(haves)),), i):
                     return True
         return hear(words[i], haves, needs, i + 1)

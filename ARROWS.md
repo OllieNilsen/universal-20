@@ -1315,7 +1315,7 @@ There are two reasons.
 1. With the stacks, something that was heard for one need could be left over and used for another (*V1 A1 A2 V2*). This never happens if, when a need is met, nothing is left that was kept after it was opened. In a sequent, this holds since each argument has a proof of its own. With this condition, the orders are 10 and 12, all of them among those of finding 39.
 2. The orders that are then missing are the ones where what was kept first is used first. They are derived if the haves are in no order. For the names, they are those where the arguments come in the reverse order, such as *A2 A1 V1 V2*. For the numeral, one of them is *three N twenty*, the order in Welsh (41). It would have to come from another type for *twenty*, which wants the noun first, n₀ ⊸ (u ⊸ n₁).
 
-So the condition in 1 should be added. If the haves are in no order, it gives the orders of finding 39, and one more, *A2 V1 A1 V2*, which I have not explained. Whether the haves are a stack is a question about scrambling, and nothing else in the base orders depends on it.
+So the condition in 1 should be added. If the haves are in no order, it gives exactly the orders of finding 39. Whether the haves are a stack is a question about scrambling, and nothing else in the base orders depends on it.
 
 *What is assumed now:*
 
@@ -1326,13 +1326,45 @@ So the condition in 1 should be added. If the haves are in no order, it gives th
 
 The first two are about memory, and there are no structural rules, sides, modalities for displacement or conditions on levels.
 
-*Not proved.* That the stacks and the rules in 39 and 42 are the same for words with one need has been checked for the cases above, and not proved.
+Finding 45 has a proof that the stacks and the rules in 39 and 42 derive the same.
+
+**45. The two stores and the sequents are the same system** (`python/equivalence.py`). In finding 44, this was checked for our own grammars. Here is the proof.
+
+*The sequents* are those of finding 39 (Hear, Ask, Keep, End, Resume, Domain) with Fit from finding 40, and without Suppose. *The stores* are those of finding 44: the needs are a stack, and when a need is met, nothing that was kept after it was opened is left. The haves are in no order.
+
+> **Theorem 1.** For all types, a string of words is derived with the sequents if and only if it is derived with the two stores.
+
+*Proof.* I show that Δ ; Ω ⊢ A has a proof if and only if a listener who has at least the haves Δ, and has just opened a need for A, can meet it by hearing exactly Ω and using exactly Δ of the older haves.
+
+From sequents to stores, by induction on the proof. *End:* the only have in Δ meets the need. *Fit:* what is in use meets it. *Hear* and *Keep* are steps of the listener. *Resume:* a kept functor opens its need. *Ask,* with Δ, Δ′ ; [A′ ⊸ C] Ω, Ω′: the listener opens a need for A′ on top. By induction, it is met by hearing Ω and using Δ. Then there is a C, and the need for A is the last one again. By induction, hearing Ω′ and using Δ′ meets that. *Domain* is the same, with a need for □A′ that is opened when no older haves can be used, and Δ is empty.
+
+From stores to sequents, by induction on the number of steps between opening the need and meeting it. The needs are a stack, so every need that is opened in between is also met in between. The words that are heard from the opening to the meeting of such a need are an uninterrupted part of Ω. It uses some of the haves that are older than it, and leaves nothing newer. By induction there is a proof of it, from just these haves and these words. What it gives is in use after that, which is what Ask and Domain require. The remaining steps correspond to Hear, Keep, Resume, End and Fit. A whole sentence is the case where A is the goal and Δ is empty. ∎
+
+So the stack of needs is the nesting of proofs within proofs, and *nothing newer is left* is the requirement that a proof uses everything it has. Both come with the sequents. The two views have the same content, and neither explains the other.
+
+*When can the haves be a stack too?* If there is never more than one that can be used, their order makes no difference. Let a complete phrase have the weight 1, and A ⊸ B the weight of B less that of A. A word with one need has 0. A verb with two arguments has −1.
+
+> **Theorem 2.** If no functor in the types has a negative weight, no word can wait, and the goal is a complete phrase, there is never more than one have. So two stacks derive the same as the sequents.
+
+*Proof.* The weight of the words heard so far is that of the haves, together with that of B less that of A for each open need for A that gives B. Opening a need, keeping, meeting and fitting do not change this. All these weights are at least 0, and each have has 1. All the words together have the weight of the goal, 1. So those heard so far have at most 1. ∎
+
+This covers projections where every phrase is complete, and so Universal 20. In the other grammars of finding 42, a word that gives a phrase that lacks something has the weight −1. Two stacks are enough there too, for another reason:
+
+> **Theorem 3.** In the grammars of finding 42, there is never more than one have.
+
+*Proof.* Every have contains the lowest word, and a word is only used once. To see the first, note that the other words are functors, so they are never kept themselves. Such a word fits a need, or opens one for the phrase below it. Only that phrase has the type that is needed, and it contains the lowest word. So what the need gives contains it as well. If a phrase asks for its functor, it is the phrase that opens the need, and it contains the lowest word already. ∎
+
+For domains, theorem 2 holds within each of them, since the haves outside cannot be used. So it is with words that have more than one argument that the order of the haves matters. There, two stacks derive a part of what the sequents derive.
+
+*Tested* with random types, in strings of three to six words, some with functors that want functors, some with words that can wait, and some with up to two domains. More than 200,000 strings gave the same result with both programs, and none a different one. At least a quarter of the strings of each kind are derived. Trying to prove it and testing it brought out two faults in the program for finding 44, which have been corrected.
+
+*Not covered:* Suppose (40), which topics need (12), and cut.
 
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. A proof that the two stacks (44) and the rules of findings 39 and 42 derive the same orders, if each word has one need. Is the store of haves a stack, given what is known about scrambling?
+1. Is the store of haves a stack (44, 45), given what is known about scrambling?
 2. What it is that a phrase lacks, when it has to follow its functor (42). Are the languages with one of the six orders always free to use another?
 3. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 4. How strong the grammar is without a limit on open arguments (7).
