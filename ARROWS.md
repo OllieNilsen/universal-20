@@ -1090,6 +1090,11 @@ This is one half of focusing (Andreoli 1992): when a formula is in focus, one go
 
 The proof is that of finding 38, and (a) needs no condition any more: b has been used, since everything is.
 
+*Does the principle follow from anything?* Not from the logic. If functors can wait as well, the system is still consistent, and it derives all orders (38). Focusing does not give it either: it says that one goes on with a formula once one has started, but one may choose when to start. Here one starts at once. What can be said is this:
+
+- It need not be stated as a condition. What is kept consists of complete phrases, and there is no rule for keeping anything else. So it is a rule that is missing, and not one that is added. But that it is missing is still a choice.
+- It fits the reading of proofs as programs, where a functor is an instruction, and a complete phrase is a piece of data. A machine carries out an instruction when it reads it, and stores data. This is a picture and not a proof.
+
 *The price: V X D.* An adverb can no longer come between a verb and a following object. The other orders of these three words are derived. In the other cases, exactly the orders of this kind are lost too (70 instead of 84 with [Dem Num A N], 125 instead of 180 with two domains).
 
 *Verb movement.* This may be right. V X D is not a base order. English does not have it (\**John kisses often Mary*), and French has it with finite verbs (*Jean embrasse souvent Marie*). This is what Pollock (1989) and others call movement of the verb. So suppose that a word can be marked, !(A ⊸ C), as one that can wait although it could ask. If the verbs are marked, all the orders of finding 38 come back (84, 180).
@@ -1225,7 +1230,7 @@ So the eight orders that everyone derives without movement are those of grammars
 | Order | The least number of orders in a grammar that has it |
 |---|---|
 | Dem N Num A (1423), N Dem Num A (4123) | 4 |
-| A N Dem Num (3412), N Dem A Num (4132), N Num Dem A (4231), N A Dem Num (4312) | 3 |
+| A N Dem Num (3412), N Dem A Num (4132), N Num A Dem (4231), N A Dem Num (4312) | 3 |
 
 *Finding 14 again.* It had a licence that says which phrases a language can keep. The licence is not needed: a phrase can be kept if it is complete. If only the bare noun is complete and everything else lacks something, the orders are Dem Num A N, Dem Num N A, Dem N Num A and N Dem Num A, which is the second row of the table there.
 
