@@ -53,6 +53,7 @@ import romance
 import power
 import me_se
 import movement
+import nanosyntax
 import narrowing
 import no_lowering
 import nominal_order
@@ -357,6 +358,13 @@ class Arrows(unittest.TestCase):
             self.assertEqual(len(cat), williams_cat.schroeder(n))
             self.assertEqual(len(orders) - len(cat), williams_cat.EXCLUDED[n])
             self.assertLess({p for p in orders if open_lifting.avoids_213(p)}, cat)
+
+    def test_nanosyntax(self):
+        self.assertEqual(nanosyntax.no_aba(), (2541, True))
+        self.assertTrue(nanosyntax.aba((0, 1, 0)))
+        for lexicon, wrong in ((nanosyntax.FRENCH, [('FOUND', 'past')]), (nanosyntax.FRENCH_TABLE, [])):
+            self.assertEqual([key for key, form in nanosyntax.TABLE.items() if nanosyntax.spell_out(
+                nanosyntax.CELLS[key[1]], lexicon[key[0]], lexicon['endings']) != [form]], wrong)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

@@ -662,6 +662,33 @@ His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase 
 
 *Costs in his system.* French *tous* can leave a *que*-clause for a position below the subject, which he acknowledges as a counterexample to the strictest version (p. 80).
 
+**30. Nanosyntax: how large a word is** (`python/nanosyntax.py`). De Clercq, Caha, Starke and Vanden Wyngaerd's *Nanosyntax* is a survey of six pages, and I have read all of it. In nanosyntax, every feature is a step in the hierarchy, and a morpheme is stored with a tree, that is, with a stretch of the hierarchy. This is close to what a type is here.
+
+| Nanosyntax | Types |
+|---|---|
+| A root has a tree from the bottom up to k | n_k |
+| A suffix has a tree from above i up to k | n_i ⊸ n_k |
+| Matching: an entry can be used for any constituent in its tree (their (4)) | A choice of results: n_0 & … & n_k for a root, n_i ⊸ (n_{i+1} & … & n_k) for a suffix |
+| Selection follows from size | The same: the types fit, or they do not |
+| Elsewhere: the entry with the fewest unused features wins (their (7)) | Not in the types. It is economy between proofs, like the conditions in finding 20 |
+| Evacuation: the part so far moves to the left of a suffix | No movement: the functor follows its argument |
+
+& is the "with" of linear logic: one chooses, and gets one of them. We have not used it before. This translation is mine, not theirs.
+
+*No ABA.* In a paradigm where each cell contains the one before, the first and the third cell cannot share a root if the second has another one. *Proof.* If root A is found in cells 1 and 3, it reaches at least to 3, and it is the smallest root that reaches to 1. A root that reaches to 2 also reaches to 1. So A is also the smallest that reaches to 2. ∎ This is the usual reasoning in the framework. I have also checked it for all 2541 lexicons with at most five roots and five cells.
+
+*The French example.* The program divides the forms of *savoir* and *fonder* into pieces with entries, and takes the fewest pieces. This is a simplification of their algorithm, which goes feature by feature. With their entries in (24)–(29), five of the six forms are right, but the past of *fonder* is *fõd-ə-ɛ*. The reason is that the root *fõd* stops at IND, and the ending *ɛ* starts at PST, so that nothing covers T but *ə*. Their Table 1 has other entries: there, *sav* stops at IND, and *ɛ* covers T as well. With these, all six forms are right. So (27) and the table do not agree in the paper, and the table must be what they need. (Alternatively, *ə* could be lost before a vowel in the phonology. Their note that the derivation is the same "modulo the different lexicalisation of TP" may mean this.)
+
+*What it is useful for here.*
+
+1. *Languages differ only in the lexicon.* This is what we want too. In addition, it is clear what can differ: how large a stretch a word covers.
+2. *Functors follow, within words.* Whatever is not pronounced together with its complement comes after it. So the direction follows from evacuation, but evacuation to the left is itself assumed. It is the same assumption in another form.
+3. *It is CAT again.* Morphemes that cover adjacent stretches combine. Williams (finding 29) has the same with "spanning vocabulary". What nanosyntax adds is matching and Elsewhere, and what it lacks is free order.
+
+*What it does not give.* The paper does not discuss Universal 20, clusters, or domains. The hierarchy (FSEQ) is assumed to be universal, and is not derived. So it does not help with ◇ directly. Starke (2018), on complex left branches, is cited but not described: a phrase that is built separately and then inserted could be the counterpart of a bracket. That is a guess until I have read it.
+
+*A difficulty for the translation.* Features can be left out. The French subjunctive has T directly above MOOD, without IND. So the ending *ə* does not want one particular level, but whatever is below T. In our types, a word wants one level.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -708,4 +735,5 @@ His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase 
 | Grimshaw (2005), *Extended projection* | Not read, known through others |
 | Nakano (2000); Atkey and McBride (2013), on guarded recursion | Known only through later papers, such as arXiv 1606.09455 |
 | Borer (2005), *In Name Only* | Only Potts's review |
-| Starke (2009, 2018) | Not available here |
+| De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
+| Starke (2009, 2018) | Not available here. Starke (2018), on complex left branches, matters most: is it the counterpart of a bracket? |

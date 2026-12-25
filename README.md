@@ -57,6 +57,7 @@ python3 finite.py                  # a refuted attempt to derive that clusters s
 python3 domains.py                 # Universal 20 orders within domains and never across them: the system as a whole (ARROWS.md, finding 27)
 python3 brackets.py                # the same system with domains as types with a diamond. Prints proofs (ARROWS.md, finding 28)
 python3 williams_cat.py            # Williams's (2003) CAT gives the separable orders. Checks the figures in the book (ARROWS.md, finding 29)
+python3 nanosyntax.py              # stored trees as types: no ABA, and the French example (ARROWS.md, finding 30)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
