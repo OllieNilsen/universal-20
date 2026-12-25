@@ -301,7 +301,13 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 
 *What does not follow.* (1) That numerals are above adjectives. An adjective does not need a criterion, so nothing stops it from applying to groups. (2) The order within one kind of meaning, such as perfect, modals and negation, which all concern times or worlds here. (3) What a group is had to be decided. If groups remember their members, a numeral loses nothing, and it could be undone. *The same two cats* suggests that something is remembered. (4) If a verb brings events, something must say which events are the same one, so the *no* in the table may be too simple. (5) Classifiers seem to bring a criterion, but are usually put inside the projection of the noun. (6) Mass nouns.
 
-*Is it new?* The parts are not. Besides Geach, Gupta and Baker: Krifka (1990) and Barker (1999) on counting ships and passengers, where the counting may be of events and not of things; Chatzikyriakidis and Luo (2018), who treat a common noun as a type with an equivalence relation, in type theory. Ramchand and Svenonius (2014) derive C > T > V from kinds of meaning (events, situations, propositions), and leave the finer order as a residue. This is the same division as here, so it is not our discovery. What I have not seen is that the ban on lowering follows from what is lost. All of these are known to me only through abstracts and descriptions, and have to be read.
+*Is it new?* The parts are not. Besides Geach, Gupta and Baker: Krifka (1990) and Barker (1999) on counting ships and passengers, where the counting may be of events and not of things; Chatzikyriakidis and Luo (2018), who treat a common noun as a type with an equivalence relation, in type theory. Ramchand and Svenonius (2014) derive C > T > V from kinds of meaning (events, situations, propositions), and leave the finer order as a residue. This is the same division as here, so it is not our discovery. What I have not seen is that the ban on lowering follows from what is lost. Most of these are known to me only through abstracts and descriptions, and have to be read.
+
+*After reading.* Two papers change some of this:
+
+- Acquaviva separates identity from counting. *Mud*, *fun* and *thing* are nouns, and *the same mud* is fine, but they cannot simply be counted. He follows Baker on identity but not on counting, and so does Pelletier (1979), whom he cites. So a noun would bring a criterion of identity, and counting needs units as well. This leaves a place for classifiers and for *piece*, between the noun and the numeral, and takes care of problems (5) and (6) at least in outline. The model above does not have it yet, since its criterion does both.
+- Acquaviva also notes that *destruction* adds no concept of its own, and takes everything from its verb. This is what invariance says about an affix that is not lexical. But since destructions can be counted, events must have a criterion after all, as in problem (4). The table of categories then has to be changed: perhaps verbs have a criterion for events but do not make it available for counting.
+- Chatzikyriakidis and Luo discuss nouns with two criteria. *Book* has a physical and an informational one, and in *John mastered three heavy books* the adjective and the verb both have a say in which one is used. So an adjective does not always leave the criterion alone. It can choose from what the noun brings. It still cannot bring one, which is what matters here.
 
 ## Next
 
@@ -310,7 +316,7 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Individuation (finding 18): what groups remember, classifiers, whether events have a criterion of identity, and why numerals are above adjectives. Read Ramchand and Svenonius first. Then lifting over functors that lower.
+6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and why numerals are above adjectives. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
@@ -331,7 +337,8 @@ For Baker, what sets verbs apart is that they have a subject. This has not been 
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
 | Gupta (1980), *The Logic of Common Nouns* | Not read, known through others |
 | Ramchand and Svenonius (2014), *Deriving the functional hierarchy* | Only the abstract. munin.uit.no/handle/10037/6890, which did not answer |
-| Chatzikyriakidis and Luo (2018), *Identity criteria of common nouns and dot-types for copredication* | Only the abstract |
+| Chatzikyriakidis and Luo (2018), *Identity criteria of common nouns and dot-types for copredication* | The part on adjectives read, the rest searched |
+| Acquaviva, *Roots, categories, and nominal concepts* | Sections 2, 3 and 8 read |
 | Krifka (1990), *Four thousand ships passed through the lock*; Barker (1999), *Individuation and quantification* | Known through others |
 | Zamparelli, *Layers in the Determiner Phrase* | Not read. Known through descriptions and a review |
 | Grimshaw (2005), *Extended projection* | Not read, known through others |
