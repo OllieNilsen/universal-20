@@ -873,12 +873,62 @@ The numbers in the second row, 6, 22 and 90, are those of Williams's rule (findi
 
 So four things are assumed: a stack, two polarities, composition, and that words do not wait for what they can predict. The question for the formalism is whether there is a known logic where these hold, or whether they only hold for this way of building proofs.
 
+**35. A known logic for the base orders: Lambek with Moortgat's displacement** (`python/displacement.py`). The question from finding 34 was whether the four assumptions hold in a known logic, or only in a way of building proofs. There is one that gives the same orders.
+
+*Composition cannot simply be added.* The composition that gives 3-1-2 is the crossed kind. The Lambek calculus with crossed (disharmonic) composition is the Lambek calculus with permutation, so all orders are allowed (Cremers 1999, who refers to Moortgat 1988 and van Benthem 1991, which I have not read). The reason is that everything can be lifted. So the reordering needs a licence.
+
+*The logic.* The associative Lambek calculus, with ◇ and □ (◇A ⊢ B exactly when A ⊢ □B), and one structural rule:
+
+| | |
+|---|---|
+| Displacement | ◇A ⊗ (B ⊗ C) ⊢ B ⊗ (◇A ⊗ C) |
+
+Something with a ◇ can stand to the left of where it belongs. This is the mirror image of a rule that Moortgat uses for *what Mary put there* (from his article on typelogical grammar in the Stanford Encyclopedia). A phrase of type ◇□A can be displaced, and is then used as an A, since ◇□A ⊢ A. A word that takes a B and gives an A can have it on either side: A ⊸ B is short for (A/B) & (B\\A). There are no goals, no stack, no polarity, and nothing about time.
+
+*What can be displaced:* whatever does not lack a level. So a complete phrase is ◇□, and a verb that only lacks arguments is too, but a numeral without its noun is not.
+
+> **Theorem.** For a projection of n words, in which every complete phrase is ◇□ and nothing else is, the derivable orders are exactly those without 2-1-3.
+
+*Proof.* Write the words as 1 to n, 1 the highest. A complete phrase that is headed by d has all the words from d to n in it.
+
+(a) *No 2-1-3.* Suppose that b comes before a, and a before c, with a < b < c. The phrase that a takes has b and c in it, and it is on one side of a, before anything is displaced out of it. Things are only displaced to the left. If the phrase is to the left of a, then c is too, and stays there. If it is to the right, b must have come to the left of a inside a complete phrase that is headed by some d ≤ b. This phrase also has c in it, unless c has already been displaced out of it, to the left. Either way c is to the left of a. ∎
+
+(b) *All the others.* Let the order be u 1 v. Without 2-1-3, every word in u is lower than every word in v (finding 9). If u or v is empty, 1 takes the other, which is derivable by induction. Otherwise u has the words from some k to n, so by induction it is a complete phrase, and ◇□. It is displaced from the place just before v. The order k v has no 2-1-3 either, as k is the lowest there and comes first. So by induction 1 can take it. ∎
+
+*Checked* for three to six words. With domains, as in finding 34, the four test cases have exactly the orders that they had there (84, 90, 84 and 180). The domain's □ needs a ◇ of its own kind, since displacement does not go through its bracket.
+
+*What has become of the four assumptions:*
+
+| In the word-by-word system | In the logic |
+|---|---|
+| Levels can be predicted, and words can be taken | a functor can have its argument on either side |
+| A stack of goals | no permutation |
+| Composition past goals | displacement |
+| No waiting for a level | what lacks a level is not ◇□ |
+
+If everything is ◇□, all orders come out. If nothing is, there are 4, 8 and 16. If displacement also goes to the right, all orders come out again.
+
+*Where the two differ.* The logic lets arguments be taken in any order. For two verbs with a name each, it has 18 orders where the other system has 12. The six extra ones are exactly those that come out there if the phrase found last does not have to be taken first (row 6 in finding 34), such as A2 A1 V1 V2. For adjacent arguments this looks like scrambling, so it may be right for some languages and not for others. In the logic, the box on a finite clause also has more to do: without it, 12 of 24 orders split the clause, and with it, none.
+
+*What is gained.* The question had a definite answer: the orders do not depend on processing. The word-by-word system can be seen as a way of finding proofs in this logic, one that is stricter about arguments. It also shows what is close to Cinque's account: what moves is a phrase that contains the noun, and it moves to the left. Here this is one structural rule and a condition on types.
+
+*What is still stipulated.*
+
+1. Displacement goes to the left only. In the word-by-word system, this came from the direction of time. Here it is part of the rule.
+2. What lacks a level is not ◇□. If the marks are in the types of words, this is a condition on the lexicon, like the ban on wanting a □.
+3. There are two slashes again, with & to join them. So the single arrow is defined, and is not basic.
+4. Which words complete a domain (34).
+
+*What I have not shown.* The program searches for proofs without cut, in the fragment where words want atoms. That cut can be eliminated, and that there are models, is known for systems with structural rules of this kind, as far as I understand the literature (Kurtonina and Moortgat 1997), but I have not checked it for this combination.
+
+*Is it new?* The logic is not. In that article, islands are also made as domains are in finding 34: *during* gives a □, and the whole phrase then needs a ◇ around it (Morrill 1994). I have found no use of it for Universal 20 in a short search. Steedman derives such orders in CCG, with 22 and not 14 (finding 29 has the comparison with Williams, who gets the same 22).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. The four assumptions in finding 34: a stack, two polarities, composition, and no waiting for what can be predicted. Is there a known logic in which they hold? Read the rest of Johnson (1998) and Morrill (2000), and focused proofs with an ordered context.
-2. Why no word should want a □ (34).
+1. The logic in finding 35: why displacement only goes to the left, and why what lacks a level is not ◇□. Is the last one the same as the ban on wanting a □ (34)?
+2. Cut elimination and a model for that logic. The exact relation between it and the word-by-word system. Read Kurtonina and Moortgat (1997), Vermaat (2006), and the rest of Johnson (1998) and Morrill (2000).
 3. How strong the grammar is without a limit on open arguments (7).
 
 *Parked,* since it goes beyond the base orders:
@@ -927,3 +977,5 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 | De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
 | Starke (2018), *Complex left branches, spellout, and prefixes* | Pages 239, 240, 242, 246–248, in the preview on Google Books. See finding 32 |
 | Starke (2009) | Not read |
+| Cremers (1999), *A note on categorial grammar, disharmony and permutation*, aclanthology.org E99-1044 | Read (two pages). The collapse with crossed composition |
+| Kurtonina and Moortgat (1997), *Structural control*; Vermaat (2006), *The Logic of Variation* | Not read. Known through the Stanford Encyclopedia and abstracts |

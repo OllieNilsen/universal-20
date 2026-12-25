@@ -33,6 +33,7 @@ import complete
 import finite
 import counting_groups
 import demonstratives
+import displacement
 import domains
 import individuation
 import keeping
@@ -413,6 +414,19 @@ class Arrows(unittest.TestCase):
         for n in (4, 5):
             waiting = {p for p in permutations(range(1, n + 1)) if base_orders.avoids(p, base_orders.NO_WAIT)}
             self.assertEqual(base_orders.orders(*base_orders.projection(n), base_orders.ALL - {'wait'}), waiting)
+
+    def test_displacement(self):
+        free, complete = displacement.MARKED['whatever does not lack a level'], displacement.MARKED['complete phrases']
+        for case in displacement.CASES[:4]:
+            self.assertEqual(displacement.orders(*case, free), base_orders.orders(*case))
+        for case in displacement.CASES[:3]:
+            self.assertEqual(displacement.orders(*case, complete), base_orders.orders(*case))
+        self.assertEqual(displacement.orders(*base_orders.CLUSTER, free), base_orders.orders(*base_orders.CLUSTER, base_orders.ALL - {'found'}))
+        for marked, count in (('nothing', 8), ('everything', 24)):
+            self.assertEqual(len(displacement.orders(*base_orders.projection(4), displacement.MARKED[marked])), count)
+        self.assertEqual(len(displacement.orders(*base_orders.projection(4), free, True)), 24)
+        lexicon, goal, most = brackets.NESTED
+        self.assertEqual(displacement.orders(boxes.translate(lexicon), goal, free), boxes.orders(boxes.translate(lexicon), goal, most))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
