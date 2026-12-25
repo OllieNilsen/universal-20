@@ -1149,6 +1149,41 @@ These are the orders with the verb before its object, and the generalization sti
 - Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed.
 - Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics.
 
+**41. A numeral is a domain of its own** (`python/own_domain.py`). Finding 39 left open why a finite verb can wait and a numeral cannot. If it could, *three Dem N* would be derived. Øystein Nilsen is content to leave this open, but suggests that *twenty-three* may be a complete domain of its own. This narrows the question.
+
+*The types.* So far, a domain gave an argument. Nothing in the rules requires this. A domain can also give a functor:
+
+| | |
+|---|---|
+| *twenty* | u ⊸ □(n₀ ⊸ n₁) |
+| *three* | u |
+| *three* as a numeral of its own | □(n₀ ⊸ n₁) |
+
+What the domain gives is a numeral, and is used as soon as it is there, like any other functor.
+
+| | Orders | *three Dem N* |
+|---|---|---|
+| *three* is a word in the noun phrase | 5 | no |
+| the same, and it can wait | 6 | yes |
+| *three* is a domain | 5 | no |
+| *twenty three* | 10 (5, with two orders inside) | no |
+| *twenty three*, and *twenty* can wait | 10 | no |
+
+1. *Twenty three* is never split.
+2. If numerals and adjectives are domains, the 14 orders with Dem, Num, A and N remain the same.
+3. A mark on *twenty* has no effect outside, since a domain is proved with nothing kept and leaves nothing behind.
+
+*Numerals that wait.* Suppose now that *only words can be marked as able to wait, and not what a domain gives.* Then a numeral cannot wait, if it is a domain. Auxiliaries can, since they are words in the projection of the verb. The same holds for adjectives and adverbs, which can be phrases too (*very big*, *almost never*). This is close to the distinction between heads and phrases, but stated with domains, which are needed anyway (34).
+
+It is not derived. The type □!(n₀ ⊸ n₁) can be written, and it gives *three Dem N* again. The stipulation has moved from a list of categories to a condition on marks. And *three* has to be a domain also when it is a single word.
+
+*What speaks against it.*
+
+- In the traditional numerals of Welsh, the noun follows the first part, as in *tri afal ar ddeg* 'three apple on ten', 13 apples (Universal Dependencies for Welsh; also WALS, chapter 89). If this is one numeral, it is split, which cannot be derived here. It could be that *ar ddeg* is a phrase of its own that modifies the noun phrase. I have not worked this out.
+- Ionin and Matushansky (2006, 2018) argue that complex numerals do not form a constituent without the noun, and that *twenty-two people* comes from a coordination of two noun phrases. A paper from 2022 in *English Language and Linguistics* argues that in English they are constituents. The analysis here needs the second view. I have only seen the abstracts.
+
+*Compared with finding 32.* There, Starke's complex left branches were functors, and I said that this made them different from our domains. If a domain can give a functor, they can be both.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1203,6 +1238,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 | De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
 | Starke (2018), *Complex left branches, spellout, and prefixes* | Pages 239, 240, 242, 246–248, in the preview on Google Books. See finding 32 |
 | Starke (2009) | Not read |
+| Ionin and Matushansky (2006, 2018) on complex numerals; *Complex numerals in English: constituents or not?* (*English Language and Linguistics*, 2022) | Only the abstracts |
 | Polakow and Pfenning (1999), *Natural deduction for intuitionistic non-commutative linear logic*; Hodas (1992), *Specifying filler-gap dependency parsers in a linear-logic programming language* | Only the abstracts |
 | Cremers (1999), *A note on categorial grammar, disharmony and permutation*, aclanthology.org E99-1044 | Read (two pages). The collapse with crossed composition |
 | Kurtonina and Moortgat (1997), *Structural control*; Vermaat (2006), *The Logic of Variation* | Not read. Known through the Stanford Encyclopedia and abstracts |

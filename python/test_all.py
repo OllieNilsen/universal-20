@@ -25,6 +25,7 @@ import hungarian
 import fronted
 import heads
 import holmberg_at_once
+import own_domain
 import taken
 import zones
 import heights
@@ -493,6 +494,17 @@ class Arrows(unittest.TestCase):
             two = h.orders(h.TWO, 'l2', waiting)
             self.assertTrue(three and two)
             self.assertFalse(h.before_adverb(three, 'XYZ') | h.before_adverb(two, 'XY', 'IO'))
+
+    def test_own_domain(self):
+        o, moved = own_domain, ('three', 'Dem', 'N')
+        plain = at_once.orders(o.ONE, 'd')
+        self.assertEqual(at_once.orders(o.ALONE, 'd'), plain)
+        self.assertEqual(at_once.orders(o.ONE, 'd', ('three',)) - plain, {moved})
+        self.assertEqual(at_once.orders(o.GIVEN, 'd') - plain, {moved})
+        two = at_once.orders(o.TWO, 'd')
+        self.assertEqual((len(two), o.split(two)), (10, set()))
+        self.assertEqual(at_once.orders(o.TWO, 'd', ('twenty',)), two)
+        self.assertEqual(at_once.orders(o.MODIFIERS, 'd'), at_once.orders(o.FOUR, 'd'))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
