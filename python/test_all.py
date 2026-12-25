@@ -22,6 +22,7 @@ import crossing
 import deficiency
 import holmberg
 import hungarian
+import fronted
 import heights
 import incremental
 import incremental_norwegian
@@ -384,6 +385,15 @@ class Arrows(unittest.TestCase):
         words, goal, most = brackets.CASES['auxiliary, adverb, verb, [Dem A N]']
         words = {w: t for w, t in words.items() if w != 'Aux'}
         self.assertEqual(heights.orders({w: high(t) for w, t in words.items()}, 'l1', most), brackets.orders(words, 'l1', most))
+
+    def test_fronted(self):
+        for name, (words, most) in fronted.SETS.items():
+            found = fronted.orders(words, 'main', most, fronted.setting((fronted.MAIN,), suppose=fronted.SUPPOSED))
+            self.assertEqual(found, fronted.expected(words, most), name)
+        for sentence, good, *_ in (*fronted.JUDGED, *fronted.PREDICTED):
+            self.assertEqual(fronted.good(sentence), bool(good), sentence)
+        self.assertTrue(fronted.good("kysset har jeg ikke 'a", keep=True))
+        self.assertTrue(fronted.good("ha vil jeg ikke kysset 'a", suppose=(*fronted.ENTITIES, 'p1')))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

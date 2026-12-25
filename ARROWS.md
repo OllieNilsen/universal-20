@@ -738,7 +738,7 @@ This is no test of the idea, since the heights were chosen as he chooses them. I
 
 *What remains.*
 
-1. Fronted verbs. *Kysset har jeg 'a ikke* fronts something that is not a domain, and that lacks an object (finding 12). Front only applies to ◇A here. If it applied to levels, 2-1-3 would come back in front of the clause, which is right for topics (finding 13), but it has to be kept apart from the rest.
+1. Fronted verbs. *Kysset har jeg 'a ikke* fronts something that is not a domain, and that lacks an object (finding 12). Front only applies to ◇A here. If it applied to levels, 2-1-3 would come back in front of the clause, which is right for topics (finding 13), but it has to be kept apart from the rest. (Done in finding 33.)
 2. In finding 12, a silent phrase in Norwegian is used at once. Here it can be used at any time. That only matters for weak pronouns and adverbs.
 3. Islands other than those by height. Deferred.
 4. Binding: does it have the same domains?
@@ -771,12 +771,41 @@ So it does not say what a domain is, and ◇ remains stipulated.
 
 *Not done:* a program that derives orders with his algorithm. The steps in his (1) are on the pages that are missing, and I do not want to guess them. Then one could ask which of the 14 orders it gives.
 
+**33. Fronted verbs: supposing an argument** (`python/fronted.py`). In finding 31, only domains can be topics, so *Kysset har jeg 'a ikke* was left out. The verb there is not a domain, and it lacks its object.
+
+*Front, restated.* What can be fronted is whatever makes a phrase once some arguments have been supposed:
+
+| Rule | From | To | When |
+|---|---|---|---|
+| Front | Δ, Γ | Δ, ~(X ⊸ A)ʰ, B ⇒ C | Γ, X becomes A. A is a domain or a nonfinite level. X is some arguments, or nothing. Δ and the position are as in finding 31 |
+| Silent | Δ, ~Aʰ, Θ | Δ, Θ, A | no bracket in Θ is higher than h |
+
+The first is ordinary hypothetical reasoning, as with topics in general. *Kysset* is e ⊸ p, because it gives a p if an e is supposed. The second is simpler than before: a silent phrase is put down, and then the usual rules apply to it. For topics that are domains, nothing changes.
+
+*All orders, if silent phrases can wait like spoken ones.* The orders are exactly these: first the topic, in one of its own orders, and then an order of a clause with one word of that type in it, without that word. This was checked in four sets of words, with 20, 12, 50 and 36 orders. (The expected orders come from the same prover, without Front, so this is a check on the two rules and not on the rest.) 2-1-3 does come in front of the clause, but nowhere else. A verb phrase leaves a finite clause just as an object does, and not if the clause is too high. A noun cannot leave its determiner, since the noun phrase is a domain.
+
+*Norwegian: silent phrases are used at once.* As in findings 12 and 14, a silent phrase is put down as soon as something asks for it, and it cannot wait. The verb can want a full noun phrase, ◇e, or a weak pronoun, e, which is no domain. ◇e is positive, and e is negative, so the verb can only predict the pronoun. A silent verb cannot wait, so it has to predict. Therefore:
+
+- *Kysset har jeg 'a ikke* is good, and \**Kysset har jeg ikke 'a* is not: *ikke* would come between the goal and the pronoun.
+- \**Kysset har jeg Marit ikke* and \**Kysset vil jeg ikke ha Marit* are out, since a full noun phrase needs a verb that waits.
+- \**'n har jeg ikke kysset* is out, since a weak pronoun is not a domain. The same property does both.
+
+All eleven judged sentences with a fronted verb or a pronoun as topic come out right (two without their particle phrase, and in three the particle phrase is treated as part of the verb). So do twelve others that have not been judged, where I have put down what I expect. If silent phrases can wait, four of the judged ones go wrong. I knew the judgements, and this is finding 12 stated as rules, so it is no new evidence. What is new is that it is now in the same system as the domains.
+
+*A verb phrase can lack an argument, but not a verb phrase.* If levels can be supposed too, \**Ha vil jeg ikke kysset 'a* is derived. So "only arguments can be supposed" is an assumption. It is the same line that the hierarchy has everywhere else, between levels and arguments, so nothing new is distinguished. But it has a price: adverbs, as functors on levels, cannot be topics. *Vanligvis har jeg ikke kysset 'a* is good, so an adverb in front must come about in another way. It could fill the position itself, like a subject.
+
+*What it derives and may not be right.* *Ha kysset vil jeg 'a ikke*, where the topic has two verbs and lacks the object, is derived. The first paper does not say anything about this, since it derives no topic with two verbs. It is one of the sentences to be judged some time.
+
+*Stipulated now:* the three things in finding 31; that only arguments are supposed; that only a nonfinite verb phrase is fronted (otherwise a finite clause could leave *that* behind); and whether silent phrases can wait. The last is a difference between languages. It might be tested on German, where I would expect full objects to be left behind by a fronted verb. But in German an object can precede a nonfinite verb anyway, so that alone would not show it.
+
+*What remains for Norwegian.* Here, the program derives everything that `keeping.py` does in four sets of words with a fronted verb, and much more, as nothing yet requires the finite verb to come first (13), or prevents a nonfinite verb from being kept (14), or an object from preceding it. These three are next.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. Fronted verbs in the system of finding 31, where only domains can be topics. Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
+4. The rest of Norwegian in the system of finding 33: the finite verb first (13), keeping (14), and adverbs as topics. After that, whether binding has the same domains.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).

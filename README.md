@@ -59,6 +59,7 @@ python3 brackets.py                # the same system with domains as types with 
 python3 williams_cat.py            # Williams's (2003) CAT gives the separable orders. Checks the figures in the book (ARROWS.md, finding 29)
 python3 nanosyntax.py              # stored trees as types: no ABA, and the French example (ARROWS.md, finding 30)
 python3 heights.py                 # topics leave a finite clause, clusters do not: domains with a height (ARROWS.md, finding 31)
+python3 fronted.py                 # fronted verbs, which can lack arguments, in the same system (ARROWS.md, finding 33)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
