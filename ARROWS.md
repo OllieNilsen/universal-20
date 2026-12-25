@@ -171,14 +171,39 @@ With the two demands kept apart, the program covers all four types.
 
 Islands are left for work on A-bar movement.
 
+**14. Not "only predicted", but "can be kept"** (`python/keeping.py`). Weak pronouns, silent phrases and nonfinite verb phrases have little in common, so a property that they share looks suspicious. Turned around, it is simpler. *Whatever has been put together is used at once. To be kept for later, it needs a licence.* In Norwegian, only one thing has it: the phrase of the finite verb, as long as no adverb and no spoken nonfinite verb is in it. What has no licence can still wait for the next word, if it wants something. So:
+
+- A nonfinite verb gets its arguments directly after it, or else it meets its goal.
+- A weak pronoun wants nothing, so it cannot wait. It has to meet a goal that is there when it comes.
+- A full object is a functor. It takes the finite verb, which has been kept, across adverbs.
+
+This is what the unary operators do in Moortgat's work: a structural rule applies only to what is marked for it. Here the rule is to keep something. I have not worked out the logic of this.
+
+*A general prover.* The earlier programs for Norwegian had the types written into their steps. This one has a lexicon of types and a few general steps (meet a goal, take, predict, put down). It agrees with the same 64 of the 65 judgements. In 30 of 32 sets of words, it derives exactly what `topics.py` derives, in all orders. The differences are three orders with a focus particle before a finite auxiliary, such as *S f3 v1 a4 v9*, which have not been judged. Some of the types were chosen with the results of `topics.py` in view.
+
+*What the licence does.* None of the 65 judgements needs it. If everything can be kept, *S v1 v9 O a4*, *C S v9 O a4* and *S v9 Ow a4 a2* are derived, among others. The first two are the well-known fact that nonfinite and embedded verbs do not precede the adverbs.
+
+*The noun phrase.* Here, the licence says which phrases a language can keep:
+
+| Can be kept | Orders |
+|---|---|
+| nothing | Dem Num A N |
+| the bare noun | that one, and Dem Num N A, Dem N Num A, N Dem Num A |
+| the noun with its adjective | Dem Num A N, Dem A N Num, A N Dem Num |
+| everything | the 14 |
+
+The second row has the orders in which only the noun moves, in Cinque's terms. In general, what can be kept corresponds to what can move in his account. So the difference between languages would lie in what they can keep. That is a lexical matter of the kind we are looking for. Main clauses in Norwegian are like the second row: only the lowest word can be kept, and the rest are in the order of the hierarchy. This has not been compared with the frequencies.
+
+*Still assumed:* the licence itself, and that it belongs to the finite verb in Norwegian; that a silent phrase cannot wait at all, not even if it wants something; that a particle phrase put together with a verb that wants an object takes no more arguments; and the demands in finding 13.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
-5. What "only predicted" is. It covers weak pronouns, silent phrases and nonfinite verb phrases.
-6. Clitics (14) and Universal 25 (15).
+5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
+6. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
 

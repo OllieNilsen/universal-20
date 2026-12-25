@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import incremental
 import incremental_norwegian
+import keeping
 import lambek
 import lifting
 import one_rule_clauses
@@ -219,6 +220,16 @@ class Arrows(unittest.TestCase):
             self.assertTrue(topics.projection(bag)[2], bag)
         data = [d for x in topics.SETS.values() for d in x]
         self.assertEqual([n for n, _ in topics.wrong(data, topics.ALL - {'second'})], ['128b', '130b', '2b+ikke'])
+
+    def test_keeping(self):
+        self.assertEqual({n for data in keeping.SETS.values() for n, _ in keeping.wrong(data)}, {'2b+ikke'})
+        different = [bag for bag in keeping.BAGS if keeping.compare(bag)[2:] != ([], [])]
+        self.assertEqual(different, ['S f3 a4 v1 v9', 'O a2 f3 v1 S v9'])
+        self.assertIn('C S v9 O a4', keeping.compare('C S a4 v9 O', False)[2])
+        self.assertEqual(keeping.noun_phrases(()), {'Dem Num A N'})
+        self.assertEqual(keeping.noun_phrases((0,)), {'Dem Num A N', 'Dem Num N A', 'Dem N Num A', 'N Dem Num A'})
+        names = ('N', 'A', 'Num', 'Dem')
+        self.assertEqual(keeping.noun_phrases((0, 1, 2)), {' '.join(names[4 - i] for i in p) for p in permutations(range(1, 5)) if open_lifting.avoids_213(p)})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
