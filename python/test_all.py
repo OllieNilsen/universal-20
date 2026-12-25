@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import incremental
 import incremental_norwegian
+import complete
 import counting_groups
 import demonstratives
 import individuation
@@ -297,6 +298,17 @@ class Arrows(unittest.TestCase):
         self.assertFalse(demonstratives.contradictions(demonstratives.red))
         self.assertEqual(demonstratives.two_counts(), {1, 2, 3, 4, 5})
         self.assertEqual(demonstratives.same_or_nothing(), {frozenset(), frozenset({'g'})})
+
+    def test_complete(self):
+        splits = lambda *a: [sum(complete.split(o, a[0]) for o in complete.nested(*a)), len(complete.nested(*a))]
+        self.assertEqual([splits(n, False) for n in (2, 3)], [[1, 3], [8, 12]])                # infinitives form clusters
+        self.assertEqual([splits(n, True) for n in (2, 3)], [[0, 2], [0, 4]])                  # finite clauses do not
+        self.assertEqual([splits(2, True, c, True) for c in (False, True)], [[1, 5], [0, 4]])  # with an adverb: the condition on crossing is needed
+        self.assertEqual(complete.nested(2, False, True, True), complete.nested(2, False, False, True))
+        self.assertFalse([o for o in complete.under('complete') if abs(o.index('C') - o.index('V')) > 1])
+        self.assertIn(('X', 'think', 'C', 'V'), complete.under('complete'))
+        noun = {4: 'l0', **{4 - i: complete.step(i) for i in (1, 2, 3)}}
+        self.assertEqual(complete.orders(noun, 'l3'), {p for p in permutations(range(1, 5)) if open_lifting.avoids_213(p)})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

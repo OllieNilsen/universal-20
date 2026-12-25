@@ -438,12 +438,56 @@ This covers the adjectives that do not depend on the noun, such as *red* and *de
 
 *Lost and not regained.* This is another case of finding 18. The demonstrative loses the noun, and with it what counts as one. *Of* brings the members back, and with a noun, silent or not, they can be counted again: *two of those cards*.
 
+**24. What a complete projection is** (`python/complete.py`). Finding 18 said that a projection ends where a word brings things of its own. This cannot be all, as Øystein Nilsen points out: a verb with an infinitive under it brings events of its own, and the two form a cluster. With a finite clause under it, they do not. So there has to be a notion of a complete projection.
+
+*Proposal.* This is Frege's distinction between what is saturated and what is not. Names and sentences are saturated, and concepts are not.
+
+> A projection is **incomplete** as long as it describes: it is true of some things, groups, events or times, and not of others. It is **complete** when it gives a particular thing, or makes a claim that is true or false.
+
+| | Incomplete | Completed by | Complete |
+|---|---|---|---|
+| Noun phrase | *cat*, *two small cats* | a demonstrative, pointing | *those two cats* |
+| Clause | *kiss Marit*, *have kissed Marit* | finite tense, now or then | *Per kissed Marit* |
+
+There are tests that have nothing to do with word order. Can it be used alone to refer to something? Can it be true or false? *To kiss Marit* is neither true nor false. What completes the projection also ties it to the situation of speech. That demonstratives and tense are alike in this is well known. And what is complete no longer shows how it was described (finding 23), so nothing that depends on the description can apply after it.
+
+*In the grammar.* Finding 9 has two kinds of atoms: levels are negative and can be predicted, and entities are positive and cannot. This can now be restated: **descriptions can be predicted, and what is complete cannot.** A finite clause is then used like an object. It is found by its verb, or it is lifted and takes its verb. Nothing is said about clauses as such.
+
+*Result.* Verbs with an argument each, one under the other. A split order is one where a lower clause has a word from a higher one inside it.
+
+| | Lower ones incomplete (infinitives) | Lower ones complete (finite) |
+|---|---|---|
+| 2 verbs | 3 orders, 1 split: A1 A2 V1 V2, as in Dutch | 2 orders, 0 split |
+| 3 verbs | 12 orders, 8 split | 4 orders, 0 split |
+
+So clusters form across infinitives and not across finite clauses, although the verbs have the same types in the two cases, apart from completeness.
+
+*Adverbs* show that this is not enough. In *X think that V*, V X C *think* and *think* V X C are still derived, where the adverb of the higher clause is inside the lower one. Something was taken across a goal of the higher clause. One more condition removes this:
+
+> What was taken across a goal cannot be completed before that goal has been met.
+
+In other words, only what belongs to the same projection can be crossed. With this condition, no order splits a finite clause. Nothing changes for incomplete projections: the noun phrase still has its 14 orders, and the clusters stay as they were. This also solves the last split order from finding 9, where the box did not suffice.
+
+*What this explains.*
+
+- Why extended projections matter for word order. It is not a separate notion in the grammar. Words that describe the same thing can predict and cross each other, and this ends when the description has become a thing or a claim.
+- Topics and questions can leave a finite clause, but clusters cannot be formed across one. In finding 12, topics work by supposing something silent, and not by crossing. So the two are different in kind. This has not been tested together.
+- *An expectation.* An incomplete noun phrase under a verb should behave as part of the verb's projection. In Hungarian, a bare noun, as in *újságot olvas* 'newspaper read', takes the position of the verbal prefix, which takes part in clusters. Such nouns are described as not referring to anything (Kiefer and Németh). This fits, but it was known to me beforehand.
+
+*Problems.*
+
+1. *Two cats* is not tied to anything, and yet it is an argument. It describes groups. Something has to pick one, perhaps silently, as is often assumed for indefinites. Without a test, this is only a way out.
+2. Not all infinitives form clusters. Those under *decide*, for example, usually do not. If they are complete, it is not because of tense. Wurmbrand's work is about this.
+3. Adverbs like *probably* are above tense, but do more than comment. If a finite clause makes a claim, *probably* takes a claim and gives a weaker one. By finding 23 it can do this only if claims are not used up in the way that things are.
+4. When are two claims the same? We may not need to know this, since completeness is about describing no longer, and not about identity.
+5. That polarity goes with completeness is assumed. The same holds for the condition on crossing, although it is now one condition for noun phrases and clauses.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. The last split order with verbs that want a clause.
+4. Complete projections (finding 24) together with topics (12) and keeping (14): can topics leave a finite clause while clusters cannot, in one grammar? Then infinitives that do not form clusters, and indefinites.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
@@ -470,6 +514,7 @@ This covers the adjectives that do not depend on the noun, such as *red* and *de
 | Hurford, *The Packing Strategy* | Known through a summary |
 | Rothstein (2010); Landman (2011), and Iceberg semantics | Known through summaries |
 | Frege, *Grundlagen*, on numbers and concepts; Kaplan, *Demonstratives*; King, on complex demonstratives | From memory, to be looked up |
+| Wurmbrand, on restructuring infinitives; Kiefer and Németh (2018), on Hungarian bare nouns | Known through others |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
