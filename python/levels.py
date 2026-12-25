@@ -1,4 +1,4 @@
-"""Research for the second paper: can a word that lowers, n2 -o n1, be made contradictory? See ARROWS.md, finding 15.
+"""Research for the second paper: can a word that lowers, n2 -o n1, be made contradictory? See ARROWS.md, findings 15 and 16.
 
 One atom for each extended projection: n for nouns, v for verbs. Level i of the projection is n under i operators: (n, i), read "n, i steps later".
 Interpretation: an atom has a height, 0, 1, 2, ... or INF, the number of stages at which it holds. One step later adds 1. An implication holds if the height of
@@ -58,6 +58,22 @@ def stacks(words, shift, most=4):
     return out
 
 
+def meanings(takes, gives, closed=False, stages=4, size=2):
+    """What can a word mean that takes a phrase of level takes and gives one of level gives? Returns (number of meanings, how many of them use the argument).
+    A phrase of level i is known only from stage i on. Before that, there is nothing to know (None). A meaning is a function for each stage, and what it says at
+    a later stage has to agree with what it said before. closed: the argument is finished, and so is known from the start."""
+    things = range(size)
+    known = lambda level, stage: things if stage >= level else (None,)
+    total = used = 0
+    options = [[dict(zip(a, x)) for x in product(known(gives, k), repeat=len(a))] for k in range(stages) for a in [known(0 if closed else takes, k)]]
+    for f in product(*options):
+        earlier = lambda x, level, stage: x if stage >= level else None
+        if all(earlier(f[k][x], gives, k - 1) == f[k - 1][earlier(x, 0 if closed else takes, k - 1)] for k in range(1, stages) for x in f[k]):
+            total += 1
+            used += len(set(f[-1].values())) > 1
+    return total, used
+
+
 if __name__ == '__main__':
     for name, lexicon in LEXICONS.items():
         got = collapses(lexicon)
@@ -67,3 +83,6 @@ if __name__ == '__main__':
     low = stacks({**NOUN, 'Num2': (('n', 2), ('n', 1))}, False)
     print('  with a numeral that lowers:', len(low), 'for example', [o for o in sorted(low, key=len) if len(set(o)) < len(o)][:4])
     print('  A, Num, Dem, if words can apply at a later stage:', len(stacks(NOUN, True, 3)), 'of', sum(3 ** k for k in range(4)), '; all orders of the three:', all(o in stacks(NOUN, True, 3) for o in permutations(NOUN)))
+    print('Possible meanings of a word, and how many of them depend on what it takes (two different nouns, four stages):')
+    for takes, gives, closed in ((0, 1, False), (1, 2, False), (1, 1, False), (0, 2, False), (2, 1, False), (3, 1, False), (3, 0, False), (3, 0, True)):
+        print(f'   level {takes} -> level {gives}', '(closed)' if closed else '        ', meanings(takes, gives, closed))

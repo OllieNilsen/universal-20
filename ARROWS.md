@@ -214,6 +214,24 @@ This is not a contradiction in the logic, but a contradiction with headedness. I
 
 *Not done.* The original idea was a limit on lifting: nothing is lifted over a functor that gives something lower than what it takes. If there are no such functors within a projection, there is nothing to lift over. What this does for the limit on lifting in the first paper has not been checked.
 
+**16. A word that lowers has no usable meaning** (`python/levels.py`). Øystein Nilsen asks why every projection should need its head, and suggests that nothing is wrong with such words in the syntax: they would always lead to something that cannot be interpreted, or in the terms of the Minimalist Program, to a crash at LF. This turns out to be a better way to put finding 15, and headedness is then not needed as an assumption.
+
+*Circularity is not enough.* With no noun, the lowering word can only apply to itself, and the meaning is circular. But if there is a noun, as in *N A Num* with a second, lowering numeral, the derivation is finite, and nothing is circular. So this only excludes noun phrases without a noun.
+
+*What such a word can mean.* Suppose that a phrase of level i is known only from stage i on, and that what is known at one stage is not changed later. A numeral that lowers takes something of level 2, and has to give something of level 1. At stage 1, it has to say what the result is, but it knows nothing yet about what it takes. Later it cannot change its mind. So:
+
+> A word that lowers within a projection gives the same result, whatever it takes.
+
+It would mean the same with *book* as with *cat*. It throws the noun away. If a word has to make use of what it takes, there is no meaning for it to have, and every derivation with it goes wrong, with or without a noun. A word that raises, or stays at the same level, has no such problem. The program confirms this for all pairs of levels up to 3, by listing all possible meanings for two and for three different nouns.
+
+*The boundary of a projection.* A verb takes level 3 of the noun and gives level 0 of the verb. By the same reasoning, it could not make use of its object. If the noun phrase is closed, that is, finished and known from the start, it can. So a noun phrase has to be complete before anything outside the projection can use it. In finding 15, this was needed to allow embedding. Here it follows from the verb having to mean something.
+
+*What is assumed:* that levels are stages in this sense; that what is known does not change; and that a word has to use what it takes. The last one fits linear logic, where nothing is thrown away, but linear logic itself says it about derivations, and not about the meanings of words. The first is the real assumption. It can be read as: a phrase of a higher level needs more to have been settled before it can be interpreted. Whether this is right for adjectives, numerals and demonstratives has not been looked at.
+
+*A division of labour.* The trouble in finding 15 was that words could apply at later stages, and the hierarchy was lost. This concerns derivations. If the derivations are in linear logic, and the stages belong only to the interpretation, the two do not interfere. The hierarchy itself is still stated in the types.
+
+*Empty nouns*, as in *I'll take the red one* without *one*, are not a problem in themselves: there, the context supplies a noun meaning.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -221,7 +239,7 @@ This is not a contradiction in the logic, but a contradiction with headedness. I
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. A logic of levels in which words do not apply later than their own level, but Löb's rule still holds (finding 15). Then lifting.
+6. Levels as stages of interpretation (finding 16): is there independent evidence for this from the meanings of adjectives, numerals and demonstratives? Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading

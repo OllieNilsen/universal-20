@@ -237,6 +237,9 @@ class Arrows(unittest.TestCase):
         self.assertEqual(len(levels.stacks(levels.NOUN, False)), 8)
         self.assertEqual(len(levels.stacks({**levels.NOUN, 'Num2': (('n', 2), ('n', 1))}, False)), 47)
         self.assertTrue(set(permutations(levels.NOUN)) <= levels.stacks(levels.NOUN, True, 3))
+        for takes, gives, size in product(range(4), range(4), (2, 3)):                         # a word can use what it takes only if it does not lower
+            self.assertEqual(levels.meanings(takes, gives, size=size)[1] > 0, takes <= gives)
+        self.assertGreater(levels.meanings(3, 0, closed=True)[1], 0)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
