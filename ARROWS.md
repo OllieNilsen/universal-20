@@ -685,7 +685,7 @@ His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase 
 2. *Functors follow, within words.* Whatever is not pronounced together with its complement comes after it. So the direction follows from evacuation, but evacuation to the left is itself assumed. It is the same assumption in another form.
 3. *It is CAT again.* Morphemes that cover adjacent stretches combine. Williams (finding 29) has the same with "spanning vocabulary". What nanosyntax adds is matching and Elsewhere, and what it lacks is free order.
 
-*What it does not give.* The paper does not discuss Universal 20, clusters, or domains. The hierarchy (FSEQ) is assumed to be universal, and is not derived. So it does not help with ◇ directly. Starke (2018), on complex left branches, is cited but not described: a phrase that is built separately and then inserted could be the counterpart of a bracket. That is a guess until I have read it.
+*What it does not give.* The paper does not discuss Universal 20, clusters, or domains. The hierarchy (FSEQ) is assumed to be universal, and is not derived. So it does not help with ◇ directly. Starke (2018), on complex left branches, is cited but not described: a phrase that is built separately and then inserted could be the counterpart of a bracket. That was a guess, and mostly wrong: see finding 32.
 
 *A difficulty for the translation.* Features can be left out. The French subjunctive has T directly above MOOD, without IND. So the ending *ə* does not want one particular level, but whatever is below T. In our types, a word wants one level.
 
@@ -743,6 +743,34 @@ This is no test of the idea, since the heights were chosen as he chooses them. I
 3. Islands other than those by height. Deferred.
 4. Binding: does it have the same domains?
 
+**32. Starke (2018): prefixes and suffixes without a side in the lexicon.** I have read pages 239, 240, 242 and 246 to 248 of *Complex left branches, spellout, and prefixes*. The other five pages (241, 243–245, 249) are not in the preview.
+
+*The proposal.* There are two ways of putting structure together: add one feature to what has been built (merge-f), or add a phrase that has been built separately (merge-XP).
+
+- A *suffix* covers features that were added one by one. To become a constituent, they have to lose their complement, which moves to the left. The stored tree has a lowest part with only one member.
+- A *prefix*, or a function word like *of*, is built in a workspace of its own, and is put to the left as a whole. The stored tree has a lowest part with two members. So the entry for *of* also contains Z, the top feature of the noun: [K3 [K2 [K1 Z]]].
+- The second way is only tried when the first has failed.
+
+*Is this the counterpart of a bracket?* That was my guess in finding 30. Mostly not.
+
+| | Bracket | Complex left branch |
+|---|---|---|
+| Built separately, in one piece | yes | yes |
+| What it is | an argument, wanted by a word | a functor: it gives its feature to the whole |
+| When it is closed | when it is finished | it is kept open as long as possible, and grows together with the main derivation (p. 248, a tentative suggestion) |
+| Where it is stated | in the type of the word that wants it | it is a last resort, and depends on which entries the language has |
+
+So it does not say what a domain is, and ◇ remains stipulated.
+
+*What it does bear on: the arrows.* The original question was whether several arrows can be derived from one. Starke has a similar problem, and does not want to write "prefix" or "suffix" in the lexicon. His answer is that a word that precedes and a word that follows have stored trees with different shapes. In terms of types, both would be n_i ⊸ n_k, with one arrow. The side would follow from whether the word's own tree includes the level that it is added to (*of* includes Z) or not.
+
+- That is still one lexical choice between two for each word, as with / and \\. But it is not a choice of side. It is a choice of what the word covers, and it can be tested independently, for example with syncretism.
+- That the complement moves to the left, and that the separate phrase is merged on the left, is assumed. If both were mirrored, we would get the opposite. So the asymmetry between left and right remains, as in the first paper.
+
+*A difference to be tested.* For him, the side depends on the word. In our system, the same word can stand on either side, with predicting and taking. For a language with a fixed order, his way may be the better one. For free order, it needs two entries for each word.
+
+*Not done:* a program that derives orders with his algorithm. The steps in his (1) are on the pages that are missing, and I do not want to guess them. Then one could ask which of the 14 orders it gives.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -790,4 +818,5 @@ This is no test of the idea, since the heights were chosen as he chooses them. I
 | Nakano (2000); Atkey and McBride (2013), on guarded recursion | Known only through later papers, such as arXiv 1606.09455 |
 | Borer (2005), *In Name Only* | Only Potts's review |
 | De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
-| Starke (2009, 2018) | Not available here. Starke (2018), on complex left branches, matters most: is it the counterpart of a bracket? |
+| Starke (2018), *Complex left branches, spellout, and prefixes* | Pages 239, 240, 242, 246–248, in the preview on Google Books. See finding 32 |
+| Starke (2009) | Not read |
