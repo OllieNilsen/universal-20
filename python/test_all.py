@@ -31,6 +31,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import topics
 import typed_clauses
 import weak_pronouns
 import words
@@ -194,6 +195,15 @@ class Arrows(unittest.TestCase):
         self.assertEqual([w for w in wrong if w[0] != 'v9'], ['x v9 S Ow Iw a4'.split()])
         derived = {n for n, p, orders, _ in clitic_orders.DATA if len(orders) > 1 and not pronouns.missing(p, orders)}
         self.assertEqual(derived, {'Auvergne (Ambert)', 'Macà', 'Valencian'})
+
+    def test_topics(self):
+        self.assertEqual({n for data in topics.SETS.values() for n, _ in topics.wrong(data)}, {'2b+ikke'})
+        for bag in ('x v9 S O a2 a4', 'S v9 Ow a2 a4', 'v9 v1 S a4 Ow', 'S v1 a4 v9 O', 'C S a4 v9 Ow', 'v9 Iw v1 S O a4'):
+            self.assertEqual(topics.compare(bag)[2:], ([], []), bag)
+        good = {words for s, words in topics.SENTENCES if topics.derives(s.split())}
+        self.assertIn("Kysset tror jeg ikke at Per har 'a", good)
+        self.assertNotIn("Derfor kysset har jeg 'a ikke", good)
+        self.assertNotIn("Kysset tror jeg 'a at Per ikke har", good)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

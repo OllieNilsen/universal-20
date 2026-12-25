@@ -23,7 +23,7 @@ Lexical, and expected to stay: which words are lifted, which verbs wait, which p
 | 9 | What may front in Hungarian | 3.4 | **Mostly follows** from the same licence (below) |
 | 10 | Norwegian 1: a phrase with a verb is lifted to take an adverb or auxiliary | 4.6 | **Candidate:** the same licence |
 | 11 | Norwegian 2, and the verb-second frame | 4.2, 4.6 | **Candidate:** Moortgat's rules for the position of the finite verb |
-| 12 | Topics wait, and land at the clause edge | 6 | **Open** |
+| 12 | Topics wait, and land at the clause edge | 6 | **Follows** from the type of topics, with two assumptions about silent phrases (finding 12) |
 | 13 | Norwegian 3, 4 and 5 | 4.6 | **Open.** 4 and 5 depend on 12 |
 | 14 | One host, and blocking, in Romance | 5.3 | **Open.** Try: a clitic combines tightly with its host |
 | 15 | No lifted pronouns with simple noun phrases (Universal 25) | 5.5 | **Open.** Perhaps a matter of the lexicon |
@@ -92,7 +92,7 @@ So reaching past a goal is what composition was in the first paper. It is needed
 
 *The Galois connected operators.* They have done no work yet. A -> 0(A0) is lifting, so they may be a way to write "lifted", but what was needed here was polarity. That may be the better tool.
 
-**10. Pronouns: prediction works in simple clauses, and fails elsewhere** (`python/pronouns.py`).
+**10. Pronouns: prediction works in simple clauses, and fails elsewhere** (for Norwegian, finding 12 solves this) (`python/pronouns.py`).
 
 *Norwegian.* Suppose that a weak pronoun is an entity that the verb predicts. The mark can then be dropped, and in clauses where the verb is not fronted, all judgements come out as before. But five good sentences are lost, all with a verb in front, as in *Kysset har jeg 'a ikke*. The verb has looked for its object, but other words come in between. The mark on the pronoun, by contrast, only cares about what is just before the pronoun. So prediction gives adjacency to the verb, and what the data show is that no adverb may come in between. (The program checks the word before the pronoun. It does not derive the sentences from the types.) That a predicted pronoun must not precede its verb is a further assumption.
 
@@ -100,7 +100,7 @@ So reaching past a goal is what composition was in the first paper. It is needed
 
 *Universal 25.* If the polarity of entities is set once for a whole language, a simple pronoun can only follow the verb if a simple noun phrase can. But this is the same assumption as in the version of the first paper where words choose their sides. Lifted pronouns with simple noun phrases still have to be excluded.
 
-So the hope in finding 9 did not hold up: One lift, the waiting of verbs in Romance and Universal 25 do not have one source in polarity. For the levels, polarity still does its work. For pronouns, the mark is better.
+So the hope in finding 9 did not hold up: One lift, the waiting of verbs in Romance and Universal 25 do not have one source in polarity. For the levels, polarity still does its work. For pronouns, the mark is better, as long as fronted verbs are treated as verbs that have been found. Finding 12 changes that.
 
 **11. What is new here?** As far as I can tell after a few searches, which cannot settle it:
 
@@ -109,11 +109,51 @@ So the hope in finding 9 did not hold up: One lift, the waiting of verbs in Roma
 - Not new: a stack for Universal 20 (Medeiros 2018), and proofs built from left to right (Johnson 1998, Morrill 2000). Finding 7 has a stack too, for goals. How it differs from Medeiros has to be worked out with care, since the orders are the same.
 - Not found: the polarity of atoms used to derive which word orders are possible, or Universal 20 derived in this way. This has to be checked with someone who knows the field before it is claimed.
 
+**12. Topics by hypothetical reasoning** (`python/topics.py`).
+
+*A first try that was wrong.* In *Kysset har jeg 'a ikke*, the auxiliary comes after its argument, so it could simply take it, and *kysset har* would be one finite verb. This gets the judgements right. But a finite verb in second position has a topic before it, so \**Derfor kysset har jeg 'a ikke* should then be good. *Kysset* is the topic, and *har* is the finite verb.
+
+*The analysis.* A topic of type A supposes a silent A, and wants a clause that is made with it: (A -o clause) -o topic clause. This is the usual treatment of extraction in type-logical grammar. A can be an entity, or a verb phrase that lacks something: *kysset* is e -o l0. A main clause has one topic, and there is no special rule for verbs. Two things are assumed about the silent A:
+
+- It is used as soon as a word looks for it.
+- It is never found on its own. Only what looks for it can use it, and nothing can take it.
+
+In *Kysset har jeg 'a ikke*, *har* gets its subject and looks for a verb phrase. The silent one is there, and it looks for an object. The pronoun comes at once, and *ikke* follows. In \**Kysset har jeg ikke 'a*, *ikke* has come in between.
+
+*What follows from it.* Of the six conditions in finding 8, three are not needed any more:
+
+- *weak:* a weak pronoun is an entity that is only ever predicted (finding 9). The five sentences lost in finding 10 are derived. So One lift is not needed for Norwegian.
+- *stranded:* a full object is lifted, and takes a verb that has been found. A silent verb is never found, so \**Kysset har jeg Marit ikke* is out.
+- *topic:* a weak pronoun is only predicted, so it cannot be a topic.
+
+*Particle* is reduced to its other half: a full object does not come after a particle phrase. The exceptions for fronted verbs are gone from *strict* and *particle*. Number 12 in the table (topics wait) follows from the type of topics. The catch in finding 9, that an object lifted over the verb could also predict, is still there: the program only lets topics suppose something.
+
+*The data.* It agrees with 64 of the 65 judgements. The one that is wrong, *x v9 S Ow Iw a4*, was wrong before. For 25 of 28 sets of words, in all orders, it derives exactly what the first paper derives. In the other three, it derives less. But I knew the judgements and the first paper's orders, and corrected the program several times to match them. The types are written into its steps, so it is not a general prover.
+
+*Long distance* comes without anything added, since the silent phrase can be used in a lower clause: *Kysset tror jeg ikke at Per har 'a*, *Marit tror jeg at Per ikke kysset*. It excludes \**Kysset tror jeg 'a at Per ikke har*. No judgements were available for these. The first paper does not cover them.
+
+| Still assumed | What needs it |
+|---|---|
+| The finite verb comes second, after one topic | not tested by switching it off |
+| *second* | 128b, 130b |
+| *strict* | none of the 65, but without it \**at jeg så Ola ikke* is derived |
+| *particle*, for full objects | none of the 65 |
+| The two assumptions about silent phrases | weak pronouns and full objects after a fronted verb |
+
+*Open.* Islands: nothing stops the silent phrase from being used too deep. This is where Moortgat's structural modalities, or the boxes of finding 9, should come in. That a silent phrase is used at once resembles what is said about how listeners fill gaps, which I have not looked into. Romance is not helped: verbs that wait are still needed there.
+
+*Sentences that decide.* Here the first paper and this analysis differ, and no judgement is recorded:
+
+- *Kysset Marit har jeg ikke på kinnet:* good in the first paper, bad here.
+- *Kysset har jeg 'a ikke på kinnet:* the same.
+
+And these are predictions of this analysis that have not been judged: *Kysset vil jeg ikke ha 'a* (good, also in the first paper), \**Kysset vil jeg 'a ikke ha* (bad, also there), *Kysset tror jeg ikke at Per har 'a* (good) and \**Kysset tror jeg at Per ikke har Marit* (bad).
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
-3. Fronted verbs. They are behind the failure in Norwegian (finding 10), and three of the conditions in finding 8 make an exception for them. What is in front should perhaps not be a verb that has been found, but something that supposes a verb.
+3. Judgements on the sentences at the end of finding 12. Then islands, *second* and *strict*, and verb second itself.
 4. The last split order with verbs that want a clause.
 5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
 6. Clitics (14) and Universal 25 (15).
