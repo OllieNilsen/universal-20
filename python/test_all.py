@@ -22,6 +22,7 @@ import crossing
 import deficiency
 import holmberg
 import hungarian
+import heights
 import incremental
 import incremental_norwegian
 import brackets
@@ -365,6 +366,24 @@ class Arrows(unittest.TestCase):
         for lexicon, wrong in ((nanosyntax.FRENCH, [('FOUND', 'past')]), (nanosyntax.FRENCH_TABLE, [])):
             self.assertEqual([key for key, form in nanosyntax.TABLE.items() if nanosyntax.spell_out(
                 nanosyntax.CELLS[key[1]], lexicon[key[0]], lexicon['endings']) != [form]], wrong)
+
+    def test_heights(self):
+        for name, good, case in heights.BOOK:
+            self.assertEqual(heights.proof(*case) is not None, good, name)
+        for finite, number in ((True, 40), (False, 10)):
+            found, expected = heights.topics(finite, 'N Dem')
+            self.assertEqual((len(found), found == expected), (number, True))
+        for finite in (True, False):
+            rest = heights.orders(heights.two_clauses(finite, 'name', 'd'), 'l5', 2)
+            self.assertEqual(any(heights.pieces(o, ('S2', 'V2', 'that') if finite else ('S2', 'V2')) for o in rest), not finite)
+
+    def test_heights_without_topics(self):
+        """Without positions, the system is that of brackets.py."""
+        def high(t):
+            return t if isinstance(t, str) else heights.dia(high(t[1])) if t[0] == '<>' else (high(t[0]), high(t[1]))
+        words, goal, most = brackets.CASES['auxiliary, adverb, verb, [Dem A N]']
+        words = {w: t for w, t in words.items() if w != 'Aux'}
+        self.assertEqual(heights.orders({w: high(t) for w, t in words.items()}, 'l1', most), brackets.orders(words, 'l1', most))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

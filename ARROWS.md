@@ -658,7 +658,7 @@ His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase 
 
 *He has the same open question.* "I suppose the biggest mystery about language that these proposals turn on is where the functional hierarchy comes from in the first place" (p. 174). He takes it as an axiom. Findings 17 to 23 are a beginning of an answer for the noun phrase.
 
-*A proposal, not tested.* Give the diamond a height: ◇ᵢA. A bracket of height i is closed to everything that belongs below i, and open to what belongs at i or above. A finite clause has the height of the topic position. Then a topic can leave it, but only for another topic position, while adverbs and clusters cannot reach in. This has to be written as rules and run before anything is claimed.
+*A proposal, not tested.* Give the diamond a height: ◇ᵢA. A bracket of height i is closed to everything that belongs below i, and open to what belongs at i or above. A finite clause has the height of the topic position. Then a topic can leave it, but only for another topic position, while adverbs and clusters cannot reach in. This has to be written as rules and run before anything is claimed. (Done in finding 31, in a simpler form.)
 
 *Costs in his system.* French *tous* can leave a *que*-clause for a position below the subject, which he acknowledges as a counterexample to the strictest version (p. 80).
 
@@ -689,12 +689,66 @@ His X⁰ and XP do some of the same work inside CAT. A verb that takes a phrase 
 
 *A difficulty for the translation.* Features can be left out. The French subjunctive has T directly above MOOD, without IND. So the ending *ə* does not want one particular level, but whatever is below T. In our types, a word wants one level.
 
+**31. Topics leave a finite clause, clusters do not: a diamond with a height** (`python/heights.py`). The two were in conflict in finding 28, since nothing could go across a bracket.
+
+*Two new rules.* All the rules of finding 28 stay as they are. A diamond and its bracket now have a height: ◇ₕA and [ₕ.
+
+| Rule | From | To | When |
+|---|---|---|---|
+| Front | Δ, ◇A | Δ, ~◇Aʰ, B ⇒ C | Δ is empty or ends in a bracket, and there is a position of height h that makes a C from a B |
+| Silent | Δ, ~◇Aʰ, Θ, ◇A ⊸ B | Δ, Θ, B | no bracket in Θ is higher than h |
+
+~◇A is a silent phrase, and it has to be used exactly once. So this is finding 12 as rules: a topic of type A supposes a silent A, and wants a clause that is made with it. A topic does not cross anything. It is in front from the beginning, and only the silent phrase goes into the lower clause.
+
+*What does the work.*
+
+- *Clusters against topics* follow without heights. Take, Lift, Predict and Meet stop at a bracket, and Silent does not. An adverb or a verb is never silent, because Front only applies to a domain. So nothing of a level can get in or out.
+- *Heights* say which positions a phrase can be fronted to. Without them, every domain would be open to every silent phrase.
+
+*Topics, all orders.* For a higher clause with an adverb and a verb, and a lower clause with a verb, a subject, an object and *that*, all the words were ordered freely. The orders found are exactly those where the topic comes first, in one of its own orders, and the rest is an order of a clause that lacks it. (My first list of expected orders was too short: I had forgotten that the subject and the lower clause itself can be topics.)
+
+| Lower clause | Object | Orders with a topic |
+|---|---|---|
+| finite, as high as the topic position | *N Dem* | 40 |
+| finite, as high as the topic position | a name (with a subject) | 86 |
+| infinitive | *N Dem* | 10 |
+| infinitive | a name (with a subject) | 36 |
+| finite, higher than the topic position | a name (with a subject) | 32. Only the whole clause can be the topic |
+
+Without the topic, the lower finite clause is always in one piece. A lower infinitive is not (8 of 18 orders), since clusters are formed with it. So the topic goes across a finite clause, and nothing else does.
+
+*Improper movement.* This is Williams's (2003, ch. 3) idea: what leaves a clause can only go to a position that is at least as high as that clause. For him it follows from the time when clauses are embedded. Here it is the condition on Silent. The judgements in the table are from his book, with some of the sentences shortened, and the first four are his data from Hans-Martin Gärtner. Three heights are used: 1 for the subject of *seem*, 2 for ordinary finite clauses and for *wh* in a lower clause, and 3 for German verb-second clauses and for the complement of *exclaim*.
+
+| | Position | Clause | Derived |
+|---|---|---|---|
+| Wen glaubst du [dass Maria sieht] | 3 | 2 | yes |
+| Wen glaubst du [sieht Maria] | 3 | 3 | yes |
+| Ich frage mich [wen du glaubst [dass Maria sieht]] | 2 | 2 | yes |
+| \*Ich frage mich [wen du glaubst [sieht Maria]] | 2 | 3 | no |
+| Who does John think [he saw] | 2 | 2 | yes |
+| \*Who did John exclaim [he saw] | 2 | 3 | no |
+| John seems [to have seen Bill] | 1 | none | yes |
+| \*John seems [that saw Bill] | 1 | 2 | no |
+
+This is no test of the idea, since the heights were chosen as he chooses them. It shows that the logic expresses it. What is gained is that one number for each kind of clause gives all eight.
+
+*What is stipulated now:* where ◇ₕ is in the types of words, with its height; and the positions, each with a height. English *wh* has height 2 and German main clause *wh* height 3, which is a difference between the languages. Noun phrases have the greatest height, so that nothing leaves them. That is a placeholder, since *who did you see a picture of* is good.
+
+*Compared with finding 29.* One thing that I hoped for does not follow. A verb that wants a finite clause without ◇ is still possible in this system. With Williams's levels, it is not.
+
+*What remains.*
+
+1. Fronted verbs. *Kysset har jeg 'a ikke* fronts something that is not a domain, and that lacks an object (finding 12). Front only applies to ◇A here. If it applied to levels, 2-1-3 would come back in front of the clause, which is right for topics (finding 13), but it has to be kept apart from the rest.
+2. In finding 12, a silent phrase in Norwegian is used at once. Here it can be used at any time. That only matters for weak pronouns and adverbs.
+3. Islands other than those by height. Deferred.
+4. Binding: does it have the same domains?
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. Topics in the system of finding 28, where a bracket is in the way: can they leave a finite clause while clusters cannot be formed across one? Try a diamond with a height (finding 29). Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
+4. Fronted verbs in the system of finding 31, where only domains can be topics. Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
