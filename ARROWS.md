@@ -1069,12 +1069,56 @@ So 2 is what is left of "no lifting to lower". Verbs that lack an object can be 
 
 *Is it new?* Sequents with an ordered zone and a linear one are those of ordered linear logic (Polakow and Pfenning 1999), which has been used for parsing. Linear logic has been used for fillers that wait for their gaps (Hodas 1992). I know both only from abstracts. The condition in 2 is not from there, and I have not found an application to Universal 20.
 
+**39. Nothing waits that can act** (`python/at_once.py`). In finding 38, one condition was left: what lacks a level is not kept. There are two odd things about it. It mentions levels, and it makes an exception for verbs that lack an object. Both go away.
+
+*The principle.* Every word is used when it is heard.
+
+- A functor can always act: it asks for what it wants, and what comes next, with what is kept, has to answer.
+- A complete phrase has nothing to ask for. All it can do is wait until something asks for it.
+
+So only complete phrases are ever kept. *Num* without its noun is not kept because it could have asked for its noun, and the same holds for a verb without its object. In the rules, what has been heard is in use until it is complete:
+
+| Rule | To prove | prove |
+|---|---|---|
+| Hear | Δ ; w, Ω ⊢ B | Δ ; [w] Ω ⊢ B |
+| Ask | Δ, Δ′ ; [A ⊸ C] Ω, Ω′ ⊢ B | Δ ; Ω ⊢ A and Δ′ ; [C] Ω′ ⊢ B |
+| Keep | Δ ; [A] Ω ⊢ B | Δ, A ; Ω ⊢ B, if A is not a functor |
+
+This is one half of focusing (Andreoli 1992): when a formula is in focus, one goes on with it as long as there is something to do. In linear logic without order, it costs nothing, because it makes no difference when a functor is used. It only makes a difference here because words come one after the other.
+
+> **Theorem.** For a projection of n words, the derivable orders are exactly those without 2-1-3.
+
+The proof is that of finding 38, and (a) needs no condition any more: b has been used, since everything is.
+
+*The price: V X D.* An adverb can no longer come between a verb and a following object. The other orders of these three words are derived. In the other cases, exactly the orders of this kind are lost too (70 instead of 84 with [Dem Num A N], 125 instead of 180 with two domains).
+
+*Verb movement.* This may be right. V X D is not a base order. English does not have it (\**John kisses often Mary*), and French has it with finite verbs (*Jean embrasse souvent Marie*). This is what Pollock (1989) and others call movement of the verb. So suppose that a word can be marked, !(A ⊸ C), as one that can wait although it could ask. If the verbs are marked, all the orders of finding 38 come back (84, 180).
+
+What if a word that wants a level is marked?
+
+> **Checked** for three, four and five words, and each word in them. If one word w can wait, the derivable orders are exactly those in which every 2-1-3 has w as its 2.
+
+That is, the word can go to the left alone, without what it takes, and nothing else can. This is head movement. With *ikke* above *har* above *kysset*, and *har* marked, *har ikke kysset Marit* is derived, which is 2-1-3. So head movement is the one thing that violates Universal 20, and here it has one source: a word that waits.
+
+*Finding 14 again.* There, the phrase of the finite verb was the only thing in Norwegian that could be kept, and this was a licence that had to be assumed. Here it is the same licence, for main verbs and auxiliaries alike. It has the right place: it is a property of finite verbs in some languages, and not of a grammar. Complete phrases need none.
+
+*Where the assumptions are now:*
+
+1. What is heard can be kept. What is to come has an order (38).
+2. Nothing waits that can act. (This replaces the condition on levels.)
+3. Which words complete a domain (34).
+4. In some languages, finite verbs can wait. This is lexical.
+
+*What is not explained.* Why only finite verbs are marked, and never, say, a numeral. If a numeral were, *Num Dem N* would be derived. As far as this system goes, that is a fact about lexicons. And 2 is a principle about how words are used, and no theorem: I have given a reason for the difference between functors and complete phrases, but one could have a listener who lets functors wait.
+
+*A correction to finding 38.* That two verbs with names have 18 orders there depended on verbs that can wait. Now there are 14 if they cannot, and 24 if both can.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Why what lacks a level is not kept (38). Is it the same as in finding 14, where a language can restrict what is kept?
-2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, with the condition on what is kept?
+1. Holmberg's Generalization and the clusters with the principle in finding 39, where only marked verbs can wait. Does the first paper's account carry over?
+2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 3. How strong the grammar is without a limit on open arguments (7).
 
 *Parked,* since it goes beyond the base orders:

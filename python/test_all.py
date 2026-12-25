@@ -29,6 +29,7 @@ import zones
 import heights
 import incremental
 import incremental_norwegian
+import at_once
 import base_orders
 import boxes
 import brackets
@@ -460,6 +461,18 @@ class Arrows(unittest.TestCase):
         lexicon, goal, most = brackets.NESTED
         self.assertEqual(zones.orders(boxes.translate(lexicon), goal, stack=True), boxes.orders(boxes.translate(lexicon), goal, most))
         self.assertEqual(len(zones.orders(*base_orders.projection(4), keep_all=True)), 24)
+
+    def test_at_once(self):
+        for n in (3, 4, 5):
+            lexicon, goal = base_orders.projection(n)
+            self.assertEqual(at_once.orders(lexicon, goal), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+            for w in range(1, n):
+                self.assertEqual(at_once.orders(lexicon, goal, (w,)), at_once.only_first(n, w))
+        self.assertEqual(zones.orders(*base_orders.ARGUMENT) - at_once.orders(*base_orders.ARGUMENT), {('V', 'X', 'D')})
+        nested = boxes.translate(brackets.NESTED[0])
+        self.assertEqual(len(at_once.orders(nested, 'l1')), 125)
+        self.assertEqual(at_once.orders(nested, 'l1', ('think', 'v')), zones.orders(nested, 'l1'))
+        self.assertIn(tuple('har ikke kysset Marit'.split()), at_once.orders(at_once.CLAUSE, 'l2', ('har',)))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
