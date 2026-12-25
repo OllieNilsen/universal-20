@@ -1,6 +1,6 @@
 # The noun phrase without levels: a summary
 
-This puts findings 17–22 of the research notes (`ARROWS.md`) together, so that they can be read without the rest. It is a summary of research, not a draft of the paper. Dead ends are left out here, and are described in the notes.
+This puts findings 17–23 of the research notes (`ARROWS.md`) together, so that they can be read without the rest. It is a summary of research, not a draft of the paper. Dead ends are left out here, and are described in the notes.
 
 ## The question
 
@@ -27,7 +27,9 @@ The first paper assumes the hierarchy Dem > Num > A > N, as numbered levels. Not
 
 **Numerals are above adjectives.** *Two small cats* are two cats, each of which is small. If the adjective comes after the numeral, it has to be applied to each member of the group. This is an extra step, and the meaning is the same. So by 4, it is not taken.
 
-**Demonstratives are highest.** If one thing or group has been picked out, neither a numeral nor an adjective can add anything.
+**Demonstratives are highest.** A demonstrative gives the thing that is pointed at, and the noun is not part of what it gives (Kaplan). *That deck* and *those cards* give the same thing. If a numeral came after the demonstrative, it would have to say both one and 52 of it, which is a contradiction. This is Frege's argument that numbers are said of concepts, not of things. The same goes for adjectives that depend on the noun: a small elephant is not a small animal, but *that elephant* and *that animal* can be the same thing, and it would have to be both small and not small.
+
+Adjectives such as *red*, which do not depend on the noun, do not lead to a contradiction. But they can only give back the one thing, or nothing. So they cannot help to say which one is meant, and are excluded by 3.
 
 Of the six orders in which the three words can apply to the noun, only one is left.
 
@@ -49,6 +51,7 @@ Of the six orders in which the three words can apply to the noun, only one is le
 - **The order among adjectives.** They are all about things, so nothing orders them. With two adjectives, the grammar gives 56 orders, and not 42.
 - **Adjectives that only comment.** *Those lovely cats* is fine, although *lovely* need not add anything in the sense of 3.
 - **Mass nouns and classifiers.** *The same mud* is fine, but mud is not counted. So saying what counts as the same and dividing into units should be kept apart, as Acquaviva argues. This is not in the model yet.
+- **Demonstratives as quantifiers.** King and others do not think that demonstratives just refer. Then the first argument above does not go through. It also assumes that a deck is the same thing as its cards, which is disputed.
 - **Adjectives of groups.** After *heavy* in the sense of 'heavy together', the proof about lowering does not hold as it stands.
 
 ## The weakest points
@@ -67,6 +70,8 @@ One thing carries over so far. Aspect takes events and gives times, and thereby 
 |---|---|
 | Nouns say what counts as the same | Geach, Gupta (1980), Baker (2003) |
 | Extended projections | Grimshaw |
+| Numbers are said of concepts | Frege |
+| Demonstratives give only the thing | Kaplan |
 | Functional words are not changed when things are exchanged | Tarski, and the literature on quantifiers |
 | Counting needs things that do not overlap | Rothstein, Landman |
 | Extra steps have to make a difference | Fox, for scope |
@@ -77,4 +82,4 @@ I have read parts of Acquaviva and of Chatzikyriakidis and Luo. All the others a
 
 ## The programs
 
-`python/nominal_order.py` (the hierarchy and the 14 orders), `python/no_lowering.py` (a numeral cannot lower), `python/counting_groups.py` (a second numeral), `python/individuation.py` (nouns, and aspect). They check the proofs for small numbers of things.
+`python/nominal_order.py` (the hierarchy and the 14 orders), `python/no_lowering.py` (a numeral cannot lower), `python/counting_groups.py` (a second numeral), `python/demonstratives.py` (demonstratives), `python/individuation.py` (nouns, and aspect). They check the proofs for small numbers of things.

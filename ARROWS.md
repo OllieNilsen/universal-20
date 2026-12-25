@@ -6,7 +6,7 @@ Notes for the second paper. The research comes first; `paper/arrows.tex` is an e
 
 **The system so far** (`python/arrows.py`). Functors follow. Phrases combine loosely (o) or tightly (\*). Projecting words have a key, embedding ones do not. *Regroup:* (A o B) o C becomes A o (B o C). *Swap:* A o m becomes m \* A, if m is a word with a key.
 
-A summary of findings 17–22, on the noun phrase, is in `NOUN_PHRASE.md`.
+A summary of findings 17–23, on the noun phrase, is in `NOUN_PHRASE.md`.
 
 ## The stipulations
 
@@ -412,6 +412,32 @@ So the second numeral has nothing to count, and a functional word cannot help. T
 
 The assumptions are that numerals are functional, that a word adds something, and that extra steps have to make a difference.
 
+**23. Nothing applies after a demonstrative: two proofs** (`python/demonstratives.py`). So far, the reason was that nothing can be added to one thing. Øystein Nilsen asks for a proof that it is incoherent.
+
+*Setting.* A demonstrative gives the thing or group that is pointed at, and only that. This is Kaplan's view: it refers directly, and the noun helps to find the thing but is not part of what is said about it. So if I point at something that is both an elephant and an animal, *that elephant* and *that animal* give the same thing. Similarly, *that deck* and *those cards* give the same thing, if the deck is just the cards.
+
+> **Theorem 1.** No word can apply to what a demonstrative gives, if what it says depends on the noun.
+
+*Proof.* The word gets the same thing in both cases, so it has to give the same result in both.
+
+- *Numerals.* What I point at is one deck and 52 cards. After the demonstrative, the numeral would have to say both one and 52 of the same thing. That is a contradiction. Before the demonstrative there is no problem, since there it is decks or cards that are counted.
+- *Adjectives like* small. It may be a small elephant, but not a small animal. After the demonstrative, it would have to be both small and not small.
+- *Fake, former.* A fake gun may be a real toy. After the demonstrative, the same thing would be both fake and real. ∎
+
+For numerals this is Frege's argument, with the same example: a number is not said of a thing, but of a concept. What a demonstrative does is to turn a concept into a thing. So numerals have to come first.
+
+> **Theorem 2.** A word that narrows can only give back what a demonstrative gave, or nothing.
+
+*Proof.* One thing has no other parts than itself and nothing, if it is taken as a set with one member. ∎
+
+This covers the adjectives that do not depend on the noun, such as *red* and *dead*. For these, there is no contradiction. But whenever the adjective makes a difference, there is nothing left to refer to. It cannot help to say which thing is meant. All that it can do is to say something about it, and this is what a predicate or a comment does: *that car is red*, *that car, red as it is*. Unlike in finding 21, the word does not have to be functional.
+
+*What this improves.* In finding 20, demonstratives were highest because of the assumption that a word adds something. For numerals, and for adjectives that depend on the noun, that is no longer needed. For the others, it is.
+
+*What it rests on.* (1) A demonstrative gives only the thing. King and others take demonstratives to be quantifiers, and on such a view the noun may still be there, and theorem 1 does not follow. (2) The deck is the same thing as the cards. In our model this is so, since a group is just the stages in it. Link and others would say that the deck is made up of the cards but is not the same thing. In that case, the first point only holds for things that are the same on any view. (3) It is about restrictive words inside the noun phrase, and not about comments.
+
+*Lost and not regained.* This is another case of finding 18. The demonstrative loses the noun, and with it what counts as one. *Of* brings the members back, and with a noun, silent or not, they can be counted again: *two of those cards*.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -443,6 +469,7 @@ The assumptions are that numerals are functional, that a word adds something, an
 | Ionin and Matushansky (2006), *The composition of complex cardinals* | Only the abstract. typeset.io |
 | Hurford, *The Packing Strategy* | Known through a summary |
 | Rothstein (2010); Landman (2011), and Iceberg semantics | Known through summaries |
+| Frege, *Grundlagen*, on numbers and concepts; Kaplan, *Demonstratives*; King, on complex demonstratives | From memory, to be looked up |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
