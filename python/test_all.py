@@ -48,6 +48,7 @@ import power
 import me_se
 import movement
 import narrowing
+import no_lowering
 import nominal_order
 import objects
 import razor
@@ -273,6 +274,13 @@ class Arrows(unittest.TestCase):
             want = {' '.join(names[n - i] for i in p) for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)}
             swap = {'A': 'A2', 'A2': 'A'} if n == 5 else {}
             self.assertEqual(nominal_order.linear(names), want | {' '.join(swap.get(w, w) for w in s.split()) for s in want})
+
+    def test_no_lowering(self):
+        for what, noun, phrase in no_lowering.phrases():
+            members = frozenset().union(*phrase)
+            self.assertEqual(no_lowering.lowered(phrase), {members, frozenset()})
+            self.assertTrue(what == 'demonstrative' or members == noun)
+        self.assertGreater(len(no_lowering.lowered(no_lowering.heavy_pairs())), 2)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

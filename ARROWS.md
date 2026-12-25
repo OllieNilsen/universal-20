@@ -353,6 +353,35 @@ The second is modelled on Fox's Scope Economy, where a quantifier is only moved 
 
 *Problems.* (1) Adjectives that only comment, as in *those lovely cats*, add nothing in the sense of (a), and yet they are fine, below the demonstrative. (2) *Two of those cats* has a numeral outside a demonstrative, but also a second noun phrase. (3) Plural marking makes groups, too, and may come below the adjective. (4) (b) compares derivations, and it is not clear that this belongs in a grammar of this kind. An alternative is that *each* is simply not available inside a noun phrase without a word for it. (5) The conditions were found after the result was known.
 
+**21. A numeral cannot lower: a proof** (`python/no_lowering.py`). Nothing in the logic excludes a numeral of type n3 -o n1. This shows that it could have no meaning as a numeral.
+
+*Setting.* P is what the noun is true of, with its adjectives: a set of things. *n cats* means the set of all groups with n members from P. *Those n cats* means one such group. A word that lowers takes one of these, and gives a set of things. There are two conditions:
+
+1. *The same things.* What it gives are things that are in the groups that it took. This is what it is to stay within the projection (finding 18).
+2. *It is functional.* It brings no information about particular things. If the things are permuted in a way that does not change what it takes, then what it gives does not change either. Numerals meet this condition: *two* does not say anything about which things there are (finding 19).
+
+> **Theorem.** A word that meets 1 and 2, and takes *P*, *n P* or *those n P*, gives all the things in what it took, or nothing.
+
+*Proof.* Let M be the set of things in what the word takes. For *P* and *n P*, M is P. For *those n P*, it is the members of that one group. Take any two things a and b in M, and exchange them, leaving everything else as it is. P does not change. The set of all groups with n members from P does not change. Nor does a group that contains both a and b. So by 2, what the word gives does not change either: if it contains a, it contains b. It therefore contains all of M or nothing of M, and by 1, it contains nothing else. ∎
+
+*What this means.* The most that a lowering numeral can do is to take off what was put on.
+
+- On *three cats*, it gives *cats*, or nothing at all. The first numeral is undone, and the second has said nothing about how many.
+- On *cats*, it gives *cats* or nothing.
+- So *two* and *three*, as words that lower, can only differ in when they give nothing. Neither can give *two of them*, because it would have to choose which two. It is not that the result is contradictory. It is that no number can ever be in it.
+
+A numeral that lowers therefore breaks condition (a) in finding 20, that a word adds something, in every case, and not only in some. There is no need for a ban on the type, and nothing has to be said about levels.
+
+*Where lowering is possible.* The proof shows which condition has to be given up:
+
+- After a demonstrative, a functional word can give the members of the group, which are fewer than the cats we started with. This is a useful meaning, and it is that of the partitive: *of those cats*. It is a word with no number in it, just as the theorem says. A new numeral can then count again: *two of those cats*.
+- A word that gives new things does not meet 1. *Pair* turns groups of two into things that can be counted, as in *three pairs*. In *three hundred cats*, *hundred* may do the same, if this is three groups of a hundred. Ionin and Matushansky build complex numerals by applying one numeral to the result of another. Such words often look like nouns: *hundreds of cats*.
+- A word that brings information does not meet 2, and is lexical.
+
+*Limits.* (1) After an adjective that is about groups, the members can differ, since one may be in more heavy pairs than another. There, the theorem does not hold as it stands. (2) Condition 2 is an assumption about numerals, and it is a usual one for logical words. (3) If a numeral can also turn groups into things, like *hundred*, something must say why *three two cats* is not three pairs of cats. (4) For aspect, the same reasoning gives less: a functional word could only give back everything that happens at the times in question (finding 18).
+
+The program confirms the theorem for all sets of up to five things: 291 phrases with a numeral, or a numeral and a demonstrative.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -381,6 +410,7 @@ The second is modelled on Fox's Scope Economy, where a quantifier is only moved 
 | Dékány (2016), handout on the lower functional projections of the noun phrase, eggschool.org; Keizer on modifier-numeral order in English | Known through summaries |
 | Keenan (2013); Ionin and Matushansky (2004, 2006); Solt (2007), on adjectives and numerals | Known through others |
 | Fox, on Scope Economy | Not read for this |
+| Ionin and Matushansky (2006), *The composition of complex cardinals* | Only the abstract. typeset.io |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
