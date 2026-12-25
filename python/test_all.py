@@ -48,6 +48,7 @@ import power
 import me_se
 import movement
 import narrowing
+import nominal_order
 import objects
 import razor
 import rivals
@@ -263,6 +264,15 @@ class Arrows(unittest.TestCase):
         for s in individuation.back_to_events():
             self.assertEqual('sing1' in s, 'dance1' in s)
         self.assertTrue(all(individuation.only_number(k) and len(individuation.properties(k)) == 2 ** k for k in (3, 4, 5)))
+
+    def test_nominal_order(self):
+        self.assertEqual([o for o, why in nominal_order.orders().items() if why is None], [('A', 'Num', 'Dem')])
+        self.assertEqual(nominal_order.group_adjectives(), {'heavy together': True, 'tallest two and two tallest': True, 'every property of each thing': False})
+        for names in (('N', 'A', 'Num', 'Dem'), ('N', 'A', 'A2', 'Num', 'Dem')):
+            n = len(names)
+            want = {' '.join(names[n - i] for i in p) for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)}
+            swap = {'A': 'A2', 'A2': 'A'} if n == 5 else {}
+            self.assertEqual(nominal_order.linear(names), want | {' '.join(swap.get(w, w) for w in s.split()) for s in want})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

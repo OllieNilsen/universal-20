@@ -325,6 +325,34 @@ This fits Baker's test. *Red* does occur in his frame, as in *this is the same r
 
 *Objections.* Her and Tsai argue against silent COLOR. I have only seen a summary of that paper.
 
+**20. Dem > Num > A > N from meaning** (`python/nominal_order.py`). Here the numbered levels are replaced by kinds of meaning. A noun gives a set of things, since it individuates. An adjective says something about things. A numeral takes things and gives groups. A demonstrative picks one. An adjective can also apply to groups, but then it takes an extra step, *each*: every member of the group is small.
+
+Two conditions on words:
+
+- (a) A word adds something: it is not the case that what it gives is always the same as what it takes, or empty.
+- (b) An extra step is only taken if it makes a difference.
+
+The second is modelled on Fox's Scope Economy, where a quantifier is only moved across another if this changes the meaning. The program tries all orders in which the three words can apply to the noun, in 4,864 small models:
+
+| From the noun outwards | |
+|---|---|
+| N A Num Dem | fine |
+| N Num A Dem | the adjective needs an extra step, and the meaning is the same as in the first |
+| N A Dem Num, N Dem Num A | the numeral adds nothing |
+| N Num Dem A, N Dem A Num | the adjective adds nothing |
+
+*Groups of two small cats* are the same as *groups of two cats, each of them small*. This holds for every adjective that says something about single things, and so the adjective is always below the numeral.
+
+*A prediction.* An adjective can be above a numeral if it is about the group as a whole, since the meaning is then a different one. This is what has been found for English. Keenan (2013), as reported by Keizer, says that *a pleasant three days* tends to be collective: a pleasant period of three days. *The tallest two mountains* also differs from *the two tallest mountains* in a model where there is only one tallest. An overview by Eva Dékány says that only some adjectives can precede numerals, that this ought to follow from semantics, and that it is an open question. So this may be a contribution. Adjectives like *large*, which are always about single things ("stubbornly distributive", Schwarzschild), should be bad before a numeral, unless there is something else about them, such as contrast.
+
+*The 14 orders.* The grammar from finding 7 can now be used without levels. The noun gives things, an adjective takes things and gives things, a numeral takes things and gives groups, a demonstrative takes groups and gives one. Word by word, this gives exactly the 14 orders. The numbers for the levels are not needed.
+
+*With two adjectives*, both take things and give things, so nothing orders them with respect to each other. There are 56 orders instead of 42: the 42, and the same with the adjectives exchanged. So the order of size and colour, as in *big red*, is not derived. It is known to be weaker than the order of the other words, but it exists. If adjectives of size and colour are to be ordered, it has to come from something else.
+
+*What is assumed.* The kinds of meaning, of which the first two follow from what nouns and numerals do; conditions (a) and (b), which are about language in general and not about the noun phrase; and that things and groups are different kinds, so that applying an adjective to a group is an extra step. This last one is the weakest point. In clauses, *the two men are tall* is about each of them, and this seems to cost nothing.
+
+*Problems.* (1) Adjectives that only comment, as in *those lovely cats*, add nothing in the sense of (a), and yet they are fine, below the demonstrative. (2) *Two of those cats* has a numeral outside a demonstrative, but also a second noun phrase. (3) Plural marking makes groups, too, and may come below the adjective. (4) (b) compares derivations, and it is not clear that this belongs in a grammar of this kind. An alternative is that *each* is simply not available inside a noun phrase without a word for it. (5) The conditions were found after the result was known.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -332,7 +360,7 @@ This fits Baker's test. *Red* does occur in his frame, as in *this is the same r
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and why numerals are above adjectives: is an adjective above a numeral always about the whole group (finding 19)? Read Ramchand and Svenonius first. Then lifting over functors that lower.
+6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
@@ -350,6 +378,9 @@ This fits Baker's test. *Red* does occur in his frame, as in *this is the same r
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
 | Svenonius, *The Workspace as a source of Hierarchy in Extended Projections* (Nordlyd) | Not read. septentrio.uit.no |
+| Dékány (2016), handout on the lower functional projections of the noun phrase, eggschool.org; Keizer on modifier-numeral order in English | Known through summaries |
+| Keenan (2013); Ionin and Matushansky (2004, 2006); Solt (2007), on adjectives and numerals | Known through others |
+| Fox, on Scope Economy | Not read for this |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
