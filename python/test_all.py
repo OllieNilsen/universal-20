@@ -504,6 +504,11 @@ class Arrows(unittest.TestCase):
         two = at_once.orders(o.TWO, 'd')
         self.assertEqual((len(two), o.split(two)), (10, set()))
         self.assertEqual(at_once.orders(o.TWO, 'd', ('twenty',)), two)
+        small = lambda lexicon: {w: t for w, t in lexicon.items() if w != 'Dem'}
+        self.assertEqual(at_once.orders(small(o.OPEN), 'n1') - at_once.orders(small(o.TWO), 'n1'), {('three', 'N', 'twenty')})
+        self.assertIn(('three', 'N', 'twenty'), at_once.orders(small(o.OUTSIDE), 'n2'))
+        self.assertIn(('three', 'Dem', 'N', 'twenty'), at_once.orders(o.OPEN, 'd'))
+        self.assertNotIn(('three', 'Dem', 'N', 'twenty'), at_once.orders(o.OUTSIDE, 'd'))
         self.assertEqual(at_once.orders(o.MODIFIERS, 'd'), at_once.orders(o.FOUR, 'd'))
 
     def test_incremental_norwegian(self):

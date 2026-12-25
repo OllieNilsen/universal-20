@@ -1179,8 +1179,14 @@ It is not derived. The type □!(n₀ ⊸ n₁) can be written, and it gives *th
 
 *What speaks against it.*
 
-- In the traditional numerals of Welsh, the noun follows the first part, as in *tri afal ar ddeg* 'three apple on ten', 13 apples (Universal Dependencies for Welsh; also WALS, chapter 89). If this is one numeral, it is split, which cannot be derived here. It could be that *ar ddeg* is a phrase of its own that modifies the noun phrase. I have not worked this out.
+- In the traditional numerals of Welsh, the noun follows the first part (see below).
 - Ionin and Matushansky (2006, 2018) argue that complex numerals do not form a constituent without the noun, and that *twenty-two people* comes from a coordination of two noun phrases. A paper from 2022 in *English Language and Linguistics* argues that in English they are constituents. The analysis here needs the second view. I have only seen the abstracts.
+
+*A prediction about split numerals.* Finite clauses are domains and infinitives are not, and words only mix with those of an infinitive (34). Øystein Nilsen suggests that split numerals may be the counterpart of infinitives and participles. In the types, the box is then missing: *twenty* is u ⊸ (n₀ ⊸ n₁). With *three*, *twenty* and N, this adds exactly one order to the four that there are with the box: *three N twenty*. So languages can differ in whether the word that completes a numeral has a box, and this is lexical.
+
+The system thus predicts that numerals can be split if, and only if, they are not domains, and that other words can then come in between as well. With a demonstrative, *three Dem N twenty* is derived, among others.
+
+Welsh has an order of this kind, *tri afal ar ddeg* 'three apple on ten', 13 apples (Universal Dependencies for Welsh; also WALS, chapter 89). This is not meant as an analysis of Welsh. *Ar ddeg* could also be a modifier of its own, above the numeral, and this gives the same order. The two differ in *three Dem N twenty*, which is not derived with a modifier. I have no data on such orders, in Welsh or elsewhere. If they are never found, that speaks against a numeral without a box.
 
 *Compared with finding 32.* There, Starke's complex left branches were functors, and I said that this made them different from our domains. If a domain can give a functor, they can be both.
 
