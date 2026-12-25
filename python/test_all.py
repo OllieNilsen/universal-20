@@ -26,6 +26,8 @@ import fronted
 import heights
 import incremental
 import incremental_norwegian
+import base_orders
+import boxes
 import brackets
 import complete
 import finite
@@ -394,6 +396,23 @@ class Arrows(unittest.TestCase):
             self.assertEqual(fronted.good(sentence), bool(good), sentence)
         self.assertTrue(fronted.good("kysset har jeg ikke 'a", keep=True))
         self.assertTrue(fronted.good("ha vil jeg ikke kysset 'a", suppose=(*fronted.ENTITIES, 'p1')))
+
+    def test_boxes(self):
+        for lexicon, goal, most in (*brackets.CASES.values(), brackets.NESTED):
+            self.assertEqual(boxes.orders(boxes.translate(lexicon), goal, most), brackets.orders(lexicon, goal, most))
+        for finite in (False, True):
+            self.assertEqual(boxes.cluster(finite), brackets.cluster(finite))
+        split = lambda *a: boxes.split(boxes.cluster(True, *a), ('A2', 'V2'))
+        self.assertEqual([split('k', 'k'), split('k', 'k', True), split(), split('k', boxes.box('k'), True), split(boxes.box('k'))], [0, 8, 0, 0, 4])
+
+    def test_base_orders(self):
+        cases = (*map(base_orders.projection, (3, 4, 5)), base_orders.ARGUMENT, base_orders.CLUSTER)
+        for off, counts in ((None, (5, 14, 42, 6, 12)), ('goals', (6, 24, 120, 6, 12)), ('wait', (6, 22, 90, 6, 12)), ('past', (4, 8, 16, 4, 8)), ('levels', (4, 8, 16, 4, 8)),
+                            ('arguments', (5, 14, 42, 5, 10)), ('found', (5, 14, 42, 6, 18)), ('meet', (5, 14, 42, 6, 14))):
+            self.assertEqual(tuple(len(base_orders.orders(*c, base_orders.ALL - {off})) for c in cases), counts, off)
+        for n in (4, 5):
+            separable = {p for p in permutations(range(1, n + 1)) if williams_cat.in_cat(p)}
+            self.assertEqual(base_orders.orders(*base_orders.projection(n), base_orders.ALL - {'wait'}), separable)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

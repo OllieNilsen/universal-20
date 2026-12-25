@@ -800,15 +800,93 @@ All eleven judged sentences with a fronted verb or a pronoun as topic come out r
 
 *What remains for Norwegian.* Here, the program derives everything that `keeping.py` does in four sets of words with a fronted verb, and much more, as nothing yet requires the finite verb to come first (13), or prevents a nonfinite verb from being kept (14), or an object from preceding it. These three are next.
 
+**34. The domain is stated on the word that completes it: a box** (`python/boxes.py`). In finding 28, the diamond is in the type of the verb: *think* wants ◇k. So every verb that takes a finite clause has to say again that it is a domain, and a verb that does not say it would split the clause. The box, the partner of the diamond in Moortgat's logic, lets us say it once:
+
+| | Finding 28 | Now |
+|---|---|---|
+| *that* | m ⊸ k | m ⊸ □k |
+| *think* | ◇k ⊸ l | k ⊸ l |
+| Dem (or whatever completes a noun phrase) | n ⊸ d | n ⊸ □d |
+| *kiss* | ◇d ⊸ l | d ⊸ l |
+| a name | d, in a bracket of its own | d |
+
+Close is replaced by one rule, which is Moortgat's ◇□A ⊢ A:
+
+| Rule | From | To |
+|---|---|---|
+| Unlock | Δ, [, □A | Δ, A |
+
+*The laws.* The two operators are defined by one equivalence: ◇A ⊢ B exactly when A ⊢ □B. From this it follows that both are monotone (if A ⊢ B, then ◇A ⊢ ◇B and □A ⊢ □B), and that ◇□A ⊢ A and A ⊢ □◇A. The other two directions, A ⊢ ◇□A and □◇A ⊢ A, do not follow. Unlock is ◇□A ⊢ A, where the bracket is the ◇. The program has only this law, since the words here need no other.
+
+A verb that wants a k can do nothing with a □k. The only way to get the k is to have put a bracket around everything that it is made of.
+
+> **Theorem.** If no word wants a □A, the words of an argument that is made with a box are always next to each other.
+
+*Proof.* The □A can only be used by Unlock, which needs a bracket directly before it. No rule combines something before a bracket with something after it. So the A is made of all the words that came after the bracket, and only those. ∎
+
+*Checked.* All six cases of finding 28 have exactly the same orders as before. With two domains in one clause, the orders are those of the clause with each domain as a single word, times the orders of each domain.
+
+*Two things keep the clauses apart, and they do different work.* Two verbs with a name each, the lower clause finite, and then with an adverb of the higher clause added. How many orders split the lower clause:
+
+| | Without adverb | With adverb |
+|---|---|---|
+| k is an argument, and there is no box | 0 of 8 | 8 of 40 |
+| k is an argument, with a box | 0 of 8 | 0 of 32 |
+| the higher verb wants a level (an infinitive) | 4 of 12 | 20 of 48 |
+| the higher verb wants □k | 4 of 12 | 20 of 48 |
+
+- *No verb clusters* over a finite clause, such as the Dutch order A1 A2 V1 V2, already follows if the clause is an argument, and so positive. A verb clusters with what it predicts, and it can only predict a level. In these examples, the box is not needed for this.
+- *No adverbs of the higher clause* in the lower one is what the box adds, as in \*V1 A2 X V2.
+
+So whether two verbs form a cluster depends on whether the higher one wants a level or an argument. This is the difference between an infinitive that clusters and a finite clause. It is stated in the types.
+
+*What is stipulated about domains now:*
+
+1. Which words complete a projection, and give a □. This is one symbol on *that*, or on the finite verb where there is no *that*, and on Dem. So it is a mechanism for saying what counts as an argument, and where the extended projection ends.
+2. No word wants a □. The last row of the table shows why: a boxed clause that can be wanted behaves just like a level. In the same way, nothing in finding 28 kept a verb from wanting k without a diamond. So the problem is not gone, but it is now one ban on types, instead of a condition on each verb. Why there should be such a ban is open. I would not call this a derivation.
+
+*What was lost.* In finding 28, a domain was positive because ◇ is. Now d and k are atoms, and that they are positive has to be assumed (as in finding 9). If they were negative, V X D would be lost, with an adverb between the verb and its object. But the levels already had to be negative, so it is one distinction, levels against arguments, that does both.
+
+**The assumptions behind the base orders** (`python/base_orders.py`). This is what the system needs for the orders of Universal 20, and for verbs with their arguments, within one domain. Topics, verb second and weak pronouns are left out. Each assumption was switched off on its own. The columns are a projection of three, four and five words, an adverb with a verb and its object, and two verbs that form a cluster, with a name each.
+
+| | Assumption | 3 | 4 | 5 | X V D | Cluster | What goes wrong without it |
+|---|---|---|---|---|---|---|---|
+| | all of them | 5 | 14 | 42 | 6 | 12 | |
+| 1 | Only the last goal can be met | 6 | 24 | 120 | 6 | 12 | 2-1-3, and then everything |
+| 2 | A word that wants something that can be predicted does not wait: it takes it or predicts it | 6 | 22 | 90 | 6 | 12 | 2-1-3 |
+| 3 | A found phrase can be taken past goals | 4 | 8 | 16 | 4 | 8 | no 3-1-2, no V X D, no Dutch cluster |
+| 4 | Levels can be predicted | 4 | 8 | 16 | 4 | 8 | the same |
+| 5 | Arguments cannot be predicted | 5 | 14 | 42 | 5 | 10 | no V X D, and two of the clusters |
+| 6 | Only the phrase that was found last can be taken | 5 | 14 | 42 | 6 | 18 | more clusters, such as A2 A1 V1 V2 |
+| 7 | A goal is met only if nothing found after it is unused | 5 | 14 | 42 | 6 | 14 | V1 A1 A2 V2, V1 A1 V2 A2 |
+
+To these come the hierarchy itself, which is in the types of the words, and for the domains the two stipulations above. There is one arrow, and no word says whether it precedes or follows.
+
+- 1, 6 and 7 are one thing: the list is a stack. For a single projection, only the order of the goals matters. The rest decides which verb gets which argument.
+- 4 and 5 are one thing: levels are negative, and arguments are positive.
+- 2 belongs to focused proofs, where it would follow if what is negative is always dealt with at once. I have not shown that it does here.
+- 3 is composition.
+
+The 90 in the second row is a known number too: 6, 22, 90 are the separable orders, which Williams's rule gives (finding 29). So his system and this one differ in assumption 2.
+
+(Finding 9 says that if levels are positive, every functor follows, which is one order. There, a functor could not wait for something that comes later. Here it can, as V does for D, so there are 4, 8 and 16.)
+
+So four things are assumed: a stack, two polarities, composition, and that words do not wait for what they can predict. The question for the formalism is whether there is a known logic where these hold, or whether they only hold for this way of building proofs.
+
 ## Next
 
-1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
-2. Find out how strong the grammar is without a limit on open arguments (7).
-3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. The rest of Norwegian in the system of finding 33: the finite verb first (13), keeping (14), and adverbs as topics. After that, whether binding has the same domains.
-5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
-7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
+The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
+
+1. The four assumptions in finding 34: a stack, two polarities, composition, and no waiting for what can be predicted. Is there a known logic in which they hold? Read the rest of Johnson (1998) and Morrill (2000), and focused proofs with an ordered context.
+2. Why no word should want a □ (34).
+3. How strong the grammar is without a limit on open arguments (7).
+
+*Parked,* since it goes beyond the base orders:
+
+- Judgements on the last sentences in finding 12, and on those in 33. Islands.
+- The rest of Norwegian: the finite verb first (13), keeping (14, 5), and adverbs as topics (33). Hungarian in the same terms (4). Whether binding has the same domains.
+- Individuation (18): separate identity from counting in the model, with units (classifiers) in between; events; what groups remember; the same exercise for clauses as in finding 20. Read Ramchand and Svenonius first.
+- Clitics and Universal 25. Verbs that wait are the problem (10).
 
 ## Reading
 
