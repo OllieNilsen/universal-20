@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import incremental
 import incremental_norwegian
+import brackets
 import complete
 import finite
 import counting_groups
@@ -335,6 +336,17 @@ class Arrows(unittest.TestCase):
         dutch = ('A1', 'A2', 'V1', 'V2')
         self.assertTrue(all(dutch in domains.cluster(i) for i in ('l0', 'l1', 'l5')))
         self.assertNotIn(dutch, domains.cluster(None, True))
+
+    def test_brackets(self):
+        for n in (2, 3, 4):
+            self.assertEqual(brackets.noun(n), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+        self.assertIn((2, 1, 3), brackets.noun(3, True))                                       # if a word that wants a level can wait
+        for name, case in brackets.CASES.items():
+            self.assertEqual(brackets.orders(*case), domains.orders(*domains.CASES[name][:2]), name)
+        self.assertEqual(brackets.orders(*brackets.NESTED), domains.nested()[0])
+        dutch = ('A1', 'A2', 'V1', 'V2')
+        self.assertIn(dutch, brackets.cluster(False))
+        self.assertTrue(all(brackets.in_one_piece(o, ('A2', 'V2')) for o in brackets.cluster(True)))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

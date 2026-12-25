@@ -55,6 +55,7 @@ python3 demonstratives.py           # why nothing applies after a demonstrative 
 python3 complete.py                # arguments as the end of a projection: clusters stop at finite clauses (ARROWS.md)
 python3 finite.py                  # a refuted attempt to derive that clusters stop at finite clauses (ARROWS.md, finding 26)
 python3 domains.py                 # Universal 20 orders within domains and never across them: the system as a whole (ARROWS.md, finding 27)
+python3 brackets.py                # the same system with domains as types with a diamond. Prints proofs (ARROWS.md, finding 28)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

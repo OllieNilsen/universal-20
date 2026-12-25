@@ -473,7 +473,7 @@ The first column is what we find with infinitives. A1 A2 V1 V2 is the Dutch orde
 |---|---|---|
 | A second arrow | **No** | It separated steps of the hierarchy from selection. That is now the difference between wanting something that is not on the list and wanting something that is. One arrow, and the list of arguments |
 | Rules that regroup or swap | **No** | The proof is built one word at a time (finding 7) |
-| Residuated operators (the diamond and the box) | **Not so far** | Keys on one arrow did not give No 213 (6). A box for clauses did less than the list (9). They could be used to *write* that something is an argument, or that it can be kept (14), but this would be notation. They would only earn their place if their logic gave statements 1 to 3 for free |
+| Residuated operators (the diamond and the box) | **Not so far** (but **yes** for domains: finding 28) | Keys on one arrow did not give No 213 (6). A box for clauses did less than the list (9). They could be used to *write* that something is an argument, or that it can be kept (14), but this would be notation. They would only earn their place if their logic gave statements 1 to 3 for free |
 | Galois connected operators | **Not so far** | They can express lifting, but nothing has needed that. Not tried: whether being an argument and being lifted are related through them. This is the one place where I would still look |
 | Polarity (focusing) | **Yes** | It decides what can be predicted (9) |
 | Löb's rule | **No** | It was to exclude words that lower. In full, it destroys the hierarchy (15), and for numerals there is now a proof from meaning (21) |
@@ -573,12 +573,67 @@ If noun phrases are not domains, the first line has 132 orders, and the words mi
 - Why a language uses only some of these orders. The table has everything that the types allow, as Cinque's 14 do for the noun phrase. The objects here are free to stand before or after the verb. Norwegian needs the restrictions from findings 12 to 14 as well.
 - How topics leave a domain. They have to, and in finding 12 they do it with a silent phrase, without crossing. This has to be added to the system next, and it is the most serious test, since 4 must not get in the way.
 
+**28. Domains in the logic: a diamond** (`python/brackets.py`). In finding 27, domains were a list outside the grammar, and rules 2, 3 and 4 referred to it. For a syntactic proof, they have to be part of the types and the rules. Moortgat's diamond does this. Morrill's brackets are the same thing.
+
+*Where the stipulation goes.* A phrase that must be a domain has the type ◇A. We say it in the types of the words that take one:
+
+| | |
+|---|---|
+| *kiss* | ◇d ⊸ l0: wants a noun phrase that is a domain |
+| *think* | ◇k ⊸ l0: wants a finite clause that is a domain |
+| *see*, *have* | l0 ⊸ l0, l0 ⊸ l1: want a verb phrase, and no domain |
+
+So the stipulation is one symbol, and it has a place where languages and words can differ. If *decide* does not form clusters, it wants ◇ of an infinitive. What must be the same everywhere, as far as we know, is that nothing takes a finite clause without a diamond.
+
+*The rules.* A sequent has the words on the left, and on the right a list of phrases, goals and opening brackets. B ⇒ A is a goal: when B comes, it gives A. Δ is any list, and Γ has only goals.
+
+| Rule | From | To |
+|---|---|---|
+| Word | Δ | Δ, A, if the next word is an A |
+| Open | Δ | Δ, [ |
+| Close | Δ, [, A | Δ, ◇A |
+| Take | Δ, B, Γ, B ⊸ A | Δ, Γ, A |
+| Lift | Δ, B ⊸ A, Γ, B | Δ, Γ, A |
+| Predict | Δ, B ⊸ A | Δ, B ⇒ A, if B is negative |
+| Meet | Δ, B ⇒ A, B | Δ, A |
+
+*An example.* *X V N Dem A*, with the object [N Dem A] in one bracket:
+
+| | List | Rules |
+|---|---|---|
+| X | l0 ⇒ l1 | Word, Predict |
+| V | l0 ⇒ l1, ◇d ⊸ l0 | Word |
+| N | l0 ⇒ l1, ◇d ⊸ l0, [, n0 | Open, Word |
+| Dem | l0 ⇒ l1, ◇d ⊸ l0, [, n0, n1 ⇒ d | Word, Predict |
+| A | l1 | Word, Take, Meet, Close, Lift, Meet |
+
+*What now follows.* The four statements about domains are no longer needed.
+
+- *A domain cannot be predicted.* In focused proofs, ◇ is positive, like the product. (Morrill and Valentín 2026 classify their bracket operator in this way.) Levels are atoms that are negative, and only what is negative can be predicted.
+- *A domain is closed.* No rule reaches across a bracket, and Close needs the bracket and one phrase, with nothing in between. This is why Moortgat and Morrill introduced such operators.
+- *A domain can be lifted.* Lift is the same as Take, with the functor first. It is what one gets by raising B to (B ⊸ A) ⊸ A, which is a theorem for every B. It has no restriction to domains.
+- *Levels are not lifted in effect.* If they were, we would get 2-1-3. This is excluded because a word that wants a level never waits: it takes or predicts. There is then no functor for a level to be lifted over. If such words can wait, 2-1-3 comes back, already with three words. This was the ban on "lifting to lower" in the first paper. Now it is a condition on when a word waits: only for something that is positive.
+
+> **Theorem.** The words of a phrase of type ◇A are always next to each other.
+
+*Proof.* Everything between Open and Close is put in the list after the bracket. No rule combines something before a bracket with something after it, as long as the bracket is open. So when Close applies, the A is made of all the words that came after the bracket, and only those. ∎
+
+This proof is shorter than that in finding 27, and needs no bookkeeping. No 213 within a bracket is proved as in finding 9.
+
+*Checked.* The system gives exactly the same orders as that of finding 27 for the adverb, the verb and [Dem Num A N] (84), for [Dem A N] with an auxiliary (90), for the finite clause (84), and for a noun phrase in a finite clause in a clause (180). Noun phrases alone have 2, 5, 14 and 42 orders. Over an infinitive, clusters are formed, the Dutch order among them. Over a finite clause, no order splits the lower clause. Names can be lifted here, so there are more orders for two verbs than before: 12 and 8, instead of 3 and 2.
+
+*Relation to finding 25.* There, I said that the residuated operators had not been needed. For domains, they are the right tool. The box in finding 9 did not work because it only closed the goal on one side, and was not a bracket around the phrase.
+
+*What remains outside the logic.* (1) The orders come from the way that proofs are built, from left to right, and from the list being used from the end. This is a system for proofs with words in a sequence, and I have not shown that there is a logic of the usual kind, with cut and a model, that gives the same orders. (2) Reaching past goals, in Take and Lift, is assumed. (3) That levels are negative.
+
+*Is it new?* Brackets for domains are not. Morrill and Valentín use them for islands and subjects, and treat Dutch clusters in another way, with discontinuity. The combination with prediction and Universal 20 may be.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
-4. Topics in the system of finding 27: can they leave a finite clause while clusters cannot be formed across one? Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
+4. Topics in the system of finding 28, where a bracket is in the way: can they leave a finite clause while clusters cannot be formed across one? Then keeping (14) and the rest of Norwegian. After that, whether binding has the same domains.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
 6. Individuation (finding 18): separate identity from counting in the model, with units (classifiers) in between; whether events have a criterion of identity; what groups remember; and the same exercise for clauses as in finding 20, where the hierarchy is longer. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
@@ -606,6 +661,7 @@ If noun phrases are not domains, the first line has 132 orders, and the words mi
 | Rothstein (2010); Landman (2011), and Iceberg semantics | Known through summaries |
 | Frege, *Grundlagen*, on numbers and concepts; Kaplan, *Demonstratives*; King, on complex demonstratives | From memory, to be looked up |
 | Wurmbrand, on restructuring infinitives; Kiefer and Németh (2018), on Hungarian bare nouns | Known through others |
+| Morrill and Valentín (2026), *Logical Computational Linguistics*, arXiv 2604.17346 | Only the polarities of the connectives and the brackets. Section 15.2 is on Dutch verb raising, to be read |
 | Kayne (2005), *Movement and Silence*, on NUMBER and COLOR | Known through summaries |
 | Her and Tsai, *Color isn't Silent, Shallow isn't Deep* | Only a summary. onesoonher.github.io |
 | Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
