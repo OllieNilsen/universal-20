@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import fronted
 import heads
+import holmberg_at_once
 import taken
 import zones
 import heights
@@ -473,6 +474,25 @@ class Arrows(unittest.TestCase):
         self.assertEqual(len(at_once.orders(nested, 'l1')), 125)
         self.assertEqual(at_once.orders(nested, 'l1', ('think', 'v')), zones.orders(nested, 'l1'))
         self.assertIn(tuple('har ikke kysset Marit'.split()), at_once.orders(at_once.CLAUSE, 'l2', ('har',)))
+
+    def test_holmberg_at_once(self):
+        h = holmberg_at_once
+        found = lambda *a, **k: {''.join(o) for o in h.orders(*a, **k)}
+        every = {''.join(p) for p in permutations('OVX')}
+        plain, lifted, asked = ({'O': o, 'V': v, 'X': h.X} for o, v in h.TYPES.values())
+        self.assertEqual(found(plain, 'l1'), every - {'VXO'})
+        self.assertEqual(found(plain, 'l1', ('V',)), every)
+        self.assertEqual(found(lifted, 'l1'), {'OVX', 'XOV'})
+        self.assertEqual(found(lifted, 'l1', ('V',)), every - {'OXV'})
+        self.assertEqual(found(lifted, 'l1', ('O',)), {'OVX', 'XOV', 'OXV'})
+        self.assertEqual(found(asked, 'l1', suppose=False), {'VOX', 'XVO'})
+        self.assertEqual(found(asked, 'l1', ('V',), suppose=False), {'VOX', 'XVO', 'VXO'})
+        self.assertEqual(found(asked, 'l1'), {'VOX', 'XVO', 'OVX', 'XOV'})
+        for waiting in ((), ('V',)):
+            three = h.orders({'O': h.LIFTED, 'V': h.V, 'X': h.X, 'Y': h.Y, 'Z': h.Z}, 'l3', waiting)
+            two = h.orders(h.TWO, 'l2', waiting)
+            self.assertTrue(three and two)
+            self.assertFalse(h.before_adverb(three, 'XYZ') | h.before_adverb(two, 'XY', 'IO'))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

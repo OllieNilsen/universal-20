@@ -1113,11 +1113,47 @@ That is, the word can go to the left alone, without what it takes, and nothing e
 
 *A correction to finding 38.* That two verbs with names have 18 orders there depended on verbs that can wait. Now there are 14 if they cannot, and 24 if both can.
 
+**40. Holmberg's Generalization when nothing waits that can act** (`python/holmberg_at_once.py`). An object can precede an adverb only if the verb does so too: \**Jeg har 'n ikke sett*. Does this still follow, with the principle in finding 39? It does, on the assumption that the first paper needs as well, that objects are functors. It does not follow from the principle alone.
+
+With a verb V, its object O and an adverb X, there are six orders. The order that the generalization excludes is O X V.
+
+| Object | Verb | Neither can wait | V can wait | O can wait |
+|---|---|---|---|---|
+| d | d ⊸ l | all but V X O | all six | all but V X O |
+| (d ⊸ l) ⊸ l | d ⊸ l | O V X, X O V | all but O X V | O V X, X O V, O X V |
+
+> **Proposition.** If an object is a functor on the verb, and cannot wait, there is no order with the object, an adverb and the verb, in that sequence. It makes no difference whether the verb can wait.
+
+*Proof.* The object is used when it is heard. It asks for a verb that lacks an object, and gives l₀ with it. The adverb is the next word, or comes later but before the verb, so it is heard within the proof of what the object asks for, and has to be used there. But an adverb gives a level above l₀, and nothing in that proof can bring it down again. ∎
+
+This is part (a) of the theorem in finding 39 again: an object that wants the verb has the verb below it and the adverb above it, and O X V is 2-1-3. *Checked* also for two and three adverbs, and for two objects with two adverbs.
+
+*What is new.* A plain d is complete, so it waits, and precedes the adverb without the verb. A functor cannot. So whether an object obeys the generalization depends on whether it can act, which is what the principle is about. The first paper has the same two cases (its proposition on objects and verbs), and uses the plain one for French clitics. If a functor can wait, the generalization fails, as the last column shows. The first paper suggests that Dutch scrambling is of this kind.
+
+*What does not carry over.* The first paper has it that a lifted object follows the verb, by *Functors follow*. There is nothing like that here. So:
+
+1. With a lifted object and a verb that cannot wait, only O V is derived. To get *ikke sett 'n*, the participle has to be able to wait. But in finding 39, I said that this is a property of finite verbs.
+2. O V is always derived, also if the verb can wait.
+
+*A type that does better.* Let the verb want the lifted object, ((d ⊸ l) ⊸ l) ⊸ l. The verb then asks, and the object answers.
+
+| Verb | Orders |
+|---|---|
+| cannot wait | V O X, X V O |
+| can wait | V O X, X V O, V X O |
+
+These are the orders with the verb before its object, and the generalization still holds. Nonfinite verbs need not wait. The first row has the two orders that weak pronouns have in Norwegian, and the second those of full objects. But the order of V and O has now been put into the types, and it depends on one more assumption: that nothing can be supposed in a proof (the rule for ⊸ on the right). With that rule, a verb of this type can also be what a lifted object asks for, and O V X and X O V come back. O X V does not.
+
+*Open.*
+
+- Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed.
+- Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Holmberg's Generalization and the clusters with the principle in finding 39, where only marked verbs can wait. Does the first paper's account carry over?
+1. Where the order of a verb and its object comes from, if functors need not follow (40). Should the logic have the rule for ⊸ on the right?
 2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, if nothing waits that can act (39)?
 3. How strong the grammar is without a limit on open arguments (7).
 

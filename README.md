@@ -67,6 +67,7 @@ python3 heads.py                   # only the noun and the verb are marked, and 
 python3 taken.py                   # no word is marked: what is taken by a functor can be displaced (ARROWS.md, finding 37)
 python3 zones.py                   # the same orders without structural rules: what has been heard, and what is to come (ARROWS.md, finding 38)
 python3 at_once.py                 # nothing waits that can act: head movement is a word that can wait (ARROWS.md, finding 39)
+python3 holmberg_at_once.py        # Holmberg's Generalization when nothing waits that can act (ARROWS.md, finding 40)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
