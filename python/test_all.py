@@ -204,6 +204,7 @@ class Arrows(unittest.TestCase):
         self.assertIn("Kysset tror jeg ikke at Per har 'a", good)
         self.assertIn("Kysset har jeg 'a ikke på kinnet", good)                             # judged good by Øystein Nilsen, if kissing is contrasted
         self.assertNotIn("Derfor kysset har jeg 'a ikke", good)
+        self.assertNotIn("Derfor kysset på kinnet jeg 'a ikke", good)                         # judged ungrammatical by Øystein Nilsen
         self.assertNotIn("Kysset tror jeg 'a at Per ikke har", good)
 
     def test_incremental_norwegian(self):
