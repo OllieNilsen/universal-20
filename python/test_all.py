@@ -27,6 +27,7 @@ import fronted
 import heads
 import holmberg_at_once
 import memory
+import no_213
 import own_domain
 import taken
 import two_stacks
@@ -587,6 +588,14 @@ class Arrows(unittest.TestCase):
             self.assertTrue(strings > derived > 0 and light and unordered)
         self.assertTrue(at_once.proves((), equivalence.NESTED, 'a') and two_stacks.derives(equivalence.NESTED, 'a', bag=True, tidy=True))
         self.assertTrue(all(map(equivalence.never_negative, base_orders.projection(4)[0].values())))
+
+    def test_no_213(self):
+        for n in (3, 4):
+            for kinds, w, got in no_213.waiting_word(n):
+                self.assertTrue(got and got <= at_once.only_first(n, w), (kinds, w))
+        for kind, waiting, adverbs in product(who_lacks.KINDS, ((), ('V',)), (1, 2, 3)):
+            got = no_213.clauses(kind, adverbs, waiting)
+            self.assertEqual(bool(holmberg_at_once.before_adverb(*got)), kind == 'complete')
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

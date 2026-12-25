@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 45 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 46 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -44,11 +44,12 @@ Languages, and words, differ in four ways:
 | | Status |
 |---|---|
 | Universal 20: if all phrases are complete, the orders are exactly those without 2-1-3, 14 for Dem, Num, A and N | proved (38, 39) |
-| With the other two kinds of phrase, there is still no 2-1-3 | checked to five words, proof sketched (42) |
-| If no phrase is complete, there is one order for each grammar. These are the eight that others derive without movement | checked to six words (42) |
+| With the other two kinds of phrase, there is still no 2-1-3 | proved (46) |
+| If no phrase is complete, there is one order for each grammar. These are the eight that others derive without movement | proved (46) |
 | Displacement goes to the left, and only complete phrases are displaced | from Hear and Keep (38, 39) |
-| If one verb can wait, the new orders are those where it is the 2 of every 2-1-3 | checked to five words (39) |
-| Holmberg's Generalization, if objects are not complete | proved for objects that ask for the verb (40), checked for those that lack something (42) |
+| If one word can wait, it is the 2 of every 2-1-3 | proved (46) |
+| If every phrase is complete, all orders of that kind are derived | checked to five words (39) |
+| Holmberg's Generalization, if objects are not complete | proved (46) |
 | Orders of this kind within domains, and no mixing across them | from Domain (34, 44) |
 | The sequents and the two stores derive the same | proved (45) |
 

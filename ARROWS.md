@@ -1223,7 +1223,7 @@ Welsh has an order of this kind, *tri afal ar ddeg* 'three apple on ten', 13 app
 
 > **Checked** for up to six words. If no phrase is complete, a grammar has exactly one order. These orders are the ones where each modifier is next to the phrase that it goes with, on either side: 2ⁿ⁻¹, and so eight for Dem, Num, A and N. If some phrase is complete, there is always more than one order.
 
-*Why there is no 2-1-3* (sketch). Let b come before a, and a before c, with a < b < c. Since b cannot wait, it asks for its phrase, or, if that phrase asks for b, for something that only this phrase brings along. In both cases, a is heard before this has been found, and has to be used in finding it. But a gives a level that is not part of what b wants.
+*Why there is no 2-1-3* (sketch; proved in finding 46). Let b come before a, and a before c, with a < b < c. Since b cannot wait, it asks for its phrase, or, if that phrase asks for b, for something that only this phrase brings along. In both cases, a is heard before this has been found, and has to be used in finding it. But a gives a level that is not part of what b wants.
 
 So the eight orders that everyone derives without movement are those of grammars where nothing waits. The other six need a complete phrase:
 
@@ -1359,6 +1359,38 @@ For domains, theorem 2 holds within each of them, since the haves outside cannot
 *Tested* with random types, in strings of three to six words, some with functors that want functors, some with words that can wait, and some with up to two domains. More than 200,000 strings gave the same result with both programs, and none a different one. At least a quarter of the strings of each kind are derived. Trying to prove it and testing it brought out two faults in the program for finding 44, which have been corrected.
 
 *Not covered:* Suppose (40), which topics need (12), and cut.
+
+**46. No 2-1-3, with all kinds of phrases** (`python/no_213.py`). In finding 42, it was only checked that no grammar has 2-1-3, for up to five words. Here is a proof for any number of words, together with proofs of three other things that had only been checked. It uses the stores of finding 45, where needs are met last in, first out.
+
+*Setting.* The words 1 ... n are given from the highest to the lowest, and phrase i is what word i makes with phrase i + 1. Phrase n is word n. The two of them go together in one of three ways: phrase i + 1 is complete, lacks something (x), or asks for word i. Nothing in the grammar gives an x.
+
+> **Lemma.** Phrase i is there only when all the words i ... n have been heard. If phrase i + 1 is complete or lacks something, word i opens a need when it is heard, and only phrase i + 1 can meet it. If phrase i + 1 asks for word i, then phrase i + 1 opens the need, and word i is heard after that.
+
+*Proof.* Each type is wanted in one place only, so it is enough to look at what can meet each need. A phrase that lacks x cannot open a need for x with any success, so it has to fit the need of word i. If phrase i + 1 asks for word i, nothing gives what word i itself wants, so word i has to fit the need of that phrase. The first statement follows by induction, from n upwards. ∎
+
+> **Theorem 1.** No grammar derives an order with b before a and a before c, where a < b < c.
+
+*Proof.* Phrase b is there only when c has been heard, and so is phrase b + 1. Both a and b are heard before that. So by the lemma, neither of them is asked for by its phrase, and both open a need when they are heard. The need of b is still open when a is heard, since phrase b + 1 is not there yet. So the need of a lies on top of it, and has to be met first. But it can only be met by phrase a + 1, which contains phrase b, and phrase b is only there when the need of b has been met. ∎
+
+The proof does not mention what kinds of phrases there are, except to show that the two words open their needs at once. With finding 38, the orders that some grammar has are exactly those without 2-1-3.
+
+> **Theorem 2.** If one word w can wait, it is the 2 of every 2-1-3.
+
+*Proof.* Let b a c be as above, and b not w. Then b opens its need when it is heard. If a is w and is kept, it has been kept after that need was opened. So it cannot be left when the need is met, and has to open its own need before that. The need of a then lies on top again. ∎
+
+That all orders of this kind are derived, if every phrase is complete, is still only checked (39).
+
+> **Theorem 3.** If no phrase is complete, a grammar has exactly one order, in which each word is next to the phrase that it goes with. The 2ⁿ⁻¹ grammars have different orders. If some phrase is complete, there are at least two orders.
+
+*Proof.* Nothing can be kept, except the whole at the end. So from when the first word of a phrase has been heard until the phrase is there, one of its needs is open. No higher word can come in between: its need would lie on top, and could only be met by a phrase that contains this one. For the same reason, if phrase i + 1 lacks something, none of it can be heard before word i, and it follows directly. If it asks for word i, it is there first, and word i follows directly. So the order is fixed, from n upwards. It is derived, since each need is met as soon as it can be. Phrase i + 1 follows word i in one case and precedes it in the other, so different grammars have different orders. If phrase i + 1 is complete, it can come directly after word i and meet its need, or directly before it and be kept. ∎
+
+> **Theorem 4** (Holmberg's Generalization). If the object is not complete, it does not precede an adverb that the verb follows. It makes no difference how many adverbs there are, or whether the verb can wait.
+
+*Proof.* If the object lacks something, it has to fit the need of the verb, so it follows the verb. If it asks for the verb, its need is open until the verb comes. An adverb in between would put a need on top, which can only be met by a phrase that contains the verb and the object. ∎
+
+*What this shows.* All four theorems have the same reason: a need cannot be met by something that contains the need below it. Universal 20 and Holmberg's Generalization are two cases of it.
+
+*What it rests on:* that needs are met last in, first out, which is what the sequents say (45); that each word is there once, and each type is wanted in one place; and the hierarchy.
 
 ## Next
 
