@@ -23,6 +23,7 @@ import deficiency
 import holmberg
 import hungarian
 import fronted
+import heads
 import heights
 import incremental
 import incremental_norwegian
@@ -427,6 +428,15 @@ class Arrows(unittest.TestCase):
         self.assertEqual(len(displacement.orders(*base_orders.projection(4), free, True)), 24)
         lexicon, goal, most = brackets.NESTED
         self.assertEqual(displacement.orders(boxes.translate(lexicon), goal, free), boxes.orders(boxes.translate(lexicon), goal, most))
+
+    def test_heads(self):
+        for name, case in heads.CASES.items():
+            got, before = heads.compare(*case)
+            self.assertEqual(got, before, name)
+        four = heads.named(base_orders.projection(4)[0])
+        for marked, count in (('', 8), ('1', 8), ('3', 14), ('34', 18), ('1234', 24)):
+            self.assertEqual(len(heads.orders(four, 'l3', set(marked))), count)
+        self.assertTrue(heads.orders(heads.LET, 'l2', {'V'}) < heads.orders(heads.LET, 'l2', {'V'}, more=True))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

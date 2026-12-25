@@ -63,6 +63,7 @@ python3 fronted.py                 # fronted verbs, which can lack arguments, in
 python3 boxes.py                   # the domain is stated on the word that completes it, with a box (ARROWS.md, finding 34)
 python3 base_orders.py             # the assumptions behind the base orders, each switched off (finding 34)
 python3 displacement.py            # the base orders in a known logic: Lambek with Moortgat's displacement (ARROWS.md, finding 35)
+python3 heads.py                   # only the noun and the verb are marked, and a phrase inherits the mark (ARROWS.md, finding 36)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

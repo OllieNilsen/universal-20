@@ -923,11 +923,62 @@ If everything is ◇□, all orders come out. If nothing is, there are 4, 8 and 
 
 *Is it new?* The logic is not. In that article, islands are also made as domains are in finding 34: *during* gives a □, and the whole phrase then needs a ◇ around it (Morrill 1994). I have found no use of it for Universal 20 in a short search. Steedman derives such orders in CCG, with 22 and not 14 (finding 29 has the comparison with Williams, who gets the same 22).
 
+**36. Only the noun and the verb are marked** (`python/heads.py`). In finding 35, whatever does not lack a level is ◇□, and this was a condition on the whole lexicon. It can be replaced by something smaller.
+
+*The observation.* A phrase that lacks a level is one that does not have the lowest word of its projection in it. *Num* without its noun lacks a level. *Kissed* without its object does not, since it has the verb in it. So the condition is really: *what can be displaced has the noun or the verb of its projection in it*. For noun phrases, this is what Cinque (2005) says about movement.
+
+*The logic.* N and V have a ◇ in the lexicon, and no other word does, except that an argument has one of its own kind. The structural rules are now:
+
+| | |
+|---|---|
+| Displace | ◇A ⊗ (B ⊗ C) ⊢ B ⊗ (◇A ⊗ C) |
+| Rebracket | ◇A ⊗ (B ⊗ C) ⊢ (◇A ⊗ B) ⊗ C |
+| Inherit | ◇A ⊗ B ⊢ ◇(A ⊗ B), and B ⊗ ◇A ⊢ ◇(B ⊗ A) |
+| Drop, Double | ◇A ⊢ A, and ◇A ⊢ ◇◇A |
+
+The first two are the mirror image of the pair that Moortgat uses for extraction. Rebracketing is no longer free, only what is marked can do it. This has to be so. If it were free, words that do not form a phrase could inherit a mark. Drop and Double are the laws of the exponential ! of linear logic, without its copying and deleting. They take the place of the □ here. Inherit is what linguists call projection: a phrase has the mark of its head.
+
+*What follows.* Nobody has to say that *Num* or an auxiliary cannot be displaced alone. It has no mark, and there is no marked head in it to inherit one from.
+
+> **Theorem.** For a projection of n words, of which only the lowest is marked, the derivable orders are exactly those without 2-1-3.
+
+*Proof.* (a) At first, every part of the structure that has the word n in it consists of the words from some k to n. The two rules only displace such a part, and only to the left. They take away one part with n in it, and what they put together instead (B ⊗ C) does not have n in it. So this stays true. Then, if a phrase with b in it goes to the left of a, and b < c, it has c in it too, unless c is already further to the left. The rest is as in finding 35. (b) Also as in finding 35. The phrase that is displaced has n in it, so it is marked, and Rebracket puts it at the left edge of what 1 takes. ∎
+
+*Checked.* The same orders as in finding 35 in all seven cases: three, four and five words (5, 14, 42), an adverb with a verb and its object (6), two verbs with a name each (18), and two with domains (84 and 180). The program treats a part of the structure as marked if it has a marked head in it, which is what the last rules amount to.
+
+*Which word is marked matters.* With four words:
+
+| Marked | Orders | |
+|---|---|---|
+| nothing | 8 | |
+| the highest word | 8 | the same number |
+| the noun | 14 | without 2-1-3 |
+| the word above the noun, instead | 14 | others: some have 2-1-3 |
+| the noun and the word above it | 18 | some have 2-1-3 |
+| everything | 24 | |
+
+So the orders of Universal 20 come from the mark being on the lowest word, and on no other.
+
+*Arguments.* The mark of an argument must not be inherited by the phrase that it is in. If it were, a verb like *let* could be displaced together with its object, although its lower verb is missing. This is the distinction between projecting and being embedded again. It is the only place where it is needed here.
+
+*A gain for topics.* In finding 33, it had to be assumed that a fronted phrase can lack arguments, and no level, to exclude \**Ha vil jeg ikke kysset 'a*. This is the same condition: *ha* has no verb phrase in it, and so no mark. It still excludes adverbs as topics.
+
+*What is still stipulated:*
+
+1. N and V are marked. This is one mark for each kind of projection, on the word that it is built on, which is the word that wants no level.
+2. A phrase inherits the mark of its head, but not of its arguments.
+3. Displacement goes to the left.
+4. Which words complete a domain (34).
+
+So a condition on all types has become a mark on two kinds of words. It is a restatement in terms that are needed anyway (heads, projection), more than an explanation, since one can still ask why N and V have the mark. The third is now the strangest. In the word-by-word system it follows from the direction of time.
+
+*Not shown:* cut elimination for this combination. Inherit is a rule that I have added. Rules like it are discussed for ◇ in type-logical grammar, but I have not looked up what is known about it together with Displace.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. The logic in finding 35: why displacement only goes to the left, and why what lacks a level is not ◇□. Is the last one the same as the ban on wanting a □ (34)?
+1. Why displacement only goes to the left (35, 36). Does it follow from the word-by-word system, where it comes from the direction of time?
 2. Cut elimination and a model for that logic. The exact relation between it and the word-by-word system. Read Kurtonina and Moortgat (1997), Vermaat (2006), and the rest of Johnson (1998) and Morrill (2000).
 3. How strong the grammar is without a limit on open arguments (7).
 
