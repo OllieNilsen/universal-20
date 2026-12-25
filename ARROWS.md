@@ -1011,12 +1011,70 @@ Dissolve is what is left of Inherit, and Drop and Double are gone. It says that 
 3. Full noun phrases can be lifted over a verb.
 4. Which words complete a domain (34).
 
+**38. Displacement without a displacement rule: what has been heard, and what is to come** (`python/zones.py`). Moortgat's rule is a structural rule, and so a stipulation, and there were three of them in finding 37. Øystein Nilsen's view is that structural rules should not be allowed at all. Here there are none.
+
+*The system.* A sequent has two zones. Δ is what has been heard and is kept. Ω is the words to come, in their order.
+
+> Δ ; Ω ⊢ B: what is kept, together with the words to come, makes a B.
+
+| Rule | To prove | prove |
+|---|---|---|
+| End | A ; · ⊢ A | |
+| Hear | Δ ; w, Ω ⊢ B | Δ, w ; Ω ⊢ B |
+| Use | Δ, Δ′, A ⊸ C ; Ω, Ω′ ⊢ B | Δ ; Ω ⊢ A and Δ′, C ; Ω′ ⊢ B |
+| Domain | Δ ; Ω, Ω′ ⊢ B | · ; Ω ⊢ □A and Δ, A ; Ω′ ⊢ B |
+
+Use is the ordinary rule for ⊸ on the left, with both zones divided between the premises. One condition is added: *what still lacks a level is not kept. It is used at once.*
+
+There is one arrow, with no side. The orders are the same as before in every case: 5, 14, 42 and 132 for a projection, 6 for an adverb with a verb and its object, 18 for two verbs with names, 84 and 180 with domains, and 16 with *let*.
+
+*N Dem A* as an example, where A gives a level and Dem takes it:
+
+| Heard | Kept | To come | Goal |
+|---|---|---|---|
+| | · | N, Dem, A | d |
+| N | n₀ | Dem, A | d |
+| Dem, used at once: it needs an n₁ | n₀ | A | n₁ |
+| A, used at once: it needs an n₀ | n₀ | · | n₀ |
+
+N is kept, and is still there when A wants it. This is all that displacement is. In the terms of finding 35, what is passed on to the proof of what Dem wants is what has been displaced over Dem.
+
+*Why to the left.* What has been heard can be kept and used later. What has not been heard cannot be used yet. So something can come before the place where it belongs, and not after it. This is the direction of time, and nothing else has to be said.
+
+> **Theorem.** For a projection of n words, the derivable orders are exactly those without 2-1-3.
+
+*Proof.* (a) Suppose that b comes before a, and a before c, with a < b < c. When a is heard, b still lacks a level, since c is part of what it wants. So b has not been kept, but used, and what is being proved is what it wants, a phrase of lower words. The word a is heard within that proof, and has to be used there. But then what is proved has the level of a or a higher one, which is more than b wants. (b) Let the order be u 1 v. Without 2-1-3, every word in u is lower than every word in v. By induction, u is a complete phrase k, and is kept. Then 1 is used at once, and k ; v ⊢ must give what it wants. This is the same as proving · ; k, v ⊢, which is possible by induction, as the order k v has no 2-1-3 either. ∎
+
+*What has become of the assumptions in finding 34:*
+
+| | Now |
+|---|---|
+| Only the last goal can be met; a goal is met only if nothing found after it is unused | follows: a proof within a proof has to be finished first |
+| Found phrases can be taken past goals (composition) | follows: what is kept is there for the proof of an argument |
+| Levels can be predicted, arguments cannot | not needed. Anything can be predicted |
+| Only what was found last can be taken | optional, see below |
+| What wants a level does not wait | still assumed |
+
+*Is there permutation in disguise?* Nearly. If what is kept has no order, that is the exchange of ordinary linear logic, within that zone. But it is not needed. If what is kept is a stack, so that what was kept last is used first, all the orders of a projection and of domains stay the same. Only the two verbs with names go from 18 orders to 12, as in finding 34. So whether arguments can be scrambled depends on this.
+
+*Domains.* A domain is what is proved with nothing kept. This is a clearer form of the bracket: nothing that was heard before can be used in it. If a domain could use what has been kept, there would be 180 orders for an adverb, a verb and [Dem Num A N], instead of 84. It also suggests how topics leave a domain: a silent phrase is something that is kept and may be passed on (31).
+
+*What is stipulated now:*
+
+1. The form of the sequents: what is heard can be kept, and what is to come has an order.
+2. What lacks a level is not kept. If everything can be kept, all orders are derived (6, 24, 120).
+3. Which words complete a domain (34).
+
+So 2 is what is left of "no lifting to lower". Verbs that lack an object can be kept, and that is what gives V X D. Finding 14 came to the same question from Norwegian: what can be kept?
+
+*Is it new?* Sequents with an ordered zone and a linear one are those of ordered linear logic (Polakow and Pfenning 1999), which has been used for parsing. Linear logic has been used for fillers that wait for their gaps (Hodas 1992). I know both only from abstracts. The condition in 2 is not from there, and I have not found an application to Universal 20.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Why displacement only goes to the left (35 to 37). Does it follow from the word-by-word system, where it comes from the direction of time?
-2. Cut elimination and a model for that logic. The exact relation between it and the word-by-word system. Read Kurtonina and Moortgat (1997), Vermaat (2006), and the rest of Johnson (1998) and Morrill (2000).
+1. Why what lacks a level is not kept (38). Is it the same as in finding 14, where a language can restrict what is kept?
+2. The exact relation of finding 38 to ordered linear logic (Polakow and Pfenning 1999): is cut admissible, with the condition on what is kept?
 3. How strong the grammar is without a limit on open arguments (7).
 
 *Parked,* since it goes beyond the base orders:
@@ -1065,5 +1123,6 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 | De Clercq, Caha, Starke and Vanden Wyngaerd, *Nanosyntax* (survey article) | Read. See finding 30 |
 | Starke (2018), *Complex left branches, spellout, and prefixes* | Pages 239, 240, 242, 246–248, in the preview on Google Books. See finding 32 |
 | Starke (2009) | Not read |
+| Polakow and Pfenning (1999), *Natural deduction for intuitionistic non-commutative linear logic*; Hodas (1992), *Specifying filler-gap dependency parsers in a linear-logic programming language* | Only the abstracts |
 | Cremers (1999), *A note on categorial grammar, disharmony and permutation*, aclanthology.org E99-1044 | Read (two pages). The collapse with crossed composition |
 | Kurtonina and Moortgat (1997), *Structural control*; Vermaat (2006), *The Logic of Variation* | Not read. Known through the Stanford Encyclopedia and abstracts |

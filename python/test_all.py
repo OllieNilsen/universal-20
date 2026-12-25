@@ -25,6 +25,7 @@ import hungarian
 import fronted
 import heads
 import taken
+import zones
 import heights
 import incremental
 import incremental_norwegian
@@ -447,6 +448,18 @@ class Arrows(unittest.TestCase):
         four = base_orders.projection(4)
         self.assertEqual(taken.orders(*four, remnants=True) - taken.orders(*four), {tuple('3142'), tuple('3241')})
         self.assertNotIn(('V', 'X', 'D'), taken.orders(*base_orders.ARGUMENT, lift=False))
+
+    def test_zones(self):
+        for n in (3, 4, 5, 6):
+            self.assertEqual(zones.orders(*base_orders.projection(n)), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+        for name, (lexicon, goal, _) in heads.CASES.items():
+            if not name.endswith(' words'):
+                self.assertEqual(zones.orders(lexicon, goal), taken.orders(lexicon, goal), name)
+        for case in (*map(base_orders.projection, (3, 4, 5)), base_orders.ARGUMENT, base_orders.CLUSTER):
+            self.assertEqual(zones.orders(*case, stack=True), base_orders.orders(*case))
+        lexicon, goal, most = brackets.NESTED
+        self.assertEqual(zones.orders(boxes.translate(lexicon), goal, stack=True), boxes.orders(boxes.translate(lexicon), goal, most))
+        self.assertEqual(len(zones.orders(*base_orders.projection(4), keep_all=True)), 24)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
