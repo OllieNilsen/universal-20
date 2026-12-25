@@ -22,6 +22,8 @@ import crossing
 import deficiency
 import holmberg
 import hungarian
+import incremental
+import incremental_norwegian
 import lambek
 import lifting
 import one_rule_clauses
@@ -155,6 +157,25 @@ class Arrows(unittest.TestCase):
             for prefix in (True, False):
                 for clause in hungarian.CLAUSES:
                     self.assertEqual(arrows_clusters.hungarian_orders(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
+
+    def test_incremental(self):
+        for n in (2, 3, 4, 5, 6):
+            self.assertEqual(incremental.noun(n), {p for p in permutations(range(1, n + 1)) if open_lifting.avoids_213(p)})
+        for kind in incremental.OBJECTS:
+            for x in (1, 2):
+                paper = systems.orders((*(f'X{i}' for i in range(x, 0, -1)), 'V', 'O'), 'follow', ('level',), (kind,))
+                self.assertEqual(incremental.objects(kind, x), paper, (kind, x))
+        self.assertIn('V O X1', incremental.objects('plain', 1, everything=True))
+        for n in (2, 3, 4):
+            self.assertEqual(incremental.clusters(n), arrows_clusters.clusters(n))
+        self.assertEqual(len(incremental.clusters(2, order='any')), 9)
+        for n in (2, 3, 4, 5):
+            for prefix in (True, False):
+                self.assertEqual(incremental.hungarian(n, prefix, strict=True), hungarian.chain(n, prefix, 'nonneutral'))
+
+    def test_incremental_norwegian(self):
+        wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
+        self.assertEqual(wrong, {'the 51 from 2003': [], 'the 10 from 2005': ['2b+ikke'], 'parasitic gaps': [], 'judged later': []})
 
     def test_theorems(self):
         """Composition is a theorem. An object cannot be lifted over its verb."""

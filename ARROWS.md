@@ -28,6 +28,8 @@ Lexical, and expected to stay: which words are lifted, which verbs wait, which p
 | 14 | One host, and blocking, in Romance | 5.3 | **Open.** Try: a clitic combines tightly with its host |
 | 15 | No lifted pronouns with simple noun phrases (Universal 25) | 5.5 | **Open.** Perhaps a matter of the lexicon |
 
+The last column is about the system with two arrows. Finding 7 describes a second system, which does without 1, 2, 3 and 6 as well as without the second arrow, but has assumptions of its own.
+
 ## Findings
 
 **1. The two rules are not arbitrary** (`python/arrows_rules.py`). I took all rules that regroup two phrases or swap a word or a phrase, with every choice of loose and tight: 40 rules, and all sets of at most three. They give 217 different sets of orders for four words. No single rule gives No 213, and only one pair does: Regroup and Swap as above. This does not explain the rules, but it shows that there is no equally simple alternative of this kind.
@@ -48,13 +50,36 @@ This is the idea in Moortgat (1999), where the key comes from the clause and is 
 
 **5. Simple extraction is too free for fronted verbs.** *Jeg har ikke kysset 'a* is fine. If any word could be moved to the front from there, \**Kysset har jeg ikke 'a* would be derived. So number 12 cannot be solved with Moortgat's rules for extraction alone. What moves probably has to be at the edge of its phrase first, as in Fox and Pesetsky.
 
+**6. One arrow with keys only: no success so far** (`python/arrows_keys.py`). The idea was to derive the two arrows from one arrow and one pair of residuated operators. All words are locked, the clause supplies one key, and a projecting word shares its key with its argument, while an embedding word asks for a phrase with a key of its own. I tried every triple of rules (keep the order, swap, regroup) with every choice of keys before and after, adding at most one key per rule, in three versions: with one key from the goal, and with keys left behind, with and without a lock on the noun. None gives No 213. In none of these rules does it matter whether something is a word or a phrase, so this does not show that unary operators cannot do it. It shows that sharing keys is not enough by itself.
+
+**7. A proof built one word at a time needs neither structural rules nor two arrows** (`python/incremental.py`). Take linear logic, where the order of the hypotheses plays no role, and build the proof from left to right. A word x -o y that comes after its x takes it. A word that comes before its x can predict it: x becomes a goal, and a goal is met by the next thing that is complete. Goals are met last in, first out.
+
+- For two to six words, this gives exactly the orders without 2-1-3. If 2 comes first, it predicts its argument. Then 1 comes, and it has to predict 2, since 2 is not complete. When 3 comes, only the last goal can be met, and that is the wrong one: 3 is the argument of 2, and not of 1.
+- With one more assumption, *only levels of the hierarchy can be goals*, it gives the same orders as the first paper for a verb, one object of each kind and one or two adverbs. If every functor can predict, a plain object can follow its verb, and a lifted one can precede it.
+- If what has been found is also used last in, first out, verb clusters come out as in finding 3 (up to four verbs), again without waiting. If it can be used in any order, there are 9 orders for two verbs instead of 3.
+- A weak pronoun has to come directly after the verb phrase it takes, with no goal in between. This is One lift.
+- If a word can only predict when nothing has been found, and has to give exactly what is wanted, the result is Hungarian after negation or focus, for two to five verbs, with and without a prefix. This was designed with the data known. Neutral clauses are not covered.
+
+What this does to the table: 1 (functors follow) is no longer about order. A functor that follows finds its argument, and one that precedes has to predict it. 2, 3 and 6 are not needed. Two arrows are not needed either, for these data: what matters is whether the argument is a level. A verb like *think*, which wants a whole clause, will be a test, since its argument is a level too, but a new hierarchy starts there.
+
+What is assumed instead: goals and found things are each used last in, first out; only levels can be goals; and a functor can reach what was found last past a goal. The first of these is a claim about memory, and it is not new to build proofs of this kind from left to right: Johnson (1998) and Morrill (2000) do it with proof nets, to explain what is hard to understand. So far I have read only their opening sections. Both use the count of unmet dependencies to explain difficulty, and leave word order to the directions in the types; here there are no directions, and the order in which goals are met does that work. A question this raises is why a limit on memory should show up as a limit on grammars.
+
+**8. Norwegian one word at a time: described, but not derived** (`python/incremental_norwegian.py`). The program agrees with all of the 51 judgements from 2003, 9 of the 10 from 2005 (it wrongly rejects *x v9 S Ow Iw a4*), and the nine others. But this says little:
+
+- I revised it several times with the judgements in view.
+- It has six conditions, and verb second is assumed on top of them. The first paper has five and verb second. Two of the six are switched off without any effect on the judgements (*topic*) or with an effect on a single one (*strict*). With no conditions at all, 51 of the 61 are right.
+- On twelve sets of words that I had not looked at while building it (4,944 orders), it derives all 64 orders that the grammar of the first paper derives, and 14 more. All 14 have a fronted phrase and an auxiliary, as in *v9 v1 Ow S a4*, or a particle.
+
+So 10, 11 and 13 stay open. The one encouraging thing is that a single condition, *strict*, does the work of Norwegian 1 and resembles the Hungarian one. It is not the same condition: in Norwegian, one more step can follow a verb in front.
+
 ## Next
 
-1. Norwegian with a licence (10 and 11). If it works, Units, the obligatory order of adverbs and verbs, and verb second are the same thing: where the clause passes its key.
-2. Waiting (12), with the edge condition from finding 5. Compare Morrill's calculus of split strings.
-3. Generative power without a limit on open arguments (7).
-4. Clitics (14).
-5. Why these things are so: functors follow, projecting arrows have keys, swapped pairs are tight.
+1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
+2. Prove what finding 7 claims for any number of words, and find out how strong the grammar is without a limit on open arguments (7).
+3. What "goal" and "found" are in the logic. A goal is a type in a negative position, so this is where the Galois connected operators may belong. If only levels can be negative, the restriction on goals would follow from the types.
+4. Verbs that want a clause: is one arrow still enough?
+5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
+6. Clitics (14) and Universal 25 (15).
 
 ## Reading
 
@@ -65,5 +90,8 @@ This is the idea in Moortgat (1999), where the key comes from the clause and is 
 | Moortgat (1997), *Categorial type logics* | Not available here |
 | Morrill (1994), *Type Logical Grammar*, and later work on discontinuity | Not read |
 | Williams (2003), *Representation Theory* | Not available here. CAT is known only through Steedman |
+| Moortgat (2010), *Symmetric categorial grammar: residuation and Galois connections* | Most of it read. The Galois connected operators are used there for scope, and not for order |
+| Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
+| Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
 | Borer (2005), *In Name Only* | Only Potts's review |
 | Starke (2009, 2018) | Not available here |

@@ -39,6 +39,9 @@ python3 directions.py               # what does the work: the direction or the l
 python3 arrows.py                   # for the second paper: a small multimodal prover, with two arrows and two structural rules instead of the limit on lifting
 python3 arrows_rules.py             # which small sets of structural rules give which orders (ARROWS.md)
 python3 arrows_clusters.py          # verb clusters and Hungarian with two arrows (ARROWS.md)
+python3 arrows_keys.py              # one arrow and one pair of unary operators: no set of rules gives No 213 (ARROWS.md)
+python3 incremental.py              # linear logic, one word at a time: No 213, objects and clusters without structural rules (ARROWS.md)
+python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
 python3 words.py                    # the Norwegian clauses again, with a direction for every word and no lifting for order
