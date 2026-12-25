@@ -322,6 +322,8 @@ class Arrows(unittest.TestCase):
         self.assertFalse(any(ok and finite.climbs(('l9', f'l{i}')) for i, ok in finite.needs_lowering().items()))
         for a in (False, True):
             self.assertEqual(finite.with_object(a), complete.noun_phrase(True, True, a))
+        dutch = ('A1', 'A2', 'V1', 'V2')                                                       # the counterexample: lost if the infinitive is bigger
+        self.assertEqual([dutch in finite.participle(i) for i in ('l0', 'l1')], [True, False])
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

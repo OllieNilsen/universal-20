@@ -1,4 +1,6 @@
-"""Research for the second paper: no verb clusters across a finite clause, from the hierarchy alone. See ARROWS.md, finding 26.
+"""Research for the second paper: no verb clusters across a finite clause, from the hierarchy alone? REFUTED: see ARROWS.md, finding 26.
+If infinitives are bigger than participles, a participle over an infinitive lowers, but the two form clusters (participle() below).
+The grammar that is kept is complete.py, where it is stipulated which phrases are closed.
 
 There is no list of arguments here. Both clauses use the same levels: l0 for verb phrases, l1 with an adverb, l9 with finite tense.
 A word climbs if what it gives is at least as high in the hierarchy as what it takes, and in the same hierarchy. Otherwise it lowers.
@@ -81,6 +83,11 @@ def sentences(finite, adverb=False, rule='closed'):
     return out
 
 
+def participle(infinitive, rule='closed'):
+    """A participle V1 (which gives l0) over an infinitive V2 of the given height, each with a name."""
+    return orders({'A1': 'a1', 'A2': 'a2', 'V1': (infinitive, ('a1', 'l0')), 'V2': ('a2', infinitive)}, 'l0', rule)
+
+
 def with_object(adjective=False, rule='closed'):
     """An adverb X, a verb, and an object Dem (A) N. The verb takes the top of the noun's hierarchy, n3, and gives the bottom of its own."""
     top, out = 'n1' if adjective else 'n0', set()
@@ -113,3 +120,4 @@ if __name__ == '__main__':
     import complete
     for a in (False, True):
         print('An adverb, a verb and an object:', {k: (len(g), sum(map(complete.apart, g))) for k in ('all', 'climb', 'closed') for g in [with_object(a, k)]}, 'the same as with a list:', with_object(a) == complete.noun_phrase(True, True, a))
+    print('A participle over an infinitive, of the same size, and bigger:', *(sorted(map(' '.join, participle(i))) for i in ('l0', 'l1')))
