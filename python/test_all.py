@@ -24,6 +24,7 @@ import holmberg
 import hungarian
 import incremental
 import incremental_norwegian
+import individuation
 import keeping
 import lambek
 import levels
@@ -250,6 +251,17 @@ class Arrows(unittest.TestCase):
         names, matters, adds = narrowing.pairs()
         self.assertFalse(matters or any(x == 'Dem' for x, _ in adds))
         self.assertTrue({('A', 'Num'), ('Num', 'A')} <= adds)
+
+    def test_individuation(self):
+        for size in range(1, 6):                                                               # from a set alone, only trivial criteria
+            where = frozenset(range(size))
+            self.assertTrue(all(individuation.trivial(c) for given in (where, frozenset({where})) for c in individuation.recoverable(given, where)))
+        for n in (1, 2, 3):                                                                    # lost if there are exactly n things, unless n is one
+            for k, (yes, no) in individuation.lost(n).items():
+                self.assertEqual(yes == 0, k == n > 1)
+                self.assertTrue(yes == 0 or no == 0)
+        for s in individuation.back_to_events():
+            self.assertEqual('sing1' in s, 'dance1' in s)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

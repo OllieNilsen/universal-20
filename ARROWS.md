@@ -232,7 +232,7 @@ It would mean the same with *book* as with *cat*. It throws the noun away. If a 
 
 *Empty nouns*, as in *I'll take the red one* without *one*, are not a problem in themselves: there, the context supplies a noun meaning.
 
-**17. Real meanings: not stages, but narrowing** (`python/narrowing.py`). Finding 16 assumed that levels are stages of interpretation. I tested this with textbook meanings. A noun describes the groups made of cats, and is number-neutral. An adjective keeps the small ones (each member is small) or the heavy ones (the group is heavy). A numeral keeps the groups of two. A demonstrative keeps the one that is pointed at. The program goes through 7,920 small models.
+**17. Real meanings: not stages, but narrowing** (`python/narrowing.py`). *Finding 18 replaces narrowing with something more general.* Finding 16 assumed that levels are stages of interpretation. I tested this with textbook meanings. A noun describes the groups made of cats, and is number-neutral. An adjective keeps the small ones (each member is small) or the heavy ones (the group is heavy). A numeral keeps the groups of two. A demonstrative keeps the one that is pointed at. The program goes through 7,920 small models.
 
 *The stages fail.* A numeral that lowers does have a meaning, and one that uses what it takes: *put together anything you like from the members of these groups*. This turns *two cats* back into *cats*, and gives something else for *dogs*. So it is not true that such a word can only ignore its noun. Finding 16 holds in the models with stages, but noun phrases do not seem to be like that. Hence, that a word has to use what it takes is not enough.
 
@@ -260,6 +260,49 @@ There is no need for stages, for Löb's rule or for a condition on types. The ba
 
 *Is it new?* Quantized and cumulative are Krifka's notions. Zamparelli's *Layers in the Determiner Phrase* maps layers of the noun phrase to kinds of meaning, and must be read before anything is claimed.
 
+**18. Nouns individuate, and what is lost does not come back** (`python/individuation.py`). This is Øystein Nilsen's idea, from work that he never wrote up. Baker (2003) argues that only nouns have a criterion of identity: only they fit in *this is the same ... as that*. Gupta (1980) gives this a logic, after Geach: a common noun says what it applies to, and also what counts as the same one. National Airlines can serve more passengers than persons, although every passenger is a person. Nilsen's suggestion for finding 15 is that lowering is not banned as such. There are semantic conditions on when it can happen.
+
+*The model.* The domain consists of stages, bits of the lives of things. An adjective is a set of stages. A noun is a set of stages with a criterion, which divides the stages into things. A numeral counts things. It gives a set of groups, and a group is just the stages in it. A demonstrative gives one group.
+
+*A numeral needs a noun below it.* The same five stages can be counted as anything from one to five things. So a set alone has no number, and *two red* is not false but incoherent. This puts the noun before the numeral, with nothing stipulated about levels.
+
+*No criterion from nowhere.* Let a word that is not lexical be one that brings no information about particular stages. In the usual way (Tarski), what it gives has to be invariant: it cannot tell apart what its argument does not tell apart. Then there are only two criteria that it can give for a set: everything is one thing, or every stage is a thing of its own. So nothing but a lexical word can turn an adjective into a noun.
+
+*Lowering.* The same reasoning shows when a word that lowers can have a meaning:
+
+| After | Can the things of the noun be recovered? |
+|---|---|
+| an adjective | yes, the criterion is still there |
+| the numeral *n*, if there are more than *n* things | yes, by comparing the groups |
+| the numeral *n*, if there are exactly *n* things | no |
+| a demonstrative | no: only the trivial criteria are left |
+
+A numeral that lowers would therefore fail whenever the numeral below it is exactly right. Instead of the ban, we have:
+
+> What a word has lost can only be replaced by a word that brings its own.
+
+Such words exist, and they are nouns: *pair*, *kind*, *piece*, *group*. They lower, and they start a new projection. In *two of those three cats*, there is a second noun phrase, whose noun is silent.
+
+*Extended projections.* This suggests what an extended projection is: the stretch in which everything is about the individuation that the lexical head brought. That is close to Grimshaw's idea, but with content. It also takes care of *fake* (finding 17). A fake gun need not be a gun, but we count fake guns as we count guns. *Fake* changes what the noun applies to, and leaves the criterion alone.
+
+*Verbs, aspect and tense.* Narrowing is wrong here. Aspect does not narrow a set of events. It gives something else, a set of times: for the progressive, times during the event, for the perfect, times after it. In doing so it loses the events. If singing and dancing take place at the same time, *is singing* and *is dancing* are true at the same times, and no word that is not lexical can get the singing back. So the same principle covers both noun phrases and clauses. Verbs that take a clause, such as *see* and *claim*, lower from the clause to events, and they do so by bringing events of their own. As for the order, aspect needs events and tense needs times, so the verb comes before aspect, and aspect before tense.
+
+*Counting events* needs a noun as well: Norwegian *tre ganger*, English *three times*. This is what we expect if verbs have no criterion. English *twice* would have to contain one.
+
+*The categories*, on this view:
+
+| | A set | A criterion of identity |
+|---|---|---|
+| Adjective | of stages | no |
+| Noun | of stages | yes |
+| Verb | of events | no (but see below) |
+
+For Baker, what sets verbs apart is that they have a subject. This has not been worked into the model.
+
+*What does not follow.* (1) That numerals are above adjectives. An adjective does not need a criterion, so nothing stops it from applying to groups. (2) The order within one kind of meaning, such as perfect, modals and negation, which all concern times or worlds here. (3) What a group is had to be decided. If groups remember their members, a numeral loses nothing, and it could be undone. *The same two cats* suggests that something is remembered. (4) If a verb brings events, something must say which events are the same one, so the *no* in the table may be too simple. (5) Classifiers seem to bring a criterion, but are usually put inside the projection of the noun. (6) Mass nouns.
+
+*Is it new?* The parts are not. Besides Geach, Gupta and Baker: Krifka (1990) and Barker (1999) on counting ships and passengers, where the counting may be of events and not of things; Chatzikyriakidis and Luo (2018), who treat a common noun as a type with an equivalence relation, in type theory. Ramchand and Svenonius (2014) derive C > T > V from kinds of meaning (events, situations, propositions), and leave the finer order as a residue. This is the same division as here, so it is not our discovery. What I have not seen is that the ban on lowering follows from what is lost. All of these are known to me only through abstracts and descriptions, and have to be read.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -267,7 +310,7 @@ There is no need for stages, for Löb's rule or for a condition on types. The ba
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Narrowing (finding 17): *fake* and *alleged*, why numerals are above adjectives, and whether anything like it holds of verbs, tense and aspect. Then lifting over functors that lower.
+6. Individuation (finding 18): what groups remember, classifiers, whether events have a criterion of identity, and why numerals are above adjectives. Read Ramchand and Svenonius first. Then lifting over functors that lower.
 7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
@@ -285,6 +328,11 @@ There is no need for stages, for Löb's rule or for a condition on types. The ba
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
 | Svenonius, *The Workspace as a source of Hierarchy in Extended Projections* (Nordlyd) | Not read. septentrio.uit.no |
+| Baker (2003), *Lexical Categories* | Not read. Known through a review and descriptions |
+| Gupta (1980), *The Logic of Common Nouns* | Not read, known through others |
+| Ramchand and Svenonius (2014), *Deriving the functional hierarchy* | Only the abstract. munin.uit.no/handle/10037/6890, which did not answer |
+| Chatzikyriakidis and Luo (2018), *Identity criteria of common nouns and dot-types for copredication* | Only the abstract |
+| Krifka (1990), *Four thousand ships passed through the lock*; Barker (1999), *Individuation and quantification* | Known through others |
 | Zamparelli, *Layers in the Determiner Phrase* | Not read. Known through descriptions and a review |
 | Grimshaw (2005), *Extended projection* | Not read, known through others |
 | Nakano (2000); Atkey and McBride (2013), on guarded recursion | Known only through later papers, such as arXiv 1606.09455 |
