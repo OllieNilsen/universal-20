@@ -72,12 +72,32 @@ What is assumed instead: goals and found things are each used last in, first out
 
 So 10, 11 and 13 stay open. The one encouraging thing is that a single condition, *strict*, does the work of Norwegian 1 and resembles the Hungarian one. It is not the same condition: in Norwegian, one more step can follow a verb in front.
 
+**9. Which types can be goals** (`python/polarity.py`). In focused proof search (Andreoli 1992), atomic types are positive or negative. If the argument of a functor is positive, it must be there already. If it is negative, it becomes a goal, and it does not matter whether it is there already or comes later. So "can be found or predicted" is one rule, and the assumption in finding 7 becomes: *levels are negative, and entities are positive*. This restates the assumption in terms that logic has for other reasons. It does not explain why levels are the negative ones.
+
+| Levels | A functor can reach past a goal | Orders of 2, 3, 4, 5 words |
+|---|---|---|
+| negative | yes | 2, 5, 14, 42: No 213 |
+| negative | no | 2, 4, 8, 16: each word goes at one edge of what it takes |
+| positive | either | 1, 1, 1, 1: every functor follows |
+
+So reaching past a goal is what composition was in the first paper. It is needed for 3-1-2, as in N Dem A, and it remains an assumption.
+
+*No 213 for any number of words.* The words are 1 to n, and each takes the phrase that the next one heads. (a) Suppose that b comes before a, and a before c, with a < b < c. When a comes, b is not complete, since c is inside its argument. So a has to predict, and its goal lies above that of b. The goal of a needs a phrase that contains b, and b needs one that contains c. When c has come, the goal of b cannot be met, because the goal of a is in the way. (b) Suppose that there is no 2-1-3, and that the order is u 1 v. Every word in u is then lower in the hierarchy than every word in v. By induction u is complete when 1 comes. If v is empty, 1 takes u. If not, 1 predicts its argument, the lowest word of v takes u past that goal, and by induction v meets the goal. If u is empty, v contains the noun.
+
+*Holmberg's Generalization without a mark.* Suppose that the verb can predict its object, that is, that this entity is negative. The object can then follow the verb, but only if nothing comes between them: V O X and X V O, but not V X O. These are the same orders as those of a weak pronoun after the verb, with one, two and three adverbs. So One lift may be the difference between an object that the verb predicts (weak) and an object that takes the verb (full). The catch is that such an object can also precede the verb, which is wrong for Norwegian. It might be right for clitics in Romance. This is the most promising result of this round.
+
+*Topics.* Let a functor that wants a functor predict by supposing: an object of type (e -o clause) -o clause supposes an e, and predicts a clause. It then comes before the clause, and the supposed e waits for its verb. A marked object has to take the last thing that came, so it cannot do this, and a weak pronoun is no topic. This would settle 12 without a rule for waiting. The catch is that an object lifted over the verb could do the same, and it would then precede the verb in the middle of a clause. So something must allow this for clauses and not for verb phrases.
+
+*Clauses under a verb.* In *X think that V*, one arrow lets the words of the two clauses mix: 4 of the 14 orders split the lower clause. If *think* wants a boxed clause, and nothing before a goal for one can be used until it is met, 1 of 11 is still split (V X that think). This is the usual work of the residuated operators, but it is not enough here.
+
+*The Galois connected operators.* They have done no work yet. A -> 0(A0) is lifting, so they may be a way to write "lifted", but what was needed here was polarity. That may be the better tool.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
-2. Prove what finding 7 claims for any number of words, and find out how strong the grammar is without a limit on open arguments (7).
-3. What "goal" and "found" are in the logic. A goal is a type in a negative position, so this is where the Galois connected operators may belong. If only levels can be negative, the restriction on goals would follow from the types.
-4. Verbs that want a clause: is one arrow still enough?
+2. Find out how strong the grammar is without a limit on open arguments (7).
+3. The two catches in finding 9: a predicted object that cannot precede its verb, and supposing for clauses only. Try the first on Norwegian and on Romance clitics. If it holds up, One lift, the ban on weak topics and Universal 25 may have one source, the polarity of pronouns.
+4. The last split order with verbs that want a clause.
 5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
 6. Clitics (14) and Universal 25 (15).
 

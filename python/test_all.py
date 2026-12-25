@@ -36,6 +36,7 @@ import weak_pronouns
 import words
 import words_romance
 import participles
+import polarity
 import pieces
 import romance
 import power
@@ -172,6 +173,19 @@ class Arrows(unittest.TestCase):
         for n in (2, 3, 4, 5):
             for prefix in (True, False):
                 self.assertEqual(incremental.hungarian(n, prefix, strict=True), hungarian.chain(n, prefix, 'nonneutral'))
+
+    def test_polarity(self):
+        good = {p for p in permutations((1, 2, 3, 4)) if open_lifting.avoids_213(p)}
+        self.assertEqual(polarity.noun(4), good)
+        self.assertEqual([len(polarity.noun(n, reach=False)) for n in (2, 3, 4, 5)], [2, 4, 8, 16])
+        self.assertEqual(polarity.noun(4, negative=''), {(4, 3, 2, 1)})
+        for x in (1, 2, 3):
+            predicted, weak = polarity.predicted_pronoun(x)
+            self.assertEqual(predicted, weak)
+        self.assertNotIn('V X O', polarity.objects('plain', negative='lce'))
+        self.assertTrue(all(o[0] == 'O' for o in polarity.topics('lifted', ('clause',))))
+        self.assertEqual(polarity.topics('marked', ('clause',)), set())
+        self.assertEqual([len(polarity.clauses(b)) for b in (False, True)], [14, 11])
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
