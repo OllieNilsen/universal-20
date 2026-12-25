@@ -90,7 +90,7 @@ cargo run --release --example one_rule   # the learning simulation with this gra
 
 [CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
 
-[ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
+[SYSTEM.md](SYSTEM.md) states the formal system on one page. [ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
 
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 
