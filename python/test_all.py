@@ -411,8 +411,8 @@ class Arrows(unittest.TestCase):
                             ('arguments', (5, 14, 42, 5, 10)), ('found', (5, 14, 42, 6, 18)), ('meet', (5, 14, 42, 6, 14))):
             self.assertEqual(tuple(len(base_orders.orders(*c, base_orders.ALL - {off})) for c in cases), counts, off)
         for n in (4, 5):
-            separable = {p for p in permutations(range(1, n + 1)) if williams_cat.in_cat(p)}
-            self.assertEqual(base_orders.orders(*base_orders.projection(n), base_orders.ALL - {'wait'}), separable)
+            waiting = {p for p in permutations(range(1, n + 1)) if base_orders.avoids(p, base_orders.NO_WAIT)}
+            self.assertEqual(base_orders.orders(*base_orders.projection(n), base_orders.ALL - {'wait'}), waiting)
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

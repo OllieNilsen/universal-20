@@ -867,7 +867,7 @@ To these come the hierarchy itself, which is in the types of the words, and for 
 - 2 belongs to focused proofs, where it would follow if what is negative is always dealt with at once. I have not shown that it does here.
 - 3 is composition.
 
-The 90 in the second row is a known number too: 6, 22, 90 are the separable orders, which Williams's rule gives (finding 29). So his system and this one differ in assumption 2.
+The numbers in the second row, 6, 22 and 90, are those of Williams's rule (finding 29), but the orders are not the same. His rule excludes 2-4-1-3 and 3-1-4-2. Without assumption 2, those two are derived, and 4-2-1-3 and 3-2-1-4 are excluded instead (checked for four and five words).
 
 (Finding 9 says that if levels are positive, every functor follows, which is one order. There, a functor could not wait for something that comes later. Here it can, as V does for D, so there are 4, 8 and 16.)
 

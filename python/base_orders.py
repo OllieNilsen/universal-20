@@ -10,7 +10,7 @@ A list has phrases that have been found and goals (wanted, given). There are no 
   arguments  arguments cannot be predicted
 
 python3 base_orders.py"""
-from itertools import permutations
+from itertools import combinations, permutations
 
 from boxes import ARGUMENTS, same
 from open_lifting import avoids_213
@@ -70,6 +70,14 @@ def orders(lexicon, goal, on=ALL):
     return out
 
 
+def avoids(o, patterns):
+    """No part of o has the order of one of the patterns."""
+    return not any(tuple(sorted(c).index(x) + 1 for x in c) in patterns for c in combinations(o, 4))
+
+
+NO_WAIT = {(4, 2, 1, 3), (3, 2, 1, 4)}                                                          # what is still excluded if words can wait for a level
+
+
 def projection(n):
     """n words, 1 the highest."""
     return {n: 'l0', **{n - i: (f'l{i - 1}', f'l{i}') for i in range(1, n)}}, f'l{n - 1}'
@@ -86,5 +94,6 @@ if __name__ == '__main__':
         new = [orders(*c, ALL - {name}) for c in (projection(3), projection(4), projection(5), ARGUMENT, CLUSTER)]
         print(f'without {name:9}:', [len(b) for b in new], *(f'{t}: more {sorted(" ".join(map(str, o)) for o in n - b)}, fewer {sorted(" ".join(map(str, o)) for o in b - n)}'
               for t, b, n in (('3 words', base[0], new[0]), ('X V D', base[3], new[3]), ('cluster', base[4], new[4])) if b != n))
+    print('without wait, exactly the orders with no 4213 and no 3214:', all(orders(*projection(n), ALL - {'wait'}) == {p for p in permutations(range(1, n + 1)) if avoids(p, NO_WAIT)} for n in (4, 5)))
     both = ALL - {'goals', 'meet', 'found'}
     print('without goals, found and meet:', [len(orders(*c, both)) for c in (projection(3), projection(4), projection(5), ARGUMENT, CLUSTER)])
