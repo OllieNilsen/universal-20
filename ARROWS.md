@@ -923,7 +923,7 @@ If everything is ◇□, all orders come out. If nothing is, there are 4, 8 and 
 
 *Is it new?* The logic is not. In that article, islands are also made as domains are in finding 34: *during* gives a □, and the whole phrase then needs a ◇ around it (Morrill 1994). I have found no use of it for Universal 20 in a short search. Steedman derives such orders in CCG, with 22 and not 14 (finding 29 has the comparison with Williams, who gets the same 22).
 
-**36. Only the noun and the verb are marked** (`python/heads.py`). In finding 35, whatever does not lack a level is ◇□, and this was a condition on the whole lexicon. It can be replaced by something smaller.
+**36. Only the noun and the verb are marked** (`python/heads.py`). (Finding 37 does without these marks.) In finding 35, whatever does not lack a level is ◇□, and this was a condition on the whole lexicon. It can be replaced by something smaller.
 
 *The observation.* A phrase that lacks a level is one that does not have the lowest word of its projection in it. *Num* without its noun lacks a level. *Kissed* without its object does not, since it has the verb in it. So the condition is really: *what can be displaced has the noun or the verb of its projection in it*. For noun phrases, this is what Cinque (2005) says about movement.
 
@@ -974,11 +974,48 @@ So a condition on all types has become a mark on two kinds of words. It is a res
 
 *Not shown:* cut elimination for this combination. Inherit is a rule that I have added. Rules like it are discussed for ◇ in type-logical grammar, but I have not looked up what is known about it together with Displace.
 
+**37. No word is marked: what is taken can be displaced** (`python/taken.py`). In finding 36, N and V have a ◇. Øystein Nilsen's objection is that it is odd to limit ◇ to lexical categories. It is, and it is not needed.
+
+*The idea.* Being displaceable is no property of a kind of word. It comes from being taken by something. Every word that takes a phrase wants a ◇:
+
+| | |
+|---|---|
+| Num | ◇n₀ ⊸ n₁ |
+| an auxiliary | ◇l₀ ⊸ l₁ |
+| *think* | ◇k ⊸ l₀ |
+
+◇A is what a phrase of type A is when there is a bracket around it. So there is a bracket if and only if something takes the phrase. Displacement applies to brackets, and *Num* without its noun is not in one, since nothing takes it. Nothing has to be said about N and V.
+
+| Rule | |
+|---|---|
+| Displace | ◇A ⊗ (B ⊗ C) ⊢ B ⊗ (◇A ⊗ C) |
+| Rebracket | ◇A ⊗ (B ⊗ C) ⊢ (◇A ⊗ B) ⊗ C |
+| Dissolve | ◇A ⊗ B ⊢ ◇(◇A ⊗ B) |
+
+Dissolve is what is left of Inherit, and Drop and Double are gone. It says that a bracket can go if there is another one at its left edge. So when something leaves a phrase, the rest has no bracket any more, and stays where it is. The bracket of a domain does not dissolve.
+
+> **Theorem.** For a projection of n words, the derivable orders are exactly those without 2-1-3.
+
+*Proof.* (a) Everything that is in a bracket is a complete phrase, with all the words from some k to n: it is so at first, and nothing leaves a bracket without dissolving it. Suppose that a < b < c, and that the order is b a c. What a takes has b and c in it, and is on one side of a at first. If b crosses a to the left, it does so inside a bracket, and c is in it too, since c > b. If b does not cross a, both were on the left. In both cases c has been to the left of a, and since a itself can only cross things together with all that is lower, it cannot come to the left of c again. (b) As in finding 35. If the order is u 1 v, then u is a phrase in a bracket. In what 1 takes, it can be put at the left edge, so that the bracket around both dissolves, and u is displaced over 1. ∎
+
+*Checked* for three to six words (5, 14, 42, 132). The seven cases of finding 36 have the same orders as there. A verb like *let*, which wants a noun phrase and then a level, has one order less (16 and not 17: *let V D X* is lost), and I do not know which is right.
+
+*The remnant matters.* If the rest keeps its bracket, it can be displaced on its own, past what has left it. Then there are 16 orders of four words, and 3-1-4-2 and 3-2-4-1 are among them. So Dissolve amounts to a ban on remnant movement within a projection. For noun phrases, this is part of what Cinque's condition says (what moves has the noun in it).
+
+*Objects.* A verb with its object still to come is not taken by anything, so V X D is lost, with an adverb between the verb and the object. It comes back if a full noun phrase can be lifted, ◇(d ⊸ l) ⊸ l. The noun phrase then takes the verb, and the verb can be displaced. This was in the first paper already, and in finding 12, where a full object is a functor on the verb and a weak pronoun is not. So the difference that Holmberg's Generalization needs comes from the same place as displacement. What a noun phrase takes must not lack a level. That is now said only in the type of lifted noun phrases.
+
+*What is stipulated now:*
+
+1. Words want ◇A, and never just A. This is one statement about functors, and not about categories. (Linear logic has the same shape in Girard's translation of ordinary implication, !A ⊸ B.)
+2. The three rules, all of them to the left.
+3. Full noun phrases can be lifted over a verb.
+4. Which words complete a domain (34).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Why displacement only goes to the left (35, 36). Does it follow from the word-by-word system, where it comes from the direction of time?
+1. Why displacement only goes to the left (35 to 37). Does it follow from the word-by-word system, where it comes from the direction of time?
 2. Cut elimination and a model for that logic. The exact relation between it and the word-by-word system. Read Kurtonina and Moortgat (1997), Vermaat (2006), and the rest of Johnson (1998) and Morrill (2000).
 3. How strong the grammar is without a limit on open arguments (7).
 
