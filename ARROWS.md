@@ -196,6 +196,24 @@ The second row has the orders in which only the noun moves, in Cinque's terms. I
 
 *Still assumed:* the licence itself, and that it belongs to the finite verb in Norwegian; that a silent phrase cannot wait at all, not even if it wants something; that a particle phrase put together with a verb that wants an object takes no more arguments; and the demands in finding 13.
 
+**15. Can a word that lowers be made contradictory?** (`python/levels.py`). This is Øystein Nilsen's question. Nothing in linear logic excludes a numeral of type n2 -o n1, which takes a phrase that already has a numeral and gives one of the level below. The levels are just atoms, and the logic does not know that they are ordered. With such a word, modifiers can be stacked without end: there are 47 stacks of at most four words on a noun, instead of 8. Can the logic itself rule this out, as Russell's types rule out his set?
+
+*Extended projections as one atom.* Let there be one atom for each extended projection, n for nouns and v for verbs. The levels are made from it with an operator ▷, "one step later": n1 is ▷n, and n2 is ▷▷n. This is close to Grimshaw's idea that a functional head has the same category as its lexical head, and differs only in its functional value. The numeral above is then ▷▷n -o ▷n.
+
+*Löb's rule.* In the logics where ▷ is used (provability logic, guarded recursion), this rule holds: if ▷A implies A, then A holds. It is a tamed version of Curry's paradox, which is a relative of Russell's. For us, it says that a language with a word that lowers has noun phrases without a noun. The word would apply to itself for ever. So:
+
+> If every projection needs its lexical head, no word lowers within a projection.
+
+This is not a contradiction in the logic, but a contradiction with headedness. In the simplest model, each atom has a height, and ▷ adds one. Raising and staying are always possible. Lowering forces the height to be infinite, which means that the atom holds with no word for it. In general, a lexicon collapses in this way if and only if there is a circle of words that lowers in total.
+
+*Where a new projection begins*, lowering is needed. A verb takes n3 and gives v0. This is fine, since the atoms are different. But it is not enough. A noun such as *claim* takes a clause, and the clause can contain a noun phrase. This makes a circle, and the lexicon collapses, although languages embed in just this way. The remedy is that a finished projection is closed: what is outside can only use it if it holds at every stage. Then embedding is fine, and lowering within a projection still collapses. In guarded type theory, quantifying over clocks does this work (Atkey and McBride 2013, known only through later papers). So an extended projection would be what runs on one clock, and its boundary the place where the clock is closed off.
+
+*Where it breaks.* In these logics, whatever holds now holds later too. So a word that can apply at one stage can also apply at any later one. An adjective could then be put on top of a numeral, and the hierarchy is gone: all orders of A, Num and Dem on a noun are possible. So ▷ cannot simply be added to the logic of derivations. For now, there are two parts: derivations in linear logic, where a word applies only up to its own level, and a condition on lexicons, that they do not collapse. This is better than a list of forbidden types, since it follows from headedness, but it is still a condition on the lexicon. It amounts to saying that the levels can be numbered consistently, much as formulas are stratified in Quine's set theory.
+
+*Is it new?* After one search, I have found nothing that uses Löb's rule for extended projections. Svenonius describes the hierarchy as a finite automaton with a monotonicity property. This is related, and has to be read.
+
+*Not done.* The original idea was a limit on lifting: nothing is lifted over a functor that gives something lower than what it takes. If there are no such functors within a projection, there is nothing to lift over. What this does for the limit on lifting in the first paper has not been checked.
+
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
@@ -203,7 +221,8 @@ The second row has the orders in which only the noun moves, in Cinque's terms. I
 3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Not urgent: the clearest cases first, mixed with controls. Islands are left for later work on A-bar movement.
 4. The last split order with verbs that want a clause.
 5. The logic of keeping (finding 14), with a unary operator as the licence. Does Hungarian fit, where the licence came from the top of the clause (finding 4)?
-6. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
+6. A logic of levels in which words do not apply later than their own level, but Löb's rule still holds (finding 15). Then lifting.
+7. Clitics (14) and Universal 25 (15). A Romance clitic before its verb is an entity that is kept. Verbs that wait are the problem (finding 10).
 
 ## Reading
 
@@ -219,5 +238,8 @@ The second row has the orders in which only the noun moves, in Cinque's terms. I
 | Moortgat (2010), *Symmetric categorial grammar: residuation and Galois connections* | Most of it read. The Galois connected operators are used there for scope, and not for order |
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
+| Svenonius, *The Workspace as a source of Hierarchy in Extended Projections* (Nordlyd) | Not read. septentrio.uit.no |
+| Grimshaw (2005), *Extended projection* | Not read, known through others |
+| Nakano (2000); Atkey and McBride (2013), on guarded recursion | Known only through later papers, such as arXiv 1606.09455 |
 | Borer (2005), *In Name Only* | Only Potts's review |
 | Starke (2009, 2018) | Not available here |

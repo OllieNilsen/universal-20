@@ -26,6 +26,7 @@ import incremental
 import incremental_norwegian
 import keeping
 import lambek
+import levels
 import lifting
 import one_rule_clauses
 import one_rule_costs
@@ -230,6 +231,12 @@ class Arrows(unittest.TestCase):
         self.assertEqual(keeping.noun_phrases((0,)), {'Dem Num A N', 'Dem Num N A', 'Dem N Num A', 'N Dem Num A'})
         names = ('N', 'A', 'Num', 'Dem')
         self.assertEqual(keeping.noun_phrases((0, 1, 2)), {' '.join(names[4 - i] for i in p) for p in permutations(range(1, 5)) if open_lifting.avoids_213(p)})
+
+    def test_levels(self):
+        self.assertEqual([bool(levels.collapses(x)) for x in levels.LEXICONS.values()], [False, False, True, True, False, True, False, True])
+        self.assertEqual(len(levels.stacks(levels.NOUN, False)), 8)
+        self.assertEqual(len(levels.stacks({**levels.NOUN, 'Num2': (('n', 2), ('n', 1))}, False)), 47)
+        self.assertTrue(set(permutations(levels.NOUN)) <= levels.stacks(levels.NOUN, True, 3))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
