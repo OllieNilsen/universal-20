@@ -6,6 +6,8 @@ Notes for the second paper. The research comes first; `paper/arrows.tex` is an e
 
 **The system so far** (`python/arrows.py`). Functors follow. Phrases combine loosely (o) or tightly (\*). Projecting words have a key, embedding ones do not. *Regroup:* (A o B) o C becomes A o (B o C). *Swap:* A o m becomes m \* A, if m is a word with a key.
 
+A summary of findings 17–22, on the noun phrase, is in `NOUN_PHRASE.md`.
+
 ## The stipulations
 
 Lexical, and expected to stay: which words are lifted, which verbs wait, which pronouns are weak, the types of French *me le* and *le lui*. The hierarchy itself is taken as given.
