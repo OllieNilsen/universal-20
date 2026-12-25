@@ -10,6 +10,7 @@ phrase of a main verb with some of its arguments still missing: kysset, of type 
 Still assumed: the finite verb comes second (order), and three conditions
   second     a finite main verb does not directly meet the goal of an adverb, unless it is a focus particle
   strict     no step of the hierarchy comes after a spoken nonfinite verb, or after a phrase that already has a step in it
+  (A particle phrase takes a bare verb, or any phrase of the hierarchy that is complete, directly before it, as in Kysset har jeg 'a ikke på kinnet)
   particle   a full object does not come after a particle phrase
 
 T is a verb like tror (think), which wants a subject and a clause with C (at). So the silent phrase can be used in a lower clause.
@@ -79,7 +80,7 @@ def arrive(w, items, silent, clause, on):
                 yield from meet(('v', silent[1], level, 'nonfinite', True, False), items, None)
     elif w[0] in 'af':
         yield from hierarchy(30 - int(w[1:]), w[0])
-    elif w[0] == 'P' and found and found[5]:
+    elif w[0] == 'P' and found and not past_goal and (found[5] or not found[1] and found[2] != 'c'):  # it takes what is directly before it: x -o x
         yield from meet((*found[:4], False, 'particle' not in on), rest, silent)
     elif w[0] in 'GU' and found:
         if (w[0] == 'G') == ('e' in found[1]):
@@ -156,8 +157,8 @@ def wrong(data, on=ALL):
 BAGS = ('x v9 S O a2 a4', 'S v9 Ow a2 a4', 'S v1 a4 v9 O', 'x v1 S a4 v9 Ow', 'v9 v1 S a4 Ow', 'C S a4 v9 O', 'C S a4 v9 Ow', 'S v9 I O a4', 'S v1 a4 v9 I O',
         'x v9 S I O a2 a4', 'S f3 v9 a4 O', 'x f3 v9 S Ow a4', 'v9 Iw v1 S O a4', 'x v9 S Iw Ow', 'C S f3 a4 v9 O', 'S v1 a4 a5 v9 Ow', 'C a4 v1 S v9 O',
         'x v1 a4 S v2 v9 O', 'S v9 I Ow a4', 'S v1 v9 Iw Ow a4', 'v9 v1 S I O a4', 'v9 v1 S Iw O a4', 'v9 v1 S a4 a5 Ow', 'v9 v1 S a4 v2 Ow', 'v9 v1 S a4 v2 O',
-        'S v1 a4 v9 O P', 'S v1 a4 v9 Ow P', 'C S a4 v9 O P')
-SENTENCES = (('v9 v1 S a4 v2 Ow', "Kysset vil jeg ikke ha 'a"), ('v9 v1 S Ow a4 v2', "Kysset vil jeg 'a ikke ha"), ('v9 v1 S O a4 v2', 'Kysset vil jeg Marit ikke ha'),
+        'S v1 a4 v9 O P', 'S v1 a4 v9 Ow P', 'C S a4 v9 O P', 'x v9 S Ow a4 P', 'x v9 S O a4 P')
+SENTENCES = (('v9 v1 S Ow a4 P', "Kysset har jeg 'a ikke på kinnet"), ('x v9 S Ow a4 P', "Derfor kysset jeg 'a ikke på kinnet"), ('v9 v1 S a4 v2 Ow', "Kysset vil jeg ikke ha 'a"), ('v9 v1 S Ow a4 v2', "Kysset vil jeg 'a ikke ha"), ('v9 v1 S O a4 v2', 'Kysset vil jeg Marit ikke ha'),
              ('v9 O v1 S a4 P', 'Kysset Marit har jeg ikke på kinnet'), ('x v9 v1 S Ow a4', "Derfor kysset har jeg 'a ikke"),
              ('v9 T S a4 C S v1 Ow', "Kysset tror jeg ikke at Per har 'a"), ('v9 T S C S a4 v1 Ow', "Kysset tror jeg at Per ikke har 'a"),
              ('v9 T S C S v1 Ow a4', "Kysset tror jeg at Per har 'a ikke"), ('v9 T S Ow C S a4 v1', "Kysset tror jeg 'a at Per ikke har"), ('v9 T S C S a4 v1 O', 'Kysset tror jeg at Per ikke har Marit'),

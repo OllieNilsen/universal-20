@@ -128,7 +128,7 @@ In *Kysset har jeg 'a ikke*, *har* gets its subject and looks for a verb phrase.
 
 *Particle* is reduced to its other half: a full object does not come after a particle phrase. The exceptions for fronted verbs are gone from *strict* and *particle*. Number 12 in the table (topics wait) follows from the type of topics. The catch in finding 9, that an object lifted over the verb could also predict, is still there: the program only lets topics suppose something.
 
-*The data.* It agrees with 64 of the 65 judgements. The one that is wrong, *x v9 S Ow Iw a4*, was wrong before. For 25 of 28 sets of words, in all orders, it derives exactly what the first paper derives. In the other three, it derives less. But I knew the judgements and the first paper's orders, and corrected the program several times to match them. The types are written into its steps, so it is not a general prover.
+*The data.* It agrees with 64 of the 65 judgements. The one that is wrong, *x v9 S Ow Iw a4*, was wrong before. For 26 of 30 sets of words, in all orders, it derives exactly what the first paper derives. The differences are few. One of them is probably a fault here: *x v9 P S Ow a4*, with a particle phrase before the subject. But I knew the judgements and the first paper's orders, and corrected the program several times to match them. The types are written into its steps, so it is not a general prover.
 
 *Long distance* comes without anything added, since the silent phrase can be used in a lower clause: *Kysset tror jeg ikke at Per har 'a*, *Marit tror jeg at Per ikke kysset*. It excludes \**Kysset tror jeg 'a at Per ikke har*. No judgements were available for these. The first paper does not cover them.
 
@@ -142,18 +142,15 @@ In *Kysset har jeg 'a ikke*, *har* gets its subject and looks for a verb phrase.
 
 *Open.* Islands: nothing stops the silent phrase from being used too deep. This is where Moortgat's structural modalities, or the boxes of finding 9, should come in. That a silent phrase is used at once resembles what is said about how listeners fill gaps, which I have not looked into. Romance is not helped: verbs that wait are still needed there.
 
-*Sentences that decide.* Here the first paper and this analysis differ, and no judgement is recorded:
+*A judgement that went against it.* The first version excluded *Kysset har jeg 'a ikke på kinnet*, which the first paper allows. Øystein Nilsen judges it good, but in a particular context: kissing is contrasted with other things one can do to a cheek. I had assumed that a particle phrase belongs to the bare verb phrase, and a silent verb cannot be taken by anything. Now it takes whatever is complete and directly before it, here the whole clause (x -o x), or else a bare verb. The same assumption had also wrongly excluded *Derfor kysset jeg 'a ikke på kinnet*, where nothing is fronted. The context fits: *på kinnet* is outside the topic, and it is given, while *kysset* is contrasted. But this was changed after the judgement, so it is no confirmation. *Kysset Marit har jeg ikke på kinnet* is now derived as well, and has not been judged.
 
-- *Kysset Marit har jeg ikke på kinnet:* good in the first paper, bad here.
-- *Kysset har jeg 'a ikke på kinnet:* the same.
-
-And these are predictions of this analysis that have not been judged: *Kysset vil jeg ikke ha 'a* (good, also in the first paper), \**Kysset vil jeg 'a ikke ha* (bad, also there), *Kysset tror jeg ikke at Per har 'a* (good) and \**Kysset tror jeg at Per ikke har Marit* (bad).
+*Not judged yet:* *Kysset vil jeg ikke ha 'a* (good, also in the first paper), \**Kysset vil jeg 'a ikke ha* (bad, also there), *Kysset tror jeg ikke at Per har 'a* (good) and \**Kysset tror jeg at Per ikke har Marit* (bad).
 
 ## Next
 
 1. Read the rest of Johnson (1998) and Morrill (2000), and compare finding 7 with them.
 2. Find out how strong the grammar is without a limit on open arguments (7).
-3. Judgements on the sentences at the end of finding 12. Then islands, *second* and *strict*, and verb second itself.
+3. Judgements on the last sentences in finding 12. What contrast adds: a topic of this kind is contrasted, and the types say nothing about that. Then islands, *second* and *strict*, and verb second itself.
 4. The last split order with verbs that want a clause.
 5. Norwegian (10, 11, 13): fewer conditions, or else a reason why they belong to the lexicon. Fronting (12) with the edge condition from finding 5.
 6. Clitics (14) and Universal 25 (15).

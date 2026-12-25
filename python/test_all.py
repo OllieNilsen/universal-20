@@ -202,6 +202,7 @@ class Arrows(unittest.TestCase):
             self.assertEqual(topics.compare(bag)[2:], ([], []), bag)
         good = {words for s, words in topics.SENTENCES if topics.derives(s.split())}
         self.assertIn("Kysset tror jeg ikke at Per har 'a", good)
+        self.assertIn("Kysset har jeg 'a ikke på kinnet", good)                             # judged good by Øystein Nilsen, if kissing is contrasted
         self.assertNotIn("Derfor kysset har jeg 'a ikke", good)
         self.assertNotIn("Kysset tror jeg 'a at Per ikke har", good)
 
