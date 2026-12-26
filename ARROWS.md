@@ -2419,7 +2419,7 @@ This is assumption (a) of finding 73. A full object has the type (w ⊸ aⱼ) �
 
 *Not covered.* Adverbs inside the infinitive, objects of the upper verb, long passives, final verbs, infinitives that precede an adverb (*Jeg prøvde å lese den i går*), and more than one infinitive. The orders all begin with the finite verb, since nothing else can complete the clause.
 
-*Data.* The two Norwegian judgements are mine from what is generally reported about object shift, and have not been checked with a source or a speaker.
+*Data.* Øystein Nilsen confirms that \**Jeg prøvde den ikke å lese* is bad. That \**Jeg prøvde å lese ikke den* is bad is my own assumption, and has not been checked with a source or a speaker.
 
 ## Next
 
