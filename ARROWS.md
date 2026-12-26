@@ -2681,6 +2681,31 @@ So neither covers both languages. Speakers may differ in where the line is.
 
 *Read:* Sigurðsson, *Mood in Icelandic* (lingbuzz 000579), sections 2.5 in part, 3.3 in part, 3.4 and 4; Wurmbrand (2015), as before.
 
+**87. Has the link between Universal 20 and Holmberg's Generalization been made before?** I have looked for it with six searches and in the texts that I have. I have not found anyone who states it, but half of it was there in 2003.
+
+| Source | Universal 20 | Holmberg's Generalization | Link |
+|---|---|---|---|
+| Nilsen (2003), chapter 3 | not in this chapter | An object cannot cross the verb "because it is the VP itself, or rather an XP containing it, that moves" | no, but see below |
+| Cinque (2005) | What moves contains the noun, and moves to the left | not found in what I have seen of it | no |
+| Fox and Pesetsky (2005) | not mentioned | The order in one domain is kept in the next | no |
+| Williams (2003) | not mentioned (finding 29) | From shape conservation, according to a review | no |
+| Medeiros (2018) | The orders that a stack can sort | not mentioned | no |
+| Abels and Neeleman (*Linear asymmetries and incremental parsing*) | From parsing | not mentioned | no |
+
+For the last three, "not mentioned" rests on searching the text for the terms, and for Williams on finding 29 and the review.
+
+*The closest.* Put Nilsen (2003) and Cinque (2005) side by side. In the noun phrase, only what contains the noun moves. In the clause, what seems to be a moved pronoun is a moved phrase that contains the verb. So both say that what moves contains the lowest head. A reader who knows both could make the link without our system, and it is likely that somebody has thought of it. It should be presented as a step from these two, and not as something out of nowhere.
+
+*What is ours, as far as I can see:*
+
+1. In those accounts, the condition on what moves is stated. Here it follows from words being used as they are heard, with nothing waiting that can act.
+2. There is one theorem for both (finding 52). They do not use the same half of it, though. 2-1-3 is out because nothing foreign comes in between. Objects before adverbs are out because an object that is not complete cannot wait.
+3. The difference to scrambling comes from the object being complete or not.
+
+So "one source" is right for the theorem, but not for a single condition. Finding 46 is a bit too short on this. And that weak pronouns are not complete is an assumption about words, as is the claim that phrases in the noun phrase can be complete.
+
+*Not seen:* Nilsen (2005), which is about Fox and Pesetsky; Müller's and the other comments in the same volume; Cinque (2009), which extends Universal 20 to the clause, and is where the link would be most likely. That one should be read before a paper says that this is new.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
