@@ -1097,7 +1097,7 @@ The proof is that of finding 38, and (a) needs no condition any more: b has been
 
 *The price: V X D.* An adverb can no longer come between a verb and a following object. The other orders of these three words are derived. In the other cases, exactly the orders of this kind are lost too (70 instead of 84 with [Dem Num A N], 125 instead of 180 with two domains).
 
-*Verb movement.* This may be right. V X D is not a base order. English does not have it (\**John kisses often Mary*), and French has it with finite verbs (*Jean embrasse souvent Marie*). This is what Pollock (1989) and others call movement of the verb. So suppose that a word can be marked, !(A ⊸ C), as one that can wait although it could ask. If the verbs are marked, all the orders of finding 38 come back (84, 180).
+*Verb movement.* This may be right. V X D is not a base order. English does not have it (\**John kisses often Mary*), and French has it with finite verbs (*Jean embrasse souvent Marie*). This is what Pollock (1989) and others call movement of the verb. So suppose that a word can be marked, (A ⊸ C)♠, as one that can wait although it could ask. If the verbs are marked, all the orders of finding 38 come back (84, 180).
 
 What if a word that wants a level is marked?
 
@@ -1180,7 +1180,7 @@ What the domain gives is a numeral, and is used as soon as it is there, like any
 
 *Numerals that wait.* Suppose now that *only words can be marked as able to wait, and not what a domain gives.* Then a numeral cannot wait, if it is a domain. Auxiliaries can, since they are words in the projection of the verb. The same holds for adjectives and adverbs, which can be phrases too (*very big*, *almost never*). This is close to the distinction between heads and phrases, but stated with domains, which are needed anyway (34).
 
-It is not derived. The type □!(n₀ ⊸ n₁) can be written, and it gives *three Dem N* again. The stipulation has moved from a list of categories to a condition on marks. And *three* has to be a domain also when it is a single word.
+It is not derived. The type □(n₀ ⊸ n₁)♠ can be written, and it gives *three Dem N* again. The stipulation has moved from a list of categories to a condition on marks. And *three* has to be a domain also when it is a single word.
 
 *What speaks against it.*
 
@@ -1443,7 +1443,7 @@ The rule is not part of the system. The theorem says that adding it would not de
 
 - If a level can be used where a lower or higher one is wanted, the last item may have another level than A. It then fits wherever A does, since this relation is transitive.
 - The same proof works if the haves are a stack, since those that are used are always on top of H.
-- It also holds for words that can wait. The mark is part of the type. A string that makes A ⊸ B can replace a word of that type, but not a verb of type !(A ⊸ B), unless the string makes that type.
+- It also holds for words that can wait. The mark is part of the type. A string that makes A ⊸ B can replace a word of that type, but not a verb of type (A ⊸ B)♠, unless the string makes that type.
 - If A is complete, it can also be cut in among what has been kept: from Δ ; Ω ⊢ A and Δ′, A ; Γ ⊢ B follows Δ, Δ′ ; Ω, Γ ⊢ B. The listener does the steps for Ω first, and keeps the A.
 
 *Tested* with random types: about 70,000 times, a word in a string was replaced by a string that makes its type. The result was always derived, by both programs.
@@ -1452,7 +1452,7 @@ The rule is not part of the system. The theorem says that adding it would not de
 
 It does not hold the other way around. The words of a phrase can be mixed with others, as in N Dem A, where a single word in the place of N and A cannot be split. So the order of a sentence is not always the result of putting phrases in the place of words. This is where displacement comes in.
 
-**49. A word that waits cannot act, it can only be taken** (`python/taken_only.py`). In finding 40, \**Jeg så ikke 'n* was derived, since a verb that can wait for *Ola* can also wait for *'n*. This was the one wrong prediction about weak pronouns. The cause is an exception. A kept word with a mark, !(A ⊸ B), could go back to being a functor, and ask for its A later. So something that waited could act after all.
+**49. A word that waits cannot act, it can only be taken** (`python/taken_only.py`). In finding 40, \**Jeg så ikke 'n* was derived, since a verb that can wait for *Ola* can also wait for *'n*. This was the one wrong prediction about weak pronouns. The cause is an exception. A kept word with a mark, (A ⊸ B)♠, could go back to being a functor, and ask for its A later. So something that waited could act after all.
 
 *The change.* This possibility is dropped. What has been kept is only used when something asks for it. This makes the system smaller, and now *nothing waits that can act* holds for words with a mark as well.
 
@@ -1460,13 +1460,13 @@ It does not hold the other way around. The words of a phrase can be mixed with o
 
 | | Types |
 |---|---|
-| finite verb *så* | !(o ⊸ l) |
+| finite verb *så* | (o ⊸ l)♠ |
 | weak pronoun *'n* | o (one that lacks something, see finding 52) |
-| full object *Ola* | the same, or !(o ⊸ l) ⊸ l |
+| full object *Ola* | the same, or (o ⊸ l)♠ ⊸ l |
 
 In *så Ola ikke* and *så 'n ikke*, the verb asks for its object at once, and what comes out of this waits for *ikke*. In *så ikke Ola*, the verb is kept, and *Ola* asks for it. *'n* cannot do this.
 
-> **Proposition.** Let V be !(o ⊸ l₀) and O be o, with any number of adverbs. If no word asks for V, there is no order V … X … O, where X is an adverb.
+> **Proposition.** Let V be (o ⊸ l₀)♠ and O be o, with any number of adverbs. If no word asks for V, there is no order V … X … O, where X is an adverb.
 
 *Proof.* If V is kept, or meets a need when it is heard, some word has asked for it. So V asks for its o when it is heard. Only O gives an o, so this need is still there when X is heard. X, or an adverb below it, needs an l₀, and this need lies on top of the one for o, so it has to be met first. But l₀ only comes from V, after the need for o has been met. ∎
 
@@ -1485,7 +1485,7 @@ In *så Ola ikke* and *så 'n ikke*, the verb asks for its object at once, and w
 | A phrase with a nonfinite verb in it cannot wait | the judgements are the same, but \**Jeg har sett Ola ikke* is derived |
 | What asks for a waiting word finds it there already | the judgements are the same, but objects can precede the subject |
 
-The last two are stipulated. The first of them is a matter of which types the finite verb has. The other is a condition on the rule Ask, for functors of the type !F ⊸ B. It fits the idea that such a functor takes something that has waited, but I have not derived it.
+The last two are stipulated. The first of them is a matter of which types the finite verb has. The other is a condition on the rule Ask, for functors of the type F♠ ⊸ B. It fits the idea that such a functor takes something that has waited, but I have not derived it.
 
 *Verbs that wait, once more.* Finding 39 has that one waiting word is the 2 of every 2-1-3. With the new rule, this is only so if the word after it in the hierarchy can ask for it. Without such a word, waiting makes no difference: there are 5, 14 and 42 orders, as when nothing can wait. With it, the orders are the same as before. *Checked* for each place in the hierarchy, with three to five words. The proof in finding 46 is about the old rule. For the new one, see finding 50. So head movement now has two sides: a word that can wait, and one that can ask for it.
 

@@ -1,10 +1,10 @@
-# The system, on one page
+# The Ask-or-Keep calculus, on one page
 
 As of finding 52 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
-A type is an atom, A ⊸ B (wants an A, gives a B), or □A (a finished domain that gives an A). There is one arrow, and it has no side. An atom is a *complete* phrase. A ⊸ B is a *functor*.
+A type is an atom, A ⊸ B (wants an A, gives a B), □A (a finished domain that gives an A), or F♠ (a functor that can wait). The spade is called a mark. There is one arrow, and it has no side. An atom is a *complete* phrase. A ⊸ B is a *functor*.
 
 ## Rules
 
@@ -16,10 +16,11 @@ A type is an atom, A ⊸ B (wants an A, gives a B), or □A (a finished domain t
 | Hear | Δ ; w, Ω ⊢ B | Δ ; [w] Ω ⊢ B |
 | Ask | Δ, Δ′ ; [A ⊸ C] Ω, Ω′ ⊢ B | Δ ; Ω ⊢ A and Δ′ ; [C] Ω′ ⊢ B |
 | Fit | · ; [F] · ⊢ F | |
-| Keep | Δ ; [A] Ω ⊢ B, A complete | Δ, A ; Ω ⊢ B |
+| Keep | Δ ; [A] Ω ⊢ B, where A is an atom, a □ or marked | Δ, A ; Ω ⊢ B |
+| Act | Δ ; [F♠] Ω ⊢ B | Δ ; [F] Ω ⊢ B |
 | Domain | Δ ; Ω, Ω′ ⊢ B | · ; Ω ⊢ □A and Δ ; [A] Ω′ ⊢ B |
 
-There is no rule for keeping a functor. So *nothing waits that can act.*
+There is no rule for keeping a functor without a mark. So *nothing waits that can act.*
 
 The same system can be seen as a listener with a stack of needs and a store of haves (43 to 45). A need is met last in, first out. A domain is a listener who starts afresh.
 
@@ -36,7 +37,7 @@ Languages, and words, differ in four ways:
    | lacks something, and F takes it like that | F P |
    | asks for F | P F |
 
-3. Which verbs can wait. A word with a mark, !(A ⊸ B), can be kept although it is a functor. Once it is kept, it cannot ask for its A. It can only be used by a word that asks for it, of type !(A ⊸ B) ⊸ C, and that has to come later (49).
+3. Which verbs can wait. A word with a mark, (A ⊸ B)♠, can be kept although it is a functor. Once it is kept, it cannot ask for its A. It can only be used by a word that asks for it, of type (A ⊸ B)♠ ⊸ C (49). The Norwegian lexicon in finding 49 also requires that word to come later. This is not part of the rules, and the formal paper does not assume it. Findings 55 and 56 have a stricter version, where the next word takes the verb.
 4. The hierarchy itself: Dem takes what Num gives, and so on.
 
 ## What follows
@@ -59,7 +60,7 @@ Languages, and words, differ in four ways:
 
 ## What is assumed
 
-- *About the form of the system:* the words are used in the order in which they are heard. This is what the system adds to ordered linear logic, and the only place where left and right differ (51). What has been heard can be kept, what is to come has an order, and functors cannot be kept. The last of these does not follow from the logic. If they can, all orders are derived.
+- *About the form of the system:* the words are used in the order in which they are heard. This is what the system adds to ordered linear logic, and the only place where left and right differ (51). What has been heard can be kept, what is to come has an order, and functors without a mark cannot be kept. The last of these does not follow from the logic. If they can, all orders are derived.
 - *About words:* the four points above.
 - There are no structural rules, no sides, no conditions on levels, and no list of what can move.
 
