@@ -73,6 +73,7 @@ import bound
 import irreflexive
 import voice
 import long_passives
+import embedding
 import meanings
 import reciprocals
 import reflexives
@@ -771,6 +772,9 @@ class Arrows(unittest.TestCase):
         self.assertEqual(bound.failures(), [])
         self.assertFalse(bound.bound('Every man reads his book', condition=True))
         self.assertEqual([s for s in bound.BOUND if bool(bound.bound(s, order=False)) != bound.BOUND[s]], ['His mother loves everyone'])
+
+    def test_embedding(self):
+        self.assertEqual(embedding.failures(), [])
 
     def test_long_passives(self):
         self.assertEqual(long_passives.failures(), [])

@@ -2193,7 +2193,7 @@ So there is no connection to speak of. Wurmbrand concludes that there are two ki
 | w, a phrase that is lacking in another way (findings 64 to 68) | scrambling, long-distance *seg* |
 | e, a clitic (finding 55) | clitic climbing |
 
-A language can then have any combination, and this is what the program finds. It fits the table, but it is not a prediction: nothing is excluded. What is of interest is that the passive belongs with *seg selv* and not with *seg*, on the grounds of finding 65. A verb that passes on o has the object of the infinitive as an argument of its own.
+A language can then have any combination, and this is what the program finds. It fits the table, but it is not a prediction: nothing is excluded. (Finding 73 has a better account, where what differs is the level of the position.) What is of interest is that the passive belongs with *seg selv* and not with *seg*, on the grounds of finding 65. A verb that passes on o has the object of the infinitive as an argument of its own.
 
 *A problem with English.* It has no long passive in the table, so *want* should not pass on o. But in finding 62, *They wanted to kiss each other*, where each wants to kiss the other, is derived by passing on o. Either *each other* can also take w, as *seg* does, or passing on o is not enough for a long passive.
 
@@ -2214,6 +2214,50 @@ A language can then have any combination, and this is what the program finds. It
 *Prediction, not checked:* where the passive is a prefix or a word before the verb, the reading where someone else tries should need a special entry (2-1-3) or agreement. With a passive suffix and *try* before the verb, it should come free if the verb passes on o. Indonesian and Chamorro, with prefixes, have agreement, but Indonesian also has verbs without any marking.
 
 *Read:* Wurmbrand (2015), *Restructuring cross-linguistically*, sections 1 to 6.1; Bryant, Kovač and Wurmbrand (2023), *Forward, backward, crossed: Voice restructuring and its semantics*; Engdahl (2022), sections 4 and 5 in part. Julien and Lødrup (2013) only through Engdahl. The data file behind Wurmbrand's table has not been seen.
+
+**73. The Level Embedding Conjecture** (`python/embedding.py`). For Williams (2003), a clause is embedded when the clause above it has been built up to the same level (finding 29). So what leaves a clause can only go to a position that is at least as high as that clause is big. Finding 31 stipulated this with heights on diamonds. Øystein Nilsen asks whether it can be derived here.
+
+*The idea.* Something that a lower clause lacks can be let out in two ways:
+
+1. *The verb passes it on:* (c ⊸ aₖ) ⊸ (c ⊸ a₀). Here aₖ is the lower clause, k is its level, and a₀ is the lowest level of the clause above.
+2. *The clause does it.* All our arguments can ask for a phrase that lacks them, (a ⊸ X) ⊸ X. A clause can do this as well. The assumption is that X is then the level of the clause itself: (aₖ ⊸ aₖ) ⊸ aₖ. If the clause lacks c, it gives something that lacks c: (aₖ ⊸ aₖ) ⊸ (c ⊸ aₖ).
+
+In the second case, the clause above has to be built up to level k while it lacks the lower clause. Then the clause comes in. This is the conjecture, as a type and not as a time.
+
+*Result.* c leaves a clause of level k for a position of level m:
+
+| k | m = 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 0 | yes | yes | yes | yes | yes |
+| 1 | no | yes | yes | yes | yes |
+| 2 | no | no | yes | yes | yes |
+| 3 | no | no | no | yes | yes |
+
+This is Williams's ban on improper movement: m has to be at least k. If the verb passes it on, all of them are possible.
+
+*Why.* A phrase that lacks c and has level j can only come from the clause, with j = k, or from a word of the upper clause that takes level j − 1 to level j. No word goes down. The filler asks for a phrase of level m that lacks c, so m ≥ k. This does not depend on the order of words. That everything with m ≥ k is possible has only been checked in the order of English.
+
+*So is it derived?* Not from the rules of the calculus. It follows from two assumptions about words:
+
+- (a) A clause asks for a phrase of its own level. If it can ask for one of level 0 instead, the effect is gone (checked with all entries for the words of the upper clause). In other words, the word that completes a clause of level k only ever gives phrases of level k, whatever it takes.
+- (b) A verb that takes a clause does not pass anything on.
+
+Neither mentions time, positions or diamonds. But Williams has a similar difference to stipulate: noun phrases are embedded at every level, and here they ask for a phrase of any level.
+
+*Two things that differ from the conjecture.*
+
+1. *A complete clause can be taken at any time,* by a verb that asks for it, since nothing can be seen to leave it. So it is no problem that an infinitive has a *that*-clause in it, as in *try to say that he left*. I have not checked how Williams treats these.
+2. *With a filler from the* that*-clause in the infinitive,* the infinitive lacks a clause, and hands this on in the same way. The filler then has to go to the level of the biggest clause that it leaves. This follows without anything new.
+
+*Restructuring.* Take an infinitive without tense to have level 1, one with a future level 2, and a clause with *that* level 3, as in the three domains of Wurmbrand (2015). Let the position of clitics and scrambled phrases be of level 0, 1 or 2. This gives the three types in Wurmbrand's table: out of nothing, out of infinitives without tense, and out of futures as well. There, the types also come from where this position is, though the reason is another one (freezing). The numbers were chosen to fit, but they exclude something: no language should have clitics that climb out of futures and not out of infinitives without tense.
+
+*This is better than finding 72.* The passive has a position too. If it can be of level 0 or 1, and that is independent of where clitics go, we get the four cells of the table without three kinds of lacking. In Norwegian, the passive is of level 1 and scrambling of level 0. In Polish, scrambling is of level 2 and the passive of level 0. What is excluded is a passive that reaches into an infinitive that is bigger than what the passive applies to. So long passives should only be found with small infinitives. This has not been checked in the literature.
+
+*Binding.* The reflexive applies to a verb with its subject lacking, which is low. So it should not reach into a finite clause, and only into small infinitives. This fits *seg* in most varieties. In Askim, *seg* gets out of a finite clause under *høre* (finding 65), and then *høre* has to pass on, against (b). Williams has French *tous* as a counterexample. So (b) has exceptions, and they should be lexical.
+
+*Not done:* clusters and long-distance agreement; head-final orders; the examples of finding 31 with real words; whether (a) can be reduced to something that holds of all words that complete a phrase.
+
+*Read:* Williams (2003), chapter 3, for finding 29, and not again. Wurmbrand (2015), as for finding 72.
 
 ## Next
 
