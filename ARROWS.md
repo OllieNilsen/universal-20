@@ -1798,7 +1798,9 @@ So this is a tendency in the types of verbs, and not a theorem.
 
 *A problem: reciprocals as subjects.* We said that German verbs can lack their arguments in different orders, in order to get scrambling. If a verb can lack its subject first, then *them each other like* is derived, with *each other* as the subject and the object as its antecedent. Either *each other* cannot be nominative, or scrambling needs another description.
 
-*A problem: seg.* In Hellan's *Jon ba meg snakke om seg* (Jon asked me to talk about himself), *seg* has its antecedent across an object. If *seg* were like *each other*, *ba* would have to pass on, and *hverandre* should then be possible in the same place. So either *seg* is of another kind, for instance a variable, or passing on depends on what is passed on, as with *me se*.
+*Norwegian: across an object.* In Hellan's *Jon ba meg snakke om seg* (Jon asked me to talk about himself), *seg* has its antecedent across an object. If *seg* is like *each other*, *ba* passes on, and *hverandre* should be possible in the same place. Øystein Nilsen thinks that it is: in *De ba meg snakke om hverandre* (they asked me to talk about each other), *hverandre* can refer to *de*. This is one tentative judgement. The type that derives it is the one that *want* has, with an object added.
+
+It means that an object in between does not block *hverandre* as such, which is what intervention or a specified subject would lead one to expect. What matters is whether the verb passes on. It remains to be seen why *recommend* does not: it may be the verb, or English as opposed to Norwegian. *De anbefalte meg å snakke om hverandre* would tell. A finite clause should block it in any case, as in *De sa at jeg snakket om hverandre*.
 
 *Predictions, not checked:*
 
