@@ -1,4 +1,4 @@
-"""Finding 70. Passive, reflexive and causative as functions on verbs, and the Mirror Principle (Baker 1985).
+"""Findings 70 and 71. Passive, reflexive and causative as functions on verbs, and the Mirror Principle (Baker 1985).
 
 P = s -o t      lacks a subject: an intransitive verb, or a verb phrase
 R = o -o P      lacks an object too: a transitive verb
@@ -16,12 +16,15 @@ python3 voice.py"""
 from itertools import permutations, product
 
 from meanings import meanings
-from reciprocals import T1, W, lift
+from reciprocals import T1, W, lift, lk
 
 P = W('s', T1)
 R = W('o', P)
 R2 = W('o', R)
-BASE = P, R, R2
+T0 = lk('begun')                                                                        # a clause with an inceptive (finding 71). P and R with it are PB and RB
+PB = W('s', T0)
+RB = W('o', PB)
+BASE = P, R, R2, PB, RB
 RESULTS = BASE + tuple(lift(b, a) for b in BASE for a in BASE)
 SOME = 'someone'
 
@@ -63,7 +66,7 @@ control = lambda name: (R, R, lambda r: lambda o: lambda s: (name, s, r(o)(s))) 
 
 def value(t, m):
     """A meaning with the arguments x (the subject), y and z"""
-    names = {P: 'x', R: 'yx', R2: 'zyx'}[t]
+    names = {P: 'x', R: 'yx', R2: 'zyx', PB: 'x', RB: 'yx'}[t]
     for a in names:
         m = m(a)
     return m
@@ -105,12 +108,69 @@ NEEDS = {   # not derived with plain entries: which others are needed
 }
 
 
+# ---- North Sámi, from Julien (2013). Finding 71
+CAUS_ILL = (R, R2, lambda r: lambda e: lambda t: lambda c: ('cause', c, r(t)(e)))        # the causee is in the illative. The other object is asked for after it, and is what the passive makes the subject
+PASS2 = (R2, R, lambda r: lambda e: lambda x: r(e)(x)(SOME))                            # passes on that the causee is lacking
+
+
+def begin(sorts):
+    """-goahtit, with an object that is lacking or not. sorts: what it gives is another kind of clause, which the passive and the causative do not take"""
+    p, r = (PB, RB) if sorts else (P, R)
+    return [(P, p, lambda v: lambda x: ('begin', v(x))), (R, r, lambda v: lambda o: lambda x: ('begin', v(o)(x)))]
+
+
+suit, boil = (P, lambda s: ('suit', s)), (P, lambda s: ('boil', s))
+eat, hear = trans('eat'), trans('hear')
+SAMI = {    # verb and suffixes: the meanings as reported, for each goal without a mark. INC: begin
+    'heive-h-uvvo-, be adjusted': ([suit, CAUS, PASS], P, {('cause', SOME, ('suit', 'x'))}),
+    'bora-h-uvvo-, be fed to': ([eat, CAUS_ILL, PASS2], R, {('cause', SOME, ('eat', 'y', 'x'))}),
+    'gull-o-goahti-, begin to be heard': ([hear, PASS, 'INC'], P, {('begin', ('hear', SOME, 'x'))}),
+    'duoldda-hiš-goahti-, begin to make boil': ([boil, CAUS, 'INC'], R, {('begin', ('cause', 'x', ('boil', 'y')))}),
+    '*gulla-gohtto-juvvu-, begin-PASS': ([hear, 'INC', PASS], P, set()),
+    '*duolda-goađi-h-, begin-CAUS': ([boil, 'INC', CAUS], R, set()),
+}
+
+
+def sami(name, sorts=True):
+    words, goal, _want = SAMI[name]
+    goals = {goal, {P: PB, R: RB}[goal]}
+    return set().union(*[read([b if w == 'INC' else w for w in words], g, [plain]) for g in goals for b in begin(sorts)])
+
+
+# ---- Pairs of suffixes in Chichewa, from Hyman (2003)
+APP = [(P, R, lambda p: lambda b: lambda s: ('for', b, p(s))), (R, R2, lambda r: lambda b: lambda t: lambda s: ('for', b, r(t)(s)))]
+SUFFIXES = {'C': [CAUS, CAUS_OBJECT], 'A': APP, 'R': [REFL, REFL2, (R2, R, lambda r: lambda t: lambda y: r(y)(t)(y))]}
+cry = (P, lambda s: ('cry', s))
+SCOPE = {   # what applies last is written last: (verb, goal, meaning)
+    'CR': (tie, R, ('cause', 'x', ('tie', 'x', 'y'))), 'RC': (tie, R, ('cause', 'x', ('tie', 'y', 'y'))),
+    'CA': (cry, R2, ('for', 'z', ('cause', 'x', ('cry', 'y')))), 'AC': (cry, R2, ('cause', 'x', ('for', 'z', ('cry', 'y')))),
+    'AR': (tie, R, ('for', 'x', ('tie', 'x', 'y'))), 'RA': (tie, R, ('for', 'y', ('tie', 'x', 'x'))),
+}
+CHICHEWA = {'CR': ['CR', 'RC'], 'RC': ['RC'], 'CA': ['CA', 'AC'], 'AC': [], 'AR': ['AR', 'RA'], 'RA': []}     # order: scopes, as reported
+
+
+def scopes(order, passing):
+    """The scopes that an order of two suffixes has, when the suffixes in passing can pass on what the verb is lacking"""
+    def derived(scope):
+        verb, goal, want = SCOPE[scope]
+        return any(want in {value(goal, m) for ws in product(stem(*verb), *[plain(f) + (passes(f) if a in passing else []) for a, f in zip(order, fs)]) for m in meanings(ws, goal)}
+                   for fs in product(*[SUFFIXES[a] for a in order]))
+    return [s for s in (order, order[::-1]) if derived(s)]
+
+
 def failures():
     wrong = [(s, read(w, g, [plain])) for s, (w, g, want) in DATA.items() if read(w, g, [plain]) != want]
     for s, (w, g, want, k, _order) in NEEDS.items():
         other = first if k is passes else passes
         if read(w, g, [plain]) or read(w, g, [plain, other]) or read(w, g, [plain, k]) != want:
             wrong.append((s, read(w, g, [plain]), read(w, g, [plain, other]), read(w, g, [plain, k])))
+    wrong += [(s, sami(s)) for s, (_w, _g, want) in SAMI.items() if sami(s) != want]
+    if [s for s, (_w, _g, want) in SAMI.items() if sami(s, sorts=False) != want] != [s for s in SAMI if s[0] == '*']:
+        wrong.append('sorts')
+    # with a causative that passes on, only the two orders that are never found are wrong, and each has its own scope
+    wrong += [(o, scopes(o, 'C')) for o, want in CHICHEWA.items() if scopes(o, 'C') != (want or [o])]
+    wrong += [] if [o for o in CHICHEWA if scopes(o, '') != scopes(o, 'C')] == ['CR', 'CA'] else ['the causative']
+    wrong += [] if scopes('RC', 'CR') == ['RC', 'CR'] else ['a reciprocal that passes on']
     for s, (tree, goal) in SCOPES.items():
         got = [orders(tree, goal, ks) for ks in ([plain], [plain, passes], [plain, first])]
         if got != [MIRROR, sorted(MIRROR + ['312']), sorted(MIRROR + ['213'])]:
@@ -129,4 +189,8 @@ if __name__ == '__main__':
         print(f'{s:38}', *map(show, read(w, g, [plain])))
     for s, (w, g, _want, k, o) in NEEDS.items():
         print(f'{s:38}', o, 'plain:', *map(show, read(w, g, [plain])) or ['none'], f'| {k.__name__}:', *map(show, read(w, g, [plain, k])))
+    for s in SAMI:
+        print(f'{s:42}', *map(show, sami(s)) or ['none'], '| without sorts:', *map(show, sami(s, sorts=False)))
+    for o, want in CHICHEWA.items():
+        print(o, 'reported:', *want or ['none'], *[f'| {p or "none"} passing: ' + ' '.join(scopes(o, p)) for p in ('', 'C', 'CA', 'CAR')])
     print('wrong:', failures())

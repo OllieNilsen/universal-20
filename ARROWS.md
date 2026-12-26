@@ -2128,11 +2128,51 @@ As in Baker's account, Quechua and Bemba differ in the causative: whether the ca
 
 *La seg.* With the causative without a causee, *la seg behandle* means that x has someone treat x, as in Quechua *maqa-chi-ku*. But Lødrup (2017) shows that it is no longer causative. The subject need not have a role with *la* at all, as in *At jorden er flat lar seg neppe hevde*, and he argues that it is a passive. In our terms, *la seg* went from "x has someone R x" to "someone does R to x". Both are R ⊸ P, so only the meaning has changed.
 
-*Predictions, not checked:* reciprocals and passives should not have the odd readings that causatives have, unless they pass on elsewhere too. And an exception of the form 2-1-3 should be found with 2s that can take something before their complement.
+*Predictions* (finding 71 looks at the first): reciprocals and passives should not have the odd readings that causatives have, unless they pass on elsewhere too. And an exception of the form 2-1-3 should be found with 2s that can take something before their complement.
 
 *What this does not do.* Affixes and words are treated alike, and nothing says which morphemes are prefixes. *By*-phrases, case and the dative causee in Romance are left out. There is no account of verbs that do not passivize.
 
 *Read:* Baker (1985), the parts on Chamorro, Quechua and Bemba; Hyman (2003), *Suffix ordering in Bantu*, section 2 in part, in a prepublication version; Lødrup (2017), *Reflexive sentences with* la *'let' in Norwegian*, sections 1 to 3; Lødrup (2022). Reinhart and Siloni (2005) only through Reuland (2018). A paper on Huave, *A note on Huave morpheme ordering: local dislocation or generalized U20?*, argues that affix orders there follow the patterns of Universal 20. This is close to what is done here, but I have only seen a summary.
+
+**71. North Sámi, and more suffixes in Chichewa** (`python/voice.py`). Two tests of finding 70 on suffixes that change the arguments of a verb.
+
+*North Sámi.* Julien's book on this is *Syntactic Word Formation in Northern Sámi* (1996). I have not been able to get it, nor the dissertation, *Syntactic Heads and Word Formation* (2000, published in 2002). According to a review, that one is about the order of verbal markers in 530 languages, and claims that words are formed in the syntax only. The data here are from Julien (2013), *Beginnings in North Sámi*, where the causative and the passive are suffixes that represent syntactic heads, with the passive above the causative.
+
+| | Derived meaning |
+|---|---|
+| *heive-h-uvvo-*, suit-CAUS-PASS | cause(someone, suit(x)) |
+| *bora-h-uvvo-*, eat-CAUS-PASS | cause(someone, eat(y, x)) |
+| *gull-o-goahti-*, hear-PASS-begin | begin(hear(someone, x)) |
+| *duoldda-hiš-goahti-*, boil-CAUS-begin | begin(cause(x, boil(y))) |
+| \**gulla-gohtto-juvvu-*, hear-begin-PASS | none |
+| \**duolda-goađi-h-*, boil-begin-CAUS | none |
+
+1. *The good ones follow from plain entries,* and all have the order that the Mirror Principle expects.
+2. *The bad ones do not follow from finding 70.* They respect the Mirror Principle too, and with the types used there, they are derived. What is wrong with them is their scope: nothing that changes arguments applies to "begin". To exclude them, the suffix *-goahtit* has to give another kind of clause than the one that passives and causatives ask for: s ⊸ t becomes s ⊸ t′. This is stipulated. It is what a hierarchy of heads says, put into the types.
+3. *Is there a reason for it?* For the passive, Julien has one: "begin" has no external argument that can be demoted. This does not help with the causative, which applies to verbs without an external argument, such as *heivet*. With a nominal, *álgit* 'begin' does have a causative, *álggahit*, and this can be passivized. Julien takes *álgit* to be lower there. In our terms, it is then an ordinary verb of type s ⊸ t.
+4. *In "be fed to",* the causee stays in the illative, and the other object becomes the subject. The passive has to pass on that the causee is lacking. Nothing here says why it is not the causee that becomes the subject.
+
+*Chichewa.* Hyman (2003) gives the scopes that pairs of suffixes can have. C is the causative, A the applicative and R the reciprocal. [C [R tie]] is "cause to tie each other".
+
+| Order | Reported scopes | Plain entries | The causative passes on |
+|---|---|---|---|
+| *-its-an-*, C-R | [R [C …]], [C [R …]] | [R [C …]] | both |
+| *-an-its-*, R-C | [C [R …]] | [C [R …]] | [C [R …]] |
+| *-its-il-*, C-A | [A [C …]], [C [A …]] | [A [C …]] | both |
+| \**-il-its-*, A-C | none | [C [A …]] | [C [A …]] |
+| *-il-an-*, A-R | [R [A …]], [A [R …]] | both | both |
+| \**-an-il-*, R-A | none | [A [R …]] | [A [R …]] |
+
+1. *One special entry is enough.* If the causative can pass on that the verb is lacking, all four orders that are found have just the scopes that Hyman reports. In finding 70, this entry was needed for *-its-an-*. It now gives *-its-il-* too.
+2. *The two scopes of* -il-an- *need nothing.* A verb with an applicative lacks two objects, and the reciprocal can apply to either. If it applies to the beneficiary, we get "tie for each other". If it applies to the object of the verb, we get "tie each other for y". This is the scope that Hyman takes to violate the Mirror Principle.
+3. *The prediction about reciprocals holds here.* If the reciprocal passed on as the causative does, *-an-its-* would also mean "cause each other to tie", and it does not. Hyman says that the results for Chichewa are "quite typical within Bantu in general", but only the Chichewa data have been tested.
+4. *The two missing orders are not explained.* The types give *-il-its-* and *-an-il-* with the scope that the Mirror Principle expects. So we get what an order can mean, but not that these orders are missing. Hyman has a template for this, and argues against the Mirror Principle as the source of the order. He does mention two languages, Emakhua and Ciyao, that allow the applicative before the causative, "with expected asymmetric compositionality". If this means that the order only has the scope [C [A …]], it is what the types give. *-an-il-* is found if *-an-* is repeated, as in *mang-an-il-an-*.
+5. *Nyamwezi* has the applicative before the causative *-i-*, also in applicativized causatives. Then it has to be the applicative that passes on. So which morpheme has the special entry differs between languages. Hyman's point is that the order depends on which old suffix the causative comes from, and the types do not add anything to that.
+6. *Applicative and passive.* Both orders exist (*-il-idw-*, *-idw-il-*), depending on what the applicative adds. This has not been tested.
+
+Point 2 on North Sámi and point 4 on Chichewa show the same kind of gap: a morpheme can be impossible in a place where its type fits.
+
+*Read:* Julien (2013), the parts on causatives, passives and *-goahtit*; Hyman (2003), sections 2 and 3 in part; a review of Julien (2002) by Galani on the LINGUIST List. Vinka (2002), *Causativization in North Sámi*, and Julien (2016), *Transitivity Alternations in North Sámi*, have not been read.
 
 ## Next
 
