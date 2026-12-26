@@ -1715,6 +1715,18 @@ The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). 
 
 *What is gained.* Nothing waits that can act, without exceptions. There is one rule and one kind of type less. The equivalence, the main theorem and cut hold without a case for waiting words.
 
+**59. Hungarian without words that wait** (`python/fronted_verbs.py`). Finding 53 let one thing wait in front of the finite verb. Here, nothing waits. What is in front asks for a finite phrase that lacks it, (v ⊸ l₁) ⊸ l₁, as in finding 58, and v can also stand for a missing phrase. The words in between pass on what is missing.
+
+*What can be in front:* the lowest word (a prefix or a verb), what it has made with the verbs above it, or, in a focused clause, one other verb.
+
+*Result.* The orders are exactly those of the first paper: after negation or focus, neutral, and with focus in front, for two to four verbs, with and without a prefix (18 sets of words). For four verbs and a prefix, these are the orders of Koopman and Szabolcsi (2000). Clauses with a verb like *utálni* 'hate' come out as in the first paper as well, if such a verb does not pass on and is not taken by the lowest word. Finding 53 had not tested those.
+
+*What is gained.* In finding 53, it was stipulated that what waits comes directly before the finite verb. Now it follows. What is in front asks for a phrase that begins with the finite verb, since no phrase can wait.
+
+*What is still stipulated.* Something has to be in front in neutral clauses and in clauses with focus in front. In a neutral clause, it is the lowest word. The lowest word does not take the finite verb. A prefix cannot make up a phrase without its verb, which excludes \*41235. The types were written with the data known.
+
+*Not tested:* noun phrases.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1722,7 +1734,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
-4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57, 58). The formal paper does this. Hungarian verbs in front are the open case (53).
+4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57, 58). The formal paper does this. Hungarian works in the same way (59).
 
 *Parked,* since it goes beyond the base orders:
 

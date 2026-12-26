@@ -1,6 +1,6 @@
 # The Ask-or-Keep calculus, on one page
 
-As of finding 58 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 59 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -77,6 +77,5 @@ Topics, questions and other A-bar movement, and with them hypothetical reasoning
 - Why finite verbs can ask for a phrase that lacks them, and numerals cannot (39, 41, 58).
 - What it is that a phrase lacks. The types only say that something is lacking (42).
 - Which words can be, or hand on, a phrase without its verb. Full noun phrases can, weak pronouns cannot. This is listed (49, 58).
-- Hungarian verbs in front (53) have not been tried in this version.
 - Whether what is kept has an order. This only matters for words with two arguments, and so for scrambling (45, 50).
 - Which hierarchy there is, and why.

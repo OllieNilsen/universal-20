@@ -65,6 +65,7 @@ import open_lifting
 from open_lifting import avoids_213
 import pairs
 import one_theorem
+import fronted_verbs
 import strict_waiting
 import taken_only
 import topics
@@ -713,6 +714,14 @@ class Arrows(unittest.TestCase):
             self.assertEqual(plain, {p for p in every if taken_only.only_two(p, None)})
             for w in range(1, n):
                 self.assertEqual(plain | {p for p in every if o.can_be_heard(p, o.chain(n, w))}, {p for p in every if taken_only.only_two(p, w)})
+
+    def test_fronted_verbs(self):
+        """Hungarian without words that wait: the orders of hungarian.py."""
+        for clause in hungarian.CLAUSES:
+            for prefix in (True, False):
+                for verbs in (2, 3, 4):
+                    self.assertEqual(fronted_verbs.orders(verbs + prefix, prefix, clause), hungarian.chain(verbs, prefix, clause))
+        self.assertEqual(fronted_verbs.orders(5, True, 'neutral', closed=(3,)), {'31254'})
 
     def test_strict_waiting(self):
         """A marked functor that the next word has to take, and the same without marks."""
