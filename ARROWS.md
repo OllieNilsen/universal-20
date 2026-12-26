@@ -2321,7 +2321,7 @@ So the options in a language are: the level of its objects, whether they come be
 
 *What is not covered.*
 
-- Norwegian *Jeg så ikke Ola*, with the finite verb before the adverb. The finite verb asks for a phrase that lacks it, as in finding 58. The two have not been put together here.
+- Norwegian *Jeg så ikke Ola*, with the finite verb before the adverb. The finite verb asks for a phrase that lacks it, as in finding 58. The two are put together in finding 77.
 - The 3-1-2 order, where two verbs go together first.
 - Several objects, with a level for each. If the levels differ, the higher one should come first.
 - A cluster and an object from a bigger infinitive in one program.
@@ -2355,6 +2355,42 @@ For infinitives, finding 75 does not predict anything definite: the level of the
 *A related fact.* In Swedish *Jag såg henne inte arbeta* 'I didn't see her work' (Holmberg 1997, cited by Vikner), the pronoun belongs to the infinitive and precedes the negation of *see*. It is good only if *see* has moved, as with objects. This is as expected if the infinitive is of level 0. But one could also say that *henne* is an object of *see*, and then it shows nothing.
 
 *Read:* Vikner, *Object shift*, in the versions of 2005 and 2017, sections 2.1, 2.4.1 and 5.3. A paper on Icelandic from Lund with the same facts about infinitives (section on object shift). Bobaljik (2002) in part. Not read: Thráinsson (2001), Ingason and Wood (2017), Diesing (1997), Wallenberg (2009, 2013).
+
+**77. *Jeg så ikke Ola*, with levels** (`python/verb_first.py`). Finding 75 left out clauses where a finite main verb precedes the adverbs. Here, its levels are put together with the types for finite verbs in finding 58 and in the empirical paper.
+
+*The types.* The finite verb asks for a phrase that lacks it. It either finds its object first, or it does not. Let w stand for a missing verb that has found its object, and u for one that has not.
+
+| Word | Type |
+|---|---|
+| *så* | o ⊸ ((w ⊸ aₙ) ⊸ f), or (u ⊸ aₙ) ⊸ f |
+| adverbs | aⱼ₋₁ ⊸ aⱼ. They pass on o, u and w. The lowest one can be w ⊸ a₁ |
+| *'n* | o |
+| *Ola* | o, or u ⊸ a₀, or (w ⊸ aⱼ) ⊸ (u ⊸ aⱼ), for any level j |
+| an object that scrambles to level m | also (o ⊸ aₘ) ⊸ aₘ |
+
+*Result,* with two adverbs, X2 above X1:
+
+| Object | Finite verb first | With a participle |
+|---|---|---|
+| weak pronoun | V O X2 X1 | X2 X1 V O |
+| full noun phrase | V O X2 X1, V X2 O X1, V X2 X1 O | X2 X1 V O |
+| level 0 | the same three | also X2 X1 O V |
+| level 1 | the same three | also X2 O X1 V |
+
+> **Checked** for one, two and three adverbs, and for levels 0, 1 and 2.
+
+So *Jeg så ikke Ola* and *Jeg så 'n ikke* are derived, and \**Jeg så ikke 'n* and \**Jeg har 'n ikke sett* are not. All words can pass on what is lacking, so *ikke* needs no special property.
+
+*What this says about Holmberg's Generalization.* A full object can be in more places when the verb has left. Why should this be? In the clause with a participle, an object that is not next to its verb has to ask for a phrase that lacks the object, and then its level matters. When the verb is in front, what the phrase lacks is the verb. The object then changes one kind of missing verb to another, w to u. It asks for nothing that lacks an object, so its level says nothing about this. The two kinds of object movement come from two kinds of lack:
+
+- *object shift* goes with a missing verb, and depends on the verb,
+- *scrambling* goes with a missing object, and depends on the level.
+
+This is the division that Vikner makes, and it is why scrambling and not object shift tells us about infinitives. Finding 75 is about the second kind only.
+
+*What is stipulated.* That full objects can take a phrase that lacks the verb at any level. If they could only do it at level 0, X2 O X1 would be out in the first column. Norwegian has this order: *Derfor ga Jens tydeligvis Kari ikke lenger kyllingen kald* (Nilsen 2003). That weak pronouns cannot is also in the lexicon, as in finding 49. So the types give a division of the facts, and the generalization for participles, but not the difference between *'n* and *Ola*. The judgements were known when the types were written.
+
+*Not covered.* The adverbs come in one order, and always before what they take. There is one object, no subject, and no infinitive. That an object of an infinitive cannot use the types with u and w of the verb above should follow, since those stand for a verb with an object of its own. This has not been tested. The full Norwegian lexicon in `next_word.py` has not been changed.
 
 ## Next
 

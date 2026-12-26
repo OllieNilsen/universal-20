@@ -75,6 +75,7 @@ import voice
 import long_passives
 import embedding
 import object_levels
+import verb_first
 import meanings
 import reciprocals
 import reflexives
@@ -776,6 +777,9 @@ class Arrows(unittest.TestCase):
 
     def test_object_levels(self):
         self.assertEqual(object_levels.failures(), [])
+
+    def test_verb_first(self):
+        self.assertEqual(verb_first.failures(), [])
 
     def test_embedding(self):
         self.assertEqual(embedding.failures(), [])
