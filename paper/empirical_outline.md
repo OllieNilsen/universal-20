@@ -16,7 +16,7 @@ The formal paper (`formal.tex`) has the system and the proofs. This paper applie
 | 4 | Verb clusters: orders of verbs, verbs and their arguments | 3.1, 3.2 | Done for up to three verbs (finding 54) |
 | 5 | Hungarian | 3.4 | First look is good |
 | 6 | Objects and Holmberg's Generalization | 4.1 to 4.6 | The core is done, the rest has to be redone |
-| 7 | Romance clitics, and Universal 25 | 5 | First look: as good as before |
+| 7 | Romance clitics, and Universal 25 | 5 | Italian and French done (finding 55) |
 | 8 | What is assumed, for which data | 7.4, 10, 11 | At the end |
 | | Appendices: orders, judgements, derivations | A to E | To be redone |
 
@@ -30,7 +30,7 @@ The formal paper (`formal.tex`) has the system and the proofs. This paper applie
 
 **Holmberg's Generalization.** A corollary, for objects that are not complete (formal paper, section 8). *Jeg så ikke 'n* is out without *One lift*. In clauses without topics and fronted verbs, 35 of 36 judgements are right (finding 49).
 
-**Clitics.** A clitic asks for its verb. If the verb can wait, it can precede its clitics, which keep their order (*me lo dà, darmelo*). A weak pronoun is asked for by the verb, and the order is then the reverse. The same 20 of 27 varieties are derived as before, and the same seven are not. *To do:* the Italian and French strings, climbing, Corsican *lu*, *me se*. *One host* is still assumed. *Blocking* may be the lack of *passing on* (finding 54), which also makes clitics climb. To be tested.
+**Clitics.** A clitic asks for its verb. If the verb can wait, it can precede its clitics, which keep their order (*me lo dà, darmelo*). A weak pronoun is asked for by the verb, and the order is then the reverse. The same 20 of 27 varieties are derived as before, and the same seven are not. Climbing is *passing on*, and *Blocking* is the lack of it, in *non* and *vouloir*. *One host* is in the types of the clitics, which form a group. All 49 Italian and 33 French strings are right, if a verb that waits is taken by the next word (finding 55). *To do:* Corsican *lu*, *me se*.
 
 **Universal 25.** Still not derived. It says which kinds of phrase pronouns and noun phrases can be in one language, and this is a matter of the lexicon. To be said in a paragraph, together with the two languages that are reported as exceptions.
 
@@ -46,8 +46,9 @@ Agreed on 26 December 2026.
 
 ## Order of work
 
+1. Whether a verb that waits is always taken by the next word. Norwegian has to be redone for this (finding 55), and if the answer is yes, section 6 of the formal paper changes.
 1. Clusters with arguments: verbs with two arguments, and adverbs.
 2. Hungarian, all the data that the first version covers.
-3. Clitics: the Italian and French strings, then the seven varieties.
+3. Clitics: the seven varieties.
 4. Norwegian clauses without topics: which of the five conditions are still needed.
 5. Write.

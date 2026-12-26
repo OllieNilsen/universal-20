@@ -24,8 +24,9 @@ def suits(have, want):
     return have == want or marked(have) and have[1] == want
 
 
-def derives(words, goal, resume=False, late=False):
-    """resume: a word that waits can also open its need later, as before. late: what asks for a waiting word can also be there before it."""
+def derives(words, goal, resume=False, late=False, at_once=False):
+    """resume: a word that waits can also open its need later, as before. late: what asks for a waiting word can also be there before it.
+    at_once: nothing can be asked for while a word with a mark waits, so the next word has to take it. See climbing.py."""
     @lru_cache(None)
     def go(haves, needs, i):
         if not needs:
@@ -50,7 +51,7 @@ def derives(words, goal, resume=False, late=False):
         want, then = bare(t)
         if marked(want) and not late:                                                  # it wants what has waited, so this has to be there already
             return any(h == want and hear(then, haves[:j] + haves[j + 1:], tuple((w, x, b - (b > j)) for w, x, b in needs), i) for j, h in enumerate(haves))
-        return go(haves, needs + ((want, then, len(haves)),), i)
+        return not (at_once and any(map(marked, haves))) and go(haves, needs + ((want, then, len(haves)),), i)
 
     return go((), ((goal, None, 0),), 0)
 

@@ -1607,6 +1607,24 @@ With this, the theorems of finding 46 follow from the same source: no grammar ha
 
 *Not tested:* arguments of different kinds in one clause, verbs with two arguments, adverbs between the arguments, more than three verbs with arguments. The orders of verbs alone were tested for up to five verbs.
 
+**55. Clitics climb by passing on** (`python/climbing.py`). The Italian and French strings of the first paper, with full types and the listener of finding 49.
+
+*The types.* A clitic asks for a phrase that lacks it, (e ⊸ f) ⊸ f. Noun phrases lack something, and follow what asks for them. Auxiliaries, *voglio* and *vuole* have passing on (finding 54): beside i ⊸ f, they are (e ⊸ i) ⊸ (e ⊸ f), and so on. So *voglio vedere* lacks *lo*, and *lo* asks for it.
+
+| In the first paper | Here |
+|---|---|
+| Blocking: *non* and *vouloir* do not pass on the argument of a clitic | They have one type less. With passing on, *non* gives \**lo voglio non vedere*, \**lo non vedo* and \**lo non ho visto*, and *veux* gives \**je le veux voir* |
+| One host: the clitics of a verb are supplied together, by a finite verb or an infinitive that waits | In the types of the clitics: *me* asks for *lo* first, and the two ask for one phrase that lacks both. A clitic asks for a finite phrase, or in French an infinitive as well |
+| *Je pas le vois* was derived | Not derived. *Pas* takes a finite verb only if it waits, so it follows |
+
+*Result.* All 49 Italian and 33 French strings are right. The types were written with the strings known, so this is a fit. A stricter check is to look at every order of the words of each string. Only two orders are derived that are not on the list, *lo vedo più* and *vedere lo più*, and as far as I know both are good. The first paper derived many bad ones, such as \**je ai vu pas Marie*.
+
+*One more restriction is needed for this.* A verb that waits (Italian infinitives, French imperatives, finite verbs before *più* and *pas*) must be taken **by the next word**. If it can be taken later, as in finding 49, we also get \**vedere voglio lo*, \**vedo lo più* and \**je vois le pas*. In the system, this means that nothing can be asked for while a word with a mark waits. The mark would then be less of a store than it was: a verb is only held until the next word.
+
+*It does not fit finding 49 as it stands.* In the Norwegian lexicon there, the verb is taken after other things have been asked for, and with the restriction 19 of the 36 judgements are wrong instead of one. If adverbs, subjects and pronouns take the verb one by one, as *più* and *pas* do here, this may work out, but that lexicon has not been written. The same goes for *embrasse souvent Marie* in the formal paper, where the object takes the verb. Here, the adverb does.
+
+*Not tested:* Corsican *lu*, *me se*, and noun phrases as datives.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1614,7 +1632,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
-4. Which words can ask for one that waits (49).
+4. Which words can ask for one that waits (49), and whether it has to be the next word (55). To be tried: Norwegian with adverbs, subjects and pronouns that take the verb one by one.
 
 *Parked,* since it goes beyond the base orders:
 

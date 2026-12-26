@@ -15,6 +15,7 @@ import directions
 import flip
 import application
 import clauses
+import climbing
 import clitic_orders
 import coding
 import corsican
@@ -642,6 +643,21 @@ class Arrows(unittest.TestCase):
         self.assertIn(('V1', 'A1', 'V2', 'A2'), f.orders(['V1', 'A1', 'V2', 'A2'], (f.arguments(2, True), ())))
         missing = [name.split(' ')[0] for name, pronouns, data, own in f.clitic_orders.DATA if not f.variety(pronouns, data)]
         self.assertEqual(missing, ['S.', 'Zonza', 'Quenza', 'Sartè', 'Murcian', 'Judeo-Spanish', 'Ebro'])
+
+    def test_climbing(self):
+        c = climbing
+        for language in ('it', 'fr'):
+            self.assertEqual(c.report(language), ([], []))              # all 49 and 33 strings
+        more = {'it': set(), 'fr': set()}
+        for language in more:
+            for here, before in c.reordered(language):
+                more[language] |= here - set(romance.GOOD[language])
+        self.assertEqual(more, {'it': {'lo vedo più', 'vedere lo più'}, 'fr': set()})
+        late = set().union(*(here for here, before in c.reordered('it', at_once=False)))
+        self.assertTrue({'vedere voglio lo', 'vedo lo più'} <= late)    # if the verb can be taken later
+        free = {**c.ITALIAN, 'non': c.ITALIAN['non'] + c.take(c.I, c.I, True)[1:] + c.take(c.F, c.F, True)[1:]}
+        self.assertEqual(c.report('it', free)[1], ['lo non vedo', 'lo non ho visto', 'lo voglio non vedere'])
+        self.assertEqual(c.report('fr', {**c.FRENCH, 'veux': c.take(c.I, c.F, True)})[1], ['je le veux voir'])
 
     def test_dutch(self):
         d = dutch
