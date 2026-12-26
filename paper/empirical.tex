@@ -1,0 +1,597 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,array,booktabs,longtable,gb4e}
+\noautomath
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=black,urlcolor=blue!60!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\wants}{\multimap}
+\newcommand{\word}[1]{\emph{#1}}
+\newcommand{\dom}{\Box}
+\newcommand{\lk}[1]{#1^{-}}
+\newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
+\input{empirical_tables}
+\title{From Universal 20 to Holmberg's Generalization\\[4pt]\large Base order in noun phrases, verb clusters, clauses and clitics}
+\author{Øystein Nilsen}
+\date{Draft, 26 December 2026. Computation and drafting by Claude (Anthropic).}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In the Ask-or-Keep calculus \citep{nilsen2026}, words do not say on which side they want their arguments, and nothing moves. Words are heard one after the other, a functor has to ask for its argument at once, and only complete phrases can be kept. This derives the 14 orders of the noun phrase that \citet{cinque2005} derives by means of leftward movement. In this paper, I apply the same system to verb clusters in Germanic and Hungarian, to Norwegian clauses, and to Romance clitics. I argue that all of them can be described in terms of three kinds of phrases: those that are complete, those that lack something, and those that ask for their functor. The core of Holmberg's Generalization, the place of arguments in verb clusters, and the order of clitics before and after the verb follow from which kind a phrase belongs to. The rest is a matter of the types of words, and I try to say exactly what has to be stated there.
+\end{abstract}
+
+\section{Introduction}
+
+Greenberg's \citeyearpar{greenberg1963} Universal~20 is about the noun phrase. If the demonstrative, the numeral and the adjective precede the noun, they do so in that order, and there is more freedom if they follow it. \citet{cinque2005} shows that 14 of the 24 possible orders of the four words are attested, and that these are the ones that can be derived from one base order by moving constituents that contain the noun to the left. In \citet{nilsen2026}, I propose a logic which derives the same 14 orders without movement. The asymmetry between left and right comes from time: a word that wants something has to ask for it at once, whereas a phrase that wants nothing can be kept until something asks for it.
+
+For the noun phrase alone, there would be little reason to prefer this to the alternatives. As \citet{medeiros2018} shows, the 14 orders are those that can be sorted by a stack, and this requires less than a logic does. The question, then, is what else the system can do. This paper addresses four areas where base orders vary between languages, or between constructions within one language: noun phrases, verb clusters, clauses with object shift, and clitics. At first sight, these have little in common. In noun phrases, we find a hierarchy of modifiers. In verb clusters, there are arguments that are separated from their verbs. In Norwegian, a weak pronoun can precede negation, but only if the verb does so too \citep{holmberg1999}. And in Romance, clitics precede their verb in some contexts and follow it in others, often without changing their order.
+
+I will argue that the same distinction is at work in all of them. When a word goes together with a phrase, there are three possibilities. The phrase may be complete, it may lack something, or it may itself ask for the word. Given that functors cannot be kept, these three options determine where the phrase can stand. For instance, a Norwegian weak pronoun is something that the verb asks for, and hence it cannot precede an adverb without the verb. A French clitic asks for a phrase that contains the verb, and hence it can. In other words, that Norwegian obeys Holmberg's Generalization and that French clitics do not are two sides of the same fact.
+
+It is important to be clear about what is derived here and what is not. Some of the results are corollaries. Given what kind of phrase we are dealing with, they could not have been otherwise. In other cases, the types of words have been chosen in order to fit the data. The result is then a description, though one within a system that excludes a good deal. I will say which is which as we go along, and section~\ref{sec:conclusion} lists everything that has to be stipulated.
+
+As in that paper, I only consider base orders. Topics, questions and other A-bar dependencies are left out, and so are fronted verb phrases. In Norwegian clauses, this means that I take the clause without its topic.
+
+The paper is organized as follows. Section~\ref{sec:system} presents what we need of the system. Section~\ref{sec:np} is about noun phrases, section~\ref{sec:clusters} about verb clusters, and section~\ref{sec:hungarian} about Hungarian. In section~\ref{sec:holmberg}, I turn to object shift, and in section~\ref{sec:clitics} to clitics. Section~\ref{sec:conclusion} concludes. The appendices list the data. All derivations have been checked by programs, which are available on \href{https://github.com/OllieNilsen/universal-20}{GitHub}.
+
+\section{The system}
+\label{sec:system}
+
+\subsection{Asking and keeping}
+
+This section summarizes the Ask-or-Keep calculus. The rules and all the proofs are in \citet{nilsen2026}, and here I will only describe it from the point of view of a listener.
+
+Types are made with the arrow of linear logic \citep{girard1987}. An expression of type $a\wants b$ wants an $a$ and gives a $b$. If \word{red} is an $n\wants a$, for instance, it wants a noun and gives a noun with its adjective. I refer to such expressions as \emph{functors}, and to what they want as their \emph{arguments}. The arrow does not say on which side the argument is found. Types without an arrow, such as $n$ and $a$, are \emph{atoms}, and an expression with such a type is \emph{complete}.
+
+A listener hears the words one at a time. If a word is a functor, it asks for its argument, and it does so at once. If it is complete, it either supplies what has just been asked for, or it is kept until something asks for it. What has been asked for last has to be supplied first. This is all that there is to it. The principle is that nothing waits that can act: a functor can ask for something, so it is never kept.
+
+It follows that words combine as in a dependency tree, where the daughters of a word are its arguments. Let $T_j(w)$ be the $j$-th argument of the word $w$, together with everything below it. The orders that go with a given tree are the following:
+
+\begin{theorem}[\citealp{nilsen2026}]\label{thm:main}
+An order can be derived with a given tree iff the following holds for every word $w$ and every $j$:
+\begin{enumerate}
+\item[(i)] Every word between $w$ and the last word of $T_j(w)$ belongs to one of $T_1(w),\dots,T_j(w)$.
+\item[(ii)] If the $j$-th argument is a functor, the last word of $T_j(w)$ comes after $w$.
+\end{enumerate}
+\end{theorem}
+
+The first part says that when a word is followed by one of its arguments, nothing foreign comes in between. The second says that what cannot be kept cannot come first. If no argument in the tree can be kept, there is only one order left. In that case, every word is directly followed by its arguments, from the first to the last, each of them with everything that belongs to it.
+
+\subsection{Three kinds of phrases}
+\label{sec:kinds}
+
+Let a word go together with a phrase, and let $b$ be what the two of them make. There are three ways in which this can happen, and they give different orders:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+The phrase & Its type & The type of the word & Order\\
+\midrule
+is complete & $a$ & $a\wants b$ & either\\
+lacks something & $\lk a$ & $\lk a\wants b$ & word, phrase\\
+asks for the word & $(\lk a\wants b)\wants b$ & $\lk a\wants b$ & phrase, word\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I write $\lk a$ for a phrase that would be an $a$ if it did not lack something. This is an abbreviation for a type $x\wants a$, where $x$ is what is lacking. In the examples below, a word takes the phrase as it is, with what it lacks, so it does not matter what $x$ is. What does matter is that $\lk a$ has an arrow, and hence cannot be kept. It has to be heard after the word that wants it. If the phrase is what asks, the roles are reversed. The word is now an argument, and since it is a functor, it has to follow. In each case, then, the order follows from who asks for what.
+
+\subsection{Two properties of words}
+\label{sec:properties}
+
+There are two further kinds of types that will be used throughout, and it is useful to introduce them here. Both are properties of single words. The system does not have rules for them, and in this respect it differs from the Lambek calculus, where they are theorems.
+
+The first is to \emph{ask for a phrase that lacks it}. Consider \word{Jean embrasse souvent Marie} (Jean kisses often Marie), from \citet{pollock1989}. The verb precedes the adverb, although its object follows. Since a functor cannot be kept, the verb cannot be waiting for its object while the adverb is heard. Instead, it asks for a phrase in which the verb is missing, namely \word{souvent Marie}. If $v$ is a missing verb, which is something that no word gives, the types are as follows:
+
+\begin{exe}
+\ex\label{ex:raised}
+\begin{xlist}
+\ex \word{embrasse}: $(v\wants q)\wants q$
+\ex \word{souvent}: $(v\wants p)\wants(v\wants q)$
+\ex \word{Marie}: $v\wants p$
+\end{xlist}
+\end{exe}
+
+This does the work of verb movement. It requires that the object can make up a verb phrase without its verb, and that the adverb can take such a phrase. The type of the verb is of the form $(x\wants b)\wants b$, where $x$ is the word itself, or what it stands for. We will see that clitics have types of this form as well, and so do the arguments in Dutch clusters and whatever is in front of the finite verb in Hungarian.
+
+The second property is illustrated by \word{souvent}. An adverb usually takes a $p$ and gives a $q$. In (\ref{ex:raised}b), it takes a $p$ in which something is missing, and gives a $q$ in which the same thing is missing. I will refer to this as \emph{passing on}. A word with this property takes $x\wants a$ and gives $x\wants b$, in addition to taking $a$ and giving $b$. This is known as argument composition in HPSG, where it has been used for verb clusters and clitic climbing \citep[see e.g.][]{ms1997}. Not all words have it, and much of the variation that we are going to look at depends on which ones do.
+
+\section{Noun phrases}
+\label{sec:np}
+
+Let \word{Dem}, \word{Num}, \word{A} and \word{N} be words 1 to 4. An order has a \emph{2-1-3 pattern} if it contains a word, then one that is higher, and then one that is lower than both. For instance, \word{A Dem N} has the pattern, since the demonstrative is higher than the adjective, and the noun is lower. If every phrase is complete, the orders that can be derived are exactly the 14 without this pattern, and if there are other choices, no further orders are derived \citep{nilsen2026}.
+
+These are Cinque's orders. Of the 576 languages in \citet{dryer2018}, 565 have one of them as their dominant order. Table~\ref{tab:np} shows how they are distributed over the three kinds of phrases. For each order, it gives one choice that derives it, with as few complete phrases as possible.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Order & Languages & N & N with A & N with A and Num\\
+\midrule
+N A Num Dem & 182 & asks & asks & asks\\
+Dem Num A N & 113 & lacks & lacks & lacks\\
+Dem N A Num & 53 & asks & asks & lacks\\
+Dem Num N A & 40 & asks & lacks & lacks\\
+Num N A Dem & 67 & asks & lacks & asks\\
+Dem A N Num & 12 & lacks & asks & lacks\\
+Num A N Dem & 8 & lacks & lacks & asks\\
+A N Num Dem & 5 & lacks & asks & asks\\
+\midrule
+N A Dem Num & 36 & asks & complete & lacks\\
+N Dem A Num & 13 & complete & asks & lacks\\
+Dem N Num A & 12 & complete & lacks & lacks\\
+N Num A Dem & 11 & complete & lacks & asks\\
+N Dem Num A & 8 & complete & lacks & lacks\\
+A N Dem Num & 5 & lacks & complete & lacks\\
+\bottomrule
+\end{tabular}
+\caption{The 14 orders. The phrase in each column lacks something, asks for the next word up, or is complete. The numbers of languages are from \citet{dryer2018}.}
+\label{tab:np}
+\end{table}
+
+The first eight orders do not require any phrase to be complete, and there is exactly one of them for each choice. In the last six, a phrase is separated from the word that wants it, and this is only possible if it can be kept. In \word{N Dem A Num}, for instance, the noun is heard before the demonstrative, and it is kept until the adjective asks for it. These are the orders that \citet{an2012} derive by means of movement. In their system, as in Cinque's, what moves always contains the noun. This does not have to be stated here, since every complete phrase contains the noun.
+
+Notice that a grammar with a complete phrase allows more than one order. With a complete noun, as in the third row from the bottom, both \word{N Num A Dem} and \word{Num N A Dem} are possible. Hence, one would not expect any of the last six to be the only order in a language, unless something else restricts it. This is a prediction, but it is not one that can be tested on a list of dominant orders, and I leave it at that.
+
+So far, all that differs between languages is what kind each phrase belongs to. Let us now see how far this takes us in the clause.
+
+\section{Verb clusters}
+\label{sec:clusters}
+
+\subsection{Orders of verbs}
+\label{sec:verbs}
+
+Consider a sequence of verbs where verb 1 is the highest, verb 2 heads its complement, and so on. If each verb takes the phrase below it, we have the same hierarchy as in the noun phrase, with other words. We thus expect to find the same orders. With three verbs, there are five of them, namely all but 2-1-3.
+
+This is largely what one finds. The Syntactic Atlas of the Dutch Dialects \citep{barbiers2008} covers clusters of three verbs in 267 dialects. All of the five orders are attested, and the only two reports of 2-1-3 turned out to be errors \citep{vc2019}. \citet{abels2016} arrives at the same orders on the basis of a wider sample of Germanic, and for four verbs, he reports the 14 orders that correspond to those of the noun phrase.\footnote{He also reports 4-2-1-3 at a low frequency in one Austrian sample. This order contains the pattern. As for 2-1-3 itself, \citet{salzmann2019} argues that it exists in Swiss German, and \citet{zwart2018} gives Luxemburgish \word{geleiert hues schwätzen} (learned have speak). According to Zwart, verb 1 is a temporal auxiliary in all such cases, and verb 2 does not have the form of an infinitive. What has been proved is that the order is impossible as long as verb 2 has its ordinary type. If the participle asks for a phrase that lacks it, like the verb in (\ref{ex:raised}), 2-1-3 can be derived. Alternatively, the participle and the auxiliary may form a unit, which would be close to Zwart's own analysis. Why it should be participles that do this is not explained, and deciding between these options requires a closer look at the languages in question.}
+
+In the noun phrase, there was reason to assume that some phrases are complete. In verb clusters, this is less clear. For the orders of the verbs alone, it does not matter, but as we shall see, it does for their arguments.
+
+\subsection{Verbs and their arguments}
+\label{sec:arguments}
+
+In Dutch, the arguments precede the verbs, and both come in the order of the hierarchy. The following example is from \citet{steedman2000}:
+
+\begin{exe}
+\ex\label{ex:dutch}
+\gll \dots omdat ik Cecilia de nijlpaarden zag voeren.\\ {} because I Cecilia the hippopotamuses saw feed\\
+\trans `\dots because I saw Cecilia feed the hippopotamuses.'
+\end{exe}
+
+The noun phrase \word{ik} belongs to \word{zag}, and the other two belong to \word{voeren}. If these noun phrases were complete, they could be kept, and then they could also follow their verbs or stand between them. Suppose instead that nothing in the verb phrase is complete, and that each noun phrase asks for a phrase that lacks it. Suppose, furthermore, that \word{zag} passes on what its complement lacks. Let $v_2$ and $v_1$ be the phrases of the two verbs, and let $a$, $b$ and $c$ stand for the arguments that are lacking, from left to right:
+
+\begin{exe}
+\ex\label{ex:dutchtypes}
+\begin{xlist}
+\ex \word{ik}: $(a\wants\lk v_1)\wants\lk v_1$
+\ex \word{Cecilia}: $(b\wants(a\wants\lk v_1))\wants(a\wants\lk v_1)$
+\ex \word{de nijlpaarden}: $(c\wants(b\wants(a\wants\lk v_1)))\wants(b\wants(a\wants\lk v_1))$
+\ex \word{zag}: $(c\wants(b\wants\lk v_2))\wants(c\wants(b\wants(a\wants\lk v_1)))$
+\ex \word{voeren}: $c\wants(b\wants\lk v_2)$
+\end{xlist}
+\end{exe}
+
+These types may look forbidding, but what they say is simple. \word{Ik} asks for something that lacks a subject. \word{Cecilia} asks for something that lacks both itself and \word{ik}, and so on. Finally, \word{zag} asks for a verb phrase that lacks its two arguments, and gives one that lacks these and its own. The words in (\ref{ex:dutchtypes}) can be put together in this order, and in no other. In German, the lower verb asks for the higher one, rather than the other way around, and the result is the order \word{voeren zag}. This holds in general:
+
+\begin{proposition}\label{prop:arguments}
+Let $X_0$ be the type of a finished phrase, and let $A_i$ be a word that asks for an $X_i$ and gives an $X_{i-1}$, where $X_i$ is what an $X_{i-1}$ is when it lacks $A_i$. Suppose that no argument in the clause can be kept. Then $A_1,\dots,A_n$ come first, in this order, and are directly followed by the phrase of type $X_n$, which lacks all of them.
+\end{proposition}
+
+\begin{proof}
+Each $A_i$ has one argument. For $i<n$, this is the $X_i$ which $A_{i+1}$ gives, and for $i=n$, it is the phrase that lacks all of them. Since no argument can be kept, every word is directly followed by its arguments, with everything that belongs to them (section~\ref{sec:system}).
+\end{proof}
+
+The proposition does not mention verbs, and we will use it again for clitics. For clusters, it says that the arguments precede all the verbs, no matter how the verbs themselves are ordered. For two and three verbs, the program finds exactly this: the arguments come first, in the order of their verbs, and the verbs come in each of the orders without a 2-1-3 pattern (\script{dutch.py}, \script{gaps.py}). Each choice of types gives a single order. It does not make any difference if a verb has two arguments, as in \eqref{ex:dutch}.
+
+An adverb that belongs to the whole cluster takes a phrase and gives one of the same kind. If it passes on what the phrase lacks, it can stand anywhere among the arguments, but not between the verbs, and not after them. The latter depends on the assumption that the clause lacks something, just like its parts. If a clause were complete, it could be kept, and the adverb could follow it.
+
+Other languages have other types. In German, the arguments can be scrambled. This amounts to saying that verbs may lack their arguments in different orders. In West Flemish and Swiss German, a verb can also take a phrase that has already found some of its arguments, which gives orders like A\textsubscript{1} V\textsubscript{1} A\textsubscript{2} V\textsubscript{2}. This is known as verb projection raising \citep{hr1986}. In English, finally, it is the verb that asks for its arguments, first for the noun phrase and then for the verb phrase. This gives \word{saw John help Mary}.
+
+It should be noted that these languages are not context-free, at least if one takes case into account. In Swiss German, each verb determines the case of its own arguments \citep{shieber1985}. In the present system, the case can be written on what is lacking, so that it has to match.
+
+\subsection{Final-over-Final}
+\label{sec:fofc}
+
+\citet{holmberg2000} observes that Finnish allows an auxiliary to precede a verb phrase with either order of the verb and the object, and that it can follow the verb phrase if the object comes first, but that \word{V O Aux} is impossible. \citet{bhr2014} argue that this is an instance of a universal, the Final-over-Final Condition: within one extended projection, a head-final phrase does not contain a head-initial one.\footnote{The restriction to one extended projection is needed because of German \word{einen Mann gesehen} (a man seen), where the noun phrase has its head first. The same holds of prepositional phrases. See \citet{biberauer2018} and \citet{eh2017} for discussion.}
+
+Does this follow? Not from what has been said so far. If the object is below the verb, \word{V O Aux} is a 2-3-1 order, and it does not contain the pattern. Nor does it help to assume that the object is higher. As long as the auxiliary is above the verb, a string that ends in the auxiliary cannot have a 2-1-3 pattern which consists of these three words. But consider what the order requires. Either the verb phrase is complete, so that it can be kept until the auxiliary comes, or it asks for the auxiliary. We have assumed that verb phrases are not complete. In the second case, the verb would first have to ask for its object, which is below it, and then for the auxiliary, which is above it. If verbs do not do this, \word{V O Aux} is excluded, and what remains with three verbs is 1-2-3, 1-3-2, 3-1-2 and 3-2-1.
+
+This is an assumption about the lexicon, and I do not want to claim more for it than that. With four verbs, it does not have the desired effect in full, since 4-2-3-1 can still be derived. Moreover, there are clusters that do not conform to it, and if the condition were built into the calculus, they would be incompatible with it.\footnote{The best known ones are Belgian Dutch clusters like \word{gaan zwemmen is} (go swim is), a 2-3-1 order which is found in about 128 of the dialects in the atlas. \citet{biberauer2018} lists such clusters as potential counterexamples, together with final particles in languages where the verb precedes its object, and argues that they have another structure. One possibility is that verb 3 is cliticized to verb 2 \citep[see][]{salzmann2012}. Another is that \word{gaan zwemmen} is really a participle of a copula, and hence a domain of its own. In the present system, such a phrase could be complete, and it could then stand on either side of \word{is}. This would also need to be investigated for the individual languages.} So I will take it to be a tendency in the types of verbs, which leaves the question of where this tendency comes from. In Hungarian, however, it turns out to hold without exception.
+
+\section{Hungarian}
+\label{sec:hungarian}
+
+\subsection{The data}
+
+\citet{ks2000} describe the order of infinitives in Hungarian in detail. Their data make a good test case, since they list the orders that are possible, and say that the others are not. Many Hungarian verbs have a prefix, such as \word{be} `in' in \word{be menni} `go in'. I number the verbs from the finite verb down, and give the last number to the prefix of the lowest verb. If the clause contains negation or a focused phrase, there are three orders:
+
+\begin{exe}
+\ex\label{ex:hu}
+\begin{xlist}
+\ex[]{\gll Nem fogok kezdeni akarni be menni.\\ not will.\textsc{1sg} begin.\textsc{inf} want.\textsc{inf} in go.\textsc{inf}\\ \trans 1-2-3-5-4}
+\ex[]{\word{Nem fogok kezdeni be menni akarni.} \hfill 1-2-5-4-3}
+\ex[]{\word{Nem fogok be menni akarni kezdeni.} \hfill 1-5-4-3-2\\ `I will not begin to want to go in.'}
+\end{xlist}
+\end{exe}
+
+In a neutral clause, there is only one order, and the prefix comes before the finite verb:
+
+\begin{exe}
+\ex\label{ex:huneutral}
+\gll Be fogok kezdeni akarni menni.\\ in will.\textsc{1sg} begin.\textsc{inf} want.\textsc{inf} go.\textsc{inf}\\
+\trans `I will begin to want to go in.' \hfill 5-1-2-3-4
+\end{exe}
+
+Finally, an infinitive can be focused, and it is then also in front of the finite verb, as in \word{BE MENNI fogok kezdeni akarni} (5-4-1-2-3).
+
+\subsection{After the finite verb}
+
+What the three orders in \eqref{ex:hu} have in common is that they can be divided in two. The first part has the order of the hierarchy, and the second has the opposite order. So suppose that no phrase is complete. Every verb asks for what is below it, except that the lowest word can also ask for the verbs above it, one at a time, and as many of them as it likes. It does not ask for the finite verb. Let $h_i$ be the phrase of verb $i$. Verb $i$ then has the type $\lk h_{i+1}\wants\lk h_i$, which I will abbreviate as $V_i$. The prefix has these types:
+
+\begin{exe}
+\ex\label{ex:run}
+\begin{xlist}
+\ex $V_4\wants\lk h_4$ \hfill as in 1-2-3-5-4
+\ex $V_4\wants(V_3\wants\lk h_3)$ \hfill as in 1-2-5-4-3
+\ex $V_4\wants(V_3\wants(V_2\wants\lk h_2))$ \hfill as in 1-5-4-3-2
+\end{xlist}
+\end{exe}
+
+In (\ref{ex:run}b), the prefix asks for \word{menni} and then for \word{akarni}, and gives a phrase which \word{kezdeni} can take. No other orders are derived. In particular, *1-3-5-4-2 is not, since verb 3 would have to ask for its complement, and then for the verb above it. This is precisely what verbs do not do according to the previous section. Hungarian thus obeys the Final-over-Final Condition throughout.
+
+If the lowest verb has no prefix, as with \word{úszni} `swim', it is itself the lowest word. In addition to asking for verbs, it can then be asked for, and \word{Nem fogok kezdeni akarni úszni} (1-2-3-4) is possible as well. A prefix, on the other hand, has to ask for something, or be in front. This is the difference between prefixes and infinitives that Koopman and Szabolcsi report, and it has to be stated in the type of the prefix.
+
+\subsection{Before the finite verb}
+
+In \eqref{ex:huneutral}, the prefix is separated from its verb by three words that are higher than \word{menni}. Since it is not complete, it cannot have been kept. But we already have a way of describing this. The prefix asks for a phrase that lacks it, like the verb in \eqref{ex:raised}, and the verbs in between pass on what is missing:
+
+\begin{exe}
+\ex\label{ex:hufront}
+\begin{xlist}
+\ex \word{be}: $(w\wants\lk h_1)\wants\lk h_1$
+\ex \word{fogok}, \word{kezdeni}, \word{akarni}: $(w\wants\lk h_{i+1})\wants(w\wants\lk h_i)$
+\ex \word{menni}: $w\wants\lk h_4$
+\end{xlist}
+\end{exe}
+
+It follows that the remaining verbs have to be in the order 1-2-3-4, as they are. It also follows that what is in front comes directly before the finite verb: it asks for a phrase of which \word{fogok} is the first word, and nothing can come between the two. What can be in front in this way is the lowest word, together with whatever it has asked for, or, in a clause with focus, one of the other verbs. The orders are the following:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Clause & Orders derived with four verbs and a prefix\\
+\midrule
+Negation or focus elsewhere & 1-2-3-5-4, 1-2-5-4-3, 1-5-4-3-2\\
+Neutral & 5-1-2-3-4\\
+Focused prefix or infinitive & 5-1-2-3-4, 5-4-1-2-3, 5-4-3-1-2, 5-4-3-2-1,\\
+& 2-1-3-5-4, 2-1-5-4-3, 3-1-2-5-4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+I have compared all 120 orders of the five words with the book (\script{fronted_verbs.py}). For the first two types of clause, the orders are exactly those that Koopman and Szabolcsi allow. For focus, they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
+
+\subsection{Other words}
+
+Verbs like \word{utálni} `hate' do not take part in this. The infinitive always follows them, and its prefix stays where it is. This can be described by saying that such a verb does not pass on what its complement lacks, and that the lowest word cannot ask for it. In a neutral clause, it is then \word{utálni} itself that is in front: \word{Utálni fogok be menni} (hate I-will in go). One fact does not require anything further. *\word{Nem fogok utálni akarni be menni} (not I-will hate want in go) is excluded, since it is a 2-1-3 order, and nothing gives \word{utálni} a type that would allow it. Koopman and Szabolcsi (\citeyear[105]{ks2000}) find this combination of properties puzzling, and add a statement for it.
+
+A full noun phrase follows the whole cluster, and it cannot stand inside it:
+
+\begin{exe}
+\ex\label{ex:huobject}
+\begin{xlist}
+\ex[]{\gll Nem fogom szét szedni akarni a rádiót.\\ not will.\textsc{1sg} apart take.\textsc{inf} want.\textsc{inf} the radio.\textsc{acc}\\ \trans `I will not want to take apart the radio.'}
+\ex[*]{\word{Nem fogom szét szedni a rádiót akarni.}}
+\end{xlist}
+\end{exe}
+
+If the object is a phrase that lacks something, it has to be asked for. If the verbs pass on that the object is lacking, it is asked for when the cluster is finished, and it comes last in all three types of clause. In (\ref{ex:huobject}b), \word{szedni} would have to ask for its object before \word{akarni} is heard, and what the prefix has made would then ask for \word{akarni}. The types do not allow this, and it is, once again, an instance of V O Aux.
+
+A prepositional phrase such as \word{a szobában} `in the room' behaves like a prefix in most respects, but \word{a szobában maradni} (the room-in stay) cannot precede a higher infinitive. In other words, \word{a szobában} asks for its own verb, and not for any more verbs. As for subjects, Koopman and Szabolcsi note that they can stand between the infinitives in (\ref{ex:hu}a), but not inside \word{be menni akarni}. This follows if a subject asks for a verb phrase, and the verbs above it can take what it gives. It can then be put before a phrase that is finished, but it cannot come between the prefix and the verbs that the prefix is asking for.
+
+The types were written with the data known, so this is a fit and not a test. What has to be stated for Hungarian is that something has to be in front in neutral clauses and in clauses with a focused infinitive, that this is the lowest word if the clause is neutral, that the lowest word does not ask for the finite verb, and what prefixes, \word{a szobában} and \word{utálni} cannot do. I have not looked at infinitives with a focused phrase or negation of their own.
+
+\section{Holmberg's Generalization}
+\label{sec:holmberg}
+
+\subsection{The generalization}
+
+In Norwegian, as in the other Mainland Scandinavian languages, a weak object pronoun can precede negation only if the main verb does so as well \citep{holmberg1999}:
+
+\begin{exe}
+\ex\label{ex:hg}
+\begin{xlist}
+\ex[]{\gll Jeg så 'n ikke.\\ I saw him not\\ \trans `I didn't see him.'}
+\ex[]{\gll Jeg har ikke sett 'n.\\ I have not seen him\\ \trans `I haven't seen him.'}
+\ex[*]{\gll Jeg har 'n ikke sett.\\ I have him not seen\\}
+\end{xlist}
+\end{exe}
+
+If the object is a phrase that the verb asks for, and if it is not complete, this follows from theorem~\ref{thm:main}:
+
+\begin{corollary}[\citealp{nilsen2026}]\label{cor:hg}
+Let the object lack something, or ask for the verb. Then there is no order in which the object precedes an adverb and the adverb precedes the verb.
+\end{corollary}
+
+In (\ref{ex:hg}c), \word{'n} is an argument of \word{sett}. It cannot be kept, so it has to be heard after \word{sett} has asked for it. The auxiliary makes no difference. Note that the generalization does not come from a condition on moving the object. There is no movement of the object to begin with, only a question of when it can be used. In \citet{nilsen2003}, I argued that weak pronoun shift does not exist, since it is a constituent containing the verb that moves. The present account agrees that there is no such operation, but there is no movement of the verb phrase either.
+
+\subsection{The order of verb, object and adverb}
+\label{sec:shift}
+
+Let us now see how the orders that do exist come about. In (\ref{ex:hg}b), every word asks for the next one down. In (\ref{ex:hg}a), the finite verb asks for its object, and then for a phrase that lacks a verb. Let $p$ be the verb phrase and $q$ the verb phrase with its adverb, and let $w$ stand for a verb that has found its object:
+
+\begin{exe}
+\ex\label{ex:shift}
+\begin{xlist}
+\ex \word{så}: $\lk o\wants((w\wants\lk q)\wants\lk q)$
+\ex \word{'n}: $\lk o$
+\ex \word{ikke}: $w\wants\lk q$
+\end{xlist}
+\end{exe}
+
+Nothing but the adverb is left when the verb and its object have been taken out, so \word{ikke} is itself the phrase that lacks a verb. In this way, the verb phrase \word{så 'n} precedes the adverb, although it is not a phrase in the ordinary sense. Full noun phrases can also follow the adverb:
+
+\begin{exe}
+\ex\label{ex:weak}
+\begin{xlist}
+\ex[]{\gll Jeg så ikke Ola.\\ I saw not Ola\\ \trans `I didn't see Ola.'}
+\ex[*]{\gll Jeg så ikke 'n.\\ I saw not him\\}
+\end{xlist}
+\end{exe}
+
+Here the verb has not found its object when it asks for the rest. Let $u$ stand for a verb that lacks its object. We then have the types of \eqref{ex:raised}:
+
+\begin{exe}
+\ex\label{ex:full}
+\begin{xlist}
+\ex \word{så}: $(u\wants\lk q)\wants\lk q$
+\ex \word{ikke}: $(u\wants\lk p)\wants(u\wants\lk q)$
+\ex \word{Ola}: $u\wants\lk p$
+\end{xlist}
+\end{exe}
+
+\word{Ola} can be a verb phrase without its verb, but \word{'n} cannot. If this is the difference between the two, (\ref{ex:weak}b) is excluded. This is one way of understanding the proposal by \citet{cs1999} that weak pronouns are structurally deficient. What they lack is a type. The idea also applies to coordination. If \word{og} `and' wants phrases that have all the types of a full noun phrase, it follows that weak pronouns cannot be coordinated, as in *\word{Jeg så 'n og Ola}.
+
+A full noun phrase can also stand among several adverbs. It then takes a phrase that lacks the verb together with its object, and gives one that lacks the verb alone. In other words, it has the type $(w\wants\lk q)\wants(u\wants\lk q)$. With two objects and a subject, there are more places for them to be, but the noun phrases always come in the same order, and so do the adverbs, as in the following example from \citet{nilsen2003}:
+
+\begin{exe}
+\ex\label{ex:three}
+\gll Derfor ga Jens tydeligvis Kari ikke lenger kyllingen kald.\\ therefore gave Jens evidently Kari not longer chicken.the cold\\
+\trans `Therefore, Jens evidently no longer gave Kari the chicken cold.'
+\end{exe}
+
+This is as expected. The verb lacks its arguments in a fixed order, and each of them can only take a phrase from which the previous ones are missing. As for the adverbs, a lower one cannot take a phrase with a higher one in it. That the two sequences are interleaved in this way was one of my reasons for claiming that clauses do not contain any positions \citep{nilsen2003}, and there are none here.
+
+\subsection{Norwegian clauses}
+\label{sec:norwegian}
+
+To see how much this covers, I have looked at all the judgements in \citet{nilsen2003,nilsen2005} that do not involve a fronted verb or object, or a parasitic gap, together with some that I have made later. There are 49 of these, listed in appendix~\ref{app:norwegian}, and the types get all of them right (\script{next_word.py}, \script{gaps.py}). The following has to be assumed.
+
+First, the clause without its topic begins with the finite verb. This is the verb-second property, about which I have nothing to say. If the subject is the topic, I assume that there is a subject directly after the verb.
+
+Second, no phrase that contains a verb is complete. This is what corollary~\ref{cor:hg} requires of objects, and it is assumed here for all phrases in the clause. It also excludes orders where an adverb follows a phrase that contains a nonfinite verb.
+
+Third, there are focus particles. A finite main verb does not follow an adverb, unless there is a focus particle:
+
+\begin{exe}
+\ex\label{ex:focus}
+\begin{xlist}
+\ex[]{\gll Jens vanligvis bare svarer ikke.\\ Jens usually just answers not\\ \trans `Jens usually just doesn't answer.'}
+\ex[*]{\gll Jens vanligvis svarer ikke.\\ Jens usually answers not\\}
+\ex[*]{\gll Jens bare svarer vanligvis ikke.\\ Jens just answers usually not\\}
+\end{xlist}
+\end{exe}
+
+Suppose that a word like \word{bare} `just' can take a clause that begins with the finite verb, and that other adverbs cannot. They can, however, take what a focus particle has made. This gives the contrast between (\ref{ex:focus}a) and (\ref{ex:focus}b). In (\ref{ex:focus}c), the higher adverb is within the clause that the focus particle takes, and this is excluded by the hierarchy.
+
+Fourth, a verb wants its object before its particle phrase. This is needed for one contrast, \word{Jeg har aldri lagt dem på bordet} (I have never put them on the-table) as opposed to *\word{Jeg har aldri lagt på bordet dem}.
+
+Fifth, there is one context where weak pronouns can come in the reverse order:
+
+\begin{exe}
+\ex\label{ex:reverse}
+\begin{xlist}
+\ex[]{\gll Hvorfor fortalte du meg det?\\ why told you me it\\ \trans `Why did you tell me it?'}
+\ex[]{\gll Hvorfor fortalte du det meg ikke?\\ why told you it me not\\ \trans `Why didn't you tell me it?'}
+\ex[*]{\word{Hvorfor fortalte du det meg?}}
+\end{xlist}
+\end{exe}
+
+I assume that the finite verb has another type, by which it can also ask for its pronouns in the opposite order, provided that an adverb follows. This is a stipulation. It describes the facts, but it does not make them any less mysterious.
+
+The first and the third of these assumptions concern how main clauses begin, and the last two concern the order in which a verb wants its arguments. The second one does most of the work. It should be kept in mind that the types were written with the judgements known.
+
+\subsection{Verbs in other languages}
+
+Finite verbs in Norwegian and French have different types. In French, the finite verb can stand between adverbs. \citet[5]{cinque1999} observes that \word{déjà} (already) and \word{plus} (no longer) can both follow the finite verb and precede its object, in this order. In a Norwegian main clause, on the other hand, the finite verb precedes all of the adverbs, unless there is a focus particle, and in an embedded clause, it follows them. In terms of types, a Norwegian finite verb in a main clause asks for the whole clause without the verb, and never for a smaller part of it, whereas a French one can ask for a smaller part. In an embedded clause, the Norwegian verb has its ordinary type only. In terms of movement, the choice of phrase is the choice of a landing site. The system does not derive that a language should have one of these options and not the other, and since both exist, it probably should not.
+
+\section{Romance clitics}
+\label{sec:clitics}
+
+\subsection{Before the verb}
+
+In French and Italian, clitic pronouns precede the finite verb. If a clitic were what the verb asks for, it would follow it, as Norwegian \word{'n} does, and if it were complete, it could be anywhere before the verb. Suppose instead that it asks for a phrase that lacks it. Let $e$ be the accusative argument, $d$ the dative one, and $f$ a finite phrase. \citet{mp2022} give the Italian pair \word{me lo porta} `he brings it to me' and \word{portarmelo} `to bring it to me', and I begin with the first of these:
+
+\begin{exe}
+\ex\label{ex:melo}
+\begin{xlist}
+\ex \word{me}: $(d\wants\lk f)\wants\lk f$
+\ex \word{lo}: $(e\wants(d\wants\lk f))\wants(d\wants\lk f)$
+\ex \word{porta}: $e\wants(d\wants\lk f)$
+\end{xlist}
+\end{exe}
+
+This is the same configuration as with the arguments in Dutch. By proposition~\ref{prop:arguments}, the clitics come first, in a fixed order, and are followed by the verb. What is wanted first by the verb is closest to it.
+
+The clitic asks for a finite phrase, and not for the verb whose argument it is. This has two consequences. First, if the words in between pass on that it is lacking, a clitic can be separated from its verb. This is clitic climbing, as in Italian \word{lo voglio vedere} `I want to see him':
+
+\begin{exe}
+\ex\label{ex:climb}
+\begin{xlist}
+\ex \word{lo}: $(e\wants\lk f)\wants\lk f$
+\ex \word{voglio}: $(e\wants\lk i)\wants(e\wants\lk f)$
+\ex \word{vedere}: $e\wants\lk i$
+\end{xlist}
+\end{exe}
+
+Second, the clitic is not subject to Holmberg's Generalization. In French, it precedes the auxiliary, the negation \word{pas} and a participle, while the participle whose object it is follows \word{pas}. Corollary~\ref{cor:hg} is about objects that are asked for by the verb, or that ask for the verb. The French clitic does neither of these. It asks for a finite phrase, in which the adverb has already been taken. So the difference between Norwegian and French is what the pronouns ask for, or whether they ask for anything at all. In Norwegian, *\word{Jeg har 'n ikke sett} would be derived if \word{'n} had the type of a French clitic, and if \word{ikke} and \word{har} passed on what is lacking.
+
+Words that do not pass on the argument of a clitic block climbing. Italian \word{non} is one of them, since *\word{lo voglio non vedere} (him I-want not see) is excluded, and French \word{vouloir} is another. For Catalan, \citet{sola2002} gives the facts that correspond to those with \word{non}, and attributes to \citet{kayne1989} the view that negation is a head that intervenes. Here, there is nothing special about negation. It just has one type less than \word{voglio}.
+
+\subsection{After the verb}
+\label{sec:after}
+
+Italian clitics follow an infinitive, and they normally have the same order there as before a finite verb. \citet{kayne1991} proposes that the infinitive moves to the left of its clitics. \citet{mp2022} point out that if the verb picked up its clitics one by one as it moved, their order should be reversed. In the present system, the infinitive is like the finite verb in \eqref{ex:raised}. It asks for a phrase that lacks it, and the clitics make up such a phrase:
+
+\begin{exe}
+\ex\label{ex:portarmelo}
+\begin{xlist}
+\ex \word{portare}: $(w\wants\lk i)\wants\lk i$
+\ex \word{me}: $(w\wants(d\wants\lk i))\wants(w\wants\lk i)$
+\ex \word{lo}: $w\wants(d\wants\lk i)$
+\end{xlist}
+\end{exe}
+
+\word{Lo} is an infinitival phrase that lacks a verb and a dative. \word{Me} takes this, and gives one that only lacks the verb. The order of the clitics is the same as before, and for the same reason: \word{me} asks for something that contains \word{lo}.
+
+But there is another way for a pronoun to follow a verb. It can be an argument that the verb asks for, like \word{'n}. This makes a difference as soon as there are two of them:
+
+\begin{proposition}\label{prop:clitics}
+Let a verb want its pronouns $e_1,\dots,e_n$ in this order, and suppose that no argument in the clause can be kept.
+\begin{enumerate}
+\item[(a)] If the pronouns ask for a phrase that lacks them, they come in the order $e_n,\dots,e_1$. It does not matter whether the verb follows them, or comes first and asks for a phrase that lacks it.
+\item[(b)] If the verb asks for the pronouns, they follow it in the order $e_1,\dots,e_n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) What lacks $e_1,\dots,e_n$ is a phrase that wants $e_1$ first. So $e_1$ asks for this phrase, and gives one that lacks the others, which $e_2$ asks for, and so on. By proposition~\ref{prop:arguments}, $e_n$ comes first and $e_1$ last. If the verb asks for a phrase that lacks it, the same holds within that phrase, except that $e_1$ does not ask for anything, and the phrase follows the verb. (b) Since no argument can be kept, the verb is directly followed by its arguments, from the first to the last (section~\ref{sec:system}).
+\end{proof}
+
+The order of the pronouns after the verb thus shows which kind they belong to. If it is the same as before the verb, they are clitics, and if it is the opposite, they are asked for. French has both in the affirmative imperative. In \word{donne-me-le} (give me it), which Manzini and Pescarini give as an alternative to \word{donne-le-moi} (give it me), the order is the same as in \word{il me le donne}. In \word{donne-le-moi}, it is the opposite, and the pronoun has another form, \word{moi}. \citet[fn.~32]{cs1994} take this \word{moi} to be a weak pronoun, and this is what the proposition leads one to expect.
+
+I have also checked 49 Italian strings and 33 French ones, with objects, negation, auxiliaries and climbing (\script{climbing.py}, \script{strict_waiting.py}). All of them come out right, and when all orders of the words in these strings are considered, only two are derived that are not among them, \word{lo vedo più} and \word{vedere lo più}. As far as I know, both are good. This requires some more statements about words. A clitic asks for a finite phrase, or in French for an infinitival one as well, but not for a phrase headed by a participle. And two clitics form a group, in the sense that \word{me} first asks for \word{lo}, and the two of them then ask for one phrase that lacks both. This excludes *\word{mi vuole darlo} (me he-wants give-it), where they have been separated. \citet{kayne2000} and \citet{mp2022} also take clitics to be merged as a group.
+
+\subsection{Other varieties}
+\label{sec:varieties}
+
+Proposition~\ref{prop:clitics} makes a prediction. If a verb wants its pronouns in the same order in every context, two clitics have one order before the verb. After the verb, they have the same order if they are clitics there as well, and the opposite one if they are weak pronouns.
+
+To test this, I have collected data on 27 varieties of Romance, Greek and Albanian from \citet{ordonez2002}, \citet{sm2015}, \citet{bs2020}, \citet{mp2022} and \citet{sb2024}. They are listed in appendix~\ref{app:clitics}. In 20 of them, the prediction is borne out (\script{gaps.py}). Of these, 12 have a single order, although four are only reported in one context, and thus do not test anything. The other eight have the opposite order after the verb. In French, and in three varieties from Corsica and Liguria, the pronoun then has a form of its own. For Greek, Occitan, the Auvergne and Valencian, no such difference is reported, so there one form must have two types.
+
+In the other seven, both orders are found before the verb. They fall into two groups, and it is interesting that both can be described without any change to the system. It should be said, however, that the types were found with these data in view.
+
+\emph{Corsican.} In four Corsican varieties, the accusative clitic has two forms, and the opposite order is only found with one of them: \word{u mi} (it me), but \word{mi lu} (me it). \citet{sm2015} identify the \word{l-} in \word{lu} with the base of the definite article. Suppose that \word{lu} is a phrase that lacks something, and that \word{mi} can ask for it. The two of them then ask for one phrase that lacks both:
+
+\begin{exe}
+\ex\label{ex:lu}
+\begin{xlist}
+\ex \word{mi}: $\lk l\wants((d\wants(e\wants\lk f))\wants\lk f)$
+\ex \word{lu}: $\lk l$
+\end{xlist}
+\end{exe}
+
+This is a group of the same kind as the one in Italian. Since \word{mi} asks for \word{lu}, it comes first. All of the 39 patterns that I have coded from their paper come out right, 16 of which have the opposite order.\footnote{In 14 of these, the form is clearly \word{lu}. In Sartè, it is \word{nn u}, where Savoia and Manzini derive the second \word{n} from \word{l-}, and in Quenza, it is elided to \word{l}, which could also be \word{u}.} But the types allow both orders with \word{lu} everywhere, while several varieties are reported with only one of them. Nor does this explain why \word{lu} is mostly found after negation, in imperatives and in infinitives.
+
+\emph{Me se and se me.} The other three varieties are Murcian Spanish, Judeo-Spanish and Ebro Catalan. Here, both orders are found before the verb, but only one after it. Nonstandard Spanish has \word{se me escapa} and \word{me se escapa} `it escapes me', but only \word{escapárseme}, and not *\word{escapármese} \citep{ordonez2002}. If inherent \word{se} were an argument of the verb, only one order would be expected. Suppose instead that it takes a phrase and gives one of the same kind, like an adverb, and that languages differ in whether it passes on the dative:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\word{Se} passes on the dative & Before the verb & After the verb & Example\\
+\midrule
+never & \word{se me} & \word{se me} & Standard Spanish\\
+optionally & \word{se me}, \word{me se} & \word{se me} & Murcian Spanish\\
+always & \word{me se} & none & Italian (\word{mi si})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In Italian, \word{mi si} does not have a counterpart after the verb: *\word{rivolgermisi} \citep{ordonez2002}. All nine patterns that I have coded can be described in this way. However, one has to stipulate that \word{se} does not pass on the dative in the phrase that follows the verb. If it did, *\word{escapármese} would be derived. Nor does person suffice to say which datives are passed on. In the atlas data reported by \citet{heap2008}, 47 of 234 places have \word{te se} but \word{se me}, and none has \word{me se} but \word{se te}. So this has to be stated for each clitic.
+
+\subsection{Universal 25}
+
+Greenberg's \citeyearpar{greenberg1963} Universal~25 says that if the pronominal object follows the verb, so does the nominal object. It does not follow from anything that has been said. A language could have pronouns that are asked for by the verb and noun phrases that ask for it, and the pronouns would then follow the verb while the noun phrases precede it. The universal is thus about which types pronouns and noun phrases can have in one and the same language.
+
+One can derive a weaker version of it, by assuming that a weak pronoun is deficient in the sense of section~\ref{sec:shift}, so that a full noun phrase has all the types that a weak pronoun has. If a verb can ask for a pronoun, it can then also ask for a noun phrase. But this does not say anything about which order is dominant, and it does not extend to clitics, which have a type that full noun phrases lack. Moreover, two languages have been described as counterexamples. In Äiwoo, some verbs have nominal objects before them and pronominal ones after them \citep{naess2010}, although \citet{tk2020} attribute this to focus. In Persian, a bound pronoun can follow the verb, while noun phrases precede it, but \citet{st2010} argue that the bound forms are suffixes. I therefore leave the universal as it is.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+I have argued that base orders in noun phrases, verb clusters, clauses and clitic groups can be described in the same terms. A phrase is complete, it lacks something, or it asks for its functor. If it is complete, it can be kept, and then it can be separated from the word that takes it. This is needed for six of the 14 orders of the noun phrase. In the clause, no phrase was assumed to be complete, and in that case, the order is fixed by who asks for what.
+
+The following results are corollaries, given what kinds of phrases there are:
+
+\begin{enumerate}
+\item There is no 2-1-3 pattern in noun phrases or verb clusters, unless word 2 asks for a phrase that lacks it.
+\item Arguments that ask for a phrase that lacks them precede all of the verbs in a cluster, in the order of the hierarchy.
+\item An object that is asked for by the verb, or asks for it, does not precede an adverb without the verb.
+\item Clitics have the same order before and after the verb, and pronouns that the verb asks for have the opposite one.
+\end{enumerate}
+
+The rest depends on the types of words. This is what had to be stipulated:
+
+\begin{enumerate}
+\item \emph{Clusters.} Dutch and German arguments ask for a phrase that lacks them, and verbs pass on what their complement lacks. A clause lacks something, just like the phrases inside it. Verbs tend not to ask for something above them after they have asked for something below them.
+\item \emph{Hungarian.} Something is in front of the finite verb in neutral clauses and in clauses with a focused infinitive, and in the former, it is the lowest word. The lowest word asks for the verbs above it, but not for the finite one. Prefixes, \word{a szobában} and \word{utálni} have fewer types than other words.
+\item \emph{Norwegian.} The clause without its topic begins with the finite verb. Only a focus particle takes a clause of this kind. Verbs want their object before their particle phrase, and they have a separate type for \word{det meg ikke}. Weak pronouns cannot be a verb phrase without its verb.
+\item \emph{Clitics.} Verbs want their pronouns in one order in every context. It has to be stated which phrases a clitic asks for, that clitics form groups, which words do not pass on, which pronouns are weak, and that \word{se} does not pass on the dative after the verb.
+\end{enumerate}
+
+What these lists show, I think, is that the variation is in the lexicon, and that it takes a limited number of forms. Again and again, the question is whether a word can ask for a phrase that lacks it, and whether it can pass on what is lacking in its argument. This is where the languages differ, not in rules or in directions.
+
+Several questions remain open. The system does not say what it is that a phrase lacks, or why phrases in the clause should always lack something, while some of those in the noun phrase do not. Nor does it say why some words can ask for a phrase that lacks them and others cannot. Verbs, clitics and prefixes have this property in one language or another, but I am not aware of any numeral that does. Finally, A-bar dependencies have been left out, and with them the fronted verb phrases that play an important role in \citet{nilsen2003}. It remains to be seen what they look like in a system of this kind.
+
+\appendix
+\section{Norwegian sentences}
+\label{app:norwegian}
+
+These are the 49 judgements behind section~\ref{sec:norwegian}. Those with numbers from 119 to 194 are from \citet{nilsen2003}, and those with numbers from 2 to 4 are from \citet{nilsen2005}. The rest are my own later judgements. In (189), the last word, \word{kald} `cold', has been left out. All of the sentences without a star are derived, and none of those with a star is.
+
+\tablenorwegian
+
+\section{Two clitics in 27 varieties}
+\label{app:clitics}
+
+A is the accusative clitic, D the dative one, S inherent \word{se}, V the verb, and X something that stands between or around them, such as an adverb, an auxiliary, a negation or an ending. The examples are in \citet{mp2022} (MP), \citet{sm2015} (SM), \citet{bs2020} (BS), \citet{sb2024} (SB) and \citet{ordonez2002} (O). Ordóñez cites earlier sources for most of his examples.
+
+\tablevarieties
+
+\section{Programs}
+
+\begin{center}
+\begin{tabular}{@{}lp{9.1cm}@{}}
+\toprule
+Program & What it checks\\
+\midrule
+\script{empirical_examples.py} & All types printed in this paper: each set gives the order in the text, and no other. Table~\ref{tab:np}\\
+\script{dutch.py}, \script{gaps.py} & Orders of verbs and their arguments, section~\ref{sec:clusters}\\
+\script{fronted_verbs.py} & Hungarian. Objects, subjects and \word{a szobában} are in \script{gaps.py}\\
+\script{next_word.py}, \script{gaps.py} & The Norwegian judgements\\
+\script{climbing.py}, \script{strict_waiting.py} & The Italian and French strings\\
+\script{gaps.py} & The 27 varieties, Corsican \word{lu} and \word{me se}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Draft status (remove before sharing)}
+
+\begin{itemize}
+\item Example \eqref{ex:dutch} was quoted from memory, and has to be checked against \citet{steedman2000}.
+\item \citet{holmberg2000} and \citet{bhr2014} are known through \citet{biberauer2018} and \citet{eh2017}. \citet{salzmann2019} is known through its abstract. The analysis of \word{gaan zwemmen} as a participle is known through a search summary, and needs a reference.
+\item The description of the French facts with \word{pas} and \word{vouloir} in section~\ref{sec:clitics} should have examples from the literature.
+\item The numbers from the Dutch atlas were read off a figure in \citet{vc2019}, and agree with a summary of the atlas for \word{gaan zwemmen is}.
+\item The coding of the 27 varieties was done by Claude, and has not been checked by anyone else. The examples are in \texttt{CODING.md}.
+\item \citet{cs1999} has not been reread for this draft.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

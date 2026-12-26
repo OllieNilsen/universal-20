@@ -65,6 +65,7 @@ import open_lifting
 from open_lifting import avoids_213
 import pairs
 import one_theorem
+import empirical_examples
 import fronted_verbs
 import gaps
 import strict_waiting
@@ -741,6 +742,11 @@ class Arrows(unittest.TestCase):
         self.assertEqual(g.show(g.with_place('nonneutral')), ['1 2 3 5 4'])
         rows = g.norwegian_data()
         self.assertEqual((len(rows), [n for n, good, w in rows if g.norwegian(w) != good]), (49, []))
+
+    def test_empirical_examples(self):
+        """The types printed in the empirical paper, and its tables."""
+        self.assertEqual(empirical_examples.failures(), [])
+        self.assertEqual(open(os.path.join(os.path.dirname(__file__), '../paper/empirical_tables.tex')).read(), empirical_examples.tables() + '\n')
 
     def test_strict_waiting(self):
         """A marked functor that the next word has to take, and the same without marks."""

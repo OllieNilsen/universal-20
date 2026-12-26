@@ -13,7 +13,7 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 | Folder | Contents |
 |---|---|
 | `web/` | The browser version |
-| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change |
+| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change | The new empirical paper, `empirical.tex`, is written by hand: `latexmk -pdf empirical.tex`. It replaces `new.txt`, which is in the old system. The formal paper is `formal.tex`.
 | `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
 | `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
 | `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
@@ -89,6 +89,7 @@ python3 climbing.py                # Italian and French clitics that climb (ARRO
 python3 strict_waiting.py          # what finding 56's rule does to the theorems, and how to do without the spade (ARROWS.md, findings 57 and 58; 1 min)
 python3 fronted_verbs.py           # Hungarian verbal complexes without words that wait (ARROWS.md, finding 59)
 python3 gaps.py                    # Other clitic varieties, clusters with more arguments, Hungarian objects, Norwegian focus particles (ARROWS.md, finding 60)
+python3 empirical_examples.py      # The types printed in the new empirical paper, paper/empirical.tex, and its tables
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
