@@ -396,6 +396,62 @@ Let every phrase be complete, except that word $k$ can ask for a higher phrase t
 \end{enumerate}
 \end{corollary}
 
+Before I turn to the proof, let us go through an example. Suppose that there are two adverbs, and that \word{probablement} (probably) is higher than \word{souvent}. The hierarchy then has four words: \word{probablement} is 1, \word{souvent} is 2, the verb is 3 and the object is 4. So $k$ is 3, and $l_3$ is the type of the verb phrase. As before, I leave out the subject. Apart from their usual types, the words have those in \eqref{ex:four}:
+
+\begin{exe}
+\ex\label{ex:four}
+\begin{xlist}
+\ex \word{embrasse}: $(v\wants l_1)\wants l_1$, or $(v\wants l_2)\wants l_2$
+\ex \word{probablement}: $(v\wants l_2)\wants(v\wants l_1)$
+\ex \word{souvent}: $(v\wants l_3)\wants(v\wants l_2)$
+\ex \word{Marie}: $v\wants l_3$
+\end{xlist}
+\end{exe}
+
+Table~\ref{tab:verbs} shows what the listener does with three orders in which the verb comes first. In \word{embrasse probablement souvent Marie}, the verb asks for a whole clause in which the verb is missing. The first adverb gives this, provided that it finds a smaller phrase in which the verb is missing. So does the second one, and finally, the object is such a phrase by itself. When it is heard, everything that has been asked for is supplied in turn. The information that a verb is missing is thus handed on from the verb to the object, through each of the words in between.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & Gives & Open arguments\\
+\midrule
+ & & $l_1$\\
+\word{embrasse} & $l_1$ & $l_1$, $v\wants l_1$\\
+\word{probablement} & $v\wants l_1$ & $l_1$, $v\wants l_1$, $v\wants l_2$\\
+\word{souvent} & $v\wants l_2$ & $l_1$, $v\wants l_1$, $v\wants l_2$, $v\wants l_3$\\
+\word{Marie} & $v\wants l_3$ & none, since all of them are supplied in turn\\
+\midrule
+\word{embrasse} & $l_1$ & $l_1$, $v\wants l_1$\\
+\word{souvent} & $v\wants l_2$ & $l_1$, $v\wants l_1$, $v\wants l_3$\\
+\word{probablement} & $v\wants l_1$ & $l_1$, $v\wants l_1$, $v\wants l_3$, $v\wants l_2$\\
+\word{Marie} & $v\wants l_3$ & stuck, since the last one is a $v\wants l_2$\\
+\midrule
+\word{embrasse} & $l_1$ & $l_1$, $v\wants l_1$\\
+\word{probablement} & $v\wants l_1$ & $l_1$, $v\wants l_1$, $v\wants l_2$\\
+\word{Marie} & $v\wants l_3$ & stuck, since the last one is a $v\wants l_2$, and \word{Marie} cannot be kept\\
+\bottomrule
+\end{tabular}
+\caption{The listener with a verb that comes first. The second column shows what each word gives when it has found its argument. Nothing is ever kept.}
+\label{tab:verbs}
+\end{table}
+
+The other two orders are not derived. In \word{embrasse souvent probablement Marie}, the adverbs have changed places. The object is what \word{souvent} asks for, but \word{probablement} has asked for something in the meantime. This is the same situation as in \word{A Dem N}, and it is what (a) excludes: \word{souvent} is the 2 of a 2-1-3 pattern, and only the verb can be that. In \word{embrasse probablement Marie souvent}, the verb is the 2 of the only pattern, so (a) is satisfied. But \word{Marie} comes before \word{souvent}, against (b). Here, the object is heard before anything has asked for it, and since it is a functor, it cannot wait. In both cases, it makes no difference if the verb asks for a $v\wants l_2$ instead.
+
+With four words, there are three orders in all that the verb adds to the 14 that we had:
+
+\begin{exe}
+\ex\label{ex:three}
+\begin{xlist}
+\ex \word{embrasse probablement souvent Marie}
+\ex \word{probablement embrasse souvent Marie}
+\ex \word{embrasse souvent Marie probablement}
+\end{xlist}
+\end{exe}
+
+In (\ref{ex:three}a), the verb asks for a $v\wants l_1$. In the other two, it asks for a $v\wants l_2$, and what it gives is a complete phrase of type $l_2$. Such a phrase can stand on either side of the higher adverb. Hence, how far to the left the verb is found depends on which phrase it asks for. In terms of movement, this is the choice of a landing site. Whether all three are found in a given language is another matter, since a verb need not have all of these types.
+
+
 \begin{proof}
 If $k$ has its usual type, the tree is that of corollary~\ref{cor:u20}, and the orders are those without the pattern. Otherwise, $k$ asks for a phrase $i$ that lacks it. The words above $i$ then have the same daughters as before, except that $i-1$ has the daughter $k$. The daughter of $k$ is $i$, each word from $i$ to $k-2$ has the next one as its daughter, the daughter of $k-1$ is $k+1$, and from there on, all is as before. The words $i,\dots,k-1$ and $k+1$ give functors, so by (ii), the last word of each of these phrases comes after the mother of the phrase.
 
