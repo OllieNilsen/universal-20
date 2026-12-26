@@ -2390,7 +2390,36 @@ This is the division that Vikner makes, and it is why scrambling and not object 
 
 *What is stipulated.* That full objects can take a phrase that lacks the verb at any level. If they could only do it at level 0, X2 O X1 would be out in the first column. Norwegian has this order: *Derfor ga Jens tydeligvis Kari ikke lenger kyllingen kald* (Nilsen 2003). That weak pronouns cannot is also in the lexicon, as in finding 49. So the types give a division of the facts, and the generalization for participles, but not the difference between *'n* and *Ola*. The judgements were known when the types were written.
 
-*Not covered.* The adverbs come in one order, and always before what they take. There is one object, no subject, and no infinitive. That an object of an infinitive cannot use the types with u and w of the verb above should follow, since those stand for a verb with an object of its own. This has not been tested. The full Norwegian lexicon in `next_word.py` has not been changed.
+*Not covered.* The adverbs come in one order, and always before what they take. There is one object, no subject, and no infinitive. That an object of an infinitive cannot use the types with u and w of the verb above should follow, since those stand for a verb with an object of its own. This is confirmed in finding 78. The full Norwegian lexicon in `next_word.py` has not been changed.
+
+**78. Infinitives below a finite verb in front** (`python/try_first.py`). Finding 73 has levels for infinitives, and finding 77 has a finite verb in front. Here they are put together, for clauses like *Jeg prøvde ikke å lese den* 'I didn't try to read it'.
+
+*The idea.* An infinitive is to *prøvde* what *Ola* is to *så*. Let r stand for a missing verb that has found its infinitive, and s for one that has not. A complete infinitive is s ⊸ a₀, as *Ola* is u ⊸ a₀. An infinitive of size k that lacks its object takes a phrase of level k that lacks r, and gives one of level k that lacks s and the object:
+
+(r ⊸ aₖ) ⊸ (o ⊸ (s ⊸ aₖ))
+
+This is assumption (a) of finding 73. A full object has the type (w ⊸ aⱼ) ⊸ (u ⊸ aⱼ), so it is almost the same thing. The difference is that the object goes with any level, and the infinitive with its own. This is also Williams's difference between noun phrases and clauses.
+
+*Result,* with two adverbs of the upper clause, X2 above X1:
+
+| Object | Infinitive | Orders |
+|---|---|---|
+| weak or full, as in Norwegian | any size | V X2 X1 to V2 O |
+| level 1 | size 0 or 1 | also V X2 O X1 to V2 |
+| level 1 | size 2 | V X2 X1 to V2 O |
+| level 2 | any size up to 2 | also V O X2 X1 to V2 |
+
+> **Checked** for one and two adverbs, sizes and levels up to 2. An object of level m leaves an infinitive of size k if and only if m ≥ k.
+
+- *Jeg prøvde ikke å lese den* is derived, and \**Jeg prøvde den ikke å lese* is not. That *prøvde* is in front does not help the object, although *så* in front does: what is missing is *prøvde* with its infinitive, and not *lese* with its object. So Holmberg's Generalization is about the object's own verb.
+- An object that scrambles leaves infinitives also when the finite verb is in front, as it should in German.
+- The Icelandic sentence that finding 76 asks for comes out as bad, if Icelandic objects are like Norwegian ones here.
+
+*A wrong order, and what it takes to exclude it.* With the type above, \**Jeg prøvde å lese ikke den* is derived for k ≥ 1. The infinitive asks for the adverb after it, and the object comes last. It is avoided if the infinitive can be taken, but cannot ask. The adverb that completes level k then takes it. This is the difference between *'n* and *Ola* in finding 49 again. But the condition that the infinitive goes with level k is now in the type of the adverb, and not of the infinitive. So it is stated in another place than in finding 73, and I do not have a reason for it. Both versions give the same condition on what leaves.
+
+*Not covered.* Adverbs inside the infinitive, objects of the upper verb, long passives, final verbs, infinitives that precede an adverb (*Jeg prøvde å lese den i går*), and more than one infinitive. The orders all begin with the finite verb, since nothing else can complete the clause.
+
+*Data.* The two Norwegian judgements are mine from what is generally reported about object shift, and have not been checked with a source or a speaker.
 
 ## Next
 

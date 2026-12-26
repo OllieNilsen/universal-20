@@ -101,6 +101,7 @@ python3 long_passives.py           # Long passives, clitic climbing and crossed 
 python3 embedding.py               # Williams's Level Embedding Conjecture from the type of a clause (finding 73)
 python3 object_levels.py           # The level of an object: word order, Holmberg's Generalization and restructuring (finding 75)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
+python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
