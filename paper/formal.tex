@@ -26,26 +26,30 @@
 \maketitle
 
 \begin{abstract}
-\noindent Of the 24 logically possible orders of demonstrative, numeral, adjective and noun, 14 can be derived if the only movements are leftward movements of constituents that contain the noun \citep{cinque2005}. In this paper, I derive the same 14 orders in a logic with one arrow, where neither the types nor the rules mention left or right, and where nothing moves. Words are used in the order in which they are heard. A complete phrase can be kept until something asks for it, while a functor asks for its argument at once. The main result is a theorem which says, for any number of words with any number of arguments, which orders can be derived. Universal~20, the effect of head movement, the integrity of domains, and Holmberg's Generalization are all corollaries. The system is close to ordered linear logic, but not the same: what it adds is time. I try to be explicit about what is assumed, and about what is left open.
+\noindent This paper presents a view of word order in which neither the types of words nor the rules that combine them say anything about left and right, and in which nothing moves. The only asymmetry is that words are heard one after the other. A complete phrase can be kept until something asks for it, whereas a functor must ask for its argument at once. I show that this suffices to derive exactly the 14 orders of demonstrative, numeral, adjective and noun that \citet{cinque2005} derives by means of leftward movement. More generally, I prove a theorem which says, for any number of words with any number of arguments, which orders can be derived. Universal~20, the effects of head movement, the integrity of domains, and Holmberg's Generalization all fall out as corollaries. The logic is closely related to ordered linear logic, but it is not the same. I try to be explicit about what has to be assumed, and about what remains open.
 \end{abstract}
 
 \section{Introduction}
 
-It is well known that languages do not make use of all the logically possible orders of demonstrative, numeral, adjective and noun \citep{greenberg1963}. \citet{cinque2005} shows that the attested orders can be derived from a single base order, provided that only constituents containing the noun can move, and that they move to the left. This allows for 14 of the 24 possible orders. \citet{an2012} derive the same 14 from a base where sisters can be ordered freely, with the same kind of movement, and \citet{medeiros2018} shows that they are the orders that can be sorted by a stack.
+This paper presents a view of word order in which there is no movement, and in which words do not say on which side they want their arguments. It is argued that the asymmetries between left and right that we find in base orders follow from the fact that words are heard one after the other, together with a single assumption about what can be kept in the meantime. Schematically, the approach is the following: given a set of words and a statement of what combines with what, one searches for a logic which derives the orders that we find, and which derives the absence of the others as a theorem.
 
-These accounts differ in many respects, but they have two things in common. They all have a device which derives the six orders that a phrase structure grammar does not derive, and they all have a restriction that treats left and right differently. If movement could go to the right as well, or if a numeral could move without its noun, all orders would be allowed. In a type-logical grammar, the question comes back in another form. If the logic respects the order of words, it derives too little, and if it does not, it derives too much. One can add a rule that allows some phrases to be displaced, as in \citet{moortgat1997}, but then one has to say which phrases these are, and in which direction they go.
+The most compelling evidence that there are such asymmetries comes from Greenberg's \citeyearpar{greenberg1963} Universal~20. If the demonstrative, the numeral and the adjective precede the noun, they always do so in that order, whereas there is more freedom if they follow it. \citet{cinque2005} shows that the attested orders can be derived from a single base order, provided that only constituents containing the noun can move, and that they move to the left. This allows for 14 of the 24 possible orders. \citet{an2012} derive the same 14 from a base where sisters can be ordered freely, with the same kind of movement, and \citet{medeiros2018} shows that they are the orders that can be sorted by a stack.
 
-In this paper, I pursue the idea that the asymmetry comes from time. Suppose that we hear a word that wants an argument. We can then ask for the argument right away. A phrase that wants nothing cannot ask for anything. All that can be done with it is to keep it, until something asks for it. I will argue that this is all that is needed. The principle can be put like this:
+These accounts differ in many respects, but they have two things in common. They all need a device which derives the six orders that a phrase structure grammar does not derive, and they all need a restriction that treats left and right differently. If movement could go to the right as well, or if a numeral could move without its noun, all orders would be allowed. The problem reappears in type-logical grammar, albeit in another form. If the logic respects the order of words, it derives too little, and if it does not, it derives too much. Of course, one can add a rule that allows some phrases to be displaced \citep{moortgat1997}, but then one has to say which phrases these are, and in which direction they go. This leaves one with the impression that we are describing facts, not deriving them.
+
+In this paper, I pursue the idea that the asymmetry comes from time. Suppose that we hear a word that wants an argument. We can then ask for that argument right away. A phrase that wants nothing, on the other hand, cannot ask for anything. All we can do with it is keep it until something asks for it. I will argue that this is, in fact, all that is needed. The principle can be stated as follows:
 
 \begin{exe}
 \ex\label{ex:principle} Nothing waits that can act.
 \end{exe}
 
-It follows that something can be heard before the place where it is used, but not after it, and that only complete phrases can be used later than they are heard. This corresponds to leftward movement of phrases that contain the noun. There is no movement in the system, however, and there are no structural rules, no types that mention sides, and no list of what can be displaced.
+It follows that something can be heard before the place where it is used, but not after it, and that only complete phrases can be used later than they are heard. This, in turn, corresponds to leftward movement of phrases that contain the noun. But there is no movement in the system. Nor are there any structural rules, types that mention sides, or lists of what can be displaced.
 
-The paper is limited to base orders, that is, to the order of words within noun phrases and clauses, before topics, questions and the like are taken into account. I will have nothing to say about such constructions here, and the logic lacks the rule for hypothetical reasoning which they are usually taken to require. I also use as few examples as possible. The aim is to state a formalism and to prove what follows from it. Its application to verb clusters, Norwegian clauses and Romance clitics is a matter for a separate paper.
+In \citet{nilsen2003}, I argued that an account of Universal~20 in terms of processing came with too many problems to be taken as a real alternative to antisymmetry \citep{kayne1994}, although I left open that a better formulation might ultimately rely on something of the kind. The present system can be seen as an attempt at such a formulation. I return to the objections in section~\ref{sec:time}. To anticipate, the conclusion will be that they do not carry over, mainly because nothing is assumed here about the parser.
 
-The paper is organized as follows. Section~\ref{sec:system} presents the system. In section~\ref{sec:listener}, I show that it can also be seen as a listener with a stack. Section~\ref{sec:theorem} is devoted to the main theorem. The next four sections derive consequences of it: for Universal~20 (section~\ref{sec:u20}), for words that can wait (section~\ref{sec:wait}), for domains (section~\ref{sec:domains}), and for Holmberg's Generalization (section~\ref{sec:holmberg}). Section~\ref{sec:cut} addresses cut. In section~\ref{sec:others}, the system is compared to others, and section~\ref{sec:conclusion} lists what has been assumed.
+The paper is limited to base orders, i.e.\ to the order of words within noun phrases and clauses, before topics, questions and the like are taken into account. I will have nothing to say about such constructions, and the logic lacks the rule for hypothetical reasoning which they are usually taken to require. Nor will there be many examples. The more modest goal is to state a formalism and to prove what follows from it. Applying it to verb clusters, Norwegian clauses and Romance clitics is obviously more work than one can undertake here, and I leave it for a separate paper.
+
+The paper is organized as follows. Section~\ref{sec:system} presents the system. In section~\ref{sec:listener}, I show that it can also be seen as a listener with a stack. Section~\ref{sec:theorem} is devoted to the main theorem. The next four sections derive consequences of it: for Universal~20 (section~\ref{sec:u20}), for words that can wait (section~\ref{sec:wait}), for domains (section~\ref{sec:domains}), and for Holmberg's Generalization (section~\ref{sec:holmberg}). Section~\ref{sec:cut} addresses cut. In section~\ref{sec:others}, the system is compared to others, and in section~\ref{sec:time}, I discuss its relation to processing accounts and to the notion of a syntactic position. Section~\ref{sec:conclusion} lists what has been assumed.
 
 \section{The system}
 \label{sec:system}
@@ -54,7 +58,7 @@ The paper is organized as follows. Section~\ref{sec:system} presents the system.
 
 A type says what an expression is, or else what it wants and what it then gives. I will write $a, b, n, d, \dots$ for \emph{atoms}, which are the types of complete phrases. If $A$ and $B$ are types, then $A\wants B$ is the type of an expression that wants an $A$ and gives a $B$. I refer to expressions with such types as \emph{functors}. The arrow is the implication of linear logic \citep{girard1987}, in which everything is used exactly once. Note that it does not say on which side the argument is found, and that there is only one arrow.
 
-There are two more ways of making types. If $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. If $F$ is a functor, $!F$ is a functor that can wait. I will come back to these in sections~\ref{sec:domains} and~\ref{sec:wait}, respectively. An expression \emph{can wait} if its type is an atom, or $\dom A$, or $!F$. In other words, all that cannot wait are functors without a mark.
+We will need two more ways of making types. If $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. If $F$ is a functor, $!F$ is a functor that can wait. I will come back to these in sections~\ref{sec:domains} and~\ref{sec:wait}, respectively. An expression \emph{can wait} if its type is an atom, or $\dom A$, or $!F$. In other words, the only things that cannot wait are functors without a mark.
 
 \subsection{Rules}
 
@@ -88,7 +92,7 @@ This says that what has been kept, $\Delta$, and the words to come, $\Omega$, to
 
 The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor, and this is how the principle in \eqref{ex:principle} is expressed.
 
-If any type could be kept, and used when one pleases, all orders of any string that can be derived in some order would be allowed. One could simply keep every word, and then put them together. So it is important that a rule is missing here. That it is missing is a choice. As far as I can see, it does not follow from anything else in the logic.
+It should be stressed how much hinges on this. Suppose that any type could be kept, and used when one pleases. Then one could simply keep every word, and put them together at the end. Hence, a string that can be derived in one order could be derived in every order. So it is crucial that a rule is missing here. That it is missing is a choice, however. As far as I can see, it does not follow from anything else in the logic.
 
 \subsection{Two examples}
 
@@ -113,12 +117,12 @@ Suppose that \word{N} has the type $n$, that \word{A} is $n\wants a$ and that \w
 
 The noun is kept when it is heard. It is still there when the demonstrative asks for its argument, and it is handed on to the proof of that argument. Inside that proof, the adjective asks for a noun and finds it. This is all that displacement amounts to.
 
-The order \word{A Dem N} is not derived. When the adjective is heard, it is a functor, so it asks for an $n$. The $n$ has to be made from the words that come next, and since this requires the noun, it has to be made from \word{Dem N}. But \word{Dem} is then heard within the proof of an $n$, and what it gives is a $d$. There is no way of using the demonstrative there, and hence no proof.
+Consider next the order \word{A Dem N}, which is not derived. The adjective is a functor, so when it is heard, it asks for an $n$. The $n$ has to be made from the words that come next, and since this requires the noun, it has to be made from \word{Dem N}. But \word{Dem} is then heard within the proof of an $n$, and what it gives is a $d$. There is no way of using the demonstrative there, and hence there is no proof.
 
 \section{A listener with a stack}
 \label{sec:listener}
 
-It will be useful to have another view of the same system. Consider a listener who hears one word at a time, and who has two stores. One is for \emph{open arguments}, that is, for what has been asked for and has not been found. The other is for what has been kept. At first, the only open argument is the goal. When a word is heard, or when something is made, the listener does one of the following:
+In what follows, it will be useful to have another view of the same system. Let us consider a listener who hears one word at a time, and who has two stores. One is for \emph{open arguments}, that is, for what has been asked for and has not been found. The other is for what has been kept. At first, the only open argument is the goal. When a word is heard, or when something is made, the listener does one of the following:
 
 \begin{enumerate}
 \item If it is what the last open argument asks for, that argument is supplied, and what the functor then gives is made.
@@ -138,9 +142,9 @@ From proofs to listeners, by induction on the proof. \rn{End} and \rn{Fit} suppl
 From listeners to proofs, by induction on the number of steps from when $A$ is asked for until it is supplied. The open arguments form a stack, so everything that is asked for in between is also supplied in between. The words heard from when such an argument is asked for until it is supplied form an unbroken part of $\Omega$. The listener uses some of what was kept before it, and leaves nothing that was kept after it. By induction, there is a proof of it from just this. This is the first premise of \rn{Ask} or \rn{Domain}, and what remains is the second. The other steps are \rn{Hear}, \rn{Keep}, \rn{Act}, \rn{Fit} and \rn{End}.
 \end{proof}
 
-The stack of open arguments, then, is nothing but proofs inside proofs, and the second condition says that a proof has to use everything it has. I will switch freely between the two views in what follows.
+The stack of open arguments, then, is nothing but proofs inside proofs, and the second condition amounts to saying that a proof has to use everything it has. This means that the listener is not an addition to the logic, but merely a way of talking about it. I will switch freely between the two views.
 
-It is instructive to see what the two stores do. Table~\ref{tab:memory} shows how many orders of $n$ words are derived if each of them wants the next one, and gives something complete. If the listener has a single stack for both kinds of things, only the orders where each word is next to the phrase it combines with are derived. If open arguments can be supplied in any order, all orders are derived.
+One might wonder why there should be two stores. Table~\ref{tab:memory} shows how many orders of $n$ words are derived if each of them wants the next one, and gives something complete. If the listener has a single stack for both kinds of things, we only derive the orders where each word is next to the phrase it combines with. If, on the other hand, open arguments can be supplied in any order, we derive all orders. The orders that we are looking for lie in between.
 
 \begin{table}[t]
 \centering
@@ -162,7 +166,7 @@ Open arguments can be supplied in any order & 6 & 24 & 120 & 720\\
 
 A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, or the same with a mark, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
 
-In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. The tree says what combines with what, but it does not say anything about order. The question is which orders go with a given tree. I leave domains aside for the moment.
+In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. The tree says what combines with what, but it does not say anything about order. The real question, then, is which orders go with a given tree. Let us leave domains aside for the moment.
 
 \begin{theorem}\label{thm:main}
 An order can be derived with a given tree iff the following holds for every word $w$ and every $j$:
@@ -172,7 +176,7 @@ An order can be derived with a given tree iff the following holds for every word
 \end{enumerate}
 \end{theorem}
 
-The first condition only concerns arguments that are not finished when $w$ is heard. It says that nothing foreign comes in between. Nothing is said about where the words of an argument that precede $w$ are, or about what they are mixed with.
+The first condition only concerns arguments that are not finished when $w$ is heard. It says that nothing foreign comes in between. As for words that precede $w$, nothing is said about where they are, or about what they are mixed with. This is where the asymmetry between left and right resides.
 
 \begin{proof}
 \emph{These conditions are necessary.} (i) Suppose that the last word of $T_j(w)$ comes after $w$. The arguments of $w$ are asked for one by one, and the $j$-th is supplied when $T_j(w)$ is finished. Let $x$ be a word that is heard after $w$ and before this. It is then kept, or it asks for something on top of an argument of $w$, or it is part of something that does one of these. When an argument of $w$ is supplied, nothing is left that was asked for or kept after it was asked for. So $x$ has been used in one of the arguments that have been supplied, and these are $T_1(w),\dots,T_j(w)$. (ii) If $A_j$ cannot wait, it is not kept. So it is given when $w$ has already asked for it. Since it is given as soon as its last word has been heard, this word comes after $w$.
@@ -210,7 +214,7 @@ With four words, these are Cinque's 14 orders. Of the 576 languages in \citet{dr
 \subsection{Where order comes from}
 \label{sec:order}
 
-If every phrase is complete, all 14 orders are possible in one and the same language. This is of course not what one finds. So languages have to differ in their lexicons. Since the types do not mention sides, it is not obvious that they can. But consider how a word $i$ and phrase $i+1$ may go together. If the word is a functor, there are three possibilities:
+If every phrase is complete, all 14 orders are possible in one and the same language. This is, of course, not what one finds. Hence, languages must differ in their lexicons. But since the types do not mention sides, one might wonder how they could. Consider how a word $i$ and phrase $i+1$ may go together. There are three possibilities:
 
 \begin{center}
 \begin{tabular}{@{}llll@{}}
@@ -224,7 +228,7 @@ asks for the word & $(a\wants b)\wants b$ & $a\wants b$ & phrase, word\\
 \end{tabular}
 \end{center}
 
-A complete phrase can wait, so it may precede the word or follow it. A phrase that lacks something, and is taken like that, cannot wait. It follows from (ii) that it cannot be finished before the word has been heard. In the third case, the roles are reversed: the word is an argument of the phrase. It is a functor without a mark, so it cannot wait either, and it has to come after the phrase that asks for it. So something like a side is a consequence of what is lacking, and by whom.
+A complete phrase can wait, so it may precede the word or follow it. A phrase that lacks something, and is taken like that, cannot wait. It follows from (ii) that it cannot be finished before the word has been heard. In the third case, the roles are reversed: the word is an argument of the phrase. It is a functor without a mark, so it cannot wait either, and it has to come after the phrase that asks for it. In other words, what looks like a choice of side is a consequence of what is lacking, and of who lacks it.
 
 A grammar makes one such choice for each word but the lowest. There are thus $3^{n-1}$ grammars, and each type is wanted in one place only, so each of them gives a single tree.
 
@@ -244,16 +248,16 @@ If no phrase is complete, a grammar has exactly one order, in which every phrase
 If no argument can wait, every $T_j(w)$ is an unbroken string that begins with the word at the top of its tree, and the arguments of $w$ follow it directly, from the first one to the last. This is shown by induction on the size of the trees. By (ii), the last word of $T_j(w)$ comes after $w$. By induction, $T_j(w)$ is an unbroken string, and since $w$ is not in it, all of it comes after $w$. By (i), there is nothing between $w$ and its arguments, or between one argument and the next. So there is one order, and it satisfies (i) and (ii). Phrase $i+1$ directly follows word $i$ if it lacks something, and directly precedes it if it asks for it. So different grammars have different orders.
 \end{proof}
 
-With four words, there are eight such grammars. Their orders are the ones that \citet{an2012} derive without movement. The other six require a phrase that is complete, and this is what corresponds to movement here.
+With four words, there are eight such grammars. Their orders are the ones that \citet{an2012} derive without movement. The other six require that some phrase be complete, and this is what corresponds to movement in the present system.
 
-Whenever some phrase is complete, there is more than one order, since the phrase can stand on either side of its functor. This means that none of the six orders should be the only one in a language, if nothing else restricts it. In \citet{dryer2018}, 85 languages have one of them as their dominant order. Whether they allow other orders as well is a question that I have to leave open. Claims of this kind are often contested, and a list of dominant orders does not tell.
+Whenever some phrase is complete, there is more than one order, since the phrase can stand on either side of its functor. This means that none of the six orders should be the only one in a language, if nothing else restricts it. In \citet{dryer2018}, 85 languages have one of them as their dominant order. Whether they allow other orders as well is a question that I have to leave open. Claims of this kind are often contested, and a list of dominant orders cannot settle the matter.
 
 \section{Words that can wait}
 \label{sec:wait}
 
-The principle in \eqref{ex:principle} excludes orders where a functor precedes a word that is higher than it, and its argument follows. Such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
+The principle in \eqref{ex:principle} excludes orders where a functor precedes a word that is higher than it, while its argument follows. But such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
 
-Suppose, then, that some words have a mark. A word of type $!(A\wants B)$ is a functor that can be kept. When it is heard, it has a choice: by \rn{Act}, it can ask for its argument like any other functor, or else it can be kept. But if it has been kept, it can no longer ask for anything. There is no rule that would allow this. So it can only be used by something that asks for it, of type $!(A\wants B)\wants C$. In other words, \emph{what waits cannot act}, and the principle holds for these words as well.
+Suppose, then, that some words have a mark. A word of type $!(A\wants B)$ is a functor that can be kept. When it is heard, it has a choice: by \rn{Act}, it can ask for its argument like any other functor, or else it can be kept. Once it has been kept, however, it can no longer ask for anything, since there is no rule that would allow this. Hence, it can only be used by something that asks for it, of type $!(A\wants B)\wants C$. Thus, the principle holds for these words as well: what waits cannot act.
 
 In a hierarchy where word $k$ can wait, word $k+1$ is what should ask for it. Let the types of word $k$ and phrase $k+1$ be
 
@@ -277,16 +281,16 @@ There are two trees. In the first, word $k$ takes phrase $k+1$. This is the tree
 Conversely, consider an order with a pattern $k\,a\,c$, in which no other word is the 2 of one. If $k+1$ came before $k$, then $c$ would not be $k+1$, and $k+1$, $a$ and $c$ would form a pattern too. So $k$ comes before $k+1$. The further requirement is then met, and the order can be derived with the second tree.
 \end{proof}
 
-A word that can wait may thus precede higher words without its complement, and nothing else can do so. This is what is usually described as head movement. It has two sides here: a word that can wait, and one that asks for it. If $k+1$ could not ask for $k$, the mark would make no difference.
+A word that can wait may thus precede higher words without its complement, and nothing else can do so. This is, in effect, what is usually described as head movement. Note that it has two sides here: a word that can wait, and one that asks for it. If $k+1$ could not ask for $k$, the mark would make no difference.
 
-In languages like French, the words that can wait would be the finite verbs. Why there are languages where finite verbs can wait, but, as far as I know, none where a numeral does so, is not explained by the system. I will have to leave this open.
+In languages like French, the words that can wait would be the finite verbs. But why are there languages where finite verbs can wait, and, as far as I know, none where a numeral does so? The system does not explain this, and I will have to leave it open.
 
 \section{Domains}
 \label{sec:domains}
 
-So far, I have assumed that there is a single hierarchy. But a verb takes noun phrases and clauses as arguments, and these have hierarchies of their own. If a complete noun phrase were an atom $d$ like any other, the words of a sentence could be mixed with those of the noun phrase, as the first condition of theorem~\ref{thm:main} says nothing about words that precede a functor. For instance, with an adverb \word{X}, a verb \word{V} that takes the object, and an object with a demonstrative, \word{N X V Dem} would be derived. As far as I know, languages do not have orders of this kind.
+So far, I have assumed that there is a single hierarchy. However, a verb takes noun phrases and clauses as arguments, and these have hierarchies of their own. If a complete noun phrase were an atom $d$ like any other, the words of a sentence could be mixed with those of the noun phrase, as the first condition of theorem~\ref{thm:main} says nothing about words that precede a functor. For instance, with an adverb \word{X}, a verb \word{V} that takes the object, and an object with a demonstrative, \word{N X V Dem} would be derived. As far as I know, languages do not have orders of this kind.
 
-One has to be able to say, then, that a noun phrase or a finite clause is a domain. This can be said once, in the type of the word that completes it. If \word{Dem} has the type $a\wants\dom d$ rather than $a\wants d$, it gives a finished domain. A verb still wants a $d$. Now, if no word wants a $\dom d$, the only rule that can use it is \rn{Domain}, and this rule gives a $d$.
+Thus, we need to be able to say that a noun phrase or a finite clause is a domain. It is sufficient to say this once, in the type of the word that completes it. If \word{Dem} has the type $a\wants\dom d$ rather than $a\wants d$, it gives a finished domain. A verb still wants a $d$. Now, if no word wants a $\dom d$, the only rule that can use it is \rn{Domain}, and this rule gives a $d$.
 
 \begin{corollary}\label{cor:domains}
 Let the highest word of a phrase give a $\dom A$, and let no word ask for a $\dom A$. Then the words of the phrase form an unbroken string, and no other word is among them. Within this string, and outside it, the possible orders are those of theorem~\ref{thm:main}, where the string counts as one word of type $A$.
@@ -298,7 +302,7 @@ The $\dom A$ is not asked for by any word, so it can only be used by \rn{Domain}
 
 This is similar to the use of the unary operators in \citet{moortgat1997}, and $\dom A$ being usable as an $A$ when it stands alone corresponds to $\Diamond\Box A\vdash A$. The corollary is what one would expect of an extended projection in the sense of \citet{grimshaw2005}. The orders of Universal~20 are found within each projection, but not across them. A finite clause does not form a verb cluster with a higher verb. An infinitive may do so, if the word that completes it does not give a $\dom$.
 
-Which words complete a domain is stipulated in the lexicon, and so is the ban on wanting a $\dom A$. I have not tried to derive either of them. What follows is that the words do not mix.
+Which words complete a domain is stipulated in the lexicon, and so is the ban on wanting a $\dom A$. I have not tried to derive either of them. What does follow is that the words do not mix.
 
 \section{Holmberg's Generalization}
 \label{sec:holmberg}
@@ -314,7 +318,7 @@ In the Scandinavian languages, a weak object pronoun can precede a sentence adve
 \end{xlist}
 \end{exe}
 
-This is reminiscent of Universal~20. In (\ref{ex:hg}b), the object precedes a higher word, and the verb that it combines with follows. It turns out that this order is excluded for the same reason. There are again three ways in which the verb and the object can go together, and the generalization holds if the object is not complete.
+This should remind us of Universal~20. In (\ref{ex:hg}b), the object precedes a higher word, and the verb that it combines with follows. It turns out that this order is excluded for the same reason. There are again three ways in which the verb and the object can go together, and the generalization holds if the object is not complete.
 
 \begin{corollary}\label{cor:hg}
 Let the object lack something, or ask for the verb. Then there is no order in which the object precedes an adverb and the adverb precedes the verb. It makes no difference how many adverbs there are, or whether the verb can wait.
@@ -324,7 +328,7 @@ Let the object lack something, or ask for the verb. Then there is no order in wh
 Each adverb takes a phrase that contains both the verb and the object. If the object lacks something, it is an argument of the verb, and cannot wait. By (ii), it is not finished before the verb has been heard, so it does not precede the verb. If the object asks for the verb, the verb is an argument of the object. If the verb follows, (i) says that nothing foreign comes between them, and the adverb is not in the verb.
 \end{proof}
 
-If the object is complete, on the other hand, it can be kept, and nothing prevents it from preceding the adverb alone. So languages where objects do this freely would be ones where objects are complete.
+If the object is complete, on the other hand, it can be kept, and nothing prevents it from preceding the adverb alone. This leads us to expect that languages where objects do this freely are languages where objects are complete.
 
 Weak pronouns and full noun phrases differ in another respect:
 
@@ -348,12 +352,12 @@ The object is then an argument of the verb. By (i), an adverb does not come betw
 
 That weak pronouns lack something that full noun phrases have is in line with \citet{cs1999}, who argue that such pronouns are structurally deficient. What they lack here is a type: they can be asked for, but they cannot ask.
 
-There is more to be said about Norwegian clauses, where the subject, a second object, auxiliaries and fronted phrases have to be taken into account as well. Some of this requires further assumptions about the types of verbs, and I will not go into it here. The point is only that the core of Holmberg's Generalization needs nothing beyond what was needed for the noun phrase.
+Of course, there is more to be said about Norwegian clauses, where the subject, a second object, auxiliaries and fronted phrases have to be taken into account as well. Some of this requires further assumptions about the types of verbs, and I will not go into it here. The point here is that the core of Holmberg's Generalization requires nothing beyond what was needed for the noun phrase. In \citet{nilsen2003}, I proposed that shifted objects cannot cross the verb because it is the verb phrase itself that moves, so that weak pronoun shift does not exist. The present account shares the conclusion that there is no such operation, but it does without the movement of the verb phrase as well.
 
 \section{Cut}
 \label{sec:cut}
 
-If a phrase has the same type as a word, it should be possible to use it wherever the word can be used. Otherwise, the types would not tell us everything that matters about a phrase from the outside. In a sequent system, this is the rule of cut. It is not one of the rules in table~\ref{tab:rules}, but adding it would not derive anything new.
+If a phrase has the same type as a word, it should be possible to use it wherever the word can be used. If this were not so, the types would fail to tell us what matters about a phrase from the outside. In a sequent system, this is the rule of cut. It is not one of the rules in table~\ref{tab:rules}, but adding it would not derive anything new.
 
 \begin{theorem}\label{thm:cut}
 (a) If $\seq{\cdot}{\Omega}{A}$ and $\seq{\Delta}{\Gamma,A,\Gamma'}{B}$, then $\seq{\Delta}{\Gamma,\Omega,\Gamma'}{B}$.\\
@@ -366,7 +370,7 @@ I use the listener of theorem~\ref{thm:equivalence}. (a) Take a listener who hea
 (b) Let the listener do the steps for $\Omega$ first, and keep the $A$. It can be kept, since it is among what has been kept in the second sequent.
 \end{proof}
 
-A phrase can thus always replace a word of the same type. The converse does not hold. In \word{N Dem A}, the words \word{N} and \word{A} form a phrase, but a single word in its place could not be on both sides of \word{Dem}. So not every order is the result of putting phrases in the place of words, and this is precisely where the six orders come from.
+A phrase can thus always replace a word of the same type. The converse does not hold. In \word{N Dem A}, the words \word{N} and \word{A} form a phrase, but a single word in its place could not be on both sides of \word{Dem}. Hence, not every order is the result of putting phrases in the place of words, and this is precisely what makes the six orders possible.
 
 \section{Other systems}
 \label{sec:others}
@@ -383,11 +387,11 @@ With this translation, ordered linear logic derives every order of a hierarchy i
 The lowest word is an $\text{\textexclamdown}a$ and goes to $\Delta$, wherever it stands. The next one up takes the $a$ from $\Delta$, and gives an $\text{\textexclamdown}b$, which goes to $\Delta$ as well, and so on. The order of the words does not play any role.
 \end{proof}
 
-The reason is that the rules of ordered linear logic can be applied anywhere in $\Omega$. A phrase that has been moved to $\Delta$ can then be used on either side of the place where it stood. Here, the rules only apply to the first word of $\Omega$, so what is kept can only be used by something that comes later. This is what the system adds to ordered linear logic, and it is the only place where left and right differ. In proof search, the idea that one keeps working on a formula once one has started is known as focusing \citep{andreoli1992}. But there, one can choose when to start, whereas a listener cannot.
+This happens because the rules of ordered linear logic can be applied anywhere in $\Omega$. A phrase that has been moved to $\Delta$ can then be used on either side of the place where it stood. Here, the rules only apply to the first word of $\Omega$, so what is kept can only be used by something that comes later. This is what the system adds to ordered linear logic, and it is the only place where left and right differ. In proof search, the idea that one keeps working on a formula once one has started is known as focusing \citep{andreoli1992}. But there, one can choose when to start, whereas a listener cannot.
 
 \subsection{Displacement as a structural rule}
 
-In multimodal type-logical grammar, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat1997} discusses rules of this kind. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. I give a proof in the \href{https://github.com/OllieNilsen/universal-20/blob/main/ARROWS.md}{notes that accompany this paper} (finding 35). The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule is a member of a family that is well understood, and I cannot say the same of the present one.
+In multimodal type-logical grammar, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat1997} discusses rules of this kind. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. I give a proof in the \href{https://github.com/OllieNilsen/universal-20/blob/main/ARROWS.md}{notes that accompany this paper} (finding 35). The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule belongs to a family that is well understood, and it would be premature to say the same of the present one.
 
 \subsection{Words with sides}
 
@@ -395,7 +399,7 @@ In a combinatory categorial grammar, words choose a side, and composition can co
 
 \subsection{Movement}
 
-If we compare the system to \citet{cinque2005} and \citet{an2012}, it is striking how similar the results are. What moves in those accounts is a phrase that contains the noun, and it moves to the left. What can be kept here is a complete phrase. In a hierarchy, every complete phrase contains the lowest word, so this amounts to the same thing. But neither the condition nor the direction needs to be stated. The eight orders that \citet{an2012} derive without movement are the ones where no phrase is complete (corollary~\ref{cor:eight}).
+It is striking how similar the results are to those of \citet{cinque2005} and \citet{an2012}. What moves in those accounts is a phrase that contains the noun, and it moves to the left. What can be kept here is a complete phrase. In a hierarchy, every complete phrase contains the lowest word, so this amounts to the same thing. But neither the condition nor the direction needs to be stated. The eight orders that \citet{an2012} derive without movement are the ones where no phrase is complete (corollary~\ref{cor:eight}).
 
 \subsection{Stacks}
 
@@ -405,25 +409,38 @@ There are three differences. The algorithm compares the ranks of words, while in
 
 It should be stressed that Medeiros's account derives the 14 orders with less. If they were all that mattered, it would be the one to prefer. The present system has to earn its additional complexity with what it says about words that wait, about domains, and about Holmberg's Generalization.
 
+\section{Time, processing and positions}
+\label{sec:time}
+
+The idea that word-order asymmetries have to do with the order in which words are heard is not new. \citet{ackema2002} propose that they follow from limitations on on-line parsing, and more recently, \citet{an2023,an2026} also relate them to parsing. In \citet{nilsen2003}, I discussed the first of these proposals and rejected it. Since the present system may seem to be of the same kind, let us see whether the objections apply to it.
+
+Ackema and Neeleman's account rests on assumptions about the parser. In particular, information that has been stored cannot be altered, incoming material has to be attached to a structure immediately, and a trace can only be postulated after its antecedent has been encountered. I argued that at least the first two of these are likely to be false, on the basis of work on Japanese by \citet{mulders2002}. They play no role here. There are no traces, and nothing is ever altered. As for immediate attachment, the present principle is weaker. A functor asks for its argument at once, but a complete phrase does not have to be attached to anything. It can be kept, for as long as it takes. This is what one needs for languages like Japanese, where the verb is typically encountered as the very last element, and nothing in the system suggests that such sentences should be difficult.
+
+Another objection was that the account depends on what counts as a head. Rightward movement is excluded for heads, but not for phrases, so one has to assume that nouns move as heads in the relevant cases. But the same asymmetry is found with verb clusters, adverbs and prepositional phrases, and hence the status of the expressions as heads would seem to be irrelevant. In the present system, it is. Theorem~\ref{thm:main} is about words and their arguments, and nothing in it depends on whether they are heads or modifiers. I also noted that the account does not exclude languages where the finite verb is second to last. It is only fair to say that I have nothing to add on this point, since verb second is not a matter of base order in the present sense.
+
+More importantly, the system is not a theory of processing. I have talked about a listener, but theorem~\ref{thm:equivalence} shows that this is only a way of talking about proofs. What is assumed is that words are used in the order in which they come, and that is an assumption about the grammar. It makes no claims about what is difficult, about how ambiguities are resolved, or about reanalysis. The price is, of course, that it receives no support from such facts either. I should add that \citet{kayne1994} also has to make assumptions about time in order to derive that specifiers precede. So it seems hard to avoid saying something about it.
+
+Finally, consider the hierarchy itself. In \citet{nilsen2003}, I argued that the clause does not contain any positions, and that the order of adverbs cannot be stated as a linear sequence of functional heads. If there were such a sequence, one would not expect subjects and objects to occur anywhere among the adverbs while both the arguments and the adverbs keep their order. It might seem that the present paper brings the sequence back, since the corollaries in section~\ref{sec:u20} are about a hierarchy. But the main theorem does not mention one. It is about a tree for a given sentence, and the tree merely says what combines with what. Whether this is due to a universal sequence, to selection, or to the meanings of the words involved, as I would like to think, makes no difference to the result. In other words, the theorem tells us which orders are possible once the scope of the expressions has been fixed, and it leaves the question of why they take scope as they do to semantics.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
-I have presented a logic with a single arrow, in which words are used in the order in which they are heard, and in which nothing waits that can act. Theorem~\ref{thm:main} says which orders it derives. When a word is followed by one of its arguments, nothing foreign comes in between, and an argument that cannot wait does not come first. Universal~20 is what this amounts to when every word takes the next one down. If a word can wait, it can do what heads do when they move, and if an object is not complete, it obeys Holmberg's Generalization.
+I have argued that the asymmetries between left and right in base orders can be derived in a logic with a single arrow, where words are used in the order in which they are heard, and where nothing waits that can act. Theorem~\ref{thm:main} says which orders it derives. When a word is followed by one of its arguments, nothing foreign comes in between, and an argument that cannot wait does not come first. Universal~20 is what this amounts to when every word takes the next one down. If a word can wait, it can do what heads do when they move, and if an object is not complete, it obeys Holmberg's Generalization.
 
-What has been assumed is the following:
+The following has been assumed:
 
 \begin{enumerate}
 \item What has been heard can be kept, and words are used in the order in which they are heard.
 \item Only what can wait is kept. Functors without a mark cannot.
-\item The hierarchy, that is, which word takes what.
+\item What combines with what. In the noun phrase, this is the hierarchy.
 \item For each word and its phrase, whether the phrase is complete, lacks something, or asks for the word.
 \item Which words can wait, and which words can ask for them.
 \item Which words complete a domain, and that no word asks for a finished domain.
 \end{enumerate}
 
-The first two concern the form of the system, and the others are about words. Languages can differ in the last three. I have not assumed any structural rules, any sides, any condition on what can be displaced, or a difference between two kinds of arrows.
+The first two concern the form of the system, and the others are about words. Languages can differ in the last three. Note that there are no structural rules, no sides, no conditions on what can be displaced, and no difference between two kinds of arrows.
 
-It would be nice if the second assumption followed from something else. It cannot be left out, since all orders are then derived, and I have not been able to derive it. One can say that a functor is an instruction and a complete phrase is a piece of data, and that one carries out instructions and stores data. But this is a picture and not an argument.
+Ideally, the second assumption should follow from something else. It cannot be left out, since all orders are then derived, but so far, I have not been able to derive it. One can say that a functor is an instruction and a complete phrase is a piece of data, and that one carries out instructions and stores data. But this is, of course, a picture and not an argument.
 
 Several other questions remain open. The system does not say what it is that a phrase lacks, when it lacks something. For objects, one might think of case. Nor does it say why finite verbs can wait, and not numerals. What has been kept has no order here, and this only matters for words that take more than one argument. If it were a stack, fewer orders would be derived, so the question bears on scrambling. Finally, topics and questions have been left out on purpose. They are generally taken to require hypothetical reasoning, and I do not know what the present results look like if it is added.
 
