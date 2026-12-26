@@ -1695,6 +1695,26 @@ The mark, Act, Take and the exception in Keep can then all go. The rules are tho
 
 *What this would cost.* (1) The section on words that can wait has to be rewritten, and the statement of the corollary changes. (2) The verb needs a type for each phrase that can take it. This looks less like head movement, and more like a verb that wants its adverb. (3) Hungarian verbs in front, which are taken later (53), have not been tried.
 
+**58. Verbs that ask for a phrase that lacks them** (`python/strict_waiting.py`). This is the version without the spade in the formal paper. In finding 57, the parts of the phrase that lacks the verb were complete. This has a consequence that I had missed: *O X1 V X2* is derived, since O can be kept until X2 asks for it. That is against Holmberg's Generalization. It is avoided if what lacks a verb is always a functor, which it is if its type says so.
+
+*The types.* l_j is the type of phrase j, and v is an atom that no word gives. Beside their usual types, the words have these:
+
+| Word | Type |
+|---|---|
+| k, the verb | (v ⊸ l_i) ⊸ l_i, for each i < k |
+| i < k | (v ⊸ l_(i+1)) ⊸ (v ⊸ l_i). This is l_(i+1) ⊸ l_i with passing on (54) |
+| k + 1 | gives v ⊸ l_k |
+
+> **Corollary.** Let every phrase be complete otherwise. The orders are those without 2-1-3, and those where (a) k is the 2 of every 2-1-3, and (b) if i is the highest 1 of one, then i, …, k − 1 and k + 1 come in this order.
+
+The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). *Checked* for up to seven words with the condition, and up to five with a search for derivations. So the longer orders in finding 57, where k is the 3 of a 2-1-3, are gone.
+
+*Compared to the spade.* The orders are a part of those of finding 50. What is missing is where the words between k and its complement are not in the order of the hierarchy, or come after the complement, such as 3 1 4 2 with k = 3. With four words, there are 18 orders for k = 2, as before, and 17 for k = 3, compared to 18. The lexicons of 55 and 56 have more types than this, and are not affected.
+
+*Holmberg's Generalization.* With the verb and the object at the bottom, no order of up to seven words has the object before an adverb and the adverb before the verb. If the phrase without the verb is complete, there are 2 such orders with four words. Weak pronouns do not have the type v ⊸ l_k, so \**Jeg så ikke 'n* is out as before.
+
+*What is gained.* Nothing waits that can act, without exceptions. There is one rule and one kind of type less. The equivalence, the main theorem and cut hold without a case for waiting words.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1702,7 +1722,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
-4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57). To be decided: whether the formal paper should do this. Hungarian verbs in front are the open case (53).
+4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57, 58). The formal paper does this. Hungarian verbs in front are the open case (53).
 
 *Parked,* since it goes beyond the base orders:
 

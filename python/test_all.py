@@ -721,6 +721,7 @@ class Arrows(unittest.TestCase):
         self.assertEqual(s.cut(), (True, True, False))
         for n in (3, 4, 5):
             s.corollary(n)
+            self.assertEqual(s.verb_corollary(n)[2][0], 0)
         self.assertEqual((s.romance('it'), s.romance('fr')), ((378, []), (678, [])))
         self.assertEqual(s.norwegian(), (37, []))
 

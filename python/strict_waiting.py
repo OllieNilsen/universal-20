@@ -55,13 +55,13 @@ def directly_before(order, tree, marks):
     return all(j == 0 and last(a) == at[t[0]] - 1 for t in subtrees(tree) for j, a in enumerate(t[1]) if a[0] in marks)
 
 
-def main_theorem(seconds, seed=0):
+def main_theorem(seconds, seed=0, marked_share=.35):
     random.seed(seed)
     end, n, heard, with_marks = time.time() + seconds, 0, 0, 0
     while time.time() < end:
         size = random.randint(3, 6)
         tree = random_tree(size)
-        marks = [w for w in range(1, size) if random.random() < .35]
+        marks = [w for w in range(1, size) if random.random() < marked_share]
         stuck = [w for w in range(1, size) if w not in marks and random.random() < .3]
         t = types(tree, (), marks, stuck)
         for o in random.sample(list(permutations(range(size))), min(60, len(list(permutations(range(size)))))):
@@ -145,6 +145,47 @@ def corollary(n):
         assert all(any(b != k and c == k for b, a, c in combinations(o, 3) if a < b < c) for o in more)
         assert all(b == k or c == k for o in more for b, a, c in combinations(o, 3) if a < b < c)
         print(f'{n} words, {k} waits: none waits {len(plain)}, corollary 6 {len(target)}{row} | lifted: all of these and {len(more)} more', *sorted(more)[:2])
+
+
+def lacking(n, k):
+    """The types of the formal paper. k asks for a phrase i that lacks it, (v -o l_i) -o l_i. All the phrases from i to k that lack k have a type of the same form, v -o l_j, so none of them can wait."""
+    lack = lambda j: ('v', f'l{j}')
+    t = {i: [(f'l{i + 1}', f'l{i}') if i < n else f'l{n}'] for i in range(1, n + 1)}
+    for i in range(1, k):
+        t[k].append((lack(i), f'l{i}'))
+        t[i].append((lack(i + 1), lack(i)))
+    t[k + 1].append((f'l{k + 2}', lack(k)) if k + 1 < n else lack(k))
+    return t
+
+
+def lacking_trees(n, k):
+    for tree, (i,) in lifted_trees(n, k):
+        yield tree, [j for j in range(i, k + 2) if j != k]
+
+
+def hierarchical(o, k):
+    """The corollary: k is the 2 of every 2-1-3, and if i is the highest 1, then i ... k - 1 and k + 1 come in this order."""
+    patterns = [(b, a) for b, a, c in combinations(o, 3) if a < b < c]
+    if not patterns:
+        return True
+    down = [*range(min(a for _, a in patterns), k), k + 1]
+    return all(b == k for b, _ in patterns) and all(o.index(a) < o.index(b) for a, b in zip(down, down[1:]))
+
+
+def verb_corollary(n):
+    """The corollary for n words, and Holmberg's Generalization with the verb and the object at the bottom."""
+    orders, counts = list(permutations(range(1, n + 1))), []
+    plain = {o for o in orders if can_be_heard(o, chain(n))}
+    for k in range(2, n):
+        found = plain | {o for o in orders if any(can_be_heard(o, t, stuck=s) for t, s in lacking_trees(n, k))}
+        assert found == {o for o in orders if hierarchical(o, k)}, (n, k)
+        if n < 6:
+            t = lacking(n, k)
+            assert found == {o for o in orders if any(strict(c, 'l1') for c in product(*(t[w] for w in o)))}, (n, k)
+        counts.append(len(found))
+    split = lambda o: any(o.index(n) < o.index(a) < o.index(n - 1) for a in range(1, n - 1))
+    bad = [sum(split(o) and any(can_be_heard(o, t, stuck=s) for t, s in trees(n, n - 1)) for o in orders) for trees in (lacking_trees, lifted_trees)]
+    return len(plain), counts, bad
 
 
 def without_marks(lexicon):
@@ -244,4 +285,6 @@ if __name__ == '__main__':
     print('cut with random types:', random_cut(seconds))
     for n in range(3, 7):
         corollary(n)
+    for n in range(3, 8):
+        print(n, 'words. No verb asks: %d orders; the verb k = 2, 3 ... asks: %s; object, adverb, verb: %d, and %d if the phrase without the verb is complete' % ((lambda a, b, c: (a, b, *c))(*verb_corollary(n))))
     print('without marks: Italian', romance('it'), 'French', romance('fr'), 'Norwegian', norwegian())

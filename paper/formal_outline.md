@@ -20,7 +20,7 @@
 
 **5. Where order comes from.** The phrase is complete, lacks something, or asks for its functor. Without complete phrases there is one order for each grammar, and these are the eight that others derive without movement. (42, 46)
 
-**6. Words that can wait.** What has waited can only be taken, by a word that asks for it. If one word can wait, and the next one can ask for it, it is the 2 of every 2-1-3. This is a corollary of the main theorem, and it is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (39, 46, 49)
+**6. Verbs that precede their phrase.** A verb can ask for a phrase that lacks it. It is then the 2 of every 2-1-3, and the words between it and its complement are in the order of the hierarchy. This is a corollary of the main theorem, and it is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (50, 57, 58)
 
 **7. Domains.** A box, and a listener who starts afresh. Orders of this kind within a domain, and no mixing across. Finite clauses and noun phrases are domains, infinitives are not. This is stipulated in the lexicon; that words do not mix follows. (34, 44, 50)
 
@@ -51,6 +51,6 @@ To be revised afterwards. These points will change:
 
 - *Functors follow* goes. The order of verb and object comes from the type of the object.
 - Lifting, and the limits on it, are replaced by the three kinds of phrase.
-- Verbs that wait remain, but as words with a mark.
+- Verbs that wait are replaced by verbs that ask for a phrase that lacks them (58).
 - Weak pronouns have one type and full objects two. This replaces the mark on the argument of the verb (49).
 - Clusters, clitics and Universal 25 have to be done again in this system. None of them has been checked in its present form.

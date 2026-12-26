@@ -15,8 +15,6 @@
 \newcommand{\seq}[3]{#1\,;\,#2\vdash #3}
 \newcommand{\use}[4]{#1\,;\,[#2]\,#3\vdash #4}
 \newcommand{\dom}{\Box}
-% The mark on functors that can wait. Change it here.
-\newcommand{\marked}[1]{#1^{\spadesuit}}
 \newcommand{\rn}[1]{\textsc{#1}}
 \newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
 \EnableBpAbbreviations
@@ -52,7 +50,7 @@ In \citet{nilsen2003}, I argued that an account of Universal~20 in terms of proc
 
 The paper is limited to base orders, i.e.\ to the order of words within noun phrases and clauses, before topics, questions, relative clauses and the like are taken into account. In other words, I will have nothing to say about A-bar movement, or about the dependencies that are usually described in such terms. In type-logical grammar, these are generally taken to require hypothetical reasoning: the clause is first put together with a hypothetical phrase in the place of the gap, and this hypothesis is then withdrawn. The present logic does not have a rule for this. I explain what such a rule looks like in section~\ref{sec:sequents}. Nor will there be many examples. The more modest goal is to state a formalism and to prove what follows from it. Applying it to verb clusters, Norwegian clauses and Romance clitics is obviously more work than one can undertake here, and I leave it for a separate paper.
 
-The paper is organized as follows. Section~\ref{sec:system} presents the system. In section~\ref{sec:listener}, I show that it can also be seen as a listener with a stack. Section~\ref{sec:theorem} is devoted to the main theorem. The next four sections derive consequences of it: for Universal~20 (section~\ref{sec:u20}), for a class of functors that are exceptional in that they can wait (section~\ref{sec:wait}), for domains (section~\ref{sec:domains}), and for Holmberg's Generalization (section~\ref{sec:holmberg}). Section~\ref{sec:cut} addresses cut. In section~\ref{sec:others}, the system is compared to others, and in section~\ref{sec:time}, I discuss its relation to processing accounts and to the notion of a syntactic position. Section~\ref{sec:conclusion} lists what has been assumed.
+The paper is organized as follows. Section~\ref{sec:system} presents the system. In section~\ref{sec:listener}, I show that it can also be seen as a listener with a stack. Section~\ref{sec:theorem} is devoted to the main theorem. The next four sections derive consequences of it: for Universal~20 (section~\ref{sec:u20}), for what is usually described as head movement (section~\ref{sec:verbs}), for domains (section~\ref{sec:domains}), and for Holmberg's Generalization (section~\ref{sec:holmberg}). Section~\ref{sec:cut} addresses cut. In section~\ref{sec:others}, the system is compared to others, and in section~\ref{sec:time}, I discuss its relation to processing accounts and to the notion of a syntactic position. Section~\ref{sec:conclusion} lists what has been assumed.
 
 \section{The Ask-or-Keep calculus}
 \label{sec:system}
@@ -63,11 +61,9 @@ A type is a syntactic category which also says what the expression selects. I wi
 
 The arrow is the implication of linear logic \citep{girard1987}. That is, $A\wants B$ can be read as `if there is an $A$, there is a $B$', with the proviso that the $A$ is used up in the process. In linear logic, everything has to be used exactly once, and this is what makes it suitable for syntax: a noun that has been taken by one adjective cannot be taken by another as well, and no word can be left over. Note that the arrow does not say on which side the argument is found, and that there is only one arrow. In this respect, it differs from the two slashes of categorial grammar, where $B/A$ wants an $A$ on its right, and $A\backslash B$ wants one on its left \citep{lambek1958}.
 
-Apart from the arrow, there are two ways of making types, and there will be no others. First, if $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. A noun phrase, for instance, is a domain if its words cannot be mixed with those of the clause. I will come back to this in section~\ref{sec:domains}.
+Apart from the arrow, there is one more way of making types, and there will be no others. If $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. A noun phrase, for instance, is a domain if its words cannot be mixed with those of the clause. I will come back to this in section~\ref{sec:domains}.
 
-Second, if $F$ is a functor, $\marked{F}$ is the type of a functor that can be kept. As we have seen, the leading idea is that functors cannot be kept, so this is an exception, and it has to be stated in the lexicon for each word that has it. The reason for having it is that there are languages where a finite verb can precede an adverb while its object follows the adverb, as in French. This is what is usually described as head movement. The spade is an arbitrary symbol, and I will refer to it as a \emph{mark}. I return to it in section~\ref{sec:wait}, and until then, the examples only contain functors without a mark.
-
-An expression \emph{can wait} if its type is an atom, or $\dom A$, or $\marked{F}$. In other words, the only things that cannot wait are functors without a mark.
+An expression \emph{can wait} if its type is an atom or $\dom A$. In other words, what cannot wait are the functors, and there are no exceptions to this.
 
 \subsection{Sequents}
 \label{sec:sequents}
@@ -123,7 +119,6 @@ The rules are given in table~\ref{tab:rules}. These are all the rules that there
 \rn{Fit} & $\use{\cdot}{A}{\cdot}{A}$ & & \\
 \rn{End} & $\seq{A}{\cdot}{A}$ & & \\
 \midrule
-\rn{Act} & $\use{\Delta}{\marked{F}}{\Omega}{B}$ & $\use{\Delta}{F}{\Omega}{B}$ & \\
 \rn{Domain} & $\seq{\Delta}{\Omega,\Omega'}{B}$ & $\seq{\cdot}{\Omega}{\dom A}$ \ and \ $\use{\Delta}{A}{\Omega'}{B}$ & \\
 \bottomrule
 \end{tabular}
@@ -131,13 +126,13 @@ The rules are given in table~\ref{tab:rules}. These are all the rules that there
 \label{tab:rules}
 \end{table}
 
-The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor without a mark, and this is how the principle in \eqref{ex:principle} is expressed. The two central rules, then, are \rn{Ask} and \rn{Keep}, and as long as there are no marks, an expression that is subject to one of them is not subject to the other. The last two rules are for the two kinds of types that were added to the arrow. \rn{Act} says that when a functor with a mark is in use, the mark can be ignored, and \rn{Domain} says that a finished domain can be used as what it gives. They will be discussed in sections~\ref{sec:wait} and~\ref{sec:domains}.
+The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor, and this is how the principle in \eqref{ex:principle} is expressed. The two central rules, then, are \rn{Ask} and \rn{Keep}, and an expression that is subject to one of them is never subject to the other. The last rule, \rn{Domain}, says that a finished domain can be used as what it gives. It will be discussed in section~\ref{sec:domains}.
 
-Two of the rules, \rn{Fit} and \rn{End}, have no premises, and this is where branches end. The others are all about what is on the left of the turnstile. \rn{Ask} is the left rule ${\wants}$L from section~\ref{sec:sequents}. All that is different is that the material for the argument is taken from both zones, and that what comes from $\Omega$ is what comes next. In the same way, \rn{Act} is a left rule for the mark, and \rn{Domain} contains one for $\dom$.\footnote{The left rule for $\dom$ would lead from $\use{\Delta}{A}{\Omega'}{B}$ to $\use{\Delta}{\dom A}{\Omega'}{B}$. \rn{Domain} puts this together with a proof of $\dom A$. The combination of the two is an instance of cut, which is discussed in section~\ref{sec:cut}.} There are no right rules at all. In particular, there is no ${\wants}$R, and hence no hypothetical reasoning. This is why A-bar dependencies are beyond the reach of the system as it stands. A string can only be shown to be a functor if this is what some word is or gives. It also matters for single words. In the Lambek calculus, for instance, an expression of type $a$ is also something that asks for whatever wants an $a$. This is known as type lifting, and it requires a right rule. Here, an expression only has such a type if the lexicon says so. This will be important in sections~\ref{sec:u20} and~\ref{sec:holmberg}.
+Two of the rules, \rn{Fit} and \rn{End}, have no premises, and this is where branches end. The others are all about what is on the left of the turnstile. \rn{Ask} is the left rule ${\wants}$L from section~\ref{sec:sequents}. All that is different is that the material for the argument is taken from both zones, and that what comes from $\Omega$ is what comes next. In the same way, \rn{Domain} contains a left rule for $\dom$.\footnote{The left rule for $\dom$ would lead from $\use{\Delta}{A}{\Omega'}{B}$ to $\use{\Delta}{\dom A}{\Omega'}{B}$. \rn{Domain} puts this together with a proof of $\dom A$. The combination of the two is an instance of cut, which is discussed in section~\ref{sec:cut}.} There are no right rules at all. In particular, there is no ${\wants}$R, and hence no hypothetical reasoning. This is why A-bar dependencies are beyond the reach of the system as it stands. A string can only be shown to be a functor if this is what some word is or gives. It also matters for single words. In the Lambek calculus, for instance, an expression of type $a$ is also something that asks for whatever wants an $a$. This is known as type lifting, and it requires a right rule. Here, an expression only has such a type if the lexicon says so. This will be important in sections~\ref{sec:u20} to~\ref{sec:holmberg}.
 
 \rn{Hear} and \rn{Keep} do not mention any connective. They merely say where a type is. In Gentzen's terminology, rules that are not about connectives are called \emph{structural}, so I should make clear what I mean when I say that there are no structural rules here. I mean that no rule copies a word, deletes a word, or changes the order of the words to come. What has been kept does lack an order, but a word can only get there by being heard, in its turn.
 
-It should be stressed how much hinges on the fact that functors cannot normally be kept. Suppose that any type could be kept, and used when one pleases. Then one could simply keep every word, and put them together at the end. Hence, a string that can be derived in one order could be derived in every order. So it is crucial that a rule is missing here. That it is missing is a choice, however. As far as I can see, it does not follow from anything else in the logic.
+It should be stressed how much hinges on the fact that functors cannot be kept. Suppose that any type could be kept, and used when one pleases. Then one could simply keep every word, and put them together at the end. Hence, a string that can be derived in one order could be derived in every order. So it is crucial that a rule is missing here. That it is missing is a choice, however. As far as I can see, it does not follow from anything else in the logic.
 
 \subsection{Two examples}
 
@@ -186,7 +181,7 @@ Proofs are convenient for showing what follows from the rules, but they are not 
 
 \begin{enumerate}
 \item If it is what the last open argument asks for, that argument is supplied, and what the functor then gives is made.
-\item If it is a functor $A\wants B$, with or without a mark, an open argument $A$ is added on top of the others.
+\item If it is a functor $A\wants B$, an open argument $A$ is added on top of the others.
 \item If it can wait, it is kept.
 \end{enumerate}
 
@@ -224,9 +219,9 @@ $\seq{\Delta}{\Omega}{A}$ can be proved iff a listener who has kept $\Delta$ and
 \end{theorem}
 
 \begin{proof}
-From proofs to listeners, by induction on the proof. \rn{End} and \rn{Fit} supply the argument, and \rn{Hear}, \rn{Keep} and \rn{Act} are steps of the listener. In \rn{Ask}, with $A'\wants C$ in use, the listener adds an open argument $A'$. By induction, it can be supplied by hearing $\Omega$ and using $\Delta$. Now there is a $C$, and the former open argument is the last one again. By induction, it can be supplied by hearing $\Omega'$ and using $\Delta'$. \rn{Domain} is the same, with an empty $\Delta$.
+From proofs to listeners, by induction on the proof. \rn{End} and \rn{Fit} supply the argument, and \rn{Hear} and \rn{Keep} are steps of the listener. In \rn{Ask}, with $A'\wants C$ in use, the listener adds an open argument $A'$. By induction, it can be supplied by hearing $\Omega$ and using $\Delta$. Now there is a $C$, and the former open argument is the last one again. By induction, it can be supplied by hearing $\Omega'$ and using $\Delta'$. \rn{Domain} is the same, with an empty $\Delta$.
 
-From listeners to proofs, by induction on the number of steps from when $A$ is asked for until it is supplied. The open arguments form a stack, so everything that is asked for in between is also supplied in between. The words heard from when such an argument is asked for until it is supplied form an unbroken part of $\Omega$. The listener uses some of what was kept before it, and leaves nothing that was kept after it. By induction, there is a proof of it from just this. This is the first premise of \rn{Ask} or \rn{Domain}, and what remains is the second. The other steps are \rn{Hear}, \rn{Keep}, \rn{Act}, \rn{Fit} and \rn{End}.
+From listeners to proofs, by induction on the number of steps from when $A$ is asked for until it is supplied. The open arguments form a stack, so everything that is asked for in between is also supplied in between. The words heard from when such an argument is asked for until it is supplied form an unbroken part of $\Omega$. The listener uses some of what was kept before it, and leaves nothing that was kept after it. By induction, there is a proof of it from just this. This is the first premise of \rn{Ask} or \rn{Domain}, and what remains is the second. The other steps are \rn{Hear}, \rn{Keep}, \rn{Fit} and \rn{End}.
 \end{proof}
 
 The stack of open arguments, then, is nothing but proofs inside proofs, and the second condition amounts to saying that a proof has to use everything it has. This means that the listener is not an addition to the logic, but merely a way of talking about it. I will switch freely between the two views.
@@ -251,7 +246,7 @@ Open arguments can be supplied in any order & 6 & 24 & 120 & 720\\
 \section{The main theorem}
 \label{sec:theorem}
 
-A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, or the same with a mark, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
+A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
 
 In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. So $T_1(\mathit{Dem})$ consists of \word{A} and \word{N}, and $T_1(\mathit{A})$ consists of \word{N} alone. Syntacticians will recognize this as a dependency tree, with the difference that a modifier is the mother of what it modifies, and not the other way around. The tree says what combines with what, but it does not say anything about order. The real question, then, is which orders go with a given tree. Let us leave domains aside for the moment.
 
@@ -281,7 +276,7 @@ Let us see what this means for our two examples, where all arguments are complet
 \emph{If the mother has not been heard,} then by (ii), what has just been finished can wait, so it is kept. When $w$ has been heard and comes to this argument, it is taken from there.
 \end{proof}
 
-I have also tested the theorem on random trees with up to six words, some with several arguments, some with arguments that cannot wait, and some with marked functors (\script{one_theorem.py}). In more than 400,000 orders, the two conditions agreed each time with a program that searches for derivations.
+I have also tested the theorem on random trees with up to six words, some with several arguments, and some with arguments that cannot wait (\script{strict_waiting.py}). In more than 1,600,000 orders, the two conditions agreed each time with a program that searches for derivations.
 
 \section{Universal 20}
 \label{sec:u20}
@@ -341,42 +336,77 @@ With four words, there are eight such grammars. Their orders are the ones that \
 
 Whenever some phrase is complete, there is more than one order, since the phrase can stand on either side of its functor. This means that none of the six orders should be the only one in a language, if nothing else restricts it. In \citet{dryer2018}, 85 languages have one of them as their dominant order. Whether they allow other orders as well is a question that I have to leave open. Claims of this kind are often contested, and a list of dominant orders cannot settle the matter.
 
-\section{Words that can wait}
-\label{sec:wait}
+\section{Verbs that precede their phrase}
+\label{sec:verbs}
 
-The principle in \eqref{ex:principle} excludes orders where a functor precedes a word that is higher than it, while its argument follows. But such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
+The results so far exclude orders where a functor precedes a word that is higher than it, while its argument follows. But such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
 
-This is where we need functors with a mark. Recall that $\marked{F}$ is the type of a functor that can wait. The marked version of $A\wants B$ is thus $\marked{(A\wants B)}$. Two of the rules in table~\ref{tab:rules} apply to such a functor when it is in use, namely \rn{Act} and \rn{Keep}. When a word with a mark is heard, it thus has a choice between asking and being kept. By \rn{Act}, it can ask for its argument like any other functor, or else, by \rn{Keep}, it can be kept. Once it has been kept, however, it can no longer ask for anything, since \rn{Act} only applies to what is in use. Hence, it can only be used by something that asks for it, of type $\marked{(A\wants B)}\wants C$. Thus, the principle holds for these words as well: what waits cannot act.
+At first sight, it looks as if the verb has to be kept until the object arrives. If so, it would be a functor that waits, against the principle in \eqref{ex:principle}. But there is another possibility. We have seen that a phrase can ask for the word that would otherwise have asked for it. Suppose, then, that the verb asks for the adverb. More precisely, let it ask for an adverbial phrase in which the verb is missing. In our example, this is \word{souvent Marie}. Nothing has to wait, and the verb acts as soon as it is heard, like every other functor.
 
-Readers who know linear logic may wonder how the mark is related to its operator $!$, which is known as \emph{bang}, or `of course'. A $!A$ is something that can be used as often as one likes. This comes about by means of four rules \citep[see][]{dm2023}. A $!A$ on the left can be copied (\emph{contraction}), it can be deleted (\emph{weakening}), and it can be used as an ordinary $A$ (\emph{dereliction}). The fourth rule is a right rule (\emph{promotion}), which says that something is a $!A$ if it is an $A$ and has itself been made only from things with a bang. Our mark is not a bang. A verb with a mark is used exactly once, like any other word, and it cannot be copied or deleted. Nor is there a right rule, so nothing acquires a mark unless the lexicon says so. \rn{Act} corresponds to dereliction, and this is all that the two have in common.
-
-What the mark does instead is to license \rn{Keep}. In other words, it is about where something can be, and not about how many times it can be used. Operators that only have some of the powers of a bang are known as \emph{subexponentials} \citep{djs1993,nm2009}, and \citet{kkns2019} discuss some that have to do with order. The closest one that I know of is the operator $\text{\textexclamdown}$ of ordered linear logic \citep{pp1999,polakow2001}, which allows something to go from the zone with an order to the one without, and does not allow it to be copied or deleted. But when an $\text{\textexclamdown}A$ goes to the other zone, it becomes an $A$, and can be used as such. If our mark worked in this way, a functor could first wait and then act, against the principle in \eqref{ex:principle}. When an $\marked{F}$ is kept, it remains an $\marked{F}$, and there is no way to get the $F$ back. A word with a mark has the right to wait, but if it does, it loses the right to act. In fact, $\text{\textexclamdown}$ has more in common with being complete, and I return to this in section~\ref{sec:others}.
-
-In a hierarchy where word $k$ can wait, word $k+1$ is what should ask for it. Let the types of word $k$ and phrase $k+1$ be
+Let us see what this means for the types. Let $p$ be the type of a verb phrase, and let $q$ be the type of a verb phrase with its adverb, so that \word{souvent} is $p\wants q$. I will write $v$ for a missing verb. This is an atom which no word gives, so that nothing can ever supply it. A verb phrase in which the verb is missing is a $v\wants p$, and with an adverb, it is a $v\wants q$. We can then have the following types:
 
 \begin{exe}
 \ex\label{ex:raised}
 \begin{xlist}
-\ex word $k$: $\marked{(a\wants b)}$
-\ex phrase $k+1$: $a$, or $\marked{(a\wants b)}\wants b$
+\ex \word{embrasse}: $(v\wants q)\wants q$
+\ex \word{souvent}: $(v\wants p)\wants(v\wants q)$
+\ex \word{Marie}: $v\wants p$
 \end{xlist}
 \end{exe}
 
-The second type of phrase $k+1$ is the ordinary lifted type of $a$, with a mark on what it wants. The word that heads the phrase has its type changed accordingly.
+The verb asks for something that would be a $q$ if there were a verb in it. The adverb asks for something that would be a $p$ if there were a verb in it, which the object is, and gives what the verb has asked for. Note that the adverb hands on what is missing in its argument. The derivation is as follows:
 
-\begin{corollary}\label{cor:wait}
-Let every phrase be complete, except that word $k$ can wait and phrase $k+1$ can ask for it. The orders are exactly those in which $k$ is the 2 of every 2-1-3 pattern.
+\begin{center}
+\AXC{}\RL{\rn{Fit}}\UIC{$\use{\cdot}{v\wants p}{\cdot}{v\wants p}$}
+\RL{\rn{Hear} Marie}
+\UIC{$\seq{\cdot}{\mathit{Marie}}{v\wants p}$}
+\AXC{}\RL{\rn{Fit}}\UIC{$\use{\cdot}{v\wants q}{\cdot}{v\wants q}$}
+\RL{\rn{Ask}}
+\BIC{$\use{\cdot}{(v\wants p)\wants(v\wants q)}{\mathit{Marie}}{v\wants q}$}
+\RL{\rn{Hear} souvent}
+\UIC{$\seq{\cdot}{\mathit{souvent},\mathit{Marie}}{v\wants q}$}
+\AXC{}\RL{\rn{Fit}}\UIC{$\use{\cdot}{q}{\cdot}{q}$}
+\RL{\rn{Ask}}
+\BIC{$\use{\cdot}{(v\wants q)\wants q}{\mathit{souvent},\mathit{Marie}}{q}$}
+\RL{\rn{Hear} embrasse}
+\UIC{$\seq{\cdot}{\mathit{embrasse},\mathit{souvent},\mathit{Marie}}{q}$}
+\DP
+\end{center}
+
+None of these types is new in kind. The type of the verb has the form of a lifted type, as in section~\ref{sec:order}. That of the adverb is what one gets from $p\wants q$ by letting both sides lack the same thing. In the Lambek calculus and its relatives, this step is a theorem, known as the Geach rule, but it is proved by means of hypothetical reasoning. Here, it has to be stated in the lexicon. As for $v$, it does much the same work as the trace of the verb in other accounts. The difference is that it is a part of some types, and not something that is heard, or that stands in a place in the string.
+
+In general, consider a hierarchy where $l_j$ is the type of phrase $j$. Beside their usual types, let the words have the following:
+
+\begin{exe}
+\ex\label{ex:lacking}
+\begin{xlist}
+\ex word $k$: $(v\wants l_i)\wants l_i$, for each $i<k$
+\ex word $i<k$: $(v\wants l_{i+1})\wants(v\wants l_i)$
+\ex word $k+1$: what gives a $v\wants l_k$ instead of an $l_{k+1}$
+\end{xlist}
+\end{exe}
+
+We can now say exactly what this adds.
+
+\begin{corollary}\label{cor:verbs}
+Let every phrase be complete, except that word $k$ can ask for a higher phrase that lacks it, with the types in \eqref{ex:lacking}. The orders are those without a 2-1-3 pattern, and in addition those with the pattern where
+\begin{enumerate}
+\item[(a)] $k$ is the 2 of every 2-1-3 pattern, and
+\item[(b)] if $i$ is the highest word that is the 1 of such a pattern, the words $i,\dots,k-1$ and $k+1$ come in this order.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
-There are two trees. In the first, word $k$ takes phrase $k+1$. This is the tree of corollary~\ref{cor:u20}, and the orders are those without the pattern. In the second, $k+1$ has two arguments, namely phrase $k+2$, if there is one, and then the word $k$, which has no daughters. For every other word than $k$, (i) says that no higher word comes between it and a lower one, and it says one more thing: if $k$ comes after $k+1$, no higher word comes between the two. So no other word than $k$ is the 2 of a pattern.
+If $k$ has its usual type, the tree is that of corollary~\ref{cor:u20}, and the orders are those without the pattern. Otherwise, $k$ asks for a phrase $i$ that lacks it. The words above $i$ then have the same daughters as before, except that $i-1$ has the daughter $k$. The daughter of $k$ is $i$, each word from $i$ to $k-2$ has the next one as its daughter, the daughter of $k-1$ is $k+1$, and from there on, all is as before. The words $i,\dots,k-1$ and $k+1$ give functors, so by (ii), the last word of each of these phrases comes after the mother of the phrase.
 
-Conversely, consider an order with a pattern $k\,a\,c$, in which no other word is the 2 of one. If $k+1$ came before $k$, then $c$ would not be $k+1$, and $k+1$, $a$ and $c$ would form a pattern too. So $k$ comes before $k+1$. The further requirement is then met, and the order can be derived with the second tree.
+\emph{These orders satisfy (a) and (b).} Let $z$ be the last word of phrase $k+1$. It comes after $k-1$, so it is also the last word of what $k-1$ gives, and so on up to $i$. Hence it is the last word in each of these phrases, and it comes after $k$ and after all of $i,\dots,k-1$. By (i), no word above $i$ comes between $k$ and $z$, and between a word $j$ from $i$ to $k-1$ and $z$, there is no word that is higher than $j$, and not $k$ either. So $k,i,\dots,k-1$ come in this order. If $k+1$ came before $k-1$, it would not be $z$, and $k-1$ would come between $k+1$ and the last word below it, against (i). This gives the order in (b). Now let $b\,a\,c$ be a pattern where $b$ is not $k$. If $b$ is one of $i,\dots,k-1$, then $k$ comes before $b$, so $c$ is not $k$. In all cases, then, $c$ is in $T_1(b)$, and $a$ is not, against (i). So $k$ is the 2 of every pattern. Since no word above $i$ comes between $k$ and $z$, the 1 is never above $i$, and since $k$, $i$ and $k+1$ form a pattern, $i$ is the highest word that is the 1 of one.
+
+\emph{All such orders are derived.} Let an order have the pattern and satisfy (a) and (b). Since $k$ precedes $i$, it precedes all of the words in (b). Then (ii) holds, since each of the phrases in question contains $k+1$, which comes after all the words that ask for them. As for (i), suppose that a word $x$ comes between $b$ and the last word $c$ of $T_1(b)$, and does not belong to $T_1(b)$. If $b$ is not $k$, then $x$ is higher than $b$, since $T_1(b)$ consists of all the words below $b$, with the exception of $k$ if $b$ is one of $i,\dots,k-1$, and then $k$ comes before $b$. So $b$ is the 2 of a pattern, against (a). If $b$ is $k$, then $x$ is higher than $i$. By (b), $c$ is $k+1$ or a word below it. So $x$ is the 1 of a pattern, and this is against the choice of $i$.
 \end{proof}
 
-A word that can wait may thus precede higher words without its complement, and nothing else can do so. This is, in effect, what is usually described as head movement. Note that it has two sides here: a word that can wait, and one that asks for it. If $k+1$ could not ask for $k$, the mark would make no difference.
+A word of this kind may thus precede higher words without its complement, and nothing else can do so. This is, in effect, what is usually described as head movement. Clause (b) says something about the words that it precedes: those that come between $k$ and its complement are in the order of the hierarchy. This is also what one would expect if the verb moves past the adverbs, and they stay where they are. Here, it follows because each adverb has to ask for the next phrase down, and what it asks for cannot wait.
 
-In languages like French, the words that can wait would be the finite verbs. But why are there languages where finite verbs can wait, and, as far as I know, none where a numeral does so? The system does not explain this, and I will have to leave it open.
+This also means that the principle in \eqref{ex:principle} has no exceptions. It was the finite verb that looked like one, and what makes the difference is only which types it has. In languages like French, finite verbs would have the types in \eqref{ex:lacking}. But why are there languages where finite verbs have such types, and, as far as I know, none where a numeral does so? The system does not explain this, and I will have to leave it open.
 
 \section{Domains}
 \label{sec:domains}
@@ -414,11 +444,11 @@ In the Scandinavian languages, a weak object pronoun can precede a sentence adve
 This should remind us of Universal~20. In (\ref{ex:hg}b), the object precedes a higher word, and the verb that it combines with follows. It turns out that this order is excluded for the same reason. There are again three ways in which the verb and the object can go together, and the generalization holds if the object is not complete.
 
 \begin{corollary}\label{cor:hg}
-Let the object lack something, or ask for the verb. Then there is no order in which the object precedes an adverb and the adverb precedes the verb. It makes no difference how many adverbs there are, or whether the verb can wait.
+Let the object lack something, or ask for the verb. Then there is no order in which the object precedes an adverb and the adverb precedes the verb. It makes no difference how many adverbs there are, or whether the verb has the types in \eqref{ex:lacking}.
 \end{corollary}
 
 \begin{proof}
-Each adverb takes a phrase that contains both the verb and the object. If the object lacks something, it is an argument of the verb, and cannot wait. By (ii), it is not finished before the verb has been heard, so it does not precede the verb. If the object asks for the verb, the verb is an argument of the object. If the verb follows, (i) says that nothing foreign comes between them, and the adverb is not in the verb.
+Suppose first that the verb has its usual type. Then each adverb takes a phrase that contains both the verb and the object. If the object lacks something, it is an argument of the verb, and cannot wait. By (ii), it is not finished before the verb has been heard, so it does not precede the verb. If the object asks for the verb, the verb is an argument of the object. If the verb follows, (i) says that nothing foreign comes between them, and the adverb is not in the verb. Suppose now that the verb asks for a phrase that lacks it. Then the object is phrase $k+1$ in \eqref{ex:lacking}, where the verb is $k$, and it follows the verb, as shown in the proof of corollary~\ref{cor:verbs}.
 \end{proof}
 
 If the object is complete, on the other hand, it can be kept, and nothing prevents it from preceding the adverb alone. This leads us to expect that languages where objects do this freely are languages where objects are complete.
@@ -433,17 +463,17 @@ Weak pronouns and full noun phrases differ in another respect:
 \end{xlist}
 \end{exe}
 
-In (\ref{ex:weak}a), the verb is a finite verb that has waited. Now, something that has waited has to be asked for. Suppose that both \word{Ola} and \word{'n} have the type that the verb asks for, which is one that lacks something, but that only \word{Ola} has the lifted type as well, by which it asks for the verb. Then the difference follows:
+In (\ref{ex:weak}a), the finite verb asks for a phrase in which the verb is missing, and the adverb asks for another one. Hence, there has to be something that is a verb phrase without its verb, i.e.\ a $v\wants p$. Suppose that both \word{Ola} and \word{'n} have the type that the verb asks for, which is one that lacks something, but that only \word{Ola} has the type $v\wants p$ as well. Then the difference follows:
 
 \begin{corollary}\label{cor:weak}
-If an object cannot ask for the verb, it does not follow an adverb that the verb precedes, even if the verb can wait.
+If an object cannot have the type of a verb phrase without its verb, it does not follow an adverb that the verb precedes.
 \end{corollary}
 
 \begin{proof}
-The object is then an argument of the verb. By (i), an adverb does not come between the verb and an object that follows it.
+The object is then either an argument of the verb, or it asks for the verb. In the first case, (i) says that an adverb does not come between the verb and an object that follows it. In the second case, the verb cannot wait, so by (ii), it comes after the object.
 \end{proof}
 
-That weak pronouns lack something that full noun phrases have is in line with \citet{cs1999}, who argue that such pronouns are structurally deficient. What they lack here is a type: they can be asked for, but they cannot ask.
+That weak pronouns lack something that full noun phrases have is in line with \citet{cs1999}, who argue that such pronouns are structurally deficient. What they lack here is a type: they can be the object of a verb, but they cannot make up a verb phrase on their own when the verb is somewhere else.
 
 Of course, there is more to be said about Norwegian clauses, where the subject, a second object, auxiliaries and fronted phrases have to be taken into account as well. Some of this requires further assumptions about the types of verbs, and I will not go into it here. The point here is that the core of Holmberg's Generalization requires nothing beyond what was needed for the noun phrase. In \citet{nilsen2003}, I proposed that shifted objects cannot cross the verb because it is the verb phrase itself that moves, so that weak pronoun shift does not exist. The present account shares the conclusion that there is no such operation, but it does without the movement of the verb phrase as well.
 
@@ -470,7 +500,7 @@ A phrase can thus always replace a word of the same type. The converse does not 
 
 \subsection{Ordered linear logic}
 
-As mentioned in section~\ref{sec:system}, sequents with one zone that has an order and another that does not are familiar from ordered linear logic \citep{pp1999,polakow2001}. If we leave out hypotheses that can be used any number of times, its sequents have the form $\Delta;\Omega\Rightarrow A$, as here. There is an ordered implication $A\twoheadrightarrow B$ which takes an $A$ from the hypotheses directly to its right and from $\Delta$. This is very similar to \rn{Ask}. There is also the operator $\text{\textexclamdown}$ from section~\ref{sec:wait}, and a hypothesis $\text{\textexclamdown}A$ in $\Omega$ can be moved to $\Delta$, as with \rn{Keep}. So it is tempting to say that a complete phrase of type $a$ is an $\text{\textexclamdown}a$, and that a word of type $a\wants b$ is an $a\twoheadrightarrow\text{\textexclamdown}b$. But this derives too much:
+As mentioned in section~\ref{sec:system}, sequents with one zone that has an order and another that does not are familiar from ordered linear logic \citep{pp1999,polakow2001}. If we leave out hypotheses that can be used any number of times, its sequents have the form $\Delta;\Omega\Rightarrow A$, as here. There is an ordered implication $A\twoheadrightarrow B$ which takes an $A$ from the hypotheses directly to its right and from $\Delta$. This is very similar to \rn{Ask}. There is also an operator $\text{\textexclamdown}$, which is a relative of the operator $!$ of linear logic, known as \emph{bang}. A $!A$ can be used as often as one likes. An $\text{\textexclamdown}A$, by contrast, is used exactly once, but it need not be used where it stands: when it occurs in $\Omega$, it can be moved to $\Delta$, as with \rn{Keep}. So it is tempting to say that a complete phrase of type $a$ is an $\text{\textexclamdown}a$, and that a word of type $a\wants b$ is an $a\twoheadrightarrow\text{\textexclamdown}b$. But this derives too much:
 
 \begin{proposition}
 With this translation, ordered linear logic derives every order of a hierarchy in which every phrase is complete.
@@ -500,7 +530,7 @@ It has been known since \citet{knuth1968} that a stack can sort some orders and 
 
 There are three differences. The algorithm compares the ranks of words, while in AK, the types do this work. When an order has a 2-1-3 pattern, the algorithm ends with a wrong order of interpretation, while here, there is no derivation. And the algorithm works within a single hierarchy. Medeiros notes that further mechanisms are required in order to embed one domain in another. Theorem~\ref{thm:main} covers words with more than one argument, and with corollary~\ref{cor:domains}, it covers domains inside domains.
 
-It should be stressed that Medeiros's account derives the 14 orders with less. If they were all that mattered, it would be the one to prefer. AK has to earn its additional complexity with what it says about words that wait, about domains, and about Holmberg's Generalization.
+It should be stressed that Medeiros's account derives the 14 orders with less. If they were all that mattered, it would be the one to prefer. AK has to earn its additional complexity with what it says about verbs that precede their phrase, about domains, and about Holmberg's Generalization.
 
 \section{Time, processing and positions}
 \label{sec:time}
@@ -518,16 +548,16 @@ Finally, consider the hierarchy itself. In \citet{nilsen2003}, I argued that the
 \section{Conclusion}
 \label{sec:conclusion}
 
-I have argued that the asymmetries between left and right in base orders can be derived in the Ask-or-Keep calculus, a logic with a single arrow, where words are used in the order in which they are heard, and where nothing waits that can act. Theorem~\ref{thm:main} says which orders it derives. When a word is followed by one of its arguments, nothing foreign comes in between, and an argument that cannot wait does not come first. Universal~20 is what this amounts to when every word takes the next one down. If a word can wait, it can do what heads do when they move, and if an object is not complete, it obeys Holmberg's Generalization.
+I have argued that the asymmetries between left and right in base orders can be derived in the Ask-or-Keep calculus, a logic with a single arrow, where words are used in the order in which they are heard, and where nothing waits that can act. Theorem~\ref{thm:main} says which orders it derives. When a word is followed by one of its arguments, nothing foreign comes in between, and an argument that cannot wait does not come first. Universal~20 is what this amounts to when every word takes the next one down. If a verb can ask for a phrase that lacks it, it can do what heads do when they move, and if an object is not complete, it obeys Holmberg's Generalization.
 
 The following has been assumed:
 
 \begin{enumerate}
 \item What has been heard can be kept, and words are used in the order in which they are heard.
-\item Only what can wait is kept. Functors without a mark cannot.
+\item Only complete phrases and finished domains are kept. Functors are not.
 \item What combines with what. In the noun phrase, this is the hierarchy.
 \item For each word and its phrase, whether the phrase is complete, lacks something, or asks for the word.
-\item Which words can wait, and which words can ask for them.
+\item Which words can ask for a phrase that lacks them, and which words can make up or hand on such a phrase.
 \item Which words complete a domain, and that no word asks for a finished domain.
 \end{enumerate}
 
@@ -535,7 +565,7 @@ The first two concern the form of the system, and the others are about words. La
 
 Ideally, the second assumption should follow from something else. It cannot be left out, since all orders are then derived, but so far, I have not been able to derive it. One can say that a functor is an instruction and a complete phrase is a piece of data, and that one carries out instructions and stores data. But this is, of course, a picture and not an argument.
 
-Several other questions remain open. The system does not say what it is that a phrase lacks, when it lacks something. For objects, one might think of case. Nor does it say why finite verbs can wait, and not numerals. What has been kept has no order here, and this only matters for words that take more than one argument. If it were a stack, fewer orders would be derived, so the question bears on scrambling. Finally, A-bar dependencies, such as those in topicalization, questions and relative clauses, have been left out on purpose. In type-logical grammar, they are generally taken to require hypothetical reasoning, and I do not know what the present results look like if it is added.
+Several other questions remain open. The system does not say what it is that a phrase lacks, when it lacks something. For objects, one might think of case. Nor does it say why finite verbs can ask for a phrase that lacks them, and not numerals. What has been kept has no order here, and this only matters for words that take more than one argument. If it were a stack, fewer orders would be derived, so the question bears on scrambling. Finally, A-bar dependencies, such as those in topicalization, questions and relative clauses, have been left out on purpose. In type-logical grammar, they are generally taken to require hypothetical reasoning, and I do not know what the present results look like if it is added.
 
 \appendix
 \section{Displacement as a structural rule}
@@ -577,9 +607,10 @@ The proofs do not depend on any computation, but most of the results have also b
 \toprule
 Program & What it checks\\
 \midrule
-\script{one_theorem.py} & Theorem~\ref{thm:main} on random trees. Corollaries~\ref{cor:u20} and~\ref{cor:wait} for up to seven words, \ref{cor:no213} and~\ref{cor:eight} for up to five, \ref{cor:domains} on random trees, and \ref{cor:hg} and~\ref{cor:weak}\\
-\script{equivalence.py} & Theorem~\ref{thm:equivalence} on random types, with an earlier rule for words that wait\\
-\script{cut.py} & Theorem~\ref{thm:cut}(a) on random types, with the same earlier rule\\
+\script{strict_waiting.py} & Theorem~\ref{thm:main} on random trees, and corollary~\ref{cor:verbs}\\
+\script{one_theorem.py} & Theorem~\ref{thm:main} on random trees. Corollaries~\ref{cor:u20} for up to seven words, \ref{cor:no213} and~\ref{cor:eight} for up to five, \ref{cor:domains} on random trees, and \ref{cor:hg} and~\ref{cor:weak}\\
+\script{equivalence.py} & Theorem~\ref{thm:equivalence} on random types. Some of them have a further operator that is not used here\\
+\script{cut.py} & Theorem~\ref{thm:cut}(a) on random types of the same kind\\
 \script{memory.py} & Table~\ref{tab:memory}\\
 \script{displacement.py} & The result in appendix~\ref{app:displacement}, for up to six words\\
 \bottomrule
