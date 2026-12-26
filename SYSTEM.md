@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 50 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 51 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -59,7 +59,7 @@ Languages, and words, differ in four ways:
 
 ## What is assumed
 
-- *About the form of the system:* what has been heard can be kept, what is to come has an order, and functors cannot be kept. The last of these does not follow from the logic. If they can, all orders are derived.
+- *About the form of the system:* the words are used in the order in which they are heard. This is what the system adds to ordered linear logic, and the only place where left and right differ (51). What has been heard can be kept, what is to come has an order, and functors cannot be kept. The last of these does not follow from the logic. If they can, all orders are derived.
 - *About words:* the four points above.
 - There are no structural rules, no sides, no conditions on levels, and no list of what can move.
 

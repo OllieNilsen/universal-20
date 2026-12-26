@@ -28,10 +28,10 @@
 
 **10. Other systems.** Each with the same opportunities:
 - Moortgat's ◇ and □. A displacement rule gives the same orders, and what it costs. (35 to 37)
-- Ordered linear logic, which has two zones as well.
+- Ordered linear logic (Polakow and Pfenning) has the same two zones, the same arrow, and ¡ for what is complete. Translated into it, our types give all 24 orders. What is added here is that words are used in the order in which they are heard. (51)
 - Steedman's categorial grammar, with 22 orders.
 - Abels and Neeleman, and Cinque: the 8 + 6 orders, and what corresponds to movement.
-- Stack-sorting: Knuth and Medeiros. In a chain, the stack of needs is Medeiros's stack. (50)
+- Stack-sorting: Knuth and Medeiros. In a chain, the stack of needs is Medeiros's stack. He leaves open how one domain is embedded in another. (50, 51)
 
 **11. What is assumed, and what is left open.** The table from SYSTEM.md. Topics and other A-bar movement are left out on purpose. The prediction about the six orders in one short paragraph, as an open question.
 
@@ -41,9 +41,7 @@
 
 | | Why |
 |---|---|
-| Read Medeiros (2018) in full | The first paper has it from summaries, and the comparison is now a central one |
 | Say what is left out | The main theorem is about complete phrases. Those that lack something are in 46, for words with one argument |
-| Read Polakow and Pfenning (1999), and what is said about it later | I only know the abstract, and the two zones are not new |
 
 ## What the empirical paper takes over
 

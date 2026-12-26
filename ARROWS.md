@@ -1528,15 +1528,45 @@ So one needs a word that completes the domain, and nothing else. Within the doma
 
 *Scrambling.* The theorem lets a word with two arguments take them from what has been kept in any order. If the haves were a stack, there would be one condition more.
 
+**51. What is new, compared with ordered linear logic and with Medeiros.** I have now read the relevant parts of Polakow's thesis (2001: chapters 2 and 4, section 10.8), and of Medeiros (2018).
+
+*Ordered linear logic.* Leaving out the zone for hypotheses that can be used any number of times, its sequents are Δ ; Ω ⟹ C, as here: Δ has no order, and Ω does. Two of its rules are close to ours.
+
+| Here | Polakow |
+|---|---|
+| Ask: A ⊸ C takes an A from what has been kept and the words that come next | the left rule for ordered implication to the right: A is proved from a part of Δ and the hypotheses right after the functor |
+| Keep: what is complete goes from Ω to Δ | the left rule for ¡: ¡A goes from Ω to Δ |
+
+So our arrow is his ordered implication, and *complete* is his ¡. Our types can be translated: a word that takes an A and gives a B wants A, and gives ¡B. But the translation derives too much.
+
+> **Proposition.** With this translation, ordered linear logic derives all orders of Dem, Num, A and N.
+
+*Proof.* The type of N is ¡N, so N goes to Δ, wherever it stands. The adjective wants an N, and takes it from Δ. It gives a ¡A, which goes to Δ as well, and so on. No order plays a role. ∎
+
+The reason is that his left rules can be used anywhere in Ω. A phrase that is ¡ can be used on either side of where it stood. Here, the rules are only used on the first word of Ω. So what is kept can only be used by words that come later, and this is what excludes 2-1-3.
+
+**What this system adds is time**: the words are used in the order in which they are heard. This is a condition on proofs, and it does not come from ordered linear logic. It is the only place where left and right differ.
+
+It also shows in cut. In ordered linear logic, a phrase can only be cut in for something in Δ if it depends on nothing in Ω, since there would be no place to put it (section 2.7). Here, it can depend on words, as long as they are heard first (finding 48).
+
+*Language in Polakow.* He has a small parser. The zone without order is used for the missing noun phrase in a relative clause. This is the use for A-bar movement that is left out here. He does not discuss base word orders in the parts that I have read.
+
+*Medeiros.* His algorithm puts a word on the stack when it is heard, and takes the top one off when the next word is higher in the hierarchy, or when there are no more words. As in finding 50, this is our stack of needs, and the words leave it in the same order. There are three differences:
+
+1. He compares the ranks of words. Here, a word leaves the stack when its need has been met, so the types do the work.
+2. With 2-1-3, his algorithm comes to an end, but with the wrong order of interpretation. Here, there is no derivation.
+3. His algorithm works within one extended projection. He says that "further mechanisms are required to embed one domain in another". The theorem in finding 50 covers words with several arguments, and domains inside domains.
+
+He gets the 14 orders with less, and he was first. What is added here is the third point, waiting words, the phrases that are not complete, and Holmberg's Generalization. In the text, I have found nothing on head movement or verb second. He suggests that A-bar movement uses another kind of memory, so his division is the same as ours.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
 1. Is the store of haves a stack (44, 45), given what is known about scrambling?
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
-3. The exact relation of the system to ordered linear logic (Polakow and Pfenning 1999).
-4. How strong the grammar is without a limit on open arguments (7).
-5. Which words can ask for one that waits (49).
+3. How strong the grammar is without a limit on open arguments (7).
+4. Which words can ask for one that waits (49).
 
 *Parked,* since it goes beyond the base orders:
 
@@ -1555,7 +1585,8 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 | Morrill (1994), *Type Logical Grammar*, and later work on discontinuity | Not read |
 | Williams (2003), *Representation Theory* | Chapters 3, 7 and 8 read, passages of 4 and 5. Chapters 1, 2, 6 and 9 not read. See finding 29 |
 | Bastenhof (2011), *Polarized Montagovian semantics* (arXiv 1101.5757); Greco et al. (2020) (arXiv 2011.02895) | Abstracts and passages on polarity only |
-| Medeiros (2018) | Read for the first paper. Has to be compared with finding 7 |
+| Medeiros (2018) | Read in part, see finding 51 |
+| Polakow (2001), *Ordered linear logic and applications* | Chapters 2 and 4 and section 10.8, see finding 51 |
 | Moortgat (2010), *Symmetric categorial grammar: residuation and Galois connections* | Most of it read. The Galois connected operators are used there for scope, and not for order |
 | Kogkalidis, Moortgat and Moot (2020), *ÆTHEL* | The part on types read. Unary operators mark heads and dependents, which is close to projecting and embedding |
 | Johnson (1998); Morrill (2000), *Incremental processing and acceptability* | Opening sections only. Available at aclanthology.org (J00-3002) and arXiv (cmp-lg/9711012) |
