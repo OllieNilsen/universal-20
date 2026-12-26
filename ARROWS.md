@@ -2551,7 +2551,7 @@ This is one choice in the lexicon, and *any* and *noenting* are the same in the 
 1. *The position is low.* Quantified objects cannot precede any adverb of the clause: *Hann getur ennþá fáar bækur lesið*, literally 'He can still few books read', but not with *fáar bækur* before *ennþá*. Shifted definite objects do precede adverbs.
 2. *They still get out of big clauses.* They leave infinitives under *promise*. For some speakers, they also leave subjunctive clauses, with a complementizer, a subject and a finite verb: *Hún hafði margt viljað að hann gæti keypt*, literally 'She had many wanted that he could buy'. Engels has the same with *ekkert* 'nothing'. Indicative clauses are out for everybody.
 
-A subjunctive clause should be bigger than what is below the lowest adverbs. So finding 73 excludes this, and so does the program for finding 79, where only clauses of size 0 and 1 can be left. In finding 79, I cited that finite clauses are out. That is only right for indicatives.
+A subjunctive clause should be bigger than what is below the lowest adverbs. So finding 73 excludes this, and so does the program for finding 79, where only clauses of size 0 and 1 can be left. In finding 79, I cited that finite clauses are out. That is too strong, but the example there, with *say*, is itself a subjunctive (finding 84).
 
 *Ways out,* none of them tested:
 
@@ -2559,7 +2559,7 @@ A subjunctive clause should be bigger than what is below the lowest adverbs. So 
 - The height of a position among adverbs, and how big a clause something can leave, are two different things. Then finding 73 loses much of its content.
 - It is about scope. For Svenonius, this is quantifier raising that can be heard, and what matters is mood. This would explain why indicatives are out. It does not by itself give the link to participles.
 
-I prefer the first, since it makes a prediction: other verbs with subjunctive clauses should differ.
+I prefer the first, since it makes a prediction: other verbs with subjunctive clauses should differ. (They do, see finding 84, which also shows that the first has to be changed.)
 
 *Another thing that we do not derive.* With a simple verb, the object can only move if nothing is crossed: \**Jón sagði ekkert Sveini* 'Jon said nothing Svein' is out, and *Jón hefur ekkert sagt Sveini* is good. The same goes for infinitives in Icelandic: \**Hann skipaði henni engum að giftast*, literally 'He ordered her nobody to marry'. Our types have two entries here, and either can be lacking (finding 81). That says what is possible, and not why.
 
@@ -2572,6 +2572,54 @@ I prefer the first, since it makes a prediction: other verbs with subjunctive cl
 - *De Clercq et al., Nanosyntax.* As in finding 30.
 
 *Read:* Svenonius (2000), all but parts of 1.2; Engels (2011), sections 2.4 to 4 and the notes.
+
+**84. Quantifiers out of subjunctives** (`python/subjunctives.py`). This is the problem from finding 83.
+
+*It depends on the verb, or on what the clause means, and not on the form.* The bad example in K. R. Christensen (2005), with 'say', has the verb *hafi*, which is a subjunctive form, though he only calls the clause finite:
+
+| | Verb above | Embedded verb | |
+|---|---|---|---|
+| *Hún hafði ekkert viljað að hann gæti keypt* | want | subjunctive | good (Engels), for some speakers (Svenonius, with 'many') |
+| \**Hún hefur enga peninga sagt að hún hafi fengið* | say | subjunctive | out |
+| \**Hún hefur ekkert vitað að hann getur keypt* | know | indicative | out |
+
+So the prediction in finding 83 holds, for one verb. That *hafi* is a subjunctive is my own observation.
+
+*French has the same, and more.* Cinque (2006, chapter 3), after Kayne and Pollock, compares *tous*, *tout* and *rien* with the clitics *en* and *y*:
+
+| Out of | *en*, *y* | *tous*, *tout*, *rien* |
+|---|---|---|
+| restructuring infinitives (*vouloir*) | good | good |
+| other infinitives (*promettre*) | * | good |
+| subjunctives (*vouloir*, *falloir*, *exiger*) | * | good for some speakers |
+| indicatives (*dire*) | * | * |
+
+His examples are *Il n'a rien exigé que tu fasses* 'He has demanded that you do nothing' and \**J'y veux que tu ailles* 'I want you to go there'. With *dire*, a subjunctive, which then is an order, is marginal, and an indicative is out. He concludes that what matters for the quantifiers is an irrealis context, and notes the parallel with Icelandic. None of De Cat's eleven informants accepted the subjunctives, so this is a matter of some speakers. Adverbs like *mieux* behave as the quantifiers do.
+
+*So height does not decide how far something goes.* Clitics are higher than these quantifiers, since they precede the finite verb. But the quantifiers go further. Three accounts were tried:
+
+| | Can it give the French table? |
+|---|---|
+| Position and size decide (finding 73) | no, with any sizes and positions, as long as the clitic is higher |
+| Some verbs also pass on a missing object (finding 72) | no, since the clitic then gets out as well |
+| Some verbs pass on what quantifiers leave behind, and not what clitics do | yes |
+
+> **Checked** with the words of finding 73, five levels, all sizes for the four kinds of clauses, and all choices of which verbs pass on.
+
+*The third account.* Clitics ask for a phrase that lacks o, and quantifiers for one that lacks q. A verb can want either. Verbs with an irrealis clause or infinitive pass on q. This is possible with the position of the quantifiers as low as it is, since something that is passed on by the verb can go to any level. Topics leave all of the clauses, by finding 73, whatever the verb passes on: they are high. Svenonius's Icelandic facts can be had in the same way: *want*, *promise* and *order* pass on q, and *say* and *know* do not.
+
+*What this costs.*
+
+- It is a description. That there are two kinds of lacking is not new (*'n* lacks e, finding 80), but nothing says why irrealis should go with q. Cinque leaves this open as well. If quantifiers move to where they take scope, as for Svenonius and Sportiche, the reason may be in the meaning, which we do not have here.
+- Finding 73 still holds for what verbs do not pass on, such as topics. But assumption (b) now has exceptions in a whole class of verbs. So the ban on improper movement comes from the lexicon to a greater extent than I said.
+
+*The link between participles and infinitives* (finding 82) has to be stated in another way. In finding 75, it came from the level of the object. For these quantifiers, the level is low, and says nothing. The link is now that something can only leave an infinitive if it has a type that asks for a phrase lacking an object. That type also lets it precede a participle. Objects that only shift with the verb do not have it: they fill the place of a missing verb (finding 77). So Icelandic definite objects should still not leave infinitives. For scrambling in German and Dutch, finding 75 can stay as it is.
+
+But a phrase can have the type and come last, and then it leaves without preceding anything. French *personne* may be like this: *Je n'exige qu'elle voie personne* 'I demand that she see nobody' has the same limits as *rien*, for the same speakers, and *personne* follows the verb.
+
+*Not covered.* Subjects cannot leave subjunctives in either language, and objects can. In Icelandic, the quantifier has to be above all the verbs that are not finite. The dative with *sembler* blocks *tous*. Why *promettre* is different for clitics and quantifiers follows here from the infinitive being a full clause, which is assumed.
+
+*Read:* Cinque (2006), *Restructuring and Functional Heads*, chapter 3. Kayne (1975), Pollock (1978) and De Cat (2000) are known through it. *Tous* and *tout* in infinitives and in subjunctives should be checked in Kayne before any of this is used in a paper.
 
 ## Next
 

@@ -104,6 +104,7 @@ python3 verb_first.py              # Levels of objects and a finite verb in fron
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)
 python3 lacking.py                 # Why 'n and an infinitive without its object cannot ask (finding 80)
+python3 subjunctives.py           # Quantifiers leave clauses that clitics do not (finding 84)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
