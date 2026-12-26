@@ -43,6 +43,7 @@ import boxes
 import brackets
 import complete
 import finite
+import first_look
 import counting_groups
 import cut
 import demonstratives
@@ -620,6 +621,26 @@ class Arrows(unittest.TestCase):
             for w in range(1, n):
                 same = {o for o in permutations(range(1, n + 1)) if t.only_two(o, w)}
                 self.assertEqual((t.chain(n, w), t.chain(n, w, ask=False, resume=True), len(t.chain(n, w, ask=False))), (same, same, count))
+
+    def test_first_look(self):
+        f = first_look
+        near = lambda n, prefix, front: {o for o in f.hungarian(n, prefix, front) if o[1] == 1}
+        text = lambda found: ' '.join(f.show(found))
+        self.assertEqual(text(o for o in f.hungarian(5, True) if o[0] == 1), '12354 12543 15432')
+        self.assertEqual(text(o for o in f.hungarian(4, False) if o[0] == 1), '1234 1243 1432')
+        self.assertEqual(text(near(5, True, 'low')), '51234')
+        self.assertEqual(text(near(4, False, 'low')), '4123')
+        focus = [o for front in ('low', 'run', 'verb') for o in f.hungarian(5, True, front) if o[0] != 1]
+        before = {o for o in focus if o in ((5, 1, 2, 3, 4), (5, 4, 3, 2, 1)) or o in f.hungarian(5, True, 'run') or o[1] == 1}
+        self.assertEqual(text(before), '21354 21543 31254 51234 54123 54312 54321')
+        verbs = ['A1', 'A2', 'A3', 'V1', 'V2', 'V3']
+        types = one_theorem.types(f.arguments(3, False))
+        for bag, number in ((True, 30), (False, 5)):               # arguments first: any order, or only that of the verbs
+            found = [o for o in permutations(verbs) if all(w[0] == 'A' for w in o[:3]) and two_stacks.derives(tuple(types[w] for w in o), 'aV1', bag=bag, tidy=True)]
+            self.assertEqual((len(found), {o[:3] == ('A1', 'A2', 'A3') for o in found} == {True}), (number, not bag))
+        self.assertIn(('V1', 'A1', 'V2', 'A2'), f.orders(['V1', 'A1', 'V2', 'A2'], (f.arguments(2, True), ())))
+        missing = [name.split(' ')[0] for name, pronouns, data, own in f.clitic_orders.DATA if not f.variety(pronouns, data)]
+        self.assertEqual(missing, ['S.', 'Zonza', 'Quenza', 'Sartè', 'Murcian', 'Judeo-Spanish', 'Ebro'])
 
     def test_one_theorem(self):
         o = one_theorem

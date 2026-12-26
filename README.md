@@ -78,6 +78,7 @@ python3 alternations.py            # languages reported with two orders, and the
 python3 cut.py                     # a phrase can stand wherever a word of its type can: a test with random types (ARROWS.md, finding 48; 30 s)
 python3 taken_only.py              # a word that waits can only be taken, so *Jeg så ikke 'n is out (ARROWS.md, finding 49)
 python3 one_theorem.py             # one condition on trees behind Universal 20, waiting words and domains (ARROWS.md, finding 50; 30 s)
+python3 first_look.py              # clusters, Hungarian and clitics in the new system, a first look (ARROWS.md, finding 53)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper
@@ -95,7 +96,7 @@ cargo run --release --example one_rule   # the learning simulation with this gra
 
 [CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
 
-[SYSTEM.md](SYSTEM.md) states the formal system on one page. [paper/formal.tex](paper/formal.tex) is a draft of the paper about it, and [paper/formal_outline.md](paper/formal_outline.md) its outline. [ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
+[SYSTEM.md](SYSTEM.md) states the formal system on one page. [paper/formal.tex](paper/formal.tex) is a draft of the paper about it, and [paper/formal_outline.md](paper/formal_outline.md) its outline. [paper/empirical_outline.md](paper/empirical_outline.md) is the outline of the revised first paper. [ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
 
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 

@@ -1571,11 +1571,20 @@ With this, the theorems of finding 46 follow from the same source: no grammar ha
 
 *A correction to finding 49.* The type of weak pronouns was given as o there. It has to be one that lacks something, x ⊸ o, as it is in the program. If it were complete, \**Jeg har 'n ikke sett* would be derived.
 
+**53. A first look at the first paper's data** (`python/first_look.py`). Clusters, Hungarian and clitics, tested with the condition of finding 52. The outline of the revised paper is in `paper/empirical_outline.md`.
+
+- *Hungarian without units.* The lowest word asks for the verbs above it, one by one, as many as it likes. Every other verb asks for what is below it, and no phrase can wait. For four verbs with a prefix, and for four verbs without one, this gives exactly the three orders after negation or focus. If one thing can wait, and comes directly before the finite verb, we get exactly the neutral order and the seven orders with focus. The types were chosen with the data known. That what waits comes directly before the finite verb is stipulated.
+- *Verbs with arguments.* The Dutch and German orders are derived, and V1 A1 V2 A2 too, if a verb asks for its own argument first. But A2 A1 V1 V2 is derived as well, because what is kept has no order. If it is a stack, and the verb asks for its own argument last, arguments that all precede the verbs are in the order of their verbs (two and three verbs), and the noun phrase orders are the same (up to five words). The main theorem does not cover that version.
+- *Clitics.* A clitic asks for its verb, a weak pronoun is asked for by it, and the verb may wait. This derives 20 of the 27 varieties in `clitic_orders.py`, the same ones as in the first paper.
+- *Universal 25* is still not derived. Nothing says that a language cannot have weak pronouns and noun phrases that ask for the verb.
+
+*Not tested:* the Italian and French strings, Corsican *lu*, *me se*, Hungarian noun phrases and *utálni*, and the Norwegian conditions.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Is the store of haves a stack (44, 45), given what is known about scrambling?
+1. Is the store of haves a stack (44, 45, 53), given what is known about scrambling?
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
 4. Which words can ask for one that waits (49).
