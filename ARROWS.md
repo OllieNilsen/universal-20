@@ -1780,6 +1780,33 @@ So this is a tendency in the types of verbs, and not a theorem.
 - *2-3-1.* Verb 3 may cliticize to verb 2, so that the cluster has two parts (mentioned by Salzmann 2012). Or *gaan zwemmen* is a complex adjectival participle, and *is* is a copula (a Dutch analysis, known through a search summary). It could then be complete and stand on either side of *is*. Biberauer's own analysis is in a talk from 2013 that was not found.
 - *2-1-3.* The participle may ask for a phrase that lacks it, like a finite verb. Corollary 6 already allows this for word 2, and the object still comes first, as in *hollänesch geleiert hues schwätzen*. Or the participle and the auxiliary are a domain, and count as one word that takes verb 3. This is close to Zwart, for whom the periphrastic past is one unit in syntax. It does not help to make verb 3 a domain, since it is still below verb 2. Why verb 2 is a participle is not explained. Extraposition of verb 3 is what Salzmann (2019) argues against (abstract only).
 
+**62. Each other** (`python/reciprocals.py`). A first test of whether binding has the same domains as word order (left open in findings 24 and 25). It builds on Dotlačil and Nilsen (2008, 2009) and Dotlačil (2010, ch. 4).
+
+*What they argue.* *Each other* is a quantifier that takes a relation and gives a property. It has no free variable, so its antecedent has to be an argument of that relation. *The others* has free variables, and can have its antecedent anywhere. When *each other* seems to have a distant antecedent, as in *Burt and Clara think they are taller than each other*, it is still local, and the reading comes from cumulation with the attitude verb.
+
+*The type.* A quantifier over relations is (o ⊸ (s ⊸ t)) ⊸ (s ⊸ t). This is what we already have for Dutch arguments and Romance clitics, (o ⊸ X) ⊸ X, a word that asks for a phrase that lacks it. All that is special about *each other* is that X must itself lack an argument, which is the antecedent, and that this one is plural.
+
+*It can follow the verb.* The verb then asks for what would ask for it, ((o ⊸ X) ⊸ X) ⊸ X. So *each other* has the same type in English and Dutch, and the verb makes the difference. The object in *så ikke Ola* works in the same way.
+
+*What follows from the type.* The antecedent is lacking when *each other* is used, so it is higher. This excludes \*He likes each other* and \*Each other like them*. In *They promised me to help each other* and *I recommended them to ignore each other*, the antecedent is the lacking subject of the infinitive, and in \*I threatened them to kiss each other*, this is singular.
+
+*Infinitives.* Dotlačil (2010, p. 204f.) needs a non-local antecedent for *Morris and Hilary wanted to kiss each other*, on the reading where each wanted to kiss the other, and finds it unsatisfying to have one account for finite clauses and another for infinitives. Here, *want* can pass on that the object is lacking, as *voglio* does in *lo voglio vedere*. The relation is then *want to kiss*. If it does not pass this on, we get the other reading, where each wants them to kiss each other. So the ambiguity is the one between climbing and not climbing.
+
+*Finite clauses.* Nothing is passed out of them if a finished domain has to be complete, so that □ is only put on atoms. This would be a small addition to the calculus. Without it, a □(o ⊸ c) could be passed on. It is a stipulation, but one that would cover clusters, clitics and reciprocals at once. The cumulative reading of *think* is not affected, since it does not involve the type of *each other*. *The others* has a variable, which types do not see, so it is not restricted either.
+
+*Stipulated:* that *recommend* does not pass on, which excludes \*Morris and Hilary recommended me to ignore each other*. Dotlačil appeals to intervention by the object here.
+
+*A problem: reciprocals as subjects.* We said that German verbs can lack their arguments in different orders, in order to get scrambling. If a verb can lack its subject first, then *them each other like* is derived, with *each other* as the subject and the object as its antecedent. Either *each other* cannot be nominative, or scrambling needs another description.
+
+*A problem: seg.* In Hellan's *Jon ba meg snakke om seg* (Jon asked me to talk about himself), *seg* has its antecedent across an object. If *seg* were like *each other*, *ba* would have to pass on, and *hverandre* should then be possible in the same place. So either *seg* is of another kind, for instance a variable, or passing on depends on what is passed on, as with *me se*.
+
+*Predictions, not checked:*
+
+1. In Dutch, *omdat ze elkaar willen kussen* should only have the reading where each wants to kiss the other, since *elkaar* comes before *willen*. With *elkaar* after *willen*, as in the varieties that allow this in embedded clauses, the other reading should be the one we get.
+2. French *vouloir* does not let clitics climb. If this is because it does not pass on at all, *l'un l'autre* below it should lack the reading where each wants to kiss the other.
+
+*Read:* both papers (the first of them not in full), and sections 4.6 and 4.7 of the dissertation. Hellan's example is from a search extract of his HPSG paper on Norwegian reflexives. The sentences with *think*, *want* (each wants to kiss the other), *recommend me* and *threaten* are judged in these works. The rest are ordinary English judgements that have not been taken from a source, and so is the second reading of *want*.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

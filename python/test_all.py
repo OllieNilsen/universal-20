@@ -68,6 +68,7 @@ import one_theorem
 import empirical_examples
 import fronted_verbs
 import gaps
+import reciprocals
 import strict_waiting
 import taken_only
 import topics
@@ -742,6 +743,9 @@ class Arrows(unittest.TestCase):
         self.assertEqual(g.show(g.with_place('nonneutral')), ['1 2 3 5 4'])
         rows = g.norwegian_data()
         self.assertEqual((len(rows), [n for n, good, w in rows if g.norwegian(w) != good]), (49, []))
+
+    def test_reciprocals(self):
+        self.assertEqual(reciprocals.failures(), [])
 
     def test_empirical_examples(self):
         """The types printed in the empirical paper, and its tables."""
