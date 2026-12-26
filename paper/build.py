@@ -14,7 +14,8 @@ pre=r'''\documentclass[11pt,a4paper]{article}
 \noautomath
 \usepackage[margin=2.7cm]{geometry}
 \usepackage[round]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=black,urlcolor=blue!60!black]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{principle}{Principle}
 \newtheorem{proposition}[theorem]{Proposition}
