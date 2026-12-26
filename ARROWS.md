@@ -1603,7 +1603,7 @@ With this, the theorems of finding 46 follow from the same source: no grammar ha
 - *Verb projection raising* in West Flemish and Swiss German (Haegeman and van Riemsdijk 1986, known through its summary): a verb can also take a phrase that has some of its arguments. This gives A1 V1 A2 V2.
 - *English:* the verb asks for its own argument first, and for the verb phrase after it. The arguments lack something. This gives V1 A1 V2 A2 (*saw John help Mary*). The other order that is derived for two verbs, V2 A2 V1 A1, needs a verb phrase that is complete.
 
-*What it costs.* Without a limit on what a verb can pass on, there are infinitely many types. The first version had a similar problem with open arguments. And passing on must not be free: if *ikke* had it in Norwegian, and weak pronouns asked for what lacks them, \**Jeg har 'n ikke sett* would be derived.
+*What it costs.* Without a limit on what a verb can pass on, there are infinitely many types. The first version had a similar problem with open arguments. And passing on must not be free: if *ikke* had it in Norwegian, and weak pronouns asked for what lacks them, \**Jeg har 'n ikke sett* would be derived. (Finding 75: it can be free, if pronouns ask for a phrase of level 0.)
 
 *Not tested:* arguments of different kinds in one clause, verbs with two arguments, adverbs between the arguments, more than three verbs with arguments. The orders of verbs alone were tested for up to five verbs.
 
@@ -2284,6 +2284,50 @@ The difference between the first two rows goes in the direction that we expect, 
 *Where this leaves finding 73.* The table for what can leave a clause is not affected. But the levels cannot be read off the verbs. They have to be found for each sentence, by adverbs and negation, or the account can be made to fit anything. The numbers for Wurmbrand's types in finding 73 have the same weakness.
 
 *Read:* Kovač and Schoenmakers (2025), *An experimental-syntactic take on long passive in Dutch*, sections 2, 3, 4 and 6.3 in part. Not read: Keine and Bhatt (2016), *Interpreting verb clusters*; Müller, *Long-distance passives by structure removal*; Wöllstein-Leisten (2001).
+
+**75. The level of an object** (`python/object_levels.py`). Øystein Nilsen asks whether the types of objects can be tied to Williams's levels, so that finding 73 is linked to clusters and word order.
+
+*The idea.* In findings 54 and 55, arguments and clitics ask for a phrase that lacks them, (o ⊸ X) ⊸ X, and X was left open. Let X have a level: (o ⊸ aₘ) ⊸ aₘ. This is the type that the filler has in finding 73. So m now does two things at once:
+
+1. *In its own clause,* it says how much of the clause the object has to be at the edge of.
+2. *Out of an infinitive,* it says how big the infinitive can be: at most m.
+
+*Word order.* V gives level 0, X1 is a word above it that gives level 1, such as an adverb or an auxiliary, and X2 gives level 2. All of them can pass on that the object is lacking, and no phrase can be kept. For one word above the verb:
+
+| | Object before | Object after, if the phrase can ask for it |
+|---|---|---|
+| Level 0 | O V X, X O V | V O X, X V O |
+| Level 1 | O V X, O X V | V X O, X V O |
+
+> **Checked** for one and two words above the verb. An object of level m is at the edge of a string with V and the words up to Xm, and with no other words in it. The words above that come outside.
+
+*Holmberg's Generalization* says that O X V is out. Here, it holds just for objects of level 0. In finding 54, it needed a stipulation that *ikke* does not pass on. This can be dropped: everything can pass on, and what matters is the level that the object asks for. Dutch and German objects can have a higher level, and there O X V is good.
+
+*The connection.* Only an object of level 1 or more can leave an infinitive of level 1 or more. So:
+
+> **Prediction.** If objects can leave infinitives without tense, they can be separated from the verb by a low adverb or auxiliary in a simple clause: O X V, or V X O with nothing else to explain it. If a language obeys Holmberg's Generalization, objects do not leave these infinitives.
+
+So a fact about adverbs in simple clauses is linked to restructuring. In Wurmbrand's (2015) table, Norwegian, and with a question mark the rest of Mainland Scandinavian, has no scrambling out of infinitives. German and Dutch have it, and have O X V. This is what we expect, but three languages prove little, and I knew these facts when I wrote the types. Icelandic is not in the table, and neither is Yiddish.
+
+*It only goes one way.* French clitics are high in their own clause, but do not leave infinitives in Wurmbrand's table. They could, for all that the level says. The infinitives must then be too big, and this needs evidence of its own (finding 74).
+
+*Clusters.* In finding 73, verbs that take a clause pass nothing on. In finding 54, verbs in clusters do. These fit together if the condition is about levels:
+
+> A word can pass on what is lacking, unless it gives a lower level than it takes.
+
+An auxiliary goes up. A verb that takes an infinitive of level 0 stays at level 0, and this is what gives a cluster. A verb that takes something bigger goes down, and passes nothing on. This also brings back what finding 26 was after, that a boundary is where something goes down, but only for what is lacking. That finding was refuted as an account of finite clauses in general, and this is not a new argument for it.
+
+So the options in a language are: the level of its objects, whether they come before or after, and the size of its infinitives. The order of the verbs is a further choice, since each X can come before or after what it takes, and no 2-1-3 is derived.
+
+*What is not covered.*
+
+- Norwegian *Jeg så ikke Ola*, with the finite verb before the adverb. The finite verb asks for a phrase that lacks it, as in finding 58. The two have not been put together here.
+- The 3-1-2 order, where two verbs go together first.
+- Several objects, with a level for each. If the levels differ, the higher one should come first.
+- A cluster and an object from a bigger infinitive in one program.
+- French and Italian clitics after the verb.
+
+*Read:* nothing new. The table is from Wurmbrand (2015), as in finding 72.
 
 ## Next
 
