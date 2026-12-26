@@ -77,6 +77,7 @@ python3 no_213.py                  # tests of the proofs that no grammar has 2-1
 python3 alternations.py            # languages reported with two orders, and the smallest grammar for them (ARROWS.md, finding 47)
 python3 cut.py                     # a phrase can stand wherever a word of its type can: a test with random types (ARROWS.md, finding 48; 30 s)
 python3 taken_only.py              # a word that waits can only be taken, so *Jeg så ikke 'n is out (ARROWS.md, finding 49)
+python3 one_theorem.py             # one condition on trees behind Universal 20, waiting words and domains (ARROWS.md, finding 50; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

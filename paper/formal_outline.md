@@ -14,13 +14,13 @@
 
 **3. The same system as a listener.** A stack of needs and a store of haves. Theorem: the two derive the same. When there is only one have at a time. The table with one stack (8 orders), two (14) and no order (24), which shows what each assumption does. (43 to 45)
 
-**4. No 2-1-3.** The central theorem, for any number of words, and its converse: all other orders are derived. (38, 46)
+**4. The main theorem.** Which orders can be heard with a given tree: nothing foreign comes between a word and an argument that follows it. This holds for any number of arguments. Corollary: Universal 20, for any number of words, with or without missing levels. (50)
 
 **5. Where order comes from.** The phrase is complete, lacks something, or asks for its functor. Without complete phrases there is one order for each grammar, and these are the eight that others derive without movement. (42, 46)
 
-**6. Words that can wait.** What has waited can only be taken, by a word that asks for it. If one word can wait, and the next one can ask for it, it is the 2 of every 2-1-3. This is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (39, 46, 49)
+**6. Words that can wait.** What has waited can only be taken, by a word that asks for it. If one word can wait, and the next one can ask for it, it is the 2 of every 2-1-3. This is a corollary of the main theorem, and it is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (39, 46, 49)
 
-**7. Domains.** A box, and a listener who starts afresh. Orders of this kind within a domain, and no mixing across. Finite clauses and noun phrases are domains, infinitives are not. This is stipulated in the lexicon. (34, 44)
+**7. Domains.** A box, and a listener who starts afresh. Orders of this kind within a domain, and no mixing across. Finite clauses and noun phrases are domains, infinitives are not. This is stipulated in the lexicon; that words do not mix follows. (34, 44, 50)
 
 **8. Holmberg's Generalization.** As a corollary, for objects that are not complete. Weak pronouns: they can be asked for, but cannot ask, and so \**Jeg så ikke 'n* is out. One Norwegian example of each; the data are for the empirical paper. (46, 49)
 
@@ -31,7 +31,7 @@
 - Ordered linear logic, which has two zones as well.
 - Steedman's categorial grammar, with 22 orders.
 - Abels and Neeleman, and Cinque: the 8 + 6 orders, and what corresponds to movement.
-- Stack-sorting: Knuth and Medeiros.
+- Stack-sorting: Knuth and Medeiros. In a chain, the stack of needs is Medeiros's stack. (50)
 
 **11. What is assumed, and what is left open.** The table from SYSTEM.md. Topics and other A-bar movement are left out on purpose. The prediction about the six orders in one short paragraph, as an open question.
 
@@ -41,12 +41,9 @@
 
 | | Why |
 |---|---|
-| Prove that words do not mix across domains | So far it is only checked, and it is in the abstract of the system |
-| Prove, for the rule in finding 49, that the orders with a waiting word are those where it is the 2 of every 2-1-3 | The proof in 46 is about an earlier rule. This one is only checked to five words |
-| State the theorems for words that skip a level | The proofs assume that every word of the hierarchy is there |
-| Decide on words with two arguments | The theorems in 4 to 6 are about words with one. I would say so, and leave scrambling out |
+| Read Medeiros (2018) in full | The first paper has it from summaries, and the comparison is now a central one |
+| Say what is left out | The main theorem is about complete phrases. Those that lack something are in 46, for words with one argument |
 | Read Polakow and Pfenning (1999), and what is said about it later | I only know the abstract, and the two zones are not new |
-| Find out how the two stacks relate to Medeiros's one | Readers will ask |
 
 ## What the empirical paper takes over
 

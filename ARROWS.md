@@ -1277,7 +1277,7 @@ The first alone does nothing: the third listener has it too. The two together do
 
 *Is it a derivation?* It replaces a principle about how words are used by one about memory. Both stores work in the same way, last in, first out, and that they are two and not one is what allows displacement. This is simpler, and it is the kind of thing that can be true of listeners. But that memory is organized in this way is assumed. It is not shown to follow from anything, and I have not compared it with what is known about how people process sentences.
 
-*Stacks elsewhere.* The orders without 2-1-3 are known to be those that one stack can sort (Knuth), and Medeiros derives Cinque's orders in this way. There, the words themselves go on the stack. How the two are related has not been worked out.
+*Stacks elsewhere.* The orders without 2-1-3 are known to be those that one stack can sort (Knuth), and Medeiros derives Cinque's orders in this way. There, the words themselves go on the stack. For how the two are related, see finding 50.
 
 *Several arguments.* With two verbs and a name for each, two stacks give 14 orders, and so do the rules of finding 39, but not the same 14. With two stacks, *A1 A2 V1 V2* (as in Dutch) and *A1 A2 V2 V1* (as in German) are derived, and the same orders with the names reversed are not. If haves are in no order, the reversed ones are derived as well (20 orders). So whether arguments can be scrambled depends on the second store, as in 38. But *V1 A1 A2 V2* is also derived, which 39 excludes. Here, one need can be met with something that was heard for another, which a sequent does not allow.
 
@@ -1487,9 +1487,46 @@ In *så Ola ikke* and *så 'n ikke*, the verb asks for its object at once, and w
 
 The last two are stipulated. The first of them is a matter of which types the finite verb has. The other is a condition on the rule Ask, for functors of the type !F ⊸ B. It fits the idea that such a functor takes something that has waited, but I have not derived it.
 
-*Verbs that wait, once more.* Finding 39 has that one waiting word is the 2 of every 2-1-3. With the new rule, this is only so if the word after it in the hierarchy can ask for it. Without such a word, waiting makes no difference: there are 5, 14 and 42 orders, as when nothing can wait. With it, the orders are the same as before. *Checked* for each place in the hierarchy, with three to five words. The proof in finding 46 is about the old rule, and has to be done again. So head movement now has two sides: a word that can wait, and one that can ask for it.
+*Verbs that wait, once more.* Finding 39 has that one waiting word is the 2 of every 2-1-3. With the new rule, this is only so if the word after it in the hierarchy can ask for it. Without such a word, waiting makes no difference: there are 5, 14 and 42 orders, as when nothing can wait. With it, the orders are the same as before. *Checked* for each place in the hierarchy, with three to five words. The proof in finding 46 is about the old rule. For the new one, see finding 50. So head movement now has two sides: a word that can wait, and one that can ask for it.
 
 *The price* is that full noun phrases and participles have two types. This is in the lexicon, and it is the usual type lifting, but I list each case, and do not have a general statement of which words can ask for a waiting verb.
+
+**50. One theorem behind the others** (`python/one_theorem.py`). Three things were left to prove: that words do not mix across domains, that a waiting word is the 2 of every 2-1-3 with the rule in finding 49, and that the results hold when levels are skipped. They follow from one theorem, which also covers words with several arguments.
+
+*Trees.* A derivation says for each argument of a word where it comes from. So it gives a tree, where the daughters of a word are the words that its arguments are built around, from the first to the last. T_j(w) is the j-th argument of w with all that is in it. A waiting word that is taken by another is a daughter without daughters. I assume that everything that a word takes or gives is complete, or is a word with a mark. This leaves out the phrases that lack something or ask for their functor, which are in finding 46.
+
+> **Theorem.** An order can be heard with a given tree if and only if, for every word w and every j, all words between w and the last word of T_j(w) belong to T₁(w), …, T_j(w).
+
+Nothing is said about arguments that come before w. For those that come after it, the condition says that nothing foreign comes in between.
+
+*Proof, only if.* Suppose the last word of T_j(w) comes after w. The needs of w are opened one by one, and the j-th is met when T_j(w) is finished. A word x that is heard in the meantime lies above w in the stores: it is kept, or it opens needs on top of those of w, or it is part of something that does. When a need of w is met, nothing above it is left. So x has been used in what has met the needs of w so far, that is, in T₁(w), …, T_j(w).
+
+*Proof, if.* Let the listener meet a need whenever this is possible, and keep what cannot be used yet. Call a word finished when it and everything below it in the tree has been heard. I show that this goes well.
+
+1. *Unfinished words that have been heard are nested.* Let w be heard before v, both unfinished, and let T_j(w) be the first argument of w that is not finished. Its last word is still to come, so by the condition v is in T₁(w), …, T_j(w). It is not in one that is finished, so it is in T_j(w). So the needs lie on each other in the right order, and the last one belongs to the lowest unfinished word.
+2. *What has just been finished is wanted, if its mother has been heard.* Let S be finished now, as an argument of w, which has been heard before. If an earlier argument of w were unfinished, its last word would come later than that of S, and S would lie between it and w. This is against the condition. So S is what w wants now. Unfinished words above w in the stores would be in S, by 1, so there are none.
+3. *Nothing is left above the need when it is met.* Something kept that is newer than w has a last word between w and the last word of S. By the condition, this word is in S or an earlier argument of w. What was kept does not contain w, since w is unfinished, so it is part of one of these arguments, and has been used.
+4. *If the mother has not been heard,* S is kept, which it can be, since it is complete. When w is heard, or comes to this argument, S is taken. ∎
+
+**Corollary 1 (Universal 20, also with missing levels).** If each word takes one argument, and the lowest takes none, the tree is a chain. The condition then says that no higher word comes between w and a lower one, which is that there is no 2-1-3. It makes no difference which words of the hierarchy are there, as long as each can take what the next one gives. This holds for finding 46 too: its proofs are about the words that are there.
+
+**Corollary 2 (waiting words).** Let every phrase be complete, let k be able to wait, and let k + 1 be able to ask for it. The orders are exactly those where k is the 2 of every 2-1-3.
+
+*Proof.* There are two trees. If k asks for its own argument, the tree is the chain, and the orders are those without 2-1-3. If k + 1 takes k, then k has no daughters, and k + 1 has two: the chain of the words below it, and k. For every other word than k, the condition says that no higher word comes between it and a lower one, with one thing to add: if k comes after k + 1, no higher word comes between these two either. So no word but k is the 2 of a 2-1-3. Conversely, take an order where only k is, and where it is in one, k a c. If k + 1 came before k, then k + 1, a, c would be a 2-1-3 too, or c would be k + 1 itself. Both are excluded. So k comes before k + 1, there is nothing to add, and the order can be heard. ∎
+
+The condition that what asks for a waiting word finds it there already (49) makes no difference here.
+
+**Corollary 3 (domains).** Let the word at the top of a phrase give □A, and let no word ask for □A. Then the words of the phrase form an unbroken string, and no other word is among them.
+
+*Proof.* No word asks for □A, so it can only be used by the rule Domain. This rule proves it from a string of words without anything that has been kept before it, and all of these words are used in it. ∎
+
+So one needs a word that completes the domain, and nothing else. Within the domain, and around it, the theorem holds as before: a finished domain counts as one word.
+
+*Tested* with random trees, also with several arguments, waiting words and nested domains: 440,000 orders. The condition was right each time.
+
+*Medeiros's stack.* As the first paper describes it, words are put on a stack as they are heard, and leave it from the innermost to the outermost. In a chain, the needs do the same. A word opens a need when it is heard, and is finished when everything below it is. So the stack of needs is that stack, and the one have (45) is what has just left it. The two only differ outside chains, where a word has several arguments, or where there are domains.
+
+*Scrambling.* The theorem lets a word with two arguments take them from what has been kept in any order. If the haves were a stack, there would be one condition more.
 
 ## Next
 
@@ -1499,7 +1536,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. The exact relation of the system to ordered linear logic (Polakow and Pfenning 1999).
 4. How strong the grammar is without a limit on open arguments (7).
-5. The proof about words that can wait (46) for the new rule, and which words can ask for them (49).
+5. Which words can ask for one that waits (49).
 
 *Parked,* since it goes beyond the base orders:
 

@@ -58,6 +58,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import one_theorem
 import taken_only
 import topics
 import typed_clauses
@@ -619,6 +620,18 @@ class Arrows(unittest.TestCase):
             for w in range(1, n):
                 same = {o for o in permutations(range(1, n + 1)) if t.only_two(o, w)}
                 self.assertEqual((t.chain(n, w), t.chain(n, w, ask=False, resume=True), len(t.chain(n, w, ask=False))), (same, same, count))
+
+    def test_one_theorem(self):
+        o = one_theorem
+        for kind in ('plain', 'marks', 'domains'):              # compare fails if the condition is wrong for an order
+            trees, orders, heard = o.compare(kind, 3, seed=1)
+            self.assertTrue(0 < heard < orders)
+        for n in range(3, 7):
+            every = list(permutations(range(1, n + 1)))
+            plain = {p for p in every if o.can_be_heard(p, o.chain(n))}
+            self.assertEqual(plain, {p for p in every if taken_only.only_two(p, None)})
+            for w in range(1, n):
+                self.assertEqual(plain | {p for p in every if o.can_be_heard(p, o.chain(n, w))}, {p for p in every if taken_only.only_two(p, w)})
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
