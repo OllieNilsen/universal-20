@@ -1828,6 +1828,8 @@ So this is a tendency in the types of verbs, and not a theorem.
 
 > A word that asks for a phrase that lacks it does not pass on what else that phrase lacks.
 
+*Correction:* as a general statement, this is too strong. In Norwegian, *seg selv* and *seg* can have their antecedent across a possessor or a subject in some cases (finding 64). At most, it is what happens by default.
+
 This is close to Chomsky's Specified Subject Condition, and to his complete functional complex: once the possessor is there, everything that the noun can lack has been found. The gain is that the domain does not have to be defined. It ends where the subject is.
 
 *Finite clauses again.* If the statement holds of subjects as well, it excludes \*They think that I like each other* even when *that* passes on. So for this sentence, we do not need the stipulation in finding 62 that □ is only put on atoms. The two stipulations differ when *each other* is inside the subject, since nothing then comes between:
@@ -1846,6 +1848,49 @@ For word order, the first stipulation may still be needed. A clitic that climbs 
 *Not settled.* Experiments by Runner and others found that reflexives in noun phrases with a possessor can have an antecedent outside of it. This is about *himself* and not *each other*, but the judgement behind the statement above may be less clear than it has been taken to be.
 
 *Read:* Barker (2008), a draft of *Possessives and relational nouns*, most of it. Chomsky's examples and conditions, slightly adapted here, are from Lasnik's course handout on binding theory 1973–1986 (2020). The experiments are only known from search extracts.
+
+**64. Seg and seg selv** (`python/reflexives.py`). Whether the type of *each other* also does for Norwegian reflexives, which come in one word for local and one for more distant antecedents.
+
+*What is reported.*
+
+| | *seg selv* | *seg* | Source |
+|---|---|---|---|
+| *Jon omtaler* _ | yes | no | Hellan (2005) |
+| *Jon vasker* _ | not discussed here | yes | Hellan (2005) |
+| *Jon ba meg snakke om* _ | no | *Jon* | Hellan (2005) |
+| *Per hørte at noen snakka om* _ | *noen* | *Per*, somewhat degraded | Stausland Johnsen (2008), for Askim |
+| *Per sa at noen snakka om* _ | not given | not *Per* | the same |
+| *Jon leste noen omtaler av* _ | *Jon* | *Jon* | Lødrup (2008), against Hellan (1988) for *seg selv* |
+| *NN svarte på MMs beskyldninger mot* _ | *NN* | not given | Lødrup (2008), from a text |
+
+*The type.* Both words can have the type (x ⊸ (s ⊸ t)) ⊸ (s ⊸ t), where s has to be third person. The antecedent is then always a subject or a possessor. But if x is the same for both, *Jon omtaler seg* and *Jon ba meg snakke om seg selv* are derived. A type does not show whether what is lacking has been passed on, so *seg selv* cannot tell its own clause from a higher one.
+
+*Two things to lack.* All of the cases come out right if *seg selv* asks for a phrase that lacks o, and *seg* for one that lacks w, and if what is passed on to a higher clause is a w. Verbs such as *vaske* and prepositions such as *rundt* lack a w to begin with. For *seg*, it is then the lexicon that says where a w comes from, and passing on is one source of it. This describes the difference and does not explain it. A noun can pass on an o as it is, or as a w, which gives both words in *omtaler av*. Lødrup finds no systematic difference between them there.
+
+*Restructuring.* The most interesting result here is not ours. Stausland Johnsen argues that *seg* gets out of the clauses that allow restructuring, those that have no tense of their own. In Askim, they are under *se*, *høre* and *kjenne*, and more marginally *la*, *få*, *lære* and *tvinge*, but not under *be*, *beordre*, *anbefale* and *oppfordre*. He compares this to clitic climbing. That is the correlation that we expect if it is the same words that pass on in clusters, clitic climbing and binding (findings 55 and 62). It also gives a possible reason why *recommend* does not pass on, which was stipulated in finding 62: its infinitive has a tense of its own.
+
+*Variation.* The judgements differ on *be*: Hellan's *Jon ba meg snakke om seg* is good, and Øystein Nilsen agrees, while similar sentences with *be* are bad in Askim. Here, this has to be a difference in what *be* can pass on, and not in *seg*.
+
+*Finding 63 has to be weakened.* It said that a word that asks for a phrase that lacks it does not pass on what else that phrase lacks. There are two kinds of counterexample:
+
+- *NN svarte på MMs beskyldninger mot seg selv*, where the antecedent is outside the possessor. Lødrup says that a noun phrase with a possessor need not be a domain, and one without a possessor can be one.
+- *Per hørte at noen snakka om seg*, across a subject. This is easier with *noen*, *ingen* and *andre* than with other subjects.
+
+So this is again a matter of which words have a type for passing on. The first possibility left open in finding 63, that a possessor could have such a type, is realized in Norwegian, at least for some nouns. If *noen* has it and definite subjects do not, there is something in common with the question about *a photographer's pictures of each other*.
+
+*Not covered:*
+
+- *Vi fortalte Jon om ham selv*, with an object as the antecedent. *Ham selv* would need a type where the lacking argument is an object, and the word order is then a problem, since *Jon* comes first.
+- Pronouns. That *\*Jon omtaler ham* is bad does not follow, since a pronoun has a variable that types do not see. Hellan describes this as an effect of competition with the reflexive, which is outside the grammar here.
+- In Askim, *seg* has to be in a prepositional phrase in order to be bound from outside a finite clause (\**Per hørte at noen erta seg*). This would follow if only prepositions could pass on, but it is not in the program.
+- *Sin*, which is often taken to pattern with *seg*, but not always (Strahan 2003, cited by Stausland Johnsen).
+
+*Predictions, not checked:*
+
+1. In *Jon ba ham snakke om seg*, the antecedent is *Jon*, and with *seg selv*, it is *ham*.
+2. Whoever accepts *Jon ba meg snakke om seg* should accept other effects of passing on with *be*, if there are any in Norwegian.
+
+*Read:* Hellan (2005), *Implementing Norwegian reflexives in an HPSG grammar*, section 2 and the start of 3; Lødrup (2008), *Local binding without coargumenthood*; Stausland Johnsen (2008), *Tense and binding in perception verb complements*, sections 1–3, 5.2.4–5.2.5, 7 and 8. Hellan (1988) only through these. The Askim judgements are those of the author and his family.
 
 ## Next
 

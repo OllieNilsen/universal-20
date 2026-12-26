@@ -69,6 +69,7 @@ import empirical_examples
 import fronted_verbs
 import gaps
 import reciprocals
+import reflexives
 import strict_waiting
 import taken_only
 import topics
@@ -746,6 +747,9 @@ class Arrows(unittest.TestCase):
 
     def test_reciprocals(self):
         self.assertEqual(reciprocals.failures(), [])
+
+    def test_reflexives(self):
+        self.assertEqual(reflexives.failures(), [])
 
     def test_empirical_examples(self):
         """The types printed in the empirical paper, and its tables."""

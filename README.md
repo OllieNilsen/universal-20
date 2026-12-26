@@ -91,6 +91,7 @@ python3 fronted_verbs.py           # Hungarian verbal complexes without words th
 python3 gaps.py                    # Other clitic varieties, clusters with more arguments, Hungarian objects, Norwegian focus particles (ARROWS.md, finding 60)
 python3 empirical_examples.py      # The types printed in the new empirical paper, paper/empirical.tex, and its tables
 python3 reciprocals.py             # Each other, and which antecedents it can have (findings 62 and 63)
+python3 reflexives.py              # Norwegian seg and seg selv (finding 64)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
