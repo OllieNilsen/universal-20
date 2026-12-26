@@ -2307,7 +2307,7 @@ The difference between the first two rows goes in the direction that we expect, 
 
 > **Prediction.** If objects can leave infinitives without tense, they can be separated from the verb by a low adverb or auxiliary in a simple clause: O X V, or V X O with nothing else to explain it. If a language obeys Holmberg's Generalization, objects do not leave these infinitives.
 
-So a fact about adverbs in simple clauses is linked to restructuring. In Wurmbrand's (2015) table, Norwegian, and with a question mark the rest of Mainland Scandinavian, has no scrambling out of infinitives. German and Dutch have it, and have O X V. This is what we expect, but three languages prove little, and I knew these facts when I wrote the types. Icelandic is not in the table, and neither is Yiddish.
+So a fact about adverbs in simple clauses is linked to restructuring. In Wurmbrand's (2015) table, Norwegian, and with a question mark the rest of Mainland Scandinavian, has no scrambling out of infinitives. German and Dutch have it, and have O X V. This is what we expect, but three languages prove little, and I knew these facts when I wrote the types. Icelandic is not in the table, and neither is Yiddish (see finding 76).
 
 *It only goes one way.* French clitics are high in their own clause, but do not leave infinitives in Wurmbrand's table. They could, for all that the level says. The infinitives must then be too big, and this needs evidence of its own (finding 74).
 
@@ -2328,6 +2328,33 @@ So the options in a language are: the level of its objects, whether they come be
 - French and Italian clitics after the verb.
 
 *Read:* nothing new. The table is from Wurmbrand (2015), as in finding 72.
+
+**76. Icelandic and Yiddish.** Finding 75 predicts that objects do not leave infinitives without tense in a language that obeys Holmberg's Generalization. Neither language was used in making the types. The result is that nothing speaks against the prediction, but the decisive sentences were not found.
+
+| | Simple clause | Level of the object | Out of infinitives |
+|---|---|---|---|
+| Icelandic | obeys the generalization | 0 | should be impossible. Not found |
+| Yiddish | O X V is good | 1 or more | may be possible. Not found |
+
+*Icelandic.* Objects shift only if the main verb moves (Vikner 2005, 2017). This also goes for full noun phrases, and for control infinitives, where the infinitive itself precedes the negation:
+
+- *María lofaði að lesa bókina ekki* 'Maria promised not to read the book' (Jónsson 1996, cited by Vikner)
+
+Here the object shifts inside the infinitive. Vikner says that object shift is clause-bound, but the example is an object that leaves a finite question. German and Dutch objects cannot do that either, as he notes, and they do leave infinitives. So this is not the test.
+
+*What the test would be.* An object of the infinitive before a negation or an adverb that belongs to the verb above, as in 'Maria tried it not to read', with *not* on *try*. The best verb would be *reyna* 'try' without *að*. According to Ingason and Wood (2017), cited in an article on French, it can have an infinitive in front of it by Stylistic Fronting, with some variation in judgements, and they take this to show that there is one clause. In our terms, that infinitive may be of level 0. An object of level 0 can leave it, but it still cannot be separated from the verbs by an adverb.
+
+*Yiddish.* The object can precede the negation when the main verb is a participle:
+
+- *Far vos hot Moyshe dos dozike bukh nit geleyent?* 'Why has Moses not read this book?' (Vikner)
+
+This is O X V. So Yiddish is like German and Dutch here. It also has the object after the participle (*nit geleyent dos dozike bukh*), which is X V O, and this is derived if the phrase can ask for the object. It is disputed whether Yiddish is an OV or a VO language. For us, this is not a question about the language, but about which types the verbs have. What the example shows is that O X V does not depend on having the object before the verb only.
+
+For infinitives, finding 75 does not predict anything definite: the level of the object allows it to leave, but the infinitives may be too big.
+
+*A related fact.* In Swedish *Jag såg henne inte arbeta* 'I didn't see her work' (Holmberg 1997, cited by Vikner), the pronoun belongs to the infinitive and precedes the negation of *see*. It is good only if *see* has moved, as with objects. This is as expected if the infinitive is of level 0. But one could also say that *henne* is an object of *see*, and then it shows nothing.
+
+*Read:* Vikner, *Object shift*, in the versions of 2005 and 2017, sections 2.1, 2.4.1 and 5.3. A paper on Icelandic from Lund with the same facts about infinitives (section on object shift). Bobaljik (2002) in part. Not read: Thráinsson (2001), Ingason and Wood (2017), Diesing (1997), Wallenberg (2009, 2013).
 
 ## Next
 
