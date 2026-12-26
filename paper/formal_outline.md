@@ -18,11 +18,11 @@
 
 **5. Where order comes from.** The phrase is complete, lacks something, or asks for its functor. Without complete phrases there is one order for each grammar, and these are the eight that others derive without movement. (42, 46)
 
-**6. Words that can wait.** If one word can wait, it is the 2 of every 2-1-3. This is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (39, 46)
+**6. Words that can wait.** What has waited can only be taken, by a word that asks for it. If one word can wait, and the next one can ask for it, it is the 2 of every 2-1-3. This is what head movement does. It is lexical, and I do not know why verbs have it and numerals do not. (39, 46, 49)
 
 **7. Domains.** A box, and a listener who starts afresh. Orders of this kind within a domain, and no mixing across. Finite clauses and noun phrases are domains, infinitives are not. This is stipulated in the lexicon. (34, 44)
 
-**8. Holmberg's Generalization.** As a corollary, for objects that are not complete. One Norwegian example; the data are for the empirical paper. (46)
+**8. Holmberg's Generalization.** As a corollary, for objects that are not complete. Weak pronouns: they can be asked for, but cannot ask, and so \**Jeg så ikke 'n* is out. One Norwegian example of each; the data are for the empirical paper. (46, 49)
 
 **9. Cut.** Half a page. A phrase can stand wherever a word of its type can. (48)
 
@@ -42,7 +42,7 @@
 | | Why |
 |---|---|
 | Prove that words do not mix across domains | So far it is only checked, and it is in the abstract of the system |
-| Prove that all orders with the waiting word as the 2 of every 2-1-3 are derived, if every phrase is complete | Only checked to five words. Otherwise it has to be stated as such |
+| Prove, for the rule in finding 49, that the orders with a waiting word are those where it is the 2 of every 2-1-3 | The proof in 46 is about an earlier rule. This one is only checked to five words |
 | State the theorems for words that skip a level | The proofs assume that every word of the hierarchy is there |
 | Decide on words with two arguments | The theorems in 4 to 6 are about words with one. I would say so, and leave scrambling out |
 | Read Polakow and Pfenning (1999), and what is said about it later | I only know the abstract, and the two zones are not new |
@@ -55,5 +55,5 @@ To be revised afterwards. These points will change:
 - *Functors follow* goes. The order of verb and object comes from the type of the object.
 - Lifting, and the limits on it, are replaced by the three kinds of phrase.
 - Verbs that wait remain, but as words with a mark.
-- Weak pronouns: \**Jeg så ikke 'n* is derived, and needs a solution (40).
+- Weak pronouns have one type and full objects two. This replaces the mark on the argument of the verb (49).
 - Clusters, clitics and Universal 25 have to be done again in this system. None of them has been checked in its present form.

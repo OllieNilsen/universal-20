@@ -58,6 +58,7 @@ import one_rule_costs
 import one_rule_web
 import open_lifting
 import pairs
+import taken_only
 import topics
 import typed_clauses
 import weak_pronouns
@@ -606,6 +607,18 @@ class Arrows(unittest.TestCase):
         for kind in ('plain', 'higher', 'box'):                 # compare fails if a phrase cannot replace a word
             replaced, functors, waits = cut.compare(kind, 3, seed=1)
             self.assertTrue(replaced and waits and (functors or kind != 'higher'))
+
+    def test_taken_only(self):
+        t = taken_only
+        wrong = lambda **k: [n for n, g, w in t.data() if t.judge(w, **k) != g]
+        self.assertEqual((len(t.data()), wrong(), wrong(late=True), wrong(resume=True)), (36, ['2b+ikke'], ['2b+ikke'], ['132c', '154b', '2b+ikke']))
+        for bag in t.BAGS:                                      # the same freedom as before, but for an adverb before an embedded subject
+            here, before = t.compare(bag)
+            self.assertEqual(here, {o for o in before if o[0] != 'C' or o[1] == 'S'}, bag)
+        for n, count in ((3, 5), (4, 14), (5, 42)):
+            for w in range(1, n):
+                same = {o for o in permutations(range(1, n + 1)) if t.only_two(o, w)}
+                self.assertEqual((t.chain(n, w), t.chain(n, w, ask=False, resume=True), len(t.chain(n, w, ask=False))), (same, same, count))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 48 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 49 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -36,7 +36,7 @@ Languages, and words, differ in four ways:
    | lacks something, and F takes it like that | F P |
    | asks for F | P F |
 
-3. Which verbs can wait: a word with a mark can be kept although it is a functor (39).
+3. Which verbs can wait. A word with a mark, !(A ⊸ B), can be kept although it is a functor. Once it is kept, it cannot ask for its A. It can only be used by a word that asks for it, of type !(A ⊸ B) ⊸ C, and that has to come later (49).
 4. The hierarchy itself: Dem takes what Num gives, and so on.
 
 ## What follows
@@ -47,7 +47,8 @@ Languages, and words, differ in four ways:
 | With the other two kinds of phrase, there is still no 2-1-3 | proved (46) |
 | If no phrase is complete, there is one order for each grammar. These are the eight that others derive without movement | proved (46) |
 | Displacement goes to the left, and only complete phrases are displaced | from Hear and Keep (38, 39) |
-| If one word can wait, it is the 2 of every 2-1-3 | proved (46) |
+| If one word can wait, and the next one can ask for it, it is the 2 of every 2-1-3 | proved for an earlier rule (46), checked to five words for this one (49) |
+| Weak pronouns do not follow an adverb after a finite verb, \**Jeg så ikke 'n*, since they cannot ask for the verb | proved (49) |
 | If every phrase is complete, all orders of that kind are derived | checked to five words (39) |
 | Holmberg's Generalization, if objects are not complete | proved (46) |
 | Orders of this kind within domains, and no mixing across them | from Domain (34, 44) |
@@ -73,6 +74,7 @@ Topics, questions and other A-bar movement, and with them hypothetical reasoning
 
 - Why some finite verbs can wait, and numerals cannot (39, 41).
 - What it is that a phrase lacks. The types only say that something is lacking (42).
-- Weak pronouns after a finite verb that waits: \**Jeg så ikke 'n* is derived (40).
+- Which words can ask for a waiting verb. Full noun phrases and participles can, weak pronouns cannot. This is listed (49).
+- Why such a word has to find the verb there already (49).
 - Whether what is kept has an order. This only matters for words with two arguments, and so for scrambling (45).
 - Which hierarchy there is, and why.

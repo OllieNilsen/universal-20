@@ -1151,7 +1151,7 @@ These are the orders with the verb before its object, and the generalization sti
 
 *Open.*
 
-- Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed.
+- Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed. (Solved in finding 49.)
 - Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics.
 
 **41. A numeral is a domain of its own** (`python/own_domain.py`). Finding 39 left open why a finite verb can wait and a numeral cannot. If it could, *three Dem N* would be derived. Øystein Nilsen is content to leave this open, but suggests that *twenty-three* may be a complete domain of its own. This narrows the question.
@@ -1452,6 +1452,45 @@ The rule is not part of the system. The theorem says that adding it would not de
 
 It does not hold the other way around. The words of a phrase can be mixed with others, as in N Dem A, where a single word in the place of N and A cannot be split. So the order of a sentence is not always the result of putting phrases in the place of words. This is where displacement comes in.
 
+**49. A word that waits cannot act, it can only be taken** (`python/taken_only.py`). In finding 40, \**Jeg så ikke 'n* was derived, since a verb that can wait for *Ola* can also wait for *'n*. This was the one wrong prediction about weak pronouns. The cause is an exception. A kept word with a mark, !(A ⊸ B), could go back to being a functor, and ask for its A later. So something that waited could act after all.
+
+*The change.* This possibility is dropped. What has been kept is only used when something asks for it. This makes the system smaller, and now *nothing waits that can act* holds for words with a mark as well.
+
+*What it means for objects.* If the verb has been kept, the object has to ask for it.
+
+| | Types |
+|---|---|
+| finite verb *så* | !(o ⊸ l) |
+| weak pronoun *'n* | o |
+| full object *Ola* | o, or !(o ⊸ l) ⊸ l |
+
+In *så Ola ikke* and *så 'n ikke*, the verb asks for its object at once, and what comes out of this waits for *ikke*. In *så ikke Ola*, the verb is kept, and *Ola* asks for it. *'n* cannot do this.
+
+> **Proposition.** Let V be !(o ⊸ l₀) and O be o, with any number of adverbs. If no word asks for V, there is no order V … X … O, where X is an adverb.
+
+*Proof.* If V is kept, or meets a need when it is heard, some word has asked for it. So V asks for its o when it is heard. Only O gives an o, so this need is still there when X is heard. X, or an adverb below it, needs an l₀, and this need lies on top of the one for o, so it has to be met first. But l₀ only comes from V, after the need for o has been met. ∎
+
+*This is deficiency.* The difference between strong and weak pronouns is that the weak ones have fewer types: they can be asked for, but cannot ask. If weak pronouns are given both types, \**Jeg så ikke 'n* comes back. The first paper has a related idea, that weak pronouns are not lifted in some languages, and a mark on the argument of the verb for Norwegian. The mark is not needed here.
+
+*Tested* on the judgements about clauses without focus particles, particle phrases, or fronted verbs and objects, 36 in all. 35 come out right. The one that does not, with *Ow Iw* and *ikke* (2b), was wrong in `keeping.py` as well. For 17 sets of words, all orders were compared with those of `keeping.py`. They are the same, except that an adverb before an embedded subject is not derived here, since I have given that subject a fixed place.
+
+*What each assumption does.*
+
+| Without it | |
+|---|---|
+| A kept word cannot go back to asking | \**Jeg så ikke 'n* and 132c are derived |
+| Weak pronouns do not ask for the verb | the same two |
+| Full objects and subjects can | full objects after an adverb are lost |
+| The participle, or the phrase it begins, can ask for the auxiliary | *Jeg har ikke sett 'n* is lost |
+| A phrase with a nonfinite verb in it cannot wait | the judgements are the same, but \**Jeg har sett Ola ikke* is derived |
+| What asks for a waiting word finds it there already | the judgements are the same, but objects can precede the subject |
+
+The last two are stipulated. The first of them is a matter of which types the finite verb has. The other is a condition on the rule Ask, for functors of the type !F ⊸ B. It fits the idea that such a functor takes something that has waited, but I have not derived it.
+
+*Verbs that wait, once more.* Finding 39 has that one waiting word is the 2 of every 2-1-3. With the new rule, this is only so if the word after it in the hierarchy can ask for it. Without such a word, waiting makes no difference: there are 5, 14 and 42 orders, as when nothing can wait. With it, the orders are the same as before. *Checked* for each place in the hierarchy, with three to five words. The proof in finding 46 is about the old rule, and has to be done again. So head movement now has two sides: a word that can wait, and one that can ask for it.
+
+*The price* is that full noun phrases and participles have two types. This is in the lexicon, and it is the usual type lifting, but I list each case, and do not have a general statement of which words can ask for a waiting verb.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1460,6 +1499,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. The exact relation of the system to ordered linear logic (Polakow and Pfenning 1999).
 4. How strong the grammar is without a limit on open arguments (7).
+5. The proof about words that can wait (46) for the new rule, and which words can ask for them (49).
 
 *Parked,* since it goes beyond the base orders:
 
