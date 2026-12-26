@@ -88,6 +88,7 @@ python3 next_word.py               # Norwegian when a verb that waits is taken b
 python3 climbing.py                # Italian and French clitics that climb (ARROWS.md, finding 55)
 python3 strict_waiting.py          # what finding 56's rule does to the theorems, and how to do without the spade (ARROWS.md, findings 57 and 58; 1 min)
 python3 fronted_verbs.py           # Hungarian verbal complexes without words that wait (ARROWS.md, finding 59)
+python3 gaps.py                    # Other clitic varieties, clusters with more arguments, Hungarian objects, Norwegian focus particles (ARROWS.md, finding 60)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for

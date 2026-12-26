@@ -66,6 +66,7 @@ from open_lifting import avoids_213
 import pairs
 import one_theorem
 import fronted_verbs
+import gaps
 import strict_waiting
 import taken_only
 import topics
@@ -722,6 +723,22 @@ class Arrows(unittest.TestCase):
                 for verbs in (2, 3, 4):
                     self.assertEqual(fronted_verbs.orders(verbs + prefix, prefix, clause), hungarian.chain(verbs, prefix, clause))
         self.assertEqual(fronted_verbs.orders(5, True, 'neutral', closed=(3,)), {'31254'})
+
+    def test_gaps(self):
+        """The last data for the empirical paper: clitic varieties, clusters with more arguments, Hungarian objects and subjects, focus particles in Norwegian."""
+        g = gaps
+        for name, clitics, data, _ in clitic_orders.DATA:
+            if 'S' not in clitics:
+                self.assertTrue(g.variety(name, clitics, data), name)
+        self.assertEqual(g.corsican_patterns(), [])
+        self.assertTrue(all(g.se_settings().values()))
+        self.assertEqual(g.show(g.cluster(2, ('a2', 'b2', 'a1'))), ['a1 b2 a2 1 2', 'a1 b2 a2 2 1'])
+        self.assertEqual(len(g.cluster(2, ('a2', 'a1'), adverb=True)), 6)
+        for clause in hungarian.CLAUSES:
+            self.assertEqual(g.with_object(clause), {(*map(int, o), 'O') for o in fronted_verbs.orders(5, True, clause)})
+        self.assertEqual(g.show(g.with_place('nonneutral')), ['1 2 3 5 4'])
+        rows = g.norwegian_data()
+        self.assertEqual((len(rows), [n for n, good, w in rows if g.norwegian(w) != good]), (49, []))
 
     def test_strict_waiting(self):
         """A marked functor that the next word has to take, and the same without marks."""

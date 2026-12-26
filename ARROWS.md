@@ -1727,6 +1727,31 @@ The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). 
 
 *Not tested:* noun phrases.
 
+**60. The gaps in the empirical paper** (`python/gaps.py`). What had not been tested without words that wait. All types were written with the data known, so these are fits and not tests.
+
+*Other clitic varieties.* All 27 are derived. The types are those of findings 55 and 58: a clitic asks for a phrase that lacks it, a verb in front asks for a phrase that lacks the verb, and a weak pronoun is asked for. A verb wants its two pronouns in one order in every context.
+
+- *20 varieties,* the same as before. The verb is first or last, and clitics keep their order. The reversed order after the verb needs weak pronouns in French, Greek, Occitan and the Auvergne.
+- *Corsican* lu *(four varieties, 39 patterns):* the dative can ask for *lu*, and the two then ask for one phrase that lacks both. The first paper needed a pair for this, and an inference that nothing else used. Now it is one more type for the dative. It is the dative that has it, so what *l-* does is to be a kind of argument that the dative wants. In Sartè, *nn u* is counted as a form of *lu*, following Savoia and Manzini.
+- Me se *(nine patterns, five languages):* *se* takes a phrase and gives one. Before the verb it may, must or cannot pass on the dative. After the verb it does not, and this is now stipulated. In the first paper it followed from two other conditions.
+- *An order that is always possible* is one clitic before the verb and the other after it. It is reported for Franco-Provençal. Elsewhere, the words must lack a type.
+
+*Clusters.* A verb with two arguments gives A1 B2 A2, and then the verbs in every order without 2-1-3 (two and three verbs). An adverb above the cluster can be anywhere among the arguments, but not between the verbs, if it passes on what the phrase lacks. It cannot be last, provided that the clause lacks something too. If a clause could be kept, the adverb could also follow the verbs. An adverb that belongs to verb 2 comes after A1.
+
+*Hungarian.* An object that lacks something is passed on, and follows the whole cluster, in all three clause types. It is not derived inside the cluster (\**szét szedni a rádiót akarni*). *A szobában* asks for its own verb, but not for the verbs above it, so \**a szobában maradni akarni* is out after negation. The first paper did not derive this, but it is stated in the type. A subject can stand between the infinitives in 1-2-3-5-4, and not inside 5-4-3. The first paper had only the second half.
+
+*Norwegian.* All 49 judgements without fronted objects, fronted verbs or gaps are right, 12 of them with a focus particle or a particle phrase. A focus particle can take the clause that begins with the finite verb. The five conditions of the first paper:
+
+| Condition | Now |
+|---|---|
+| 1. A verb phrase is lifted to take adverbs | Not needed. No phrase can wait, since each lacks something |
+| 2. A finite main verb does not follow an adverb, unless that is a focus particle | In the types: only a focus particle takes the clause that begins with the finite verb |
+| 3. No object after a verb with its particle phrase | In the type of the verb, which wants the object first |
+| 4. A fronted verb leaves no full object behind | Not covered. It goes with topics |
+| 5. Two weak pronouns in the reverse order need an adverb after them | Still in the type of the verb |
+
+*Not derived:* Universal 25. *Not tested:* Hungarian infinitives with their own focus or negation, and clusters of more than three verbs with arguments.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1741,7 +1766,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 - Judgements on the last sentences in finding 12, and on those in 33. Islands.
 - The rest of Norwegian: the finite verb first (13), keeping (14, 5), and adverbs as topics (33). Hungarian in the same terms (4). Whether binding has the same domains.
 - Individuation (18): separate identity from counting in the model, with units (classifiers) in between; events; what groups remember; the same exercise for clauses as in finding 20. Read Ramchand and Svenonius first.
-- Clitics and Universal 25. Verbs that wait are the problem (10).
+- Universal 25 (60).
 
 ## Reading
 
