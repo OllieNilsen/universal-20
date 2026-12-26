@@ -35,7 +35,7 @@ This paper presents a view of word order in which there is no movement, and in w
 
 The most compelling evidence that there are such asymmetries comes from Greenberg's \citeyearpar{greenberg1963} Universal~20. If the demonstrative, the numeral and the adjective precede the noun, they always do so in that order, whereas there is more freedom if they follow it. \citet{cinque2005} shows that the attested orders can be derived from a single base order, provided that only constituents containing the noun can move, and that they move to the left. This allows for 14 of the 24 possible orders. \citet{an2012} derive the same 14 from a base where sisters can be ordered freely, with the same kind of movement, and \citet{medeiros2018} shows that they are the orders that can be sorted by a stack.
 
-These accounts differ in many respects, but they have two things in common. They all need a device which derives the six orders that a phrase structure grammar does not derive, and they all need a restriction that treats left and right differently. If movement could go to the right as well, or if a numeral could move without its noun, all orders would be allowed. The problem reappears in type-logical grammar, albeit in another form. If the logic respects the order of words, it derives too little, and if it does not, it derives too much. Of course, one can add a rule that allows some phrases to be displaced \citep{moortgat1997}, but then one has to say which phrases these are, and in which direction they go. This leaves one with the impression that we are describing facts, not deriving them.
+These accounts differ in many respects, but they have two things in common. They all need a device which derives the six orders that a phrase structure grammar does not derive, and they all need a restriction that treats left and right differently. If movement could go to the right as well, or if a numeral could move without its noun, all orders would be allowed. The problem reappears in type-logical grammar, albeit in another form. If the logic respects the order of words, it derives too little, and if it does not, it derives too much. Of course, one can add a rule that allows some phrases to be displaced \citep{moortgat2010}, but then one has to say which phrases these are, and in which direction they go. This leaves one with the impression that we are describing facts, not deriving them.
 
 In this paper, I pursue the idea that the asymmetry comes from time. Suppose that we hear a word that wants an argument. We can then ask for that argument right away. A phrase that wants nothing, on the other hand, cannot ask for anything. All we can do with it is keep it until something asks for it. I will argue that this is, in fact, all that is needed. The principle can be stated as follows:
 
@@ -300,7 +300,7 @@ Let the highest word of a phrase give a $\dom A$, and let no word ask for a $\do
 The $\dom A$ is not asked for by any word, so it can only be used by \rn{Domain}. The first premise of this rule proves it from a string of words, with nothing that has been kept, and the proof uses all of the words in the string. This gives the first part. The second premise has an $A$ in use, as when a word of type $A$ has been heard, and this gives the second.
 \end{proof}
 
-This is similar to the use of the unary operators in \citet{moortgat1997}, and $\dom A$ being usable as an $A$ when it stands alone corresponds to $\Diamond\Box A\vdash A$. The corollary is what one would expect of an extended projection in the sense of \citet{grimshaw2005}. The orders of Universal~20 are found within each projection, but not across them. A finite clause does not form a verb cluster with a higher verb. An infinitive may do so, if the word that completes it does not give a $\dom$.
+This is similar to the use of the unary operators in type-logical grammar \citep{moortgat2010}, which can serve as a barrier for islands, and $\dom A$ being usable as an $A$ when it stands alone corresponds to $\Diamond\Box A\vdash A$. The corollary is what one would expect of an extended projection in the sense of \citet{grimshaw2005}. The orders of Universal~20 are found within each projection, but not across them. A finite clause does not form a verb cluster with a higher verb. An infinitive may do so, if the word that completes it does not give a $\dom$.
 
 Which words complete a domain is stipulated in the lexicon, and so is the ban on wanting a $\dom A$. I have not tried to derive either of them. What does follow is that the words do not mix.
 
@@ -391,11 +391,11 @@ This happens because the rules of ordered linear logic can be applied anywhere i
 
 \subsection{Displacement as a structural rule}
 
-In multimodal type-logical grammar, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat1997} discusses rules of this kind. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. I give a proof in the \href{https://github.com/OllieNilsen/universal-20/blob/main/ARROWS.md}{notes that accompany this paper} (finding 35). The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule belongs to a family that is well understood, and it would be premature to say the same of the present one.
+In multimodal type-logical grammar, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat2010} discusses rules of this kind, and uses them for extraction. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. This is proved in appendix~\ref{app:displacement}. The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule belongs to a family that is well understood, and it would be premature to say the same of the present one.
 
 \subsection{Words with sides}
 
-In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} shows that this gives 22 of the 24 orders, if the language is free to choose among types and rules, and argues that this is the right result. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005} on these.
+In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} proposes that the possible orders are those that can be derived in this way, which are the so-called separable permutations. There are 22 of them with four words, and only 2-4-1-3 and 3-1-4-2 are excluded \citep[see also][]{ss2021}. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005} on these.
 
 \subsection{Movement}
 
@@ -445,6 +445,36 @@ Ideally, the second assumption should follow from something else. It cannot be l
 Several other questions remain open. The system does not say what it is that a phrase lacks, when it lacks something. For objects, one might think of case. Nor does it say why finite verbs can wait, and not numerals. What has been kept has no order here, and this only matters for words that take more than one argument. If it were a stack, fewer orders would be derived, so the question bears on scrambling. Finally, topics and questions have been left out on purpose. They are generally taken to require hypothetical reasoning, and I do not know what the present results look like if it is added.
 
 \appendix
+\section{Displacement as a structural rule}
+\label{app:displacement}
+
+In this appendix, I show that a logic with a displacement rule derives the same orders of a hierarchy. Consider the associative Lambek calculus with the unary operators $\Diamond$ and $\Box$ \citep{moortgat2010}, for which $\Diamond A\vdash B$ iff $A\vdash\Box B$, and hence $\Diamond\Box A\vdash A$. We add one structural rule:
+
+\begin{exe}
+\ex\label{ex:displacement} $\Diamond A\otimes(B\otimes C)\ \vdash\ B\otimes(\Diamond A\otimes C)$
+\end{exe}
+
+This says that something with a $\Diamond$ can stand to the left of where it is used. It is the mirror image of the rules that Moortgat uses for extraction to the right. Let word $n$ have the type $\Diamond\Box a_n$, and let word $i<n$ be able to take an $a_{i+1}$ on either side and give a $\Diamond\Box a_i$. In other words, its type is $(\Diamond\Box a_i/a_{i+1})\,\&\,(a_{i+1}\backslash\Diamond\Box a_i)$. Hence, complete phrases can be displaced, and nothing else can.
+
+\begin{proposition}
+In this logic, the orders of the words $1,\dots,n$ that give an $a_1$ are exactly those without a 2-1-3 pattern.
+\end{proposition}
+
+\begin{proof}
+I consider proofs without cut, and read them from the conclusion to the premises. The arguments of functors are atoms, so only the left rules are used. If an argument is proved from several words, the steps of that proof can equally well be taken in the whole string first. In a string of words, every item is a functor, except for the lowest word. Each functor takes one item and gives one, so there is exactly one item in the string that is not a functor at any stage. Let us call it $P_k$ when it consists of the words $k,\dots,n$. At first, it is $P_n$, in the place of the word $n$. There are two things that can be done:
+\begin{enumerate}
+\item[(a)] $P_k$ goes to the right over one or more functors, provided that something still follows it. This is \eqref{ex:displacement}.
+\item[(b)] $P_k$ is taken by $k-1$, if the two are adjacent. They are replaced by $P_{k-1}$.
+\end{enumerate}
+No other functor than $k-1$ can take $P_k$, since the types do not match. The order is derived iff we can arrive at $P_1$ alone. Note that functors never change places with each other.
+
+\emph{No order with the pattern is derived.} Let $b$ precede $a$ and $a$ precede $c$, with $a<b<c$. When $P_c$ appears, it is in the place of $c$, and hence to the right of $a$. From then on, it only goes to the right, or is taken by something adjacent to it. As long as $a$ is in the string, $P$ thus remains to the right of $a$. But $b$ is to the left of $a$, and it has to take $P_{b+1}$ before $a$ can be used. So the two are never adjacent, and the order is not derived.
+
+\emph{All others are.} Consider the stage where we have $P_k$ in the place of $k$. If $k-1$ is adjacent to it, (b) applies. If $k-1$ is further to the right, (a) can put $P_k$ directly before it, and then (b) applies. If $k-1$ is further to the left, there is a functor $a$ in between, and $a<k-1$, since the lower words have been used. But then $k-1$, $a$ and $k$ form a 2-1-3 pattern. So if there is no such pattern, we arrive at $P_1$.
+\end{proof}
+
+If \eqref{ex:displacement} is accompanied by its mirror image, $P$ can go in both directions, and all orders are derived. So the asymmetry between left and right is in the rule itself.
+
 \section{Programs}
 
 The proofs do not depend on any computation, but most of the results have also been checked by a program. The code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}.
@@ -458,7 +488,7 @@ Program & What it checks\\
 \script{equivalence.py} & Theorem~\ref{thm:equivalence} on random types, with an earlier rule for words that wait\\
 \script{cut.py} & Theorem~\ref{thm:cut}(a) on random types, with the same earlier rule\\
 \script{memory.py} & Table~\ref{tab:memory}\\
-\script{displacement.py} & The logic with a displacement rule\\
+\script{displacement.py} & The result in appendix~\ref{app:displacement}, for up to six words\\
 \bottomrule
 \end{tabular}
 \end{center}
