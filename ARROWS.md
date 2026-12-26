@@ -1800,7 +1800,7 @@ So this is a tendency in the types of verbs, and not a theorem.
 
 *Norwegian: across an object.* In Hellan's *Jon ba meg snakke om seg* (Jon asked me to talk about himself), *seg* has its antecedent across an object, and Øystein Nilsen agrees with this judgement. If *seg* is like *each other*, *ba* passes on, and *hverandre* should be possible in the same place. The type is the one that *want* has, with an object added. But the judgements on *hverandre* are not clear. Øystein thinks that it can refer to *de* in *De ba meg snakke om hverandre* (they asked me to talk about each other), but is not certain, and finds *De anbefalte meg å snakke om hverandre* (with *recommended*) weird. This goes in the same direction as the English example with *recommend*, but the judgements are too uncertain to build on. If *hverandre* is possible, an object in between does not block it as such, and what matters is whether the verb passes on. If it is not, *seg* and *hverandre* are of different kinds, or passing on depends on what is passed on, as with *me se*.
 
-*The next cases: noun phrases.* In *They saw pictures of each other*, the antecedent is outside the noun phrase. If every noun phrase is a finished domain, and nothing is passed out of a finished domain, this is excluded, which is wrong. With a possessor, as in *They saw John's pictures of each other*, it is usually taken to be bad. So it may be the possessor, or the determiner, that finishes the domain, and not the noun phrase as such. *They read each other's books* is of the same kind. This has not been tested.
+*The next cases: noun phrases.* In *They saw pictures of each other*, the antecedent is outside the noun phrase. If every noun phrase is a finished domain, and nothing is passed out of a finished domain, this is excluded, which is wrong. With a possessor, as in *They saw John's pictures of each other*, it is usually taken to be bad. So it may be the possessor, or the determiner, that finishes the domain, and not the noun phrase as such. *They read each other's books* is of the same kind. See finding 63.
 
 *Predictions, not checked:*
 
@@ -1808,6 +1808,44 @@ So this is a tendency in the types of verbs, and not a theorem.
 2. French *vouloir* does not let clitics climb. If this is because it does not pass on at all, *l'un l'autre* below it should lack the reading where each wants to kiss the other.
 
 *Read:* both papers (the first of them not in full), and sections 4.6 and 4.7 of the dissertation. Hellan's example is from a search extract of his HPSG paper on Norwegian reflexives. The sentences with *think*, *want* (each wants to kiss the other), *recommend me* and *threaten* are judged in these works. The rest are ordinary English judgements that have not been taken from a source, and so is the second reading of *want*.
+
+**63. Each other in noun phrases** (`python/reciprocals.py`). The same test for noun phrases, with these sentences:
+
+| | Antecedent | Source |
+|---|---|---|
+| *They saw (the) pictures of each other* | *they* | Chomsky (1973), without *the* |
+| \*They saw John's pictures of each other* | none | Chomsky (1973) |
+| *I saw their pictures of each other* | *their* | ordinary judgement |
+| *They read each other's books* | *they* | Chomsky (1981) |
+
+*The types.* A relational noun such as *picture* first lacks its object, and then its possessor, o ⊸ (p ⊸ d). *Of* adds nothing, as in Barker (2008). A possessor asks for a phrase that lacks it, (p ⊸ d) ⊸ d. This is the type that subjects have, so a possessor is the subject of its noun phrase in a literal sense.
+
+*With a possessor.* *Each other* then finds a phrase that lacks a possessor, and this is its antecedent. It works as in *they like each other*, and John is excluded because he is singular.
+
+*Without a possessor.* There is no antecedent in the noun phrase. The noun passes on that the object is lacking, from (o ⊸ Z) ⊸ Z to (d ⊸ Z) ⊸ Z, and so does *the*. The relation is *see (the) pictures of*. This is what *want* does in finding 62. The same type would give *every city* scope out of *one person from every city*, so it is not there for the sake of *each other* only.
+
+*What the possessor does.* \*They saw John's pictures of each other* is excluded if possessors do not pass on. Nothing has to be said in order to get this. Since there is no hypothetical reasoning, a word passes something on only if it has a type for it, and it is *want*, *the* and *picture* that need an extra type. But it is not derived either, since a possessor could be given such a type, and the sentence would then be fine. So what has to be stated is this:
+
+> A word that asks for a phrase that lacks it does not pass on what else that phrase lacks.
+
+This is close to Chomsky's Specified Subject Condition, and to his complete functional complex: once the possessor is there, everything that the noun can lack has been found. The gain is that the domain does not have to be defined. It ends where the subject is.
+
+*Finite clauses again.* If the statement holds of subjects as well, it excludes \*They think that I like each other* even when *that* passes on. So for this sentence, we do not need the stipulation in finding 62 that □ is only put on atoms. The two stipulations differ when *each other* is inside the subject, since nothing then comes between:
+
+- *They expected that pictures of each other would be on sale* was taken to be good by Chomsky (1980). It is derived if *that* passes on, and not if finite clauses are closed.
+- \*They think that each other are clever* would have to be excluded in another way, since the possessive *each other's* has a type of the same form. English has a genitive of *each other*, but no nominative. This is where Chomsky (1980) had his Nominative Island Condition.
+
+For word order, the first stipulation may still be needed. A clitic that climbs out of a finite clause without an overt subject would not cross anything that asks for a phrase that lacks it.
+
+*Two kinds of word?* The statement concerns subjects and possessors. The object in *recommend me to* is an ordinary atom that the verb asks for, and is not covered. This fits with the fact that *seg* can cross it in *Jon ba meg snakke om seg*, but it means that *recommend* is still stipulated. Dutch arguments and Romance clitics have the same form of type as subjects. Whether they pass on when there are several of them has not been checked.
+
+*Definiteness.* An alternative is that definite noun phrases are closed. According to Barker (2008), a possessed noun phrase is definite if its possessor is. The two accounts come apart in *They saw a photographer's pictures of each other*, which is bad if it is the possessor that matters, and in *They saw the pictures of each other*, which is good. The first has not been judged by anyone here.
+
+*A possessor that is not expressed.* A relational noun can also have an argument that is understood, and this can be bound, as in *Every soldier faced an enemy* (Partee, cited by Barker). If *pictures* in *pictures of each other* had such a possessor, that would be the antecedent, and *They saw pictures of each other* would be local, in the way that Dotlačil and Nilsen treat *think*. But *I saw pictures of each other* is then derived as well, with the pictures made or owned by some group. If this is as bad as \*Pictures of each other are on sale* is on Chomsky's account, an understood possessor cannot be used so freely. The two analyses could be combined, with the understood possessor for the cases inside a finite clause.
+
+*Not settled.* Experiments by Runner and others found that reflexives in noun phrases with a possessor can have an antecedent outside of it. This is about *himself* and not *each other*, but the judgement behind the statement above may be less clear than it has been taken to be.
+
+*Read:* Barker (2008), a draft of *Possessives and relational nouns*, most of it. Chomsky's examples and conditions, slightly adapted here, are from Lasnik's course handout on binding theory 1973–1986 (2020). The experiments are only known from search extracts.
 
 ## Next
 
