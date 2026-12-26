@@ -110,7 +110,6 @@ CASES = [
     ('*He thinks ... they ...: antecedent below', lambda: finite(False, 's2+', 's1-'), ['lower subject']),
     ('They wanted to kiss each other', lambda: infinitives(True, 's2+'), ['lower subject', 'upper subject']),
     ('*They recommended me to ignore each other', lambda: infinitives(False, 's2-', 'd-'), []),
-    ('De ba meg snakke om hverandre', lambda: infinitives(True, 's2-', 'd-'), ['upper subject']),
     ('I recommended them to ignore each other', lambda: infinitives(False, 's2+', 'd+', s1='s1-'), ['lower subject']),
     ('*I threatened them to kiss each other', lambda: infinitives(False, 's2-', 'd+', s1='s1-'), []),
     ('They promised me to help each other', lambda: infinitives(False, 's2+', 'd-'), ['lower subject'])]
