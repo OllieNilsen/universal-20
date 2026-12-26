@@ -57,19 +57,53 @@ The paper is organized as follows. Section~\ref{sec:system} presents the system.
 
 \subsection{Types}
 
-A type says what an expression is, or else what it wants and what it then gives. I will write $a, b, n, d, \dots$ for \emph{atoms}, which are the types of complete phrases. If $A$ and $B$ are types, then $A\wants B$ is the type of an expression that wants an $A$ and gives a $B$. I refer to expressions with such types as \emph{functors}. The arrow is the implication of linear logic \citep{girard1987}, in which everything is used exactly once. Note that it does not say on which side the argument is found, and that there is only one arrow.
+A type is a syntactic category which also says what the expression selects. I will write $a, b, n, d, \dots$ for \emph{atoms}, which are the types of complete phrases, that is, of phrases that do not select anything. If $A$ and $B$ are types, then $A\wants B$ is the type of an expression that wants an $A$ and gives a $B$. For instance, if $n$ is the type of nouns and $a$ is the type of nouns with their adjectives, then an adjective has the type $n\wants a$: it wants a noun, and what we get when it has found one is an $a$. I refer to expressions with such types as \emph{functors}, and to what they want as their \emph{arguments}. Notice that modifiers are functors in this sense, just like verbs. A functor with two arguments wants them one at a time. Thus, $a\wants(b\wants c)$ first wants an $a$, and then a $b$.
 
-We will need two more ways of making types. If $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. If $F$ is a functor, $!F$ is a functor that can wait. I will come back to these in sections~\ref{sec:domains} and~\ref{sec:wait}, respectively. An expression \emph{can wait} if its type is an atom, or $\dom A$, or $!F$. In other words, the only things that cannot wait are functors without a mark.
+The arrow is the implication of linear logic \citep{girard1987}. That is, $A\wants B$ can be read as `if there is an $A$, there is a $B$', with the proviso that the $A$ is used up in the process. In linear logic, everything has to be used exactly once, and this is what makes it suitable for syntax: a noun that has been taken by one adjective cannot be taken by another as well, and no word can be left over. Note that the arrow does not say on which side the argument is found, and that there is only one arrow. In this respect, it differs from the two slashes of categorial grammar, where $B/A$ wants an $A$ on its right, and $A\backslash B$ wants one on its left \citep{lambek1958}.
 
-\subsection{Rules}
+We will need two more ways of making types. If $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. If $F$ is a functor, $!F$ is a functor that can wait. I will refer to $!$ as a \emph{mark}. Readers who know linear logic should be warned that it is not the operator that is written in the same way there. I will come back to these two, and to this difference, in sections~\ref{sec:domains} and~\ref{sec:wait}, respectively. Until then, they can be ignored. An expression \emph{can wait} if its type is an atom, or $\dom A$, or $!F$. In other words, the only things that cannot wait are functors without a mark.
 
-A sequent has two zones on the left side of the turnstile:
+\subsection{Sequents}
+\label{sec:sequents}
+
+The rules of the system will be stated in terms of \emph{sequents}, a format that is due to \citet{gentzen1935}. Since it may not be familiar to all readers, let us take a moment to see how it works. A sequent is a statement of the form $\Gamma\vdash B$. The symbol $\vdash$ is called a turnstile, and the Greek letter stands for any number of types, separated by commas. The statement says that what is on the left suffices to make what is on the right. For our purposes, it can thus be read as `$\Gamma$ is a $B$'. A phrase structure rule like S $\rightarrow$ NP VP says something similar, namely that NP, VP $\vdash$ S. The difference is that in a logic, we do not have to list such statements. They follow from what the types are.
+
+What can be derived is determined by \emph{rules of inference}. Such a rule is written with a line. What is above the line are the \emph{premises}, and what is below it is the \emph{conclusion}. If the premises can be proved, so can the conclusion. In Gentzen's format, there are typically two rules for each connective: a \emph{left rule}, which tells us how to use it when it occurs to the left of the turnstile, and a \emph{right rule}, which tells us how to prove something that contains it. For the arrow of linear logic, these are the following, where L and R stand for left and right:
+
+\begin{center}
+\AXC{$\Gamma\vdash A$}
+\AXC{$\Gamma',C\vdash B$}
+\RL{${\wants}$L}
+\BIC{$\Gamma,\Gamma',A\wants C\vdash B$}
+\DP
+\qquad\qquad
+\AXC{$\Gamma,A\vdash C$}
+\RL{${\wants}$R}
+\UIC{$\Gamma\vdash A\wants C$}
+\DP
+\end{center}
+
+It is often easiest to read a rule from the bottom to the top, as an instruction for how to go about proving something. The left rule then says: suppose that there is a functor $A\wants C$ among the things you have. Set some of the other things, $\Gamma$, aside to make its argument $A$. If this can be done, you may replace all of it by a $C$, and go on. This is nothing but the combination of a functor with its argument, and it corresponds to Merge. The right rule says that in order to show that something is an $A\wants C$, it is enough to show that it would be a $C$ if there were an $A$ in addition. This is \emph{hypothetical reasoning}. In type-logical grammar, the hypothetical $A$ is what corresponds to a trace.
+
+Applying one rule on top of another gives a \emph{proof}, which is a tree with the statement to be proved at the bottom. A branch is finished when it ends in a rule without premises, such as the one that says that an $A$ is an $A$. A proof is thus an upside-down derivation. The leaves are what is trivially true, and the root is the whole sentence. For more thorough introductions, the reader is referred to \citet{moortgat2010} and \citet{mr2012} for type-logical grammar, and to \citet{dm2023} for linear logic.
+
+In linear logic, the types on the left of the turnstile have no order. If we want to talk about word order, something must be added. \citet{lambek1958} lets $\Gamma$ be a string, and splits the arrow in two. In what follows, I will do something else.
+
+\subsection{Two zones}
+
+In the present system, a sequent has two zones on the left side of the turnstile, separated by a semicolon:
 
 \begin{exe}
 \ex\label{ex:sequent} $\seq{\Delta}{\Omega}{B}$
 \end{exe}
 
-This says that what has been kept, $\Delta$, and the words to come, $\Omega$, together make a $B$. The words in $\Omega$ are in the order in which they will be heard, whereas $\Delta$ has no order. I will write $\cdot$ for an empty zone. When a word has been heard, it is \emph{in use}. This is shown by putting it in square brackets between the two zones, so that $\use{\Delta}{A}{\Omega}{B}$ is a sequent with $A$ in use. The rules are given in table~\ref{tab:rules}. A string of words is a $B$ if $\seq{\cdot}{\Omega}{B}$ can be proved, where $\Omega$ consists of a type for each word.
+This says that what has been kept, $\Delta$, and the words to come, $\Omega$, together make a $B$. The words in $\Omega$ are in the order in which they will be heard, whereas $\Delta$ has no order. I will write $\cdot$ for an empty zone. When a word has been heard, it is \emph{in use}. This is shown by putting it in square brackets between the two zones, so that $\use{\Delta}{A}{\Omega}{B}$ is a sequent with $A$ in use. For instance, $\use{n}{a\wants d}{n\wants a}{d}$ says that a $d$ can be made if a noun has been kept, a demonstrative has just been heard, and an adjective is still to come. A string of words is a $B$ if $\seq{\cdot}{\Omega}{B}$ can be proved, where $\Omega$ consists of a type for each word. In other words, nothing has been kept at the outset, and all of the words are still to come.
+
+The idea of dividing the left side in this way is not new. In logic, zones have been used to separate what can be used any number of times from what must be used once \citep{girard1993,hm1994}, and \citet{pp1999} add a zone with an order to one without. In type-logical grammar, the more general idea is central to the work of Moortgat \citeyearpar{moortgat1996,moortgat1999}, where several ways of putting expressions together, with different structural properties, live side by side in one and the same logic. For instance, one of them can respect order while another does not. There, however, the left side is not divided into zones. Zones that are separated by a semicolon are found in the work of \citet{mv2026}, where a store called the \emph{stoup} contains, among other things, material that is not tied to a place in the string. The square brackets have precedents as well. A type in use is what is known as a type \emph{in focus} \citep{andreoli1992}, and \citet{mm2011} single it out by putting it in a box. What is particular to the present system is how the zones are understood. $\Delta$ is what is left of the past, $\Omega$ is the future, and what is in brackets is the present.
+
+\subsection{Rules}
+
+The rules are given in table~\ref{tab:rules}. Each line corresponds to a rule of inference in the sense of the previous section, with the conclusion in the second column and the premises in the third.
 
 \begin{table}[t]
 \centering
@@ -91,13 +125,17 @@ This says that what has been kept, $\Delta$, and the words to come, $\Omega$, to
 \label{tab:rules}
 \end{table}
 
-The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor, and this is how the principle in \eqref{ex:principle} is expressed.
+The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor, and this is how the principle in \eqref{ex:principle} is expressed. The last two rules will be discussed in sections~\ref{sec:wait} and~\ref{sec:domains}.
 
-It should be stressed how much hinges on this. Suppose that any type could be kept, and used when one pleases. Then one could simply keep every word, and put them together at the end. Hence, a string that can be derived in one order could be derived in every order. So it is crucial that a rule is missing here. That it is missing is a choice, however. As far as I can see, it does not follow from anything else in the logic.
+Two of the rules, \rn{Fit} and \rn{End}, have no premises, and this is where branches end. The others are all about what is on the left of the turnstile. \rn{Ask} is the left rule ${\wants}$L from section~\ref{sec:sequents}. All that has been added is that the material for the argument is taken from both zones, and that what comes from $\Omega$ is what comes next. In the same way, \rn{Act} is a left rule for $!$, and \rn{Domain} contains one for $\dom$.\footnote{The left rule for $\dom$ would lead from $\use{\Delta}{A}{\Omega'}{B}$ to $\use{\Delta}{\dom A}{\Omega'}{B}$. \rn{Domain} puts this together with a proof of $\dom A$. The combination of the two is an instance of cut, which is discussed in section~\ref{sec:cut}.} There are no right rules at all. In particular, there is no ${\wants}$R, and hence no hypothetical reasoning. A string can only be shown to be a functor if this is what some word is or gives. It also matters for single words. In the Lambek calculus, for instance, an expression of type $a$ is also something that asks for whatever wants an $a$. This is known as type lifting, and it requires a right rule. Here, an expression only has such a type if the lexicon says so. This will be important in sections~\ref{sec:u20} and~\ref{sec:holmberg}.
+
+\rn{Hear} and \rn{Keep} do not mention any connective. They merely say where a type is. In Gentzen's terminology, rules that are not about connectives are called \emph{structural}, so I should make clear what I mean when I say that there are no structural rules here. I mean that no rule copies a word, deletes a word, or changes the order of the words to come. What has been kept does lack an order, but a word can only get there by being heard, in its turn.
+
+It should be stressed how much hinges on the fact that functors cannot be kept. Suppose that any type could be kept, and used when one pleases. Then one could simply keep every word, and put them together at the end. Hence, a string that can be derived in one order could be derived in every order. So it is crucial that a rule is missing here. That it is missing is a choice, however. As far as I can see, it does not follow from anything else in the logic.
 
 \subsection{Two examples}
 
-Suppose that \word{N} has the type $n$, that \word{A} is $n\wants a$ and that \word{Dem} is $a\wants d$. The order \word{N Dem A} is one of those that are usually derived by movement. Here, it is derived as follows:
+Suppose that \word{N} has the type $n$, that \word{A} is $n\wants a$ and that \word{Dem} is $a\wants d$. The order \word{N Dem A} is one of those that are usually derived by movement. Here, it is derived as follows. The proof is best read from the bottom to the top, and each line is labelled with the rule that leads from what is above it to what is below it:
 
 \begin{center}
 \AXC{}\RL{\rn{End}}\UIC{$\seq{n}{\cdot}{n}$}
@@ -116,14 +154,29 @@ Suppose that \word{N} has the type $n$, that \word{A} is $n\wants a$ and that \w
 \DP
 \end{center}
 
-The noun is kept when it is heard. It is still there when the demonstrative asks for its argument, and it is handed on to the proof of that argument. Inside that proof, the adjective asks for a noun and finds it. This is all that displacement amounts to.
+At the bottom, nothing has been kept, and three words are to come. The noun is heard first, and since it is complete, it can be kept. Next comes the demonstrative. It asks for its argument, so the proof branches: on the left, we have to make an $a$, and on the right, we go on with the $d$ that the demonstrative then gives. The noun is still there when the demonstrative asks for its argument, and it is handed on to the proof of that argument. Inside that proof, the adjective asks for a noun and finds it. This is all that displacement amounts to.
 
-Consider next the order \word{A Dem N}, which is not derived. The adjective is a functor, so when it is heard, it asks for an $n$. The $n$ has to be made from the words that come next, and since this requires the noun, it has to be made from \word{Dem N}. But \word{Dem} is then heard within the proof of an $n$, and what it gives is a $d$. There is no way of using the demonstrative there, and hence there is no proof.
+Consider next the order \word{A Dem N}, which is not derived. The adjective is a functor, so when it is heard, it asks for an $n$. The $n$ has to be made from the words that come next, and since this requires the noun, it has to be made from \word{Dem N}. But \word{Dem} is then heard within the proof of an $n$, and what it gives is a $d$. There is no way of using the demonstrative there, and hence there is no proof. If we try to construct one, we get no further than this, and it does not help to divide the words between the two premises in another way:
+
+\begin{center}
+\AXC{\emph{an $n$ is not an $a$}}
+\noLine
+\UIC{$\seq{\cdot}{N}{a}$}
+\AXC{\emph{a $d$ is not an $n$}}
+\noLine
+\UIC{$\use{\cdot}{d}{\cdot}{n}$}
+\RL{\rn{Ask}}
+\insertBetweenHyps{\hskip 1.2em}
+\BIC{$\use{\cdot}{a\wants d}{N}{n}$}
+\RL{\rn{Hear} Dem}
+\UIC{$\seq{\cdot}{\mathit{Dem},N}{n}$}
+\DP
+\end{center}
 
 \section{A listener with a stack}
 \label{sec:listener}
 
-In what follows, it will be useful to have another view of the same system. Let us consider a listener who hears one word at a time, and who has two stores. One is for \emph{open arguments}, that is, for what has been asked for and has not been found. The other is for what has been kept. At first, the only open argument is the goal. When a word is heard, or when something is made, the listener does one of the following:
+Proofs are convenient for showing what follows from the rules, but they are not always easy to read. In what follows, it will be useful to have another view of the same system. Let us consider a listener who hears one word at a time, and who has two stores. One is for \emph{open arguments}, that is, for what has been asked for and has not been found. The other is for what has been kept. At first, the only open argument is the goal. When a word is heard, or when something is made, the listener does one of the following:
 
 \begin{enumerate}
 \item If it is what the last open argument asks for, that argument is supplied, and what the functor then gives is made.
@@ -131,7 +184,34 @@ In what follows, it will be useful to have another view of the same system. Let 
 \item If it can wait, it is kept.
 \end{enumerate}
 
-At any time, the last open argument can be supplied by something that has been kept. There are two conditions. Only the last open argument can be supplied, so the open arguments form a stack. And when an argument is supplied, nothing that was kept after it was asked for is left. As for domains, the listener can at any time start afresh, with $\dom A$ as the goal and with nothing that has been kept available. When that goal is reached, there is an $A$, and the listener goes back to where they were.
+At any time, the last open argument can be supplied by something that has been kept. There are two conditions. Only the last open argument can be supplied, so the open arguments form a \emph{stack}, like a pile of plates, where the one that was put there last is the first one to be removed. And when an argument is supplied, nothing that was kept after it was asked for is left. As for domains, the listener can at any time start afresh, with $\dom A$ as the goal and with nothing that has been kept available. When that goal is reached, there is an $A$, and the listener goes back to where they were.
+
+Table~\ref{tab:trace} shows what happens with the two orders from the previous section. In \word{N Dem A}, the noun is kept, and when the adjective asks for it, everything falls into place at once. The adjective gives the $a$ that the demonstrative asked for, and the demonstrative gives the $d$ that we were looking for. In \word{A Dem N}, on the other hand, the listener gets stuck. When the noun is finally heard, the adjective is still asking for it, but the demonstrative has asked for something in the meantime, and only the last open argument can be supplied.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Word & Type & Open arguments & Kept\\
+\midrule
+ & & $d$ & \\
+\word{N} & $n$ & $d$ & $n$\\
+\word{Dem} & $a\wants d$ & $d$, $a$ & $n$\\
+\word{A} & $n\wants a$ & $d$, $a$, $n$ & $n$\\
+ & & none, since $n$, $a$ and $d$ are supplied in turn & \\
+\midrule
+ & & $d$ & \\
+\word{A} & $n\wants a$ & $d$, $n$ & \\
+\word{Dem} & $a\wants d$ & $d$, $n$, $a$ & \\
+\word{N} & $n$ & $d$, $n$, $a$ & $n$\\
+ & & stuck, since the last one is an $a$ & \\
+\bottomrule
+\end{tabular}
+\caption{The listener with \word{N Dem A} (above) and \word{A Dem N} (below). The last open argument is on the right.}
+\label{tab:trace}
+\end{table}
+
+The following theorem says that the two views come to the same thing. The abbreviation `iff' stands for `if and only if'.
 
 \begin{theorem}\label{thm:equivalence}
 $\seq{\Delta}{\Omega}{A}$ can be proved iff a listener who has kept $\Delta$ and has asked for an $A$ can supply it by hearing exactly $\Omega$ and using exactly $\Delta$.
@@ -167,7 +247,7 @@ Open arguments can be supplied in any order & 6 & 24 & 120 & 720\\
 
 A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, or the same with a mark, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
 
-In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. The tree says what combines with what, but it does not say anything about order. The real question, then, is which orders go with a given tree. Let us leave domains aside for the moment.
+In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. So $T_1(\mathit{Dem})$ consists of \word{A} and \word{N}, and $T_1(\mathit{A})$ consists of \word{N} alone. Syntacticians will recognize this as a dependency tree, with the difference that a modifier is the mother of what it modifies, and not the other way around. The tree says what combines with what, but it does not say anything about order. The real question, then, is which orders go with a given tree. Let us leave domains aside for the moment.
 
 \begin{theorem}\label{thm:main}
 An order can be derived with a given tree iff the following holds for every word $w$ and every $j$:
@@ -177,7 +257,9 @@ An order can be derived with a given tree iff the following holds for every word
 \end{enumerate}
 \end{theorem}
 
-The first condition only concerns arguments that are not finished when $w$ is heard. It says that nothing foreign comes in between. As for words that precede $w$, nothing is said about where they are, or about what they are mixed with. This is where the asymmetry between left and right resides.
+The first condition only concerns arguments that are not finished when $w$ is heard. It says that nothing foreign comes in between. As for words that precede $w$, nothing is said about where they are, or about what they are mixed with. This is where the asymmetry between left and right resides. The second condition says that what cannot be kept cannot come first.
+
+Let us see what this means for our two examples, where all arguments are complete, so that only (i) matters. In \word{N Dem A}, the last word of $T_1(\mathit{Dem})$ is \word{A}, and there is nothing between \word{Dem} and \word{A}. The argument of \word{A} precedes it, so there is nothing to check. In \word{A Dem N}, however, \word{Dem} comes between \word{A} and its argument \word{N}, and it does not belong to $T_1(\mathit{A})$. Hence, the order is excluded. The proof shows that nothing else needs to be checked. It can be skipped by readers who are more interested in the consequences.
 
 \begin{proof}
 \emph{These conditions are necessary.} (i) Suppose that the last word of $T_j(w)$ comes after $w$. The arguments of $w$ are asked for one by one, and the $j$-th is supplied when $T_j(w)$ is finished. Let $x$ be a word that is heard after $w$ and before this. It is then kept, or it asks for something on top of an argument of $w$, or it is part of something that does one of these. When an argument of $w$ is supplied, nothing is left that was asked for or kept after it was asked for. So $x$ has been used in one of the arguments that have been supplied, and these are $T_1(w),\dots,T_j(w)$. (ii) If $A_j$ cannot wait, it is not kept. So it is given when $w$ has already asked for it. Since it is given as soon as its last word has been heard, this word comes after $w$.
@@ -229,7 +311,7 @@ asks for the word & $(a\wants b)\wants b$ & $a\wants b$ & phrase, word\\
 \end{tabular}
 \end{center}
 
-A complete phrase can wait, so it may precede the word or follow it. A phrase that lacks something, and is taken like that, cannot wait. It follows from (ii) that it cannot be finished before the word has been heard. In the third case, the roles are reversed: the word is an argument of the phrase. It is a functor without a mark, so it cannot wait either, and it has to come after the phrase that asks for it. In other words, what looks like a choice of side is a consequence of what is lacking, and of who lacks it.
+A complete phrase can wait, so it may precede the word or follow it. A phrase that lacks something, and is taken like that, cannot wait. It follows from (ii) that it cannot be finished before the word has been heard. In the third case, the roles are reversed. The type $(a\wants b)\wants b$ is the \emph{lifted} type of $a$. Instead of being asked for by something that wants an $a$ and gives a $b$, the phrase itself asks for something of that kind, and then gives the $b$. The result is the same, but the word is now an argument of the phrase. It is a functor without a mark, so it cannot wait either, and it has to come after the phrase that asks for it. In other words, what looks like a choice of side is a consequence of what is lacking, and of who lacks it.
 
 A grammar makes one such choice for each word but the lowest. There are thus $3^{n-1}$ grammars, and each type is wanted in one place only, so each of them gives a single tree.
 
@@ -259,6 +341,10 @@ Whenever some phrase is complete, there is more than one order, since the phrase
 The principle in \eqref{ex:principle} excludes orders where a functor precedes a word that is higher than it, while its argument follows. But such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
 
 Suppose, then, that some words have a mark. A word of type $!(A\wants B)$ is a functor that can be kept. When it is heard, it has a choice: by \rn{Act}, it can ask for its argument like any other functor, or else it can be kept. Once it has been kept, however, it can no longer ask for anything, since there is no rule that would allow this. Hence, it can only be used by something that asks for it, of type $!(A\wants B)\wants C$. Thus, the principle holds for these words as well: what waits cannot act.
+
+Let me now return to the relation between this mark and linear logic. There, $!$ is known as \emph{bang}, or `of course', and $!A$ is something that can be used as often as one likes. This comes about by means of four rules \citep[see][]{dm2023}. A $!A$ on the left can be copied (\emph{contraction}), it can be deleted (\emph{weakening}), and it can be used as an ordinary $A$ (\emph{dereliction}). The fourth rule is a right rule (\emph{promotion}), which says that something is a $!A$ if it is an $A$ and has itself been made only from things with a bang. Our mark is not a bang in this sense. A verb with a mark is used exactly once, like any other word, and it cannot be copied or deleted. Nor is there a right rule, so nothing acquires a mark unless the lexicon says so. Of the four rules, only dereliction is left, and this is \rn{Act}.
+
+What the mark does instead is to license \rn{Keep}. In other words, it is about where something can be, and not about how many times it can be used. Operators that only have some of the powers of a bang are known as \emph{subexponentials} \citep{djs1993,nm2009}, and \citet{kkns2019} discuss some that have to do with order. The closest relative of our mark is the operator $\text{\textexclamdown}$ of ordered linear logic \citep{pp1999,polakow2001}, which allows something to go from the zone with an order to the one without, and does not allow it to be copied or deleted. But there is a difference here too. When an $\text{\textexclamdown}A$ goes to the other zone, it becomes an $A$, and can be used as such. When a $!F$ is kept, it remains a $!F$. Since \rn{Act} only applies to what is in use, there is then no way to get the $F$ back. A word with a mark has the right to wait, but if it does, it loses the right to act.
 
 In a hierarchy where word $k$ can wait, word $k+1$ is what should ask for it. Let the types of word $k$ and phrase $k+1$ be
 
@@ -301,7 +387,7 @@ Let the highest word of a phrase give a $\dom A$, and let no word ask for a $\do
 The $\dom A$ is not asked for by any word, so it can only be used by \rn{Domain}. The first premise of this rule proves it from a string of words, with nothing that has been kept, and the proof uses all of the words in the string. This gives the first part. The second premise has an $A$ in use, as when a word of type $A$ has been heard, and this gives the second.
 \end{proof}
 
-This is similar to the use of the unary operators in type-logical grammar \citep{moortgat2010}, which can serve as a barrier for islands, and $\dom A$ being usable as an $A$ when it stands alone corresponds to $\Diamond\Box A\vdash A$. The corollary is what one would expect of an extended projection in the sense of \citet{grimshaw2005}. The orders of Universal~20 are found within each projection, but not across them. A finite clause does not form a verb cluster with a higher verb. An infinitive may do so, if the word that completes it does not give a $\dom$.
+This is similar to the use of the unary operators $\Diamond$ and $\Box$ in type-logical grammar \citep{km1997,moortgat2010}, and the notation is borrowed from there. In that tradition, $\Diamond$ puts a pair of brackets around an expression, and an expression of type $\Box A$ gives an $A$ when it stands inside such brackets, so that $\Diamond\Box A\vdash A$. The brackets can serve as a barrier for islands. Here, there is no $\Diamond$. Its role is played by the first premise of \rn{Domain}, which requires that the $\dom A$ has been made on its own, without anything that was kept before. The corollary is what one would expect of an extended projection in the sense of \citet{grimshaw2005}. The orders of Universal~20 are found within each projection, but not across them. A finite clause does not form a verb cluster with a higher verb. An infinitive may do so, if the word that completes it does not give a $\dom$.
 
 Which words complete a domain is stipulated in the lexicon, and so is the ban on wanting a $\dom A$. I have not tried to derive either of them. What does follow is that the words do not mix.
 
@@ -358,7 +444,7 @@ Of course, there is more to be said about Norwegian clauses, where the subject, 
 \section{Cut}
 \label{sec:cut}
 
-If a phrase has the same type as a word, it should be possible to use it wherever the word can be used. If this were not so, the types would fail to tell us what matters about a phrase from the outside. In a sequent system, this is the rule of cut. It is not one of the rules in table~\ref{tab:rules}, but adding it would not derive anything new.
+If a phrase has the same type as a word, it should be possible to use it wherever the word can be used. If this were not so, the types would fail to tell us what matters about a phrase from the outside. In a sequent system, this is the rule of \emph{cut}. In its simplest form, it says that if $\Gamma\vdash A$ and $\Gamma',A\vdash B$, then $\Gamma,\Gamma'\vdash B$. The $A$ in the middle is cut out, much like a lemma which is proved once and then used in the proof of something else. \citet{gentzen1935} showed that his systems do not need this rule, since whatever can be proved with it can also be proved without it. This is usually taken to be a minimal requirement on a well-behaved logic. Cut is not one of the rules in table~\ref{tab:rules}, and we have to show that adding it would not derive anything new. Since there are two zones, there are two cases, depending on whether the $A$ is among the words to come or among what has been kept.
 
 \begin{theorem}\label{thm:cut}
 (a) If $\seq{\cdot}{\Omega}{A}$ and $\seq{\Delta}{\Gamma,A,\Gamma'}{B}$, then $\seq{\Delta}{\Gamma,\Omega,\Gamma'}{B}$.\\
@@ -378,7 +464,7 @@ A phrase can thus always replace a word of the same type. The converse does not 
 
 \subsection{Ordered linear logic}
 
-Sequents with one zone that has an order and another that does not are familiar from ordered linear logic \citep{pp1999,polakow2001}. If we leave out hypotheses that can be used any number of times, its sequents have the form $\Delta;\Omega\Rightarrow A$, as here. There is an ordered implication $A\twoheadrightarrow B$ which takes an $A$ from the hypotheses directly to its right and from $\Delta$. This is very similar to \rn{Ask}. There is also a modality $\text{\textexclamdown}$, and a hypothesis $\text{\textexclamdown}A$ in $\Omega$ can be moved to $\Delta$, as with \rn{Keep}. So it is tempting to say that a complete phrase of type $a$ is an $\text{\textexclamdown}a$, and that a word of type $a\wants b$ is an $a\twoheadrightarrow\text{\textexclamdown}b$. But this derives too much:
+As mentioned in section~\ref{sec:system}, sequents with one zone that has an order and another that does not are familiar from ordered linear logic \citep{pp1999,polakow2001}. If we leave out hypotheses that can be used any number of times, its sequents have the form $\Delta;\Omega\Rightarrow A$, as here. There is an ordered implication $A\twoheadrightarrow B$ which takes an $A$ from the hypotheses directly to its right and from $\Delta$. This is very similar to \rn{Ask}. There is also the operator $\text{\textexclamdown}$ from section~\ref{sec:wait}, and a hypothesis $\text{\textexclamdown}A$ in $\Omega$ can be moved to $\Delta$, as with \rn{Keep}. So it is tempting to say that a complete phrase of type $a$ is an $\text{\textexclamdown}a$, and that a word of type $a\wants b$ is an $a\twoheadrightarrow\text{\textexclamdown}b$. But this derives too much:
 
 \begin{proposition}
 With this translation, ordered linear logic derives every order of a hierarchy in which every phrase is complete.
@@ -392,11 +478,11 @@ This happens because the rules of ordered linear logic can be applied anywhere i
 
 \subsection{Displacement as a structural rule}
 
-In multimodal type-logical grammar, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat2010} discusses rules of this kind, and uses them for extraction. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. This is proved in appendix~\ref{app:displacement}. The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule belongs to a family that is well understood, and it would be premature to say the same of the present one.
+In multimodal type-logical grammar, where there is more than one way of putting expressions together, one can start with a logic that respects order, and add a rule by which a marked phrase can be displaced. \citet{moortgat2010} discusses rules of this kind, and uses them for extraction. With a mark on complete phrases, and a rule by which a marked phrase goes to the left, such a logic derives the same orders of a hierarchy as the present system. This is proved in appendix~\ref{app:displacement}. The two differ in what has to be stated. There, the direction is part of the rule, there are two slashes, and it has to be said which phrases are marked. Here, there is no such rule, and the direction is that of time. On the other hand, the logic with a displacement rule belongs to a family that is well understood, and it would be premature to say the same of the present one.
 
 \subsection{Words with sides}
 
-In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} proposes that the possible orders are those that can be derived in this way, which are the so-called separable permutations. There are 22 of them with four words, and only 2-4-1-3 and 3-1-4-2 are excluded \citep[see also][]{ss2021}. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005} on these.
+In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} proposes that the possible orders are those that can be derived in this way, which are the so-called separable permutations. These are the orders that can be obtained from the hierarchy by letting sisters change places in some binary branching tree. There are 22 of them with four words, and only 2-4-1-3 and 3-1-4-2 are excluded \citep[see also][]{ss2021}. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005} on these.
 
 \subsection{Movement}
 
@@ -439,7 +525,7 @@ The following has been assumed:
 \item Which words complete a domain, and that no word asks for a finished domain.
 \end{enumerate}
 
-The first two concern the form of the system, and the others are about words. Languages can differ in the last three. Note that there are no structural rules, no sides, no conditions on what can be displaced, and no difference between two kinds of arrows.
+The first two concern the form of the system, and the others are about words. Languages can differ in the last three. Note that there are no structural rules in the sense of section~\ref{sec:system}, no sides, no conditions on what can be displaced, and no difference between two kinds of arrows.
 
 Ideally, the second assumption should follow from something else. It cannot be left out, since all orders are then derived, but so far, I have not been able to derive it. One can say that a functor is an instruction and a complete phrase is a piece of data, and that one carries out instructions and stores data. But this is, of course, a picture and not an argument.
 
@@ -449,7 +535,7 @@ Several other questions remain open. The system does not say what it is that a p
 \section{Displacement as a structural rule}
 \label{app:displacement}
 
-In this appendix, I show that a logic with a displacement rule derives the same orders of a hierarchy. Consider the associative Lambek calculus with the unary operators $\Diamond$ and $\Box$ \citep{moortgat2010}, for which $\Diamond A\vdash B$ iff $A\vdash\Box B$, and hence $\Diamond\Box A\vdash A$. We add one structural rule:
+In this appendix, I show that a logic with a displacement rule derives the same orders of a hierarchy. Consider the associative Lambek calculus with the unary operators $\Diamond$ and $\Box$ \citep{moortgat2010}, for which $\Diamond A\vdash B$ iff $A\vdash\Box B$, and hence $\Diamond\Box A\vdash A$. In this calculus, $B/A$ wants an $A$ on its right, and $A\backslash B$ wants one on its left. $A\otimes B$ is an $A$ followed by a $B$, and something of type $A\,\&\,B$ can be used as an $A$ or as a $B$, but not as both. We add one structural rule:
 
 \begin{exe}
 \ex\label{ex:displacement} $\Diamond A\otimes(B\otimes C)\ \vdash\ B\otimes(\Diamond A\otimes C)$
