@@ -15,7 +15,7 @@ The formal paper (`formal.tex`) has the system and the proofs. This paper applie
 | 3 | Noun phrases: the 14 orders, and which kinds of phrase give which order | 2.7 | Done |
 | 4 | Verb clusters: orders of verbs, verbs and their arguments | 3.1, 3.2 | Done for up to three verbs (finding 54) |
 | 5 | Hungarian | 3.4 | First look is good |
-| 6 | Objects and Holmberg's Generalization | 4.1 to 4.6 | The core is done, the rest has to be redone |
+| 6 | Objects and Holmberg's Generalization | 4.1 to 4.6 | Clauses without topics done (finding 56) |
 | 7 | Romance clitics, and Universal 25 | 5 | Italian and French done (finding 55) |
 | 8 | What is assumed, for which data | 7.4, 10, 11 | At the end |
 | | Appendices: orders, judgements, derivations | A to E | To be redone |
@@ -28,7 +28,7 @@ The formal paper (`formal.tex`) has the system and the proofs. This paper applie
 
 **Hungarian.** *Units* is no longer needed. Suppose that the lowest word (the prefix, or the lowest verb) asks for the verbs above it, one by one, as many as it likes, and that every other verb asks for what is below it. No phrase can wait. After negation or focus, this gives exactly the three orders of Koopman and Szabolcsi, with and without a prefix. If one thing can wait, and has to come directly before the finite verb, the result is exactly their neutral order and their seven orders with focus. What waits is the prefix, what the prefix has made, or a single verb. That it comes directly before the finite verb is stipulated. *To do:* noun phrases, verbs like *utálni*, *a szobában*, all 120 orders with the old test.
 
-**Holmberg's Generalization.** A corollary, for objects that are not complete (formal paper, section 8). *Jeg så ikke 'n* is out without *One lift*. In clauses without topics and fronted verbs, 35 of 36 judgements are right (finding 49).
+**Holmberg's Generalization.** A corollary, for objects that are not complete (formal paper, section 8). *Jeg så ikke 'n* is out without *One lift*. In clauses without topics and fronted verbs, all 36 judgements are right, with a verb that is taken by the next word (finding 56). Of the five conditions of the first version, the last is still needed, in the type of the verb. The others have to be checked one by one.
 
 **Clitics.** A clitic asks for its verb. If the verb can wait, it can precede its clitics, which keep their order (*me lo dà, darmelo*). A weak pronoun is asked for by the verb, and the order is then the reverse. The same 20 of 27 varieties are derived as before, and the same seven are not. Climbing is *passing on*, and *Blocking* is the lack of it, in *non* and *vouloir*. *One host* is in the types of the clitics, which form a group. All 49 Italian and 33 French strings are right, if a verb that waits is taken by the next word (finding 55). *To do:* Corsican *lu*, *me se*.
 
@@ -46,7 +46,7 @@ Agreed on 26 December 2026.
 
 ## Order of work
 
-1. Whether a verb that waits is always taken by the next word. Norwegian has to be redone for this (finding 55), and if the answer is yes, section 6 of the formal paper changes.
+1. A verb that waits is taken by the next word: this works for Romance and Norwegian (findings 55 and 56). To do: verbs in front in Hungarian, and then section 6 of the formal paper.
 1. Clusters with arguments: verbs with two arguments, and adverbs.
 2. Hungarian, all the data that the first version covers.
 3. Clitics: the seven varieties.

@@ -1621,9 +1621,37 @@ With this, the theorems of finding 46 follow from the same source: no grammar ha
 
 *One more restriction is needed for this.* A verb that waits (Italian infinitives, French imperatives, finite verbs before *più* and *pas*) must be taken **by the next word**. If it can be taken later, as in finding 49, we also get \**vedere voglio lo*, \**vedo lo più* and \**je vois le pas*. In the system, this means that nothing can be asked for while a word with a mark waits. The mark would then be less of a store than it was: a verb is only held until the next word.
 
-*It does not fit finding 49 as it stands.* In the Norwegian lexicon there, the verb is taken after other things have been asked for, and with the restriction 19 of the 36 judgements are wrong instead of one. If adverbs, subjects and pronouns take the verb one by one, as *più* and *pas* do here, this may work out, but that lexicon has not been written. The same goes for *embrasse souvent Marie* in the formal paper, where the object takes the verb. Here, the adverb does.
+*It does not fit finding 49 as it stands.* In the Norwegian lexicon there, the verb is taken after other things have been asked for, and with the restriction 19 of the 36 judgements are wrong instead of one. If adverbs, subjects and pronouns take the verb one by one, as *più* and *pas* do here, this may work out. *It does, see finding 56.* The same goes for *embrasse souvent Marie* in the formal paper, where the object takes the verb. Here, the adverb does.
 
 *Not tested:* Corsican *lu*, *me se*, and noun phrases as datives.
+
+**56. Norwegian, when the next word takes the verb** (`python/next_word.py`). Finding 55 needs a verb that waits to be taken by the next word. The Norwegian lexicon of finding 49 did not allow this. Here is one that does, for the same clauses: main clauses without fronted verbs or objects, and embedded clauses.
+
+*The types.* After the finite verb, each word takes what is there, and gives it back with one thing less to be done:
+
+| | Takes | Gives |
+|---|---|---|
+| Finite verb | | what lacks its subject and its objects, and has room for adverbs. It can ask or wait |
+| Adverb of level 4 | something with room for level 4 | the same with room for what is below 4. It can only be taken (*held*) |
+| Full noun phrase | a held verb that lacks it, or it is asked for | the rest, which can ask again |
+| Weak pronoun | nothing. It is only asked for | |
+| First nonfinite verb | the auxiliary, held or not | something that nothing can take |
+
+The type of the noun phrase is the usual lifted type. That of the adverb is its ordinary type, l₅ ⊸ l₄, composed with what lacks an l₄. This is *passing on* again (finding 54), so the order of the adverbs comes from the same hierarchy in main and embedded clauses.
+
+*Result.* All 36 judgements are right, compared to 35 before. The new one is *Hvorfor fortalte du det meg ikke?* (2b), with the two weak pronouns in the reverse order. For this, a finite verb can also want its weak objects in that order, and what it then gives is held until an adverb takes it. This is condition five of the first paper, now in the type of the verb, and it is still stipulated. For 18 sets of words, all orders were compared with those of finding 49. They are the same, except for this one order.
+
+*Why the core cases come out:*
+
+- \**Jeg har 'n ikke sett*: the auxiliary does not lack an object, so there is nothing for *'n* to do. This is Holmberg's Generalization. It holds for full objects as well.
+- \**Jeg så ikke 'n*: what *ikke* gives can only be taken, and *'n* does not take anything. *Så ikke Marit 'n* is fine, since *Marit* takes it and gives something that can ask again.
+- *Jeg så ikke Ola*: *Ola* takes it.
+
+*What is gained.* The two stipulations of finding 49 that were about the finite verb and about the rule Ask are gone. Clitics in Romance and object shift in Norwegian now work with the same rule: a verb that waits is taken by the next word. So waiting words do not need a store. What is kept for longer is always a complete phrase.
+
+*What is stipulated instead.* What an adverb gives can only be taken, and what a nonfinite verb gives cannot be taken at all. In finding 49, the first of these followed, since a kept word cannot act. Here, the adverb has just been used, so what it gives could act if nothing were said.
+
+*Not tested:* focus particles, particle phrases and fronted verbs. In Hungarian (finding 53), a verb in front was taken later. Whether that can be stated in this way is open.
 
 ## Next
 
@@ -1632,7 +1660,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
-4. Which words can ask for one that waits (49), and whether it has to be the next word (55). To be tried: Norwegian with adverbs, subjects and pronouns that take the verb one by one.
+4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). If this is adopted, Act and Keep for marked words can be simplified, and the corollary on waiting words, cut and the main theorem have to be checked for the new version. Hungarian verbs in front are the open case (53).
 
 *Parked,* since it goes beyond the base orders:
 

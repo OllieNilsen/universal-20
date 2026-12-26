@@ -29,6 +29,7 @@ import fronted
 import heads
 import holmberg_at_once
 import memory
+import next_word
 import no_213
 import own_domain
 import taken
@@ -643,6 +644,18 @@ class Arrows(unittest.TestCase):
         self.assertIn(('V1', 'A1', 'V2', 'A2'), f.orders(['V1', 'A1', 'V2', 'A2'], (f.arguments(2, True), ())))
         missing = [name.split(' ')[0] for name, pronouns, data, own in f.clitic_orders.DATA if not f.variety(pronouns, data)]
         self.assertEqual(missing, ['S.', 'Zonza', 'Quenza', 'Sartè', 'Murcian', 'Judeo-Spanish', 'Ebro'])
+
+    def test_next_word(self):
+        n = next_word
+        wrong = lambda **k: [name for name, good, w in n.data() if n.judge(w, **k) != good]
+        self.assertEqual((len(n.data()), wrong()), (36, []))
+        self.assertEqual(wrong(reverse=False), ['2b+ikke'])
+        self.assertEqual(wrong(weak_take=True), ['132c', '154b'])       # if weak pronouns take the verb as well
+        for bag in n.BAGS + ('x v9 S I Ow a4',):                        # the same orders as when the verb can be taken later
+            here, before = n.compare(bag)
+            self.assertEqual(here, before)
+        here, before = n.compare('x v9 S Iw Ow a4')
+        self.assertEqual({' '.join(o) for o in here ^ before}, {'x v9 S Ow Iw a4'})
 
     def test_climbing(self):
         c = climbing

@@ -79,6 +79,7 @@ python3 cut.py                     # a phrase can stand wherever a word of its t
 python3 taken_only.py              # a word that waits can only be taken, so *Jeg så ikke 'n is out (ARROWS.md, finding 49)
 python3 one_theorem.py             # one condition on trees behind Universal 20, waiting words and domains (ARROWS.md, finding 50; 30 s)
 python3 first_look.py              # clusters, Hungarian and clitics in the new system, a first look (ARROWS.md, finding 53)
+python3 next_word.py               # Norwegian when a verb that waits is taken by the next word (ARROWS.md, finding 56)
 python3 climbing.py                # Italian and French clitics that climb (ARROWS.md, finding 55)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
