@@ -57,6 +57,8 @@ For the noun phrase, this is no better than the alternatives. The 14 orders cove
 
 I do not try to derive everything here. The question is rather what one has to assume in order to set up a system that defines all and only the orders that are found. The two rules and the hierarchy take us part of the way, but not all of it. The limit on lifting has to be assumed, and each of these areas requires assumptions of its own, above all the Norwegian clauses. I will try to be clear about which they are, and section~\ref{sec:conclusion} lists them. Why they should hold is a different question, which I leave for separate work. Towards the end of the paper, I ask what the grammar has to assume in comparison with other accounts of the noun phrase, and with one where words choose sides, as in \citet{steedman2000,steedman2020}. Since they all fit the facts, what remains is Ockham's Razor: other things being equal, one should prefer the account that assumes the least.
 
+The formalism is not my own invention. The types and the inferences are those of linear logic, which is due to \citet{girard1987}, and which I was introduced to by Michael Moortgat. It also owes a great debt to three people. \citet{lambek1958} invented the whole paradigm, where grammatical categories are logical types and a derivation is a proof. \citet{moortgat1997} has developed it into a general framework for grammar. \citet{steedman2000} is behind Combinatory Categorial Grammar, where composition and lifting do much of the work that they do here.
+
 The paper is organized as follows. Section~\ref{sec:grammar} presents the grammar and proves which orders it derives. Section~\ref{sec:clusters} is devoted to verb clusters, section~\ref{sec:holmberg} to Holmberg's Generalization, and section~\ref{sec:clitics} to Romance clitics. Section~\ref{sec:out} addresses words that wait. In section~\ref{sec:comparison}, the grammar is compared to the alternatives, and in section~\ref{sec:common}, I discuss why some orders are more common than others. There is an interactive version of the grammar on the \href{https://ollienilsen.github.io/universal-20/web/}{web page}, and the code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}. The appendices list the sentences and orders behind the numbers in sections~\ref{sec:clusters} to~\ref{sec:clitics}, and the web page shows the derivation of each.
 
 \section{The grammar}
@@ -64,7 +66,7 @@ The paper is organized as follows. Section~\ref{sec:grammar} presents the gramma
 
 \subsection{Types without direction}
 
-A type says what an expression is, or else what it wants and what it then gives. Consider \word{Mary sleeps}. Let $d$ be the type of names and noun phrases, and $s$ the type of sentences. Then \word{Mary} is a $d$, and the verb \word{sleeps} is $d\wants s$: it wants a $d$ and gives an $s$. The types are closed under this operation, so that if $x$ and $y$ are types, $x\wants y$ is a type as well. The arrow is the implication of linear logic, in which everything is used exactly once. Note that it does not say anything about left or right.
+A type says what an expression is, or else what it wants and what it then gives. Consider \word{Mary sleeps}. Let $d$ be the type of names and noun phrases, and $s$ the type of sentences. Then \word{Mary} is a $d$, and the verb \word{sleeps} is $d\wants s$: it wants a $d$ and gives an $s$. The types are closed under this operation, so that if $x$ and $y$ are types, $x\wants y$ is a type as well. The arrow is the implication of linear logic (\citealp{girard1987}), in which everything is used exactly once. Note that it does not say anything about left or right.
 
 In the noun phrase, the type says how much has been added so far. Suppose that a bare noun is $n_0$, that a phrase which is complete up to the adjective is $n_1$, and that $n_2$ and $n_3$ are complete up to the numeral and the demonstrative, respectively. Since modifiers can be left out, a lower type can stand wherever a higher one is wanted: $n_0\leq n_1\leq n_2\leq n_3$. Every modifier wants the phrase below it, and gives the next one up:
 
@@ -303,7 +305,7 @@ The exceptions are Num N Dem A (5 languages), Dem A Num N (3), Num Dem A N (2) a
 
 If we replace Dem, Num, A and N by verbs 1 to 4, where verb 4 is the main verb, we get exactly the 14 cluster orders that \citet{abels2016} expects and reports, some of them only with causative let, with particles or as alternates. He also reports 4-2-1-3 at low frequency in one Austrian sample, and this order is excluded by the rules. The basic order is now 4-3-2-1, and lifting all the way gives 1-2-3-4. In Standard Dutch 1-4-2-3, verb 3 is lifted to take verb 2 before it combines with verb 4.
 
-The Syntactic Atlas of the Dutch Dialects (SAND; \citealp{barbiers2008}) covers clusters of two and three verbs in 267 dialects. With three verbs, the rules allow five of the six orders and exclude 2-1-3. This is also what the dialects show. All five orders are found, and the only two reports of 2-1-3 turned out to be errors (\citealp{vc2019}). These are the approximate numbers of dialects with each order, read off a figure in that paper:
+The Syntactic Atlas of the Dutch Dialects (SAND; \citealp{barbiers2008}) covers clusters of two and three verbs in 267 dialects. With three verbs, the rules allow five of the six orders and exclude 2-1-3. This is also what the dialects show. All five orders are found, and the only two reports of 2-1-3 turned out to be errors (\citealp{vc2019}). For Swiss German, see section~\ref{sec:nowait}. These are the approximate numbers of dialects with each order, read off a figure in that paper:
 
 \begin{center}
 \begin{tabular}{lrrrrr}
@@ -422,7 +424,7 @@ Finally, infinitives can be focused, and then they are also in front of the fini
 \emph{After the finite verb.} The prefix is not a level of the hierarchy. As in the case of participles that are really adjectives (section~\ref{sec:sand}), it can therefore not be lifted to take a verb, and must precede the verb that wants it, given that the lexicon does not lift it either. This excludes *1-2-3-4-5. No 213 excludes *1-3-2-5-4, where a verb precedes the one above it and leaves its own prefix behind. But the two rules still derive nine orders that begin with the finite verb, and only three of them are possible. One more assumption is needed:
 
 \begin{quote}
-\textbf{Units.} In a Hungarian verb cluster, a basic step combines two units. A unit is a word, or the result of a basic step, and nothing in it is waiting.
+\textbf{Units.} In a Hungarian verb cluster, a basic step combines two units. A unit is a word, or the result of a basic step that does not want anything more, and nothing in it is waiting.
 \end{quote}
 
 In other words, the basic steps come first, and once a phrase has been lifted, all the steps that follow are lifted as well. The only choice is when to start. If lifting starts at verb 3, the result is 1-2-3-5-4, if it starts at verb 2, it is 1-2-5-4-3, and if only the finite verb is taken by a lifted phrase, it is 1-5-4-3-2:
@@ -446,7 +448,7 @@ If the lowest verb has no prefix, as in \word{úszni} `swim', it is a verb phras
 
 The same assumption accounts for noun phrases. In \word{Nem fogom szét szedni akarni a rádiót} (not I-will apart take want the radio), the object follows the whole cluster, and it cannot stand inside it: *\word{Nem fogom szét szedni a rádiót akarni}. A full noun phrase is lifted, so \word{szét szedni a rádiót} is not a unit.
 
-\emph{Before the finite verb.} For the other two types of clause, waiting is needed. Suppose that the finite verb always waits, and lands in front of its phrase, and that one more unit may wait and land in front of the finite verb. In a clause with a focused infinitive, any unit can do so. In a neutral clause, something has to, and it must be the lowest word: the prefix, or the lowest verb if it has none. The neutral order is then derived as follows, where the landing of the finite verb is not shown separately:
+\emph{Before the finite verb.} For the other two types of clause, waiting is needed. Suppose that one unit may wait, and that it lands when the clause is finished. In a clause with a focused infinitive, any unit below the finite verb can do so. In a neutral clause, something has to, and it must be the lowest word: the prefix, or the lowest verb if it has none. The finite verb does not wait. Instead, I assume that the phrase below it is always lifted to take it. The finite verb is then the first word of the main part, and the unit that lands comes right before it. The neutral order is derived as follows:
 
 \begin{center}
 \begin{tabular}{lll}
@@ -477,13 +479,15 @@ Focused prefix or infinitive & 5-1-2-3-4, 5-4-1-2-3, 5-4-3-1-2, 5-4-3-2-1,\\
 \end{tabular}
 \end{center}
 
-I have compared all 120 orders of the five words with the book (\script{hungarian.py}). For the first two types of clause, the orders derived are exactly those that Koopman and Szabolcsi allow. For focus they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
+The finite verb could not wait as well. Since everything that waits in a phrase lands together, the prefix would then end up after it, and *1-5-2-3-4 would be derived instead of 5-1-2-3-4. The only exception is a clause where the finite verb is the only verb, as in \word{Nem megy be} (not goes in). Here, the verb has to wait for its prefix, and land before it.
+
+I have compared all 120 orders of the five words with the book, in two different ways (\script{hungarian.py}, \script{waiting_tests.py}). For the first two types of clause, the orders derived are exactly those that Koopman and Szabolcsi allow. For focus they do not give a complete list, but the seven orders are the ones that they give examples of (5-4-3-2-1 and 3-1-2-5-4 with a question mark), and the three that they exclude are not derived.
 
 \emph{Verbs that do not take part.} Verbs like \word{utálni} `hate' also want an infinitive, but the infinitive always follows them, and its prefix stays where it is. Suppose that such a verb wants a finished clause, which is lifted, and in which nothing waits. A finished clause is a level, so it can be lifted. In a neutral clause, \word{utálni} is then itself the lowest word that can wait: \word{Utálni fogok be menni} (hate I-will in go). One fact does not require anything further. Although \word{utálni} can be fronted in this way, it cannot precede the infinitive above it: *\word{Nem fogok utálni akarni be menni} (not I-will hate want in go). \citet[105]{ks2000} call this combination of properties puzzling, and add a statement for it. Here, it is a 2-1-3 pattern: \word{utálni} is below \word{akarni} and above \word{menni}, and it has not landed in front of the finite verb.
 
 \emph{What is not derived.} Prepositional phrases such as \word{a szobában} `in the room' behave like prefixes in most respects, but \word{a szobában maradni} (the room-in stay) cannot precede a higher infinitive: *\word{Nem fogok a szobában maradni akarni}. The present account wrongly allows this. Koopman and Szabolcsi have to stipulate it as well. A subject can stand between the infinitives in (\ref{ex:hu}a), but not inside \word{be menni akarni}. The second half of this follows if the subject is lifted, but the first half is not derived. I have not looked at infinitives that contain a focused phrase or negation of their own, nor at the part of the book that deals with Dutch and German.
 
-The assumptions were made with the data known, so the fit is not independent evidence. Units, the landing place before the finite verb and the type of \word{utálni} are stipulated for Hungarian. It is nevertheless interesting that the statement about units describes something that is needed elsewhere. In section~\ref{sec:costs}, I argue that noun phrase orders are less common if a phrase stops lifting, or is lifted past an open argument. The four most common orders in table~\ref{tab:orders} do neither. With four verbs and no prefix, the Hungarian orders after negation or focus are three of these four. The fourth, 4-3-2-1, is not possible because the finite verb comes first. What is only a tendency in noun phrases thus appears to be a requirement in Hungarian verb clusters.
+The assumptions were made with the data known, so the fit is not independent evidence. Units, the lifting of the phrase below the finite verb, the landing place and the type of \word{utálni} are stipulated for Hungarian. It is nevertheless interesting that the statement about units describes something that is needed elsewhere. In section~\ref{sec:costs}, I argue that noun phrase orders are less common if a phrase stops lifting, or is lifted past an open argument. The four most common orders in table~\ref{tab:orders} do neither. With four verbs and no prefix, the Hungarian orders after negation or focus are three of these four. The fourth, 4-3-2-1, is not possible because the finite verb comes first. What is only a tendency in noun phrases thus appears to be a requirement in Hungarian verb clusters.
 
 \section{Holmberg's Generalization}
 \label{sec:holmberg}
@@ -612,7 +616,7 @@ Let us now consider how much of the Norwegian pattern has been derived, and how 
 \item A finite main verb comes before the adverbs, unless a focus particle such as \word{bare} `just' precedes it.
 \item An object does not follow a verb and its particle phrase, unless the verb is fronted.
 \item A fronted verb does not leave a full object behind.
-\item A finite main verb can wait, if its objects are weak pronouns. The pronouns then have the simple type $e$, which they do not have elsewhere. The verb lands just above an adverb.
+\item A finite main verb can wait, if its objects are weak pronouns. The pronouns then have the simple type $e$, which they do not have elsewhere. The verb lands just above an adverb, and a phrase where it waits is not lifted to take one.
 \end{enumerate}
 
 It also follows from One step that a prepositional phrase such as \word{på bordet} comes after the verb, although it is a functor. It is not a single word, so the verb phrase cannot be lifted to take it. Something more has to be said about particles of one word, such as \word{ut} `out', and I have not looked at these.
@@ -638,7 +642,7 @@ The fifth condition concerns \word{Hvorfor fortalte du det meg ikke?} (why told 
 \end{tabular}
 \end{center}
 
-If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well.
+If the pronouns are lifted instead, they follow the verb one by one, and the result is the ordinary order \word{meg det}. That the verb only lands above an adverb is stipulated, in order to exclude the sentence without \word{ikke}. The analysis leads one to expect \word{Jeg ga den henne ikke} (I gave it her not) to be fine, and this is correct. On the other hand, *\word{Jeg har ikke gitt den henne}, *\word{Hvorfor fortalte du historien meg ikke} and *\word{Gitt har jeg den henne ikke} are excluded. This is also correct, but these three would be excluded without the fifth condition as well. Finally, *\word{Hvorfor fortalte ikke du det meg?} (why told not you it me) is excluded, and so is the same sentence with \word{Jens} instead of \word{du}. I only judged these two afterwards. What excludes them is the last part of the fifth condition: \word{du det meg} would have to be lifted to take \word{ikke} while the verb waits. With the ordinary order of the pronouns, the verb does not wait, and \word{Hvorfor fortalte ikke Jens meg det?} is derived.
 
 With these conditions, the grammar gets all 51 judgements from that chapter right, but it should be kept in mind that it was constructed in order to fit them. The ten judgements from \citet{nilsen2005} come out right as well, but two of them only because of the last two conditions, which I added after seeing the errors. This should not be counted as evidence for the analysis. Every sentence is listed in appendix~\ref{app:norwegian}, with the grammar's verdict and, if it is excluded, with what excludes it. The derivations are produced by \script{typed_clauses.py}, which uses the types of section~\ref{sec:types}, and each inference in them is checked separately.
 
@@ -795,12 +799,11 @@ No 213 is a claim about words that do not wait. I have proposed five uses of wai
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-& What may wait & Where it lands\\
+& What waits & Where it lands\\
 \midrule
 Noun phrase & only the noun, if anything & anywhere, with no effect\\
 Dutch and German arguments & every argument & before the verb cluster\\
-Hungarian infinitives & the finite verb & before its phrase\\
-& one word or unit & before the finite verb\\
+Hungarian infinitives & one word or unit & clause edge\\
 Norwegian topics & any one word (not weak) & main clause edge\\
 Verbs with pronouns & the verb & before the pronouns\\
 & & (Norwegian: over an adverb)\\
@@ -808,15 +811,60 @@ Verbs with pronouns & the verb & before the pronouns\\
 \end{tabular}
 \end{center}
 
-Clearly, these are stipulations. What is missing is a single statement that covers all five. Such a statement would also have to explain why the modifiers of a noun do not wait, although a Norwegian adverb can.
+As they stand, these are five stipulations. In this section, I propose that most of what they say follows from two general conditions, while the rest is a choice that each language makes.
 
-\emph{Scrambling.} In Dutch \word{dat ik het boek niet gelezen heb} (that I the book not read have), the object, the negation and the participle form a 2-1-3 pattern. If the object waits and lands above the negation, the order is derived. It is therefore possible that Dutch and Norwegian differ in whether there is a landing place inside the clause. If there is one, objects can precede an adverb without the verb. If there is not, the result is Holmberg's Generalization. This is only a suggestion, and it does not extend to scrambling that changes the order of the arguments themselves, which is excluded in section~\ref{sec:args}.
+\subsection{Two conditions}
+\label{sec:landing}
+
+Recall that a step is a single word that wants a level, such as an adjective, an adverb or an auxiliary. Arguments are not steps, and neither are lifted objects, since what they want is not a level. The innermost word, whether it is a noun or a verb, is not a step either.
+
+\begin{quote}
+\textbf{Complete phrases.} A phrase can only land when it is a level, that is, when it does not want anything.
+
+\textbf{Clause edge.} A step can only wait for the edge of a clause.
+\end{quote}
+
+What a language has to choose is which levels are landing places, and which words wait. All five uses conform to the two conditions. A topic may be an adverb, as in \word{Ikke har jeg sett Ola} (not have I seen Ola), and a focused infinitive in Hungarian may be a step (as in 2-1-3-5-4), but both of them land at the edge of the clause. In the other three cases, what waits is a noun, an argument or a main verb. I have tested the conditions on all five by computer (\script{waiting.py}, \script{waiting_tests.py}). Hungarian needs a landing place at the clause edge and nowhere else: if there were others, *2-1-5-3-4 would be derived. But it does not provide evidence for the second condition, since the same orders are derived without it.
+
+The first condition is needed for Italian infinitives. If \word{dare} could land before it had both of its clitics, \word{me} could be added in front of it, and *\word{me dare lo} (me give it) would be derived. With the condition, only \word{dare me lo} is.
+
+The second condition answers the question of why the modifiers of a noun do not wait, although a Norwegian adverb can: a noun phrase does not have a clause edge. If its modifiers could wait, all 24 orders would be derived. More generally, No 213 holds below the clause edge no matter what the landing places are:
+
+\begin{proposition}
+\label{prop:landing}
+If no step waits, the steps and the innermost word never form a 2-1-3 pattern, wherever other words land.
+\end{proposition}
+
+\begin{proof}
+Arguments and lifted objects are not counted here, so what matters is only where the innermost word lands. If it waits, the steps in the main part are put together by the same two rules, and they do not form the pattern. When it lands, it comes before them. It has the largest number, so it cannot be $b$, and none of them comes before it, so it cannot be $a$ or $c$. The phrase then covers an unbroken stretch of the hierarchy without the pattern, and by the proof of theorem~\ref{thm:213}, later steps do not introduce one.
+\end{proof}
+
+This leads one to expect that if the noun phrase of some language does have an edge like that of a clause, for instance for focus, orders outside the 14 should be possible there, and nowhere else. The rare noun phrase orders outside the 14 constitute a test. They should turn out to be marked in this way, or to have been wrongly analysed, as \citet{cinque2025} argues.
+
+Holmberg's Generalization is not protected by the second condition, since an object is not a step. It depends on a choice that Norwegian makes: apart from the clause edge, there is no landing place for objects. If they could also land above the adverbs, *\word{Jeg har 'n ikke sett} would be derived.
+
+One rule is still on its own. In \word{Hvorfor fortalte du det meg ikke?}, the verb lands above an adverb, and it cannot do so without one (section~\ref{sec:conditions}). Neither condition says why. Nor is it clear why the verb can land there, when an object cannot.
+
+\subsection{Arguments that do not wait}
+\label{sec:nowait}
+
+Some orders that seem to call for waiting do not need it. Suppose that the arguments of a verb have a simple type, as I have assumed for Dutch and German (section~\ref{sec:args}), but that they do not have to wait.
+
+\emph{Scrambling.} In Dutch \word{dat ik het boek niet gelezen heb} (that I the book not read have), the object, the negation and the participle would form a 2-1-3 pattern if the object were lifted. But if it has a simple type, it is only an argument, and by proposition~\ref{prop:objects}, it can precede both the negation and the verb, just as a climbing clitic does in Italian. The difference between Dutch and Norwegian is then the one between simple and lifted objects. This does not extend to scrambling that changes the order of the arguments themselves, which is excluded in section~\ref{sec:args}.
+
+\emph{Verb projection raising.} In a cluster of two verbs where the lower one has an object O, three of the six orders are derived: O V\textsubscript{2} V\textsubscript{1}, O V\textsubscript{1} V\textsubscript{2} and V\textsubscript{1} O V\textsubscript{2}. According to \citet{hp2012}, these three are all fully acceptable in Swiss German. The last one is known as verb projection raising (\citealp{hr1986}), and is also found in West Flemish. It does not require anything new. The object is supplied to V\textsubscript{2}, and the result is lifted to take V\textsubscript{1}. The other three orders are excluded, because an argument always precedes its own verb. The same holds for longer clusters. If each verb has an argument, the arguments also come in the order of their verbs, outermost first.
+
+In Standard Dutch, *\word{dat Jan wil een huis kopen} (that Jan wants a house buy) is excluded. Here the arguments must wait, and land before the finished cluster. An object that precedes the negation must then have a landing place there as well. The difference between Standard Dutch, on the one hand, and West Flemish and Swiss German, on the other, is thus whether arguments have to wait. If they do not, a cross-serial order needs more open arguments the more verbs there are (section~\ref{sec:power}). Hence, Swiss German arguments must at least be able to wait.
+
+There are two problems. According to \citet{salzmann2012}, an object cannot occur inside a 2-3-1 cluster in Swiss German, although V\textsubscript{2} O V\textsubscript{3} V\textsubscript{1} is derived. This is a matter of deriving too much. The other problem is more serious. \citet{salzmann2019} argues that Swiss German has a true verb cluster with the order 2-1-3. If he is right, and if the word that comes first is a step, this is a counterexample to No 213. The dialects of Dutch in section~\ref{sec:sand} do not have this order. I leave the matter open here.
+
+\subsection{Further questions}
 
 \emph{Wh-movement} should work in the same way as topicalization, but I have not worked this out. Waiting across more than one clause raises questions of locality. Given that a phrase only has two parts, words that wait at the same time form a group and land together. This might turn out to be a source of islands, but I have not tested this either.
 
 \emph{Fronted verbs} do not have to wait, even when they come from an embedded clause (section~\ref{sec:derivations}). Since the verb is innermost, fronting it never gives rise to a 2-1-3 pattern.
 
-The account leads one to expect that any order of modifiers with a 2-1-3 pattern involves waiting. This prediction only has content if there is independent evidence for waiting, for example from effects on interpretation or from dependencies across a clause. Otherwise, every counterexample could be explained away in this manner. The rare noun phrase orders outside the 14 constitute a test: they should turn out to be marked, or to have been wrongly analysed, as \citet{cinque2025} argues.
+The account leads one to expect that any order of modifiers with a 2-1-3 pattern involves waiting. This prediction only has content if there is independent evidence for waiting, for example from effects on interpretation or from dependencies across a clause. Otherwise, every counterexample could be explained away in this manner.
 
 It is also worth emphasizing that No 213 holds of words as they are pronounced. If the participle counted as standing after \word{ikke}, where it is in \word{Jeg har ikke kysset 'a}, then \word{'a}, \word{ikke} and the participle would form a 2-1-3 pattern.
 
@@ -1059,7 +1107,7 @@ The conclusion must be that the frequencies do not favour any of these accounts 
 \item The counts depend on how the assumptions are formulated (section~\ref{sec:count}).
 \item The clause grammar uses the same rules as the noun phrase grammar, but it needs five conditions of its own, a second position for the subject and for auxiliaries, and a landing place for topics. The low positions of subjects and auxiliaries were added after the judgements on weak pronouns in section~\ref{sec:derivations} were known, so those judgements do not constitute a test of them. The sentences in section~\ref{sec:conditions} that were judged after the predictions had been made do. One lift, and the mark on weak pronouns that it refers to, are additional assumptions. The derivations in appendix~\ref{app:norwegian} use full types, but the conditions and the verb-second frame are stated over phrases, not derived from the types.
 \item One step makes the derivation blind to types that are not levels. It does not restrict the lexicon, so which words are lifted there has to be listed. The variation between languages is thus described rather than explained.
-\item What may wait, and where it lands, is stipulated for each case (section~\ref{sec:out}). So is the limit on open arguments: at least one for the noun phrase, and three for clusters of three verbs.
+\item Two general conditions restrict what may wait, and where it lands, but they are assumed, and which words wait in a language has to be listed (section~\ref{sec:landing}). That a Norwegian verb only lands above an adverb does not follow from them. The conditions were stated with the five uses in view. The limit on open arguments is also stipulated: at least one for the noun phrase, and three for clusters of three verbs.
 \item The account of Romance clitics (section~\ref{sec:clitics}) takes two assumptions from the literature, and they were chosen to fit. It leaves out subject clitics and dialects where clitics can be separated from the verb. The analyses of Corsican \word{lu} and of inherent \word{se} (section~\ref{sec:varieties}) were made with the data known, and they allow orders in some varieties that are not reported there.
 \item Objects are lifted in Norwegian, but not in Dutch and German (section~\ref{sec:args}). Whether this difference between languages is real has not been tested.
 \item The assumptions about Hungarian (section~\ref{sec:hungarian}) were made with the data known. Phrases like \word{a szobában}, and subjects between the infinitives, are not accounted for.
@@ -1115,7 +1163,7 @@ I leave seven questions for future work:
 \item \textbf{The limit on lifting.} Can One step, or the whole limit, be derived in a logic with more than one arrow, as suggested in section~\ref{sec:limit}?
 \item \textbf{A-movement.} It is possible that passive and raising are closer to this system than topicalization is. In \word{Ola ble ikke sett} (Ola was not seen), an object that stood at the object level would precede an adverb and the verb, which is a 2-1-3 pattern. Suppose instead that the passive changes the type of the verb, so that its argument enters the hierarchy as a subject. Then nothing moves and the order is an ordinary one. A raising verb could combine with a phrase whose subject is still an open argument. I have not worked out either of these ideas.
 \item \textbf{Clitics.} Is there a variety with \word{me se} after the verb? Do speakers who only have \word{me se} before the verb reject \word{caérseme}?
-\item \textbf{Landing places.} What decides which words may wait, and where they land? Can the answer also explain locality, and why waiting is rare in the noun phrase?
+\item \textbf{Landing places.} Why should a step only wait for the edge of a clause? Can the answer also explain locality? Are there noun phrases with an edge of the same kind, and do they allow orders outside the 14?
 \item \textbf{The other accounts beyond the noun phrase.} How would those who propose movement or a stack for the noun phrase treat Holmberg's Generalization and Romance clitics, and does the connection between the two follow there as well?
 \item \textbf{The asymmetry.} Can it be derived from something more basic, such as a limit on what a child or a listener keeps open? The two costs may have the same source.
 \item \textbf{Formal properties.} Proposition~\ref{prop:power} gives an upper bound. Whether the grammar defines all multiple context-free languages with two parts is open, as is the number of derivations of each order.
@@ -1210,6 +1258,8 @@ Without leaning, the grammar with sides also derives all 61 judgements, the five
 \item SAND (\citealp{barbiers2008}) and \citet{barbiers2018} are cited through \citet{vc2019}. The counts in section~\ref{sec:sand} were measured from their figure 2 and should be replaced by the raw data.
 \item \citet{abels2007} was read in part, in the manuscript of May 2007 (lingbuzz/000353), not in the published version.
 \item \citet{cinque2025} is cited only through Abels and Neeleman, and should be read before section~\ref{sec:grammar} is final. The earlier draft cited it as a manuscript from 2023.
+\item \citet{hp2012}, \citet{hr1986} and \citet{salzmann2012,salzmann2019} are cited in section~\ref{sec:nowait} from search summaries only. None of them could be opened, and their examples must be checked before the section is final. The judgement on Standard Dutch \word{wil een huis kopen} is the standard one, given from memory. The test of the waiting verb in Norwegian (section~\ref{sec:landing}) uses a small grammar where the subject is an argument of the verb, and nothing is lifted while the verb waits, and not the grammar in section~\ref{sec:conditions}.
+\item \citet{lambek1958} and \citet{girard1987} are cited for the origin of the framework, and have not been reread for this draft.
 \item \citet{lambek1999} is cited through \citet{stabler2008}, read in its 2004 draft.
 \item \citet{medeiros2018,medeiros2024} was consulted only through summaries. \citet{medeiros2024} lists cross-serial dependencies among its topics, so it must be read before section~\ref{sec:args} is final.
 \item The Norwegian examples in appendix~\ref{app:norwegian} have been checked against the text of \citet{nilsen2003,nilsen2005}.

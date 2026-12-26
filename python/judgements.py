@@ -42,6 +42,14 @@ GAPS = [('161a', 0, 'S v9 Ow a4 G'.split()), ('161b', 1, 'S v9 Ow a4 U'.split())
 SENTENCES |= dict(zip([n for n, _, _ in GAPS], """Jeg kysset henne aldri uten_å_danse_med_pg_først|Jeg kysset henne aldri uten_å_danse_med_henne_først|Kysset har jeg henne aldri uten_å_danse_med_pg_først
 Kysset uten_å_danse_med_pg_først har jeg henne aldri|Kysset uten_å_danse_med_henne_først har jeg henne aldri""".replace('\n', '|').split('|')))
 
-# Judged by Øystein Nilsen after the grammar had given its verdict, so not among the 61: 'n har jeg ikke sett, Gitt henne har jeg boka ikke, Kysset vil jeg ikke ha Marit, Gitt Ola har jeg den ikke
+# Judged by Øystein Nilsen after the grammar had given its verdict, so not among the 61: 'n har jeg ikke sett, Gitt henne har jeg boka ikke, Kysset vil jeg ikke ha Marit, Gitt Ola har jeg den ikke, Hvorfor fortalte ikke du det meg.
+# Hvorfor fortalte ikke Jens det meg has the same coding as the last one, and is bad, too
 PREDICTED = [("*'n har jeg ikke sett", 0, 'Ow v1 S a4 v9'.split()), ('*Gitt henne har jeg boka ikke', 0, 'v9 Iw v1 S O a4'.split()),
-             ('*Kysset vil jeg ikke ha Marit', 0, 'v9 v1 S a4 v2 O'.split()), ('Gitt Ola har jeg den ikke', 1, 'v9 I v1 S Ow a4'.split())]
+             ('*Kysset vil jeg ikke ha Marit', 0, 'v9 v1 S a4 v2 O'.split()), ('Gitt Ola har jeg den ikke', 1, 'v9 I v1 S Ow a4'.split()),
+             ('*Hvorfor fortalte ikke du det meg', 0, 'x v9 a4 S Ow Iw'.split())]
+
+# Discussed in sections 4.5 and 4.6 of the paper, and not among the 61. Most were looked at with the grammar already in place.
+DISCUSSED = [(n, g, w.split()) for n, g, w in (
+    ('*at jeg så Ola ikke', 0, 'C S v9 O a4'), ("*at 'n jeg så", 0, 'C Ow S v9'), ("*Kysset vil jeg ha 'a ikke", 0, 'v9 v1 S v2 Ow a4'),
+    ("Kysset vil jeg ikke ha 'a", 1, 'v9 v1 S a4 v2 Ow'), ('Jeg ga den henne ikke', 1, 'S v9 Ow Iw a4'), ('*Jeg har ikke gitt den henne', 0, 'S v1 a4 v9 Ow Iw'),
+    ('*Hvorfor fortalte du historien meg ikke', 0, 'x v9 S O Iw a4'), ('*Gitt har jeg den henne ikke', 0, 'v9 v1 S Ow Iw a4'), ('*Jeg ga boka ikke Ola', 0, 'S v9 O a4 I'))]

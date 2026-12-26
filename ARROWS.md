@@ -1641,6 +1641,8 @@ The type of the noun phrase is the usual lifted type. That of the adverb is its 
 
 *Result.* All 36 judgements are right, compared to 35 before. The new one is *Hvorfor fortalte du det meg ikke?* (2b), with the two weak pronouns in the reverse order. For this, a finite verb can also want its weak objects in that order, and what it then gives is held until an adverb takes it. This is condition five of the first paper, now in the type of the verb, and it is still stipulated. For 18 sets of words, all orders were compared with those of finding 49. They are the same, except for this one order.
 
+*Judgements that came later.* After this was written, seven more judged clauses of this kind came in from the first paper, where they had been collected in the meantime: \**Hvorfor fortalte ikke du det meg*, *Jeg ga den henne ikke*, \**at jeg så Ola ikke*, \**at 'n jeg så*, \**Jeg har ikke gitt den henne*, \**Hvorfor fortalte du historien meg ikke* and \**Jeg ga boka ikke Ola*. All seven come out right without a change. The lexicon of finding 49 gets six.
+
 *Why the core cases come out:*
 
 - \**Jeg har 'n ikke sett*: the auxiliary does not lack an object, so there is nothing for *'n* to do. This is Holmberg's Generalization. It holds for full objects as well.

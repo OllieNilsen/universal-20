@@ -56,16 +56,21 @@ import individuation
 import keeping
 import lambek
 import levels
+import ledger
 import lifting
 import one_rule_clauses
 import one_rule_costs
 import one_rule_web
 import open_lifting
+from open_lifting import avoids_213
 import pairs
 import one_theorem
 import taken_only
 import topics
+import plain
 import typed_clauses
+import waiting
+import waiting_tests
 import weak_pronouns
 import words
 import words_romance
@@ -91,7 +96,7 @@ import williams_cat
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
-from judgements import D, GAPS, NEW, PREDICTED
+from judgements import D, DISCUSSED, GAPS, NEW, PREDICTED
 
 
 class NounPhrase(unittest.TestCase):
@@ -616,7 +621,7 @@ class Arrows(unittest.TestCase):
     def test_taken_only(self):
         t = taken_only
         wrong = lambda **k: [n for n, g, w in t.data() if t.judge(w, **k) != g]
-        self.assertEqual((len(t.data()), wrong(), wrong(late=True), wrong(resume=True)), (36, ['2b+ikke'], ['2b+ikke'], ['132c', '154b', '2b+ikke']))
+        self.assertEqual((len(t.data()), wrong(), wrong(late=True), wrong(resume=True)), (37, ['2b+ikke'], ['2b+ikke'], ['132c', '154b', '2b+ikke']))
         for bag in t.BAGS:                                      # the same freedom as before, but for an adverb before an embedded subject
             here, before = t.compare(bag)
             self.assertEqual(here, {o for o in before if o[0] != 'C' or o[1] == 'S'}, bag)
@@ -648,7 +653,9 @@ class Arrows(unittest.TestCase):
     def test_next_word(self):
         n = next_word
         wrong = lambda **k: [name for name, good, w in n.data() if n.judge(w, **k) != good]
-        self.assertEqual((len(n.data()), wrong()), (36, []))
+        self.assertEqual((len(n.data()), wrong()), (37, []))
+        later = [(name, bool(good) == n.judge(w)) for name, good, w in DISCUSSED if w[0] in ('x', 'C', 'S')]    # these came with a merge, after the lexicon was written
+        self.assertEqual((len(later), all(right for name, right in later)), (6, True))
         self.assertEqual(wrong(reverse=False), ['2b+ikke'])
         self.assertEqual(wrong(weak_take=True), ['132c', '154b'])       # if weak pronouns take the verb as well
         for bag in n.BAGS + ('x v9 S I Ow a4',):                        # the same orders as when the verb can be taken later
@@ -1055,10 +1062,10 @@ class Holmberg(unittest.TestCase):
         self.assertTrue(all(a / b < c / d for a, b, c, d in me_se.COSER))                       # te se is always more common than me se
 
     def test_predicted(self):
-        """Four judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
+        """Five judgements made after the predictions. The fifth condition does the work in two of them. The grammar with sides agrees."""
         for sentence, good, w in PREDICTED:
             self.assertEqual((typed_clauses.derivable(w), words.derive(w)), (bool(good), bool(good)), sentence)
-        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)]])
+        self.assertEqual([typed_clauses.excluded_by(w) for _, good, w in PREDICTED if not good], [[()], [('stranded',)], [('stranded',)], [('steps', 'in order'), ('one lift', 'in order')]])
 
     def test_weak_pronouns(self):
         """Unlifted pronouns, lifted noun phrases and a low subject after a fronted verb replace the condition on weak pronouns."""
@@ -1081,6 +1088,50 @@ class Holmberg(unittest.TestCase):
             self.assertTrue(one_rule_clauses.report(frozenset(one_rule_clauses.CONDITIONS) - {name})[0], name)
         for bad in ('C v9 S O a2', 'v9 v1 O S a4', 'x v1 a4 Sw v9 Ow', 'v9 O v1 S v2 a4'):
             self.assertFalse(one_rule_clauses.grammatical(bad.split()), bad)
+
+    def test_plain_lifting(self):
+        """ASSUMPTIONS.md: what follows from plain lifting, and which half of the limit does what."""
+        got = {x: ''.join('y' if ok else '-' for ok, _ in plain.facts(on).values()) for x, on in plain.LIMITS.items()}
+        self.assertEqual(got, {'plain': '-----yy---', 'word': 'yyy--yyy--', 'level': '--yyyyyy--', 'both': 'yyyyyyyy--', 'comp': 'yyyyyyyyyy'})
+
+    def test_waiting(self):
+        """ASSUMPTIONS.md: one statement about waiting, and what follows if arguments do not wait."""
+        self.assertEqual((len(waiting.noun_phrase()), len(waiting.noun_phrase(('complete',)))), (14, 24))
+        self.assertEqual((waiting.clitics(), len(waiting.clitics(('steps',)))), ({('dare', 'me', 'lo')}, 3))
+        self.assertEqual(waiting.norwegian({'f': 'c'}), [])
+        self.assertEqual(waiting.norwegian({'f': 'c', 'a': 'a'}), ["jeg har 'n ikke sett", "at jeg 'n ikke så"])
+        self.assertEqual(waiting.cluster(2, False, True), {('A2', 'V2', 'V1'), ('A2', 'V1', 'V2'), ('V1', 'A2', 'V2')})        # Swiss German, all three
+        self.assertEqual(len(waiting.cluster(3, False, True)), 9)
+        for order in waiting.cluster(3, False):
+            place = {w: i for i, w in enumerate(order)}
+            self.assertTrue(place['A1'] < place['A2'] < place['A3'] and all(place[f'A{i}'] < place[f'V{i}'] for i in (1, 2, 3)))
+            self.assertTrue(avoids_213(tuple(int(w[1]) for w in order if w[0] == 'V')))
+
+    def test_waiting_hungarian(self):
+        """By a different route than hungarian.py. The finite verb cannot wait, and a unit has to be complete."""
+        fit = lambda **k: sum(r == ([], []) for r in waiting_tests.compare(**k).values())
+        self.assertEqual((fit(), fit(whole=False), fit(finite='waits'), fit(places='all')), (7, 4, 4, 6))
+        for n, prefix, clause in product((2, 3, 4, 5), (True, False), hungarian.CLAUSES):
+            self.assertEqual(waiting_tests.cluster(n, prefix, clause), hungarian.chain(n, prefix, clause), (n, prefix, clause))
+
+    def test_waiting_norwegian(self):
+        """A phrase in which the verb waits is not lifted: *fortalte ikke du det meg, *fortalte ikke Jens det meg. Both were judged after typed_clauses.py excluded them."""
+        told, bad = waiting_tests.told, 'fortalte ikke {} det meg'
+        for subject in ('du', 'Jens'):
+            full, short = f'fortalte {subject} det meg ikke', f'fortalte {subject} det meg'
+            self.assertEqual(told(full, ('a',)), {full})
+            self.assertEqual(told(short, ('a',)), set())
+            self.assertIn(short, told(short, waiting_tests.CHAIN))
+            self.assertIn(bad.format(subject), told(full, ('a',), lift=True))
+            self.assertIn(f'{subject} fortalte det meg ikke', told(full, ('a',), complete=False))
+        self.assertIn(bad.format('Jens'), told(full, ('a',), lift=True, leaning=True))              # leaning is not enough
+        self.assertTrue(typed_clauses.derivable('x v9 a4 S Iw Ow'.split()))                       # fortalte ikke Jens meg det
+
+    def test_ledger(self):
+        """Every Norwegian condition is needed, two of them for one sentence only."""
+        wrong, types, by = ledger.ledger()
+        self.assertEqual((wrong, len(types)), ([], 15))
+        self.assertEqual({c: len(n) for c, n in by.items()}, {'steps': 1, 'modifiers': 2, 'second': 2, 'one lift': 4, 'in order': 9, 'particle': 1, 'stranded': 3, 'landing': 1})
 
     def judgements(self, rule):
         with Pool() as pool:

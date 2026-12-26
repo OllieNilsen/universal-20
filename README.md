@@ -33,6 +33,11 @@ python3 deficiency.py               # three kinds of objects as strong, weak and
 python3 clitic_orders.py            # the order of two clitics in 27 varieties of Romance, Greek and Albanian: what is derived and what is not
 python3 corsican.py                 # Corsican u and lu: why the order of clitics changes in imperatives and after negation
 python3 coding.py > ../CODING.md   # the examples behind the 27 varieties and the Corsican patterns, in a table for checking
+python3 pronoun_order.py            # do pronouns precede the verb or noun more often than nouns do? Counts from Universal Dependencies 2.15 (data/pronoun_order.csv)
+python3 plain.py                    # which generalizations follow from plain lifting, and which half of One step gives the others (ASSUMPTIONS.md)
+python3 waiting.py                  # one statement about waiting, tested on its uses, and clusters whose arguments do not wait (ASSUMPTIONS.md)
+python3 waiting_tests.py            # the same conditions on Hungarian and on the Norwegian verb that waits (ASSUMPTIONS.md)
+python3 ledger.py                   # what each Norwegian condition is needed for (ASSUMPTIONS.md)
 python3 me_se.py                    # Spanish and Catalan me se and se me: se as an argument, a lifter or a modifier
 python3 razor.py                    # what each account assumes, and what happens if an assumption is dropped
 python3 directions.py               # what does the work: the direction or the limit on lifting?

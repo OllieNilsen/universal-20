@@ -1,0 +1,2017 @@
+language,relation,kind,before,after
+Abaza,object,pronoun,5,0
+Abaza,object,noun,45,5
+Abaza,object,short,35,3
+Abaza,object,name,0,0
+Abaza,possessor,pronoun,4,0
+Abaza,possessor,noun,7,0
+Abaza,possessor,short,5,0
+Abaza,possessor,name,0,0
+Abaza,adposition,pronoun,1,0
+Abaza,adposition,noun,6,0
+Abaza,adposition,short,2,0
+Abaza,adposition,name,0,0
+Abkhaz,object,pronoun,20,2
+Abkhaz,object,noun,376,9
+Abkhaz,object,short,308,3
+Abkhaz,object,name,6,0
+Abkhaz,possessor,pronoun,2,0
+Abkhaz,possessor,noun,61,1
+Abkhaz,possessor,short,47,1
+Abkhaz,possessor,name,6,0
+Abkhaz,adposition,pronoun,26,0
+Abkhaz,adposition,noun,64,0
+Abkhaz,adposition,short,53,0
+Abkhaz,adposition,name,7,0
+Afrikaans,object,pronoun,123,38
+Afrikaans,object,noun,1849,348
+Afrikaans,object,short,315,32
+Afrikaans,object,name,2,0
+Afrikaans,possessor,pronoun,626,0
+Afrikaans,possessor,noun,141,1444
+Afrikaans,possessor,short,62,258
+Afrikaans,possessor,name,9,34
+Afrikaans,adposition,pronoun,0,65
+Afrikaans,adposition,noun,1,4691
+Afrikaans,adposition,short,0,715
+Afrikaans,adposition,name,0,107
+Akkadian,object,pronoun,86,146
+Akkadian,object,noun,1662,87
+Akkadian,object,short,361,25
+Akkadian,object,name,124,2
+Akkadian,possessor,pronoun,0,0
+Akkadian,possessor,noun,2,3857
+Akkadian,possessor,short,1,1789
+Akkadian,possessor,name,0,939
+Akkadian,adposition,pronoun,0,7
+Akkadian,adposition,noun,0,2957
+Akkadian,adposition,short,0,1148
+Akkadian,adposition,name,0,692
+Akuntsu,object,pronoun,1,0
+Akuntsu,object,noun,120,7
+Akuntsu,object,short,97,5
+Akuntsu,object,name,2,0
+Akuntsu,possessor,pronoun,0,0
+Akuntsu,possessor,noun,57,9
+Akuntsu,possessor,short,50,7
+Akuntsu,possessor,name,9,0
+Akuntsu,adposition,pronoun,0,0
+Akuntsu,adposition,noun,8,0
+Akuntsu,adposition,short,8,0
+Akuntsu,adposition,name,2,0
+Albanian,object,pronoun,74,1
+Albanian,object,noun,10,141
+Albanian,object,short,3,60
+Albanian,object,name,0,3
+Albanian,possessor,pronoun,0,45
+Albanian,possessor,noun,0,134
+Albanian,possessor,short,0,12
+Albanian,possessor,name,0,1
+Albanian,adposition,pronoun,0,15
+Albanian,adposition,noun,0,280
+Albanian,adposition,short,0,95
+Albanian,adposition,name,0,11
+Amharic,object,pronoun,5,65
+Amharic,object,noun,442,5
+Amharic,object,short,172,4
+Amharic,object,name,9,0
+Amharic,possessor,pronoun,0,203
+Amharic,possessor,noun,48,2
+Amharic,possessor,short,21,0
+Amharic,possessor,name,0,0
+Amharic,adposition,pronoun,1,12
+Amharic,adposition,noun,28,285
+Amharic,adposition,short,18,150
+Amharic,adposition,name,2,30
+Ancient Greek,object,pronoun,632,2112
+Ancient Greek,object,noun,8515,11051
+Ancient Greek,object,short,2742,2107
+Ancient Greek,object,name,71,104
+Ancient Greek,possessor,pronoun,155,1621
+Ancient Greek,possessor,noun,2931,7117
+Ancient Greek,possessor,short,1648,2712
+Ancient Greek,possessor,name,230,926
+Ancient Greek,adposition,pronoun,5,2274
+Ancient Greek,adposition,noun,465,19354
+Ancient Greek,adposition,short,125,5901
+Ancient Greek,adposition,name,1,1134
+Ancient Hebrew,object,pronoun,7,474
+Ancient Hebrew,object,noun,101,1165
+Ancient Hebrew,object,short,17,356
+Ancient Hebrew,object,name,3,114
+Ancient Hebrew,possessor,pronoun,0,1908
+Ancient Hebrew,possessor,noun,0,41
+Ancient Hebrew,possessor,short,0,4
+Ancient Hebrew,possessor,name,0,1
+Ancient Hebrew,adposition,pronoun,0,1165
+Ancient Hebrew,adposition,noun,0,3262
+Ancient Hebrew,adposition,short,0,544
+Ancient Hebrew,adposition,name,0,378
+Apurina,object,pronoun,0,1
+Apurina,object,noun,10,74
+Apurina,object,short,4,42
+Apurina,object,name,1,0
+Apurina,possessor,pronoun,2,0
+Apurina,possessor,noun,15,4
+Apurina,possessor,short,13,4
+Apurina,possessor,name,0,0
+Apurina,adposition,pronoun,0,0
+Apurina,adposition,noun,1,1
+Apurina,adposition,short,1,0
+Apurina,adposition,name,0,0
+Arabic,object,pronoun,14,9217
+Arabic,object,noun,1400,39730
+Arabic,object,short,269,6141
+Arabic,object,name,111,1468
+Arabic,possessor,pronoun,176,20741
+Arabic,possessor,noun,404,107528
+Arabic,possessor,short,224,40907
+Arabic,possessor,name,83,9279
+Arabic,adposition,pronoun,40,7951
+Arabic,adposition,noun,252,110608
+Arabic,adposition,short,10,22202
+Arabic,adposition,name,0,5533
+Armenian,object,pronoun,114,67
+Armenian,object,noun,1910,1516
+Armenian,object,short,718,286
+Armenian,object,name,37,31
+Armenian,possessor,pronoun,755,2
+Armenian,possessor,noun,5786,30
+Armenian,possessor,short,2417,6
+Armenian,possessor,name,716,1
+Armenian,adposition,pronoun,116,7
+Armenian,adposition,noun,1842,380
+Armenian,adposition,short,575,118
+Armenian,adposition,name,91,9
+Assyrian,object,pronoun,0,2
+Assyrian,object,noun,3,8
+Assyrian,object,short,0,5
+Assyrian,object,name,0,0
+Assyrian,possessor,pronoun,0,4
+Assyrian,possessor,noun,0,11
+Assyrian,possessor,short,0,6
+Assyrian,possessor,name,0,3
+Assyrian,adposition,pronoun,0,1
+Assyrian,adposition,noun,0,21
+Assyrian,adposition,short,0,6
+Assyrian,adposition,name,0,1
+Azerbaijani,object,pronoun,3,0
+Azerbaijani,object,noun,32,0
+Azerbaijani,object,short,22,0
+Azerbaijani,object,name,0,0
+Azerbaijani,possessor,pronoun,5,0
+Azerbaijani,possessor,noun,15,0
+Azerbaijani,possessor,short,10,0
+Azerbaijani,possessor,name,3,0
+Azerbaijani,adposition,pronoun,1,0
+Azerbaijani,adposition,noun,4,0
+Azerbaijani,adposition,short,1,0
+Azerbaijani,adposition,name,0,0
+Bambara,object,pronoun,395,0
+Bambara,object,noun,528,0
+Bambara,object,short,242,0
+Bambara,object,name,8,0
+Bambara,possessor,pronoun,239,0
+Bambara,possessor,noun,181,0
+Bambara,possessor,short,86,0
+Bambara,possessor,name,38,0
+Bambara,adposition,pronoun,311,0
+Bambara,adposition,noun,465,19
+Bambara,adposition,short,207,12
+Bambara,adposition,name,14,2
+Basque,object,pronoun,3,2
+Basque,object,noun,5773,978
+Basque,object,short,1752,364
+Basque,object,name,95,15
+Basque,possessor,pronoun,239,3
+Basque,possessor,noun,4530,91
+Basque,possessor,short,2357,28
+Basque,possessor,name,687,1
+Basque,adposition,pronoun,22,0
+Basque,adposition,noun,1299,0
+Basque,adposition,short,743,0
+Basque,adposition,name,182,0
+Bavarian,object,pronoun,90,59
+Bavarian,object,noun,240,241
+Bavarian,object,short,21,17
+Bavarian,object,name,5,2
+Bavarian,possessor,pronoun,0,0
+Bavarian,possessor,noun,13,338
+Bavarian,possessor,short,3,60
+Bavarian,possessor,name,0,32
+Bavarian,adposition,pronoun,0,49
+Bavarian,adposition,noun,1,1055
+Bavarian,adposition,short,0,179
+Bavarian,adposition,name,0,78
+Beja,object,pronoun,0,0
+Beja,object,noun,507,7
+Beja,object,short,41,0
+Beja,object,name,3,0
+Beja,possessor,pronoun,1,261
+Beja,possessor,noun,38,13
+Beja,possessor,short,13,2
+Beja,possessor,name,6,1
+Beja,adposition,pronoun,0,0
+Beja,adposition,noun,0,0
+Beja,adposition,short,0,0
+Beja,adposition,name,0,0
+Belarusian,object,pronoun,396,304
+Belarusian,object,noun,1197,7991
+Belarusian,object,short,435,2541
+Belarusian,object,name,78,236
+Belarusian,possessor,pronoun,1630,61
+Belarusian,possessor,noun,84,18445
+Belarusian,possessor,short,33,8226
+Belarusian,possessor,name,11,3334
+Belarusian,adposition,pronoun,0,861
+Belarusian,adposition,noun,24,24603
+Belarusian,adposition,short,4,8641
+Belarusian,adposition,name,0,3397
+Bengali,object,pronoun,3,0
+Bengali,object,noun,20,2
+Bengali,object,short,15,1
+Bengali,object,name,0,0
+Bengali,possessor,pronoun,15,0
+Bengali,possessor,noun,5,0
+Bengali,possessor,short,1,0
+Bengali,possessor,name,0,0
+Bengali,adposition,pronoun,1,0
+Bengali,adposition,noun,1,0
+Bengali,adposition,short,1,0
+Bengali,adposition,name,0,0
+Bhojpuri,object,pronoun,0,0
+Bhojpuri,object,noun,58,2
+Bhojpuri,object,short,12,0
+Bhojpuri,object,name,3,0
+Bhojpuri,possessor,pronoun,29,0
+Bhojpuri,possessor,noun,199,1
+Bhojpuri,possessor,short,60,1
+Bhojpuri,possessor,name,13,0
+Bhojpuri,adposition,pronoun,18,0
+Bhojpuri,adposition,noun,665,0
+Bhojpuri,adposition,short,174,0
+Bhojpuri,adposition,name,32,0
+Bororo,object,pronoun,4,0
+Bororo,object,noun,238,11
+Bororo,object,short,163,3
+Bororo,object,name,1,0
+Bororo,possessor,pronoun,4,0
+Bororo,possessor,noun,215,100
+Bororo,possessor,short,176,87
+Bororo,possessor,name,6,4
+Bororo,adposition,pronoun,0,0
+Bororo,adposition,noun,469,0
+Bororo,adposition,short,285,0
+Bororo,adposition,name,28,0
+Breton,object,pronoun,9,14
+Breton,object,noun,27,325
+Breton,object,short,7,48
+Breton,object,name,2,6
+Breton,possessor,pronoun,150,0
+Breton,possessor,noun,1,375
+Breton,possessor,short,1,154
+Breton,possessor,name,0,57
+Breton,adposition,pronoun,0,94
+Breton,adposition,noun,0,721
+Breton,adposition,short,0,136
+Breton,adposition,name,0,67
+Bulgarian,object,pronoun,647,133
+Bulgarian,object,noun,196,4754
+Bulgarian,object,short,55,1152
+Bulgarian,object,name,5,87
+Bulgarian,possessor,pronoun,376,617
+Bulgarian,possessor,noun,24,8482
+Bulgarian,possessor,short,13,3808
+Bulgarian,possessor,name,3,1664
+Bulgarian,adposition,pronoun,0,538
+Bulgarian,adposition,noun,0,19498
+Bulgarian,adposition,short,0,6700
+Bulgarian,adposition,name,0,1885
+Buryat,object,pronoun,13,0
+Buryat,object,noun,391,4
+Buryat,object,short,123,1
+Buryat,object,name,3,0
+Buryat,possessor,pronoun,1,0
+Buryat,possessor,noun,456,3
+Buryat,possessor,short,218,0
+Buryat,possessor,name,55,0
+Buryat,adposition,pronoun,1,0
+Buryat,adposition,noun,101,2
+Buryat,adposition,short,42,1
+Buryat,adposition,name,2,0
+Cantonese,object,pronoun,7,201
+Cantonese,object,noun,19,668
+Cantonese,object,short,3,246
+Cantonese,object,name,0,22
+Cantonese,possessor,pronoun,108,0
+Cantonese,possessor,noun,98,0
+Cantonese,possessor,short,46,0
+Cantonese,possessor,name,7,0
+Cantonese,adposition,pronoun,1,26
+Cantonese,adposition,noun,19,102
+Cantonese,adposition,short,8,30
+Cantonese,adposition,name,2,5
+Cappadocian,object,pronoun,34,20
+Cappadocian,object,noun,11,147
+Cappadocian,object,short,1,20
+Cappadocian,object,name,0,0
+Cappadocian,possessor,pronoun,11,73
+Cappadocian,possessor,noun,39,10
+Cappadocian,possessor,short,9,1
+Cappadocian,possessor,name,0,0
+Cappadocian,adposition,pronoun,0,3
+Cappadocian,adposition,noun,0,178
+Cappadocian,adposition,short,0,8
+Cappadocian,adposition,name,0,0
+Catalan,object,pronoun,2925,655
+Catalan,object,noun,199,16759
+Catalan,object,short,13,1090
+Catalan,object,name,1,139
+Catalan,possessor,pronoun,3064,42
+Catalan,possessor,noun,265,29548
+Catalan,possessor,short,32,9008
+Catalan,possessor,name,1,2969
+Catalan,adposition,pronoun,1,220
+Catalan,adposition,noun,268,67363
+Catalan,adposition,short,0,16588
+Catalan,adposition,name,0,8010
+Cebuano,object,pronoun,3,9
+Cebuano,object,noun,0,65
+Cebuano,object,short,0,48
+Cebuano,object,name,0,16
+Cebuano,possessor,pronoun,37,3
+Cebuano,possessor,noun,0,3
+Cebuano,possessor,short,0,1
+Cebuano,possessor,name,0,0
+Cebuano,adposition,pronoun,0,2
+Cebuano,adposition,noun,0,168
+Cebuano,adposition,short,0,111
+Cebuano,adposition,name,0,40
+Chinese,object,pronoun,7,625
+Chinese,object,noun,156,16639
+Chinese,object,short,61,5322
+Chinese,object,name,4,1250
+Chinese,possessor,pronoun,1178,1
+Chinese,possessor,noun,23819,90
+Chinese,possessor,short,19384,68
+Chinese,possessor,name,6030,13
+Chinese,adposition,pronoun,17,620
+Chinese,adposition,noun,1349,5273
+Chinese,adposition,short,487,1204
+Chinese,adposition,name,44,326
+Chukchi,object,pronoun,30,5
+Chukchi,object,noun,92,71
+Chukchi,object,short,50,37
+Chukchi,object,name,10,7
+Chukchi,possessor,pronoun,50,14
+Chukchi,possessor,noun,34,14
+Chukchi,possessor,short,24,7
+Chukchi,possessor,name,8,1
+Chukchi,adposition,pronoun,5,0
+Chukchi,adposition,noun,14,0
+Chukchi,adposition,short,10,0
+Chukchi,adposition,name,2,0
+Classical Armenian,object,pronoun,65,319
+Classical Armenian,object,noun,856,1788
+Classical Armenian,object,short,511,530
+Classical Armenian,object,name,16,121
+Classical Armenian,possessor,pronoun,87,757
+Classical Armenian,possessor,noun,66,1402
+Classical Armenian,possessor,short,19,902
+Classical Armenian,possessor,name,3,215
+Classical Armenian,adposition,pronoun,0,864
+Classical Armenian,adposition,noun,28,5430
+Classical Armenian,adposition,short,4,1521
+Classical Armenian,adposition,name,2,410
+Classical Chinese,object,pronoun,63,5802
+Classical Chinese,object,noun,170,44814
+Classical Chinese,object,short,93,23140
+Classical Chinese,object,name,8,6026
+Classical Chinese,possessor,pronoun,6,0
+Classical Chinese,possessor,noun,15857,13
+Classical Chinese,possessor,short,11367,12
+Classical Chinese,possessor,name,1337,2
+Classical Chinese,adposition,pronoun,1,298
+Classical Chinese,adposition,noun,6,6432
+Classical Chinese,adposition,short,2,3637
+Classical Chinese,adposition,name,0,1764
+Coptic,object,pronoun,0,1215
+Coptic,object,noun,2,1013
+Coptic,object,short,0,51
+Coptic,object,name,0,15
+Coptic,possessor,pronoun,1335,411
+Coptic,possessor,noun,3,1532
+Coptic,possessor,short,1,600
+Coptic,possessor,name,0,66
+Coptic,adposition,pronoun,0,2075
+Coptic,adposition,noun,0,4938
+Coptic,adposition,short,0,955
+Coptic,adposition,name,0,130
+Croatian,object,pronoun,378,137
+Croatian,object,noun,609,5560
+Croatian,object,short,226,1158
+Croatian,object,name,37,120
+Croatian,possessor,pronoun,1180,17
+Croatian,possessor,noun,87,12530
+Croatian,possessor,short,35,5074
+Croatian,possessor,name,10,1685
+Croatian,adposition,pronoun,0,223
+Croatian,adposition,noun,7,16586
+Croatian,adposition,short,5,4778
+Croatian,adposition,name,1,1729
+Czech,object,pronoun,4125,1598
+Czech,object,noun,12028,47833
+Czech,object,short,3073,7917
+Czech,object,name,290,476
+Czech,possessor,pronoun,17081,388
+Czech,possessor,noun,3343,122602
+Czech,possessor,short,3032,45085
+Czech,possessor,name,309,6857
+Czech,adposition,pronoun,12,6260
+Czech,adposition,noun,10,181788
+Czech,adposition,short,2,46861
+Czech,adposition,name,0,11662
+Danish,object,pronoun,78,407
+Danish,object,noun,56,3183
+Danish,object,short,12,889
+Danish,object,name,4,65
+Danish,possessor,pronoun,510,2
+Danish,possessor,noun,1285,704
+Danish,possessor,short,1006,414
+Danish,possessor,name,234,32
+Danish,adposition,pronoun,30,261
+Danish,adposition,noun,33,8301
+Danish,adposition,short,17,3097
+Danish,adposition,name,0,654
+Dutch,object,pronoun,480,322
+Dutch,object,noun,6809,5343
+Dutch,object,short,842,478
+Dutch,object,name,226,154
+Dutch,possessor,pronoun,3900,3
+Dutch,possessor,noun,976,12820
+Dutch,possessor,short,620,3608
+Dutch,possessor,name,493,2142
+Dutch,adposition,pronoun,0,422
+Dutch,adposition,noun,11,45481
+Dutch,adposition,short,0,8536
+Dutch,adposition,name,0,5206
+Egyptian,object,pronoun,0,201
+Egyptian,object,noun,0,860
+Egyptian,object,short,0,448
+Egyptian,object,name,0,79
+Egyptian,possessor,pronoun,0,839
+Egyptian,possessor,noun,0,738
+Egyptian,possessor,short,0,549
+Egyptian,possessor,name,0,289
+Egyptian,adposition,pronoun,1,510
+Egyptian,adposition,noun,19,990
+Egyptian,adposition,short,8,407
+Egyptian,adposition,name,4,174
+English,object,pronoun,2,3727
+English,object,noun,113,26979
+English,object,short,20,3190
+English,object,name,9,670
+English,possessor,pronoun,9509,53
+English,possessor,noun,4394,12226
+English,possessor,short,2668,3514
+English,possessor,name,1332,1029
+English,adposition,pronoun,1,2039
+English,adposition,noun,44,63047
+English,adposition,short,3,17129
+English,adposition,name,1,10361
+Erzya,object,pronoun,11,17
+Erzya,object,noun,296,486
+Erzya,object,short,192,254
+Erzya,object,name,1,26
+Erzya,possessor,pronoun,60,2
+Erzya,possessor,noun,629,16
+Erzya,possessor,short,471,13
+Erzya,possessor,name,95,3
+Erzya,adposition,pronoun,17,0
+Erzya,adposition,noun,275,1
+Erzya,adposition,short,172,1
+Erzya,adposition,name,21,0
+Estonian,object,pronoun,485,400
+Estonian,object,noun,6643,13401
+Estonian,object,short,3122,4109
+Estonian,object,name,164,208
+Estonian,possessor,pronoun,3577,24
+Estonian,possessor,noun,27267,217
+Estonian,possessor,short,16894,37
+Estonian,possessor,name,6331,16
+Estonian,adposition,pronoun,323,21
+Estonian,adposition,noun,6947,1917
+Estonian,adposition,short,2717,770
+Estonian,adposition,name,254,103
+Faroese,object,pronoun,0,7
+Faroese,object,noun,49,968
+Faroese,object,short,5,460
+Faroese,object,name,0,73
+Faroese,possessor,pronoun,2,8
+Faroese,possessor,noun,155,368
+Faroese,possessor,short,138,278
+Faroese,possessor,name,99,179
+Faroese,adposition,pronoun,0,11
+Faroese,adposition,noun,7,2950
+Faroese,adposition,short,4,1667
+Faroese,adposition,name,0,573
+Finnish,object,pronoun,295,438
+Finnish,object,noun,4388,13124
+Finnish,object,short,2250,5268
+Finnish,object,name,193,298
+Finnish,possessor,pronoun,892,38
+Finnish,possessor,noun,17471,75
+Finnish,possessor,short,11522,26
+Finnish,possessor,name,3951,6
+Finnish,adposition,pronoun,157,10
+Finnish,adposition,noun,4217,693
+Finnish,adposition,short,2061,343
+Finnish,adposition,name,337,22
+French,object,pronoun,1967,33
+French,object,noun,8,16952
+French,object,short,6,1009
+French,object,name,0,248
+French,possessor,pronoun,6141,19
+French,possessor,noun,123,34421
+French,possessor,short,36,11482
+French,possessor,name,21,4704
+French,adposition,pronoun,0,514
+French,adposition,noun,2,75256
+French,adposition,short,0,16228
+French,adposition,name,0,6566
+Frisian Dutch,object,pronoun,23,20
+Frisian Dutch,object,noun,46,31
+Frisian Dutch,object,short,9,1
+Frisian Dutch,object,name,2,0
+Frisian Dutch,possessor,pronoun,35,1
+Frisian Dutch,possessor,noun,15,94
+Frisian Dutch,possessor,short,4,30
+Frisian Dutch,possessor,name,0,15
+Frisian Dutch,adposition,pronoun,2,13
+Frisian Dutch,adposition,noun,4,225
+Frisian Dutch,adposition,short,0,50
+Frisian Dutch,adposition,name,0,26
+Galician,object,pronoun,74,80
+Galician,object,noun,63,6126
+Galician,object,short,4,489
+Galician,object,name,0,53
+Galician,possessor,pronoun,468,3
+Galician,possessor,noun,58,14085
+Galician,possessor,short,31,3473
+Galician,possessor,name,5,877
+Galician,adposition,pronoun,0,69
+Galician,adposition,noun,76,24221
+Galician,adposition,short,14,4382
+Galician,adposition,name,0,1021
+Georgian,object,pronoun,15,18
+Georgian,object,noun,804,1137
+Georgian,object,short,213,104
+Georgian,object,name,3,2
+Georgian,possessor,pronoun,290,0
+Georgian,possessor,noun,5985,84
+Georgian,possessor,short,2458,15
+Georgian,possessor,name,381,3
+Georgian,adposition,pronoun,108,5
+Georgian,adposition,noun,3022,3
+Georgian,adposition,short,761,0
+Georgian,adposition,name,169,0
+German,object,pronoun,1650,912
+German,object,noun,80632,49260
+German,object,short,7999,4652
+German,object,name,1290,856
+German,possessor,pronoun,21192,14
+German,possessor,noun,4728,73450
+German,possessor,short,4353,1167
+German,possessor,name,4317,1115
+German,adposition,pronoun,16,1203
+German,adposition,noun,1228,363967
+German,adposition,short,165,66616
+German,adposition,name,72,30450
+Gheg,object,pronoun,5,11
+Gheg,object,noun,38,786
+Gheg,object,short,11,371
+Gheg,object,name,0,0
+Gheg,possessor,pronoun,0,23
+Gheg,possessor,noun,2,123
+Gheg,possessor,short,0,75
+Gheg,possessor,name,0,0
+Gheg,adposition,pronoun,0,16
+Gheg,adposition,noun,1,736
+Gheg,adposition,short,0,421
+Gheg,adposition,name,0,0
+Gothic,object,pronoun,203,749
+Gothic,object,noun,563,1175
+Gothic,object,short,254,391
+Gothic,object,name,23,35
+Gothic,possessor,pronoun,111,726
+Gothic,possessor,noun,97,1448
+Gothic,possessor,short,64,928
+Gothic,possessor,name,10,189
+Gothic,adposition,pronoun,0,1060
+Gothic,adposition,noun,0,2987
+Gothic,adposition,short,0,1256
+Gothic,adposition,name,0,229
+Greek,object,pronoun,770,16
+Greek,object,noun,60,2836
+Greek,object,short,5,284
+Greek,object,name,0,1
+Greek,possessor,pronoun,92,973
+Greek,possessor,noun,49,4335
+Greek,possessor,short,24,683
+Greek,possessor,name,13,61
+Greek,adposition,pronoun,0,55
+Greek,adposition,noun,2,5685
+Greek,adposition,short,1,354
+Greek,adposition,name,0,12
+Guajajara,object,pronoun,0,0
+Guajajara,object,noun,81,251
+Guajajara,object,short,47,163
+Guajajara,object,name,0,2
+Guajajara,possessor,pronoun,2,2
+Guajajara,possessor,noun,252,290
+Guajajara,possessor,short,211,248
+Guajajara,possessor,name,47,19
+Guajajara,adposition,pronoun,0,0
+Guajajara,adposition,noun,356,2
+Guajajara,adposition,short,241,1
+Guajajara,adposition,name,1,0
+Guarani,object,pronoun,0,0
+Guarani,object,noun,1,2
+Guarani,object,short,0,2
+Guarani,object,name,0,0
+Guarani,possessor,pronoun,1,0
+Guarani,possessor,noun,11,5
+Guarani,possessor,short,8,4
+Guarani,possessor,name,2,0
+Guarani,adposition,pronoun,0,0
+Guarani,adposition,noun,9,0
+Guarani,adposition,short,8,0
+Guarani,adposition,name,2,0
+Gujarati,object,pronoun,15,1
+Gujarati,object,noun,77,2
+Gujarati,object,short,26,1
+Gujarati,object,name,1,1
+Gujarati,possessor,pronoun,12,0
+Gujarati,possessor,noun,57,2
+Gujarati,possessor,short,25,1
+Gujarati,possessor,name,9,1
+Gujarati,adposition,pronoun,18,0
+Gujarati,adposition,noun,103,0
+Gujarati,adposition,short,40,0
+Gujarati,adposition,name,11,0
+Gwichin,object,pronoun,1,0
+Gwichin,object,noun,99,0
+Gwichin,object,short,82,0
+Gwichin,object,name,2,0
+Gwichin,possessor,pronoun,1,0
+Gwichin,possessor,noun,6,0
+Gwichin,possessor,short,5,0
+Gwichin,possessor,name,0,0
+Gwichin,adposition,pronoun,1,0
+Gwichin,adposition,noun,29,0
+Gwichin,adposition,short,24,0
+Gwichin,adposition,name,5,0
+Haitian Creole,object,pronoun,0,19
+Haitian Creole,object,noun,2,172
+Haitian Creole,object,short,0,30
+Haitian Creole,object,name,0,9
+Haitian Creole,possessor,pronoun,1,59
+Haitian Creole,possessor,noun,5,174
+Haitian Creole,possessor,short,5,74
+Haitian Creole,possessor,name,0,35
+Haitian Creole,adposition,pronoun,0,13
+Haitian Creole,adposition,noun,0,234
+Haitian Creole,adposition,short,0,47
+Haitian Creole,adposition,name,0,24
+Hausa,object,pronoun,0,155
+Hausa,object,noun,2,536
+Hausa,object,short,2,292
+Hausa,object,name,0,12
+Hausa,possessor,pronoun,4,218
+Hausa,possessor,noun,5,221
+Hausa,possessor,short,2,135
+Hausa,possessor,name,0,36
+Hausa,adposition,pronoun,0,77
+Hausa,adposition,noun,0,290
+Hausa,adposition,short,0,122
+Hausa,adposition,name,0,19
+Hebrew,object,pronoun,52,655
+Hebrew,object,noun,139,7470
+Hebrew,object,short,9,982
+Hebrew,object,name,2,153
+Hebrew,possessor,pronoun,1,2971
+Hebrew,possessor,noun,370,9381
+Hebrew,possessor,short,281,2331
+Hebrew,possessor,name,6,1214
+Hebrew,adposition,pronoun,1,6721
+Hebrew,adposition,noun,6,45457
+Hebrew,adposition,short,0,7423
+Hebrew,adposition,name,0,3043
+Highland Puebla Nahuatl,object,pronoun,1,1
+Highland Puebla Nahuatl,object,noun,33,227
+Highland Puebla Nahuatl,object,short,15,89
+Highland Puebla Nahuatl,object,name,0,2
+Highland Puebla Nahuatl,possessor,pronoun,10,0
+Highland Puebla Nahuatl,possessor,noun,54,98
+Highland Puebla Nahuatl,possessor,short,49,50
+Highland Puebla Nahuatl,possessor,name,10,3
+Highland Puebla Nahuatl,adposition,pronoun,0,2
+Highland Puebla Nahuatl,adposition,noun,0,116
+Highland Puebla Nahuatl,adposition,short,0,61
+Highland Puebla Nahuatl,adposition,name,0,5
+Hindi,object,pronoun,1077,11
+Hindi,object,noun,12186,519
+Hindi,object,short,3337,4
+Hindi,object,name,418,0
+Hindi,possessor,pronoun,3381,22
+Hindi,possessor,noun,17483,62
+Hindi,possessor,short,7370,12
+Hindi,possessor,name,3162,7
+Hindi,adposition,pronoun,1144,1
+Hindi,adposition,noun,52783,64
+Hindi,adposition,short,19047,34
+Hindi,adposition,name,8647,15
+Hittite,object,pronoun,32,2
+Hittite,object,noun,76,0
+Hittite,object,short,26,0
+Hittite,object,name,0,0
+Hittite,possessor,pronoun,4,34
+Hittite,possessor,noun,113,42
+Hittite,possessor,short,105,22
+Hittite,possessor,name,0,1
+Hittite,adposition,pronoun,6,0
+Hittite,adposition,noun,9,23
+Hittite,adposition,short,6,7
+Hittite,adposition,name,0,0
+Hungarian,object,pronoun,8,20
+Hungarian,object,noun,662,716
+Hungarian,object,short,122,132
+Hungarian,object,name,14,14
+Hungarian,possessor,pronoun,37,0
+Hungarian,possessor,noun,174,20
+Hungarian,possessor,short,15,0
+Hungarian,possessor,name,3,0
+Hungarian,adposition,pronoun,4,0
+Hungarian,adposition,noun,719,0
+Hungarian,adposition,short,99,0
+Hungarian,adposition,name,17,0
+Icelandic,object,pronoun,1960,9251
+Icelandic,object,noun,2900,28862
+Icelandic,object,short,1105,11004
+Icelandic,object,name,75,1035
+Icelandic,possessor,pronoun,8857,10247
+Icelandic,possessor,noun,3912,12703
+Icelandic,possessor,short,2845,7211
+Icelandic,possessor,name,1060,2790
+Icelandic,adposition,pronoun,518,13550
+Icelandic,adposition,noun,206,76306
+Icelandic,adposition,short,21,33360
+Icelandic,adposition,name,0,7189
+Indonesian,object,pronoun,0,293
+Indonesian,object,noun,15,6774
+Indonesian,object,short,2,1156
+Indonesian,object,name,1,302
+Indonesian,possessor,pronoun,1,1818
+Indonesian,possessor,noun,502,10724
+Indonesian,possessor,short,351,5806
+Indonesian,possessor,name,83,3123
+Indonesian,adposition,pronoun,0,201
+Indonesian,adposition,noun,58,13101
+Indonesian,adposition,short,7,2281
+Indonesian,adposition,name,2,1235
+Irish,object,pronoun,0,0
+Irish,object,noun,13,2595
+Irish,object,short,3,725
+Irish,object,name,0,53
+Irish,possessor,pronoun,1213,1
+Irish,possessor,noun,71,9336
+Irish,possessor,short,42,4976
+Irish,possessor,name,23,1688
+Irish,adposition,pronoun,0,0
+Irish,adposition,noun,22,19239
+Irish,adposition,short,3,5438
+Irish,adposition,name,1,1282
+Italian,object,pronoun,3083,1490
+Italian,object,noun,948,25900
+Italian,object,short,158,2341
+Italian,object,name,30,358
+Italian,possessor,pronoun,6188,678
+Italian,possessor,noun,817,48069
+Italian,possessor,short,484,13547
+Italian,possessor,name,148,6181
+Italian,adposition,pronoun,44,1715
+Italian,adposition,noun,5,110990
+Italian,adposition,short,0,19918
+Italian,adposition,name,0,5723
+Japanese,object,pronoun,1687,0
+Japanese,object,noun,69870,2
+Japanese,object,short,25885,0
+Japanese,object,name,1097,0
+Japanese,possessor,pronoun,2701,30
+Japanese,possessor,noun,139921,2151
+Japanese,possessor,short,62213,2149
+Japanese,possessor,name,9934,250
+Japanese,adposition,pronoun,17733,0
+Japanese,adposition,noun,432794,16
+Japanese,adposition,short,180464,0
+Japanese,adposition,name,23026,0
+Javanese,object,pronoun,0,15
+Javanese,object,noun,14,424
+Javanese,object,short,3,124
+Javanese,object,name,1,5
+Javanese,possessor,pronoun,3,213
+Javanese,possessor,noun,45,1054
+Javanese,possessor,short,34,542
+Javanese,possessor,name,0,178
+Javanese,adposition,pronoun,0,9
+Javanese,adposition,noun,1,570
+Javanese,adposition,short,1,126
+Javanese,adposition,name,0,56
+Kaapor,object,pronoun,9,0
+Kaapor,object,noun,43,6
+Kaapor,object,short,31,3
+Kaapor,object,name,1,0
+Kaapor,possessor,pronoun,2,1
+Kaapor,possessor,noun,8,1
+Kaapor,possessor,short,7,0
+Kaapor,possessor,name,1,0
+Kaapor,adposition,pronoun,1,0
+Kaapor,adposition,noun,3,0
+Kaapor,adposition,short,2,0
+Kaapor,adposition,name,1,0
+Kangri,object,pronoun,0,0
+Kangri,object,noun,69,2
+Kangri,object,short,34,1
+Kangri,object,name,3,0
+Kangri,possessor,pronoun,10,0
+Kangri,possessor,noun,34,0
+Kangri,possessor,short,20,0
+Kangri,possessor,name,9,0
+Kangri,adposition,pronoun,13,0
+Kangri,adposition,noun,196,1
+Kangri,adposition,short,100,0
+Kangri,adposition,name,27,0
+Karelian,object,pronoun,5,1
+Karelian,object,noun,22,151
+Karelian,object,short,7,50
+Karelian,object,name,0,5
+Karelian,possessor,pronoun,23,0
+Karelian,possessor,noun,185,1
+Karelian,possessor,short,121,0
+Karelian,possessor,name,49,0
+Karelian,adposition,pronoun,2,0
+Karelian,adposition,noun,30,2
+Karelian,adposition,short,13,2
+Karelian,adposition,name,5,0
+Karo,object,pronoun,2,0
+Karo,object,noun,127,4
+Karo,object,short,79,3
+Karo,object,name,1,0
+Karo,possessor,pronoun,66,3
+Karo,possessor,noun,45,1
+Karo,possessor,short,23,0
+Karo,possessor,name,1,0
+Karo,adposition,pronoun,0,0
+Karo,adposition,noun,29,0
+Karo,adposition,short,14,0
+Karo,adposition,name,2,0
+Kazakh,object,pronoun,30,0
+Kazakh,object,noun,441,0
+Kazakh,object,short,207,0
+Kazakh,object,name,9,0
+Kazakh,possessor,pronoun,48,0
+Kazakh,possessor,noun,704,0
+Kazakh,possessor,short,426,0
+Kazakh,possessor,name,150,0
+Kazakh,adposition,pronoun,8,0
+Kazakh,adposition,noun,116,1
+Kazakh,adposition,short,36,0
+Kazakh,adposition,name,3,0
+Khunsari,object,pronoun,1,0
+Khunsari,object,noun,3,0
+Khunsari,object,short,0,0
+Khunsari,object,name,0,0
+Khunsari,possessor,pronoun,0,3
+Khunsari,possessor,noun,1,1
+Khunsari,possessor,short,0,1
+Khunsari,possessor,name,0,0
+Khunsari,adposition,pronoun,0,0
+Khunsari,adposition,noun,0,2
+Khunsari,adposition,short,0,2
+Khunsari,adposition,name,0,0
+Kiche,object,pronoun,0,1
+Kiche,object,noun,11,363
+Kiche,object,short,2,91
+Kiche,object,name,0,0
+Kiche,possessor,pronoun,0,7
+Kiche,possessor,noun,5,435
+Kiche,possessor,short,5,86
+Kiche,possessor,name,0,10
+Kiche,adposition,pronoun,0,0
+Kiche,adposition,noun,0,456
+Kiche,adposition,short,0,199
+Kiche,adposition,name,0,7
+Komi Permyak,object,pronoun,5,0
+Komi Permyak,object,noun,14,30
+Komi Permyak,object,short,13,23
+Komi Permyak,object,name,0,0
+Komi Permyak,possessor,pronoun,14,0
+Komi Permyak,possessor,noun,9,0
+Komi Permyak,possessor,short,9,0
+Komi Permyak,possessor,name,5,0
+Komi Permyak,adposition,pronoun,2,0
+Komi Permyak,adposition,noun,13,0
+Komi Permyak,adposition,short,7,0
+Komi Permyak,adposition,name,1,0
+Komi Zyrian,object,pronoun,28,16
+Komi Zyrian,object,noun,109,161
+Komi Zyrian,object,short,56,60
+Komi Zyrian,object,name,0,0
+Komi Zyrian,possessor,pronoun,39,6
+Komi Zyrian,possessor,noun,32,6
+Komi Zyrian,possessor,short,16,3
+Komi Zyrian,possessor,name,1,0
+Komi Zyrian,adposition,pronoun,20,4
+Komi Zyrian,adposition,noun,228,13
+Komi Zyrian,adposition,short,123,9
+Komi Zyrian,adposition,name,5,1
+Korean,object,pronoun,695,0
+Korean,object,noun,25278,7
+Korean,object,short,10217,5
+Korean,object,name,330,0
+Korean,possessor,pronoun,1180,1
+Korean,possessor,noun,16523,90
+Korean,possessor,short,10465,61
+Korean,possessor,name,1910,6
+Korean,adposition,pronoun,81,0
+Korean,adposition,noun,2678,1
+Korean,adposition,short,685,0
+Korean,adposition,name,53,0
+Kurmanji,object,pronoun,31,0
+Kurmanji,object,noun,256,14
+Kurmanji,object,short,91,5
+Kurmanji,object,name,1,0
+Kurmanji,possessor,pronoun,2,160
+Kurmanji,possessor,noun,13,573
+Kurmanji,possessor,short,9,333
+Kurmanji,possessor,name,0,79
+Kurmanji,adposition,pronoun,1,42
+Kurmanji,adposition,noun,60,528
+Kurmanji,adposition,short,7,201
+Kurmanji,adposition,name,1,30
+Kyrgyz,object,pronoun,2,0
+Kyrgyz,object,noun,507,1
+Kyrgyz,object,short,162,1
+Kyrgyz,object,name,0,0
+Kyrgyz,possessor,pronoun,9,0
+Kyrgyz,possessor,noun,1109,1
+Kyrgyz,possessor,short,535,1
+Kyrgyz,possessor,name,272,0
+Kyrgyz,adposition,pronoun,1,0
+Kyrgyz,adposition,noun,4,0
+Kyrgyz,adposition,short,2,0
+Kyrgyz,adposition,name,1,0
+Latgalian,object,pronoun,0,0
+Latgalian,object,noun,0,10
+Latgalian,object,short,0,8
+Latgalian,object,name,0,0
+Latgalian,possessor,pronoun,4,0
+Latgalian,possessor,noun,2,0
+Latgalian,possessor,short,2,0
+Latgalian,possessor,name,2,0
+Latgalian,adposition,pronoun,0,0
+Latgalian,adposition,noun,1,1
+Latgalian,adposition,short,0,1
+Latgalian,adposition,name,0,1
+Latin,object,pronoun,2059,1876
+Latin,object,noun,12531,11175
+Latin,object,short,4265,3652
+Latin,object,name,310,229
+Latin,possessor,pronoun,2862,8578
+Latin,possessor,noun,7240,29437
+Latin,possessor,short,4363,14177
+Latin,possessor,name,976,1899
+Latin,adposition,pronoun,151,5705
+Latin,adposition,noun,37,54250
+Latin,adposition,short,4,17512
+Latin,adposition,name,3,2910
+Latvian,object,pronoun,406,144
+Latvian,object,noun,2184,8893
+Latvian,object,short,874,2386
+Latvian,object,name,62,101
+Latvian,possessor,pronoun,2241,3
+Latvian,possessor,noun,26232,1019
+Latvian,possessor,short,16960,465
+Latvian,possessor,name,3495,56
+Latvian,adposition,pronoun,5,257
+Latvian,adposition,noun,160,11781
+Latvian,adposition,short,46,3771
+Latvian,adposition,name,2,480
+Ligurian,object,pronoun,60,17
+Ligurian,object,noun,1,162
+Ligurian,object,short,0,20
+Ligurian,object,name,0,2
+Ligurian,possessor,pronoun,51,3
+Ligurian,possessor,noun,0,164
+Ligurian,possessor,short,0,51
+Ligurian,possessor,name,0,16
+Ligurian,adposition,pronoun,0,24
+Ligurian,adposition,noun,0,552
+Ligurian,adposition,short,0,115
+Ligurian,adposition,name,0,37
+Lithuanian,object,pronoun,111,45
+Lithuanian,object,noun,391,1889
+Lithuanian,object,short,125,303
+Lithuanian,object,name,6,7
+Lithuanian,possessor,pronoun,325,7
+Lithuanian,possessor,noun,6893,220
+Lithuanian,possessor,short,3525,85
+Lithuanian,possessor,name,625,28
+Lithuanian,adposition,pronoun,0,109
+Lithuanian,adposition,noun,8,1962
+Lithuanian,adposition,short,3,506
+Lithuanian,adposition,name,0,57
+Livvi,object,pronoun,2,2
+Livvi,object,noun,20,47
+Livvi,object,short,10,22
+Livvi,object,name,0,0
+Livvi,possessor,pronoun,8,0
+Livvi,possessor,noun,76,0
+Livvi,possessor,short,59,0
+Livvi,possessor,name,27,0
+Livvi,adposition,pronoun,0,0
+Livvi,adposition,noun,11,0
+Livvi,adposition,short,6,0
+Livvi,adposition,name,0,0
+Low Saxon,object,pronoun,158,125
+Low Saxon,object,noun,316,263
+Low Saxon,object,short,52,30
+Low Saxon,object,name,6,8
+Low Saxon,possessor,pronoun,303,0
+Low Saxon,possessor,noun,19,65
+Low Saxon,possessor,short,4,18
+Low Saxon,possessor,name,3,9
+Low Saxon,adposition,pronoun,0,102
+Low Saxon,adposition,noun,2,1153
+Low Saxon,adposition,short,0,186
+Low Saxon,adposition,name,0,61
+Luxembourgish,object,pronoun,3,0
+Luxembourgish,object,noun,8,2
+Luxembourgish,object,short,2,0
+Luxembourgish,object,name,0,0
+Luxembourgish,possessor,pronoun,0,0
+Luxembourgish,possessor,noun,1,1
+Luxembourgish,possessor,short,0,1
+Luxembourgish,possessor,name,0,0
+Luxembourgish,adposition,pronoun,0,0
+Luxembourgish,adposition,noun,0,4
+Luxembourgish,adposition,short,0,1
+Luxembourgish,adposition,name,0,0
+Macedonian,object,pronoun,25,0
+Macedonian,object,noun,0,61
+Macedonian,object,short,0,45
+Macedonian,object,name,0,0
+Macedonian,possessor,pronoun,7,3
+Macedonian,possessor,noun,0,10
+Macedonian,possessor,short,0,7
+Macedonian,possessor,name,0,2
+Macedonian,adposition,pronoun,0,3
+Macedonian,adposition,noun,0,67
+Macedonian,adposition,short,0,41
+Macedonian,adposition,name,0,4
+Madi,object,pronoun,8,0
+Madi,object,noun,6,0
+Madi,object,short,4,0
+Madi,object,name,0,0
+Madi,possessor,pronoun,0,0
+Madi,possessor,noun,2,0
+Madi,possessor,short,2,0
+Madi,possessor,name,0,0
+Madi,adposition,pronoun,0,0
+Madi,adposition,noun,0,0
+Madi,adposition,short,0,0
+Madi,adposition,name,0,0
+Maghrebi Arabic French,object,pronoun,55,60
+Maghrebi Arabic French,object,noun,18,1162
+Maghrebi Arabic French,object,short,6,354
+Maghrebi Arabic French,object,name,1,97
+Maghrebi Arabic French,possessor,pronoun,6,12
+Maghrebi Arabic French,possessor,noun,41,603
+Maghrebi Arabic French,possessor,short,15,232
+Maghrebi Arabic French,possessor,name,2,97
+Maghrebi Arabic French,adposition,pronoun,0,73
+Maghrebi Arabic French,adposition,noun,0,1265
+Maghrebi Arabic French,adposition,short,0,462
+Maghrebi Arabic French,adposition,name,0,187
+Makurap,object,pronoun,0,0
+Makurap,object,noun,11,0
+Makurap,object,short,9,0
+Makurap,object,name,0,0
+Makurap,possessor,pronoun,0,0
+Makurap,possessor,noun,3,4
+Makurap,possessor,short,3,2
+Makurap,possessor,name,0,0
+Makurap,adposition,pronoun,0,0
+Makurap,adposition,noun,2,0
+Makurap,adposition,short,2,0
+Makurap,adposition,name,0,0
+Malayalam,object,pronoun,4,0
+Malayalam,object,noun,97,1
+Malayalam,object,short,46,1
+Malayalam,object,name,3,0
+Malayalam,possessor,pronoun,15,0
+Malayalam,possessor,noun,43,0
+Malayalam,possessor,short,26,0
+Malayalam,possessor,name,7,0
+Malayalam,adposition,pronoun,1,0
+Malayalam,adposition,noun,24,0
+Malayalam,adposition,short,9,0
+Malayalam,adposition,name,1,0
+Maltese,object,pronoun,42,113
+Maltese,object,noun,44,1364
+Maltese,object,short,7,217
+Maltese,object,name,3,24
+Maltese,possessor,pronoun,3,328
+Maltese,possessor,noun,8,2113
+Maltese,possessor,short,2,894
+Maltese,possessor,name,0,151
+Maltese,adposition,pronoun,1,223
+Maltese,adposition,noun,13,4480
+Maltese,adposition,short,4,1547
+Maltese,adposition,name,0,241
+Manx,object,pronoun,0,0
+Manx,object,noun,2,569
+Manx,object,short,0,208
+Manx,object,name,0,2
+Manx,possessor,pronoun,573,0
+Manx,possessor,noun,0,355
+Manx,possessor,short,0,160
+Manx,possessor,name,0,43
+Manx,adposition,pronoun,0,0
+Manx,adposition,noun,0,1473
+Manx,adposition,short,0,345
+Manx,adposition,name,0,50
+Marathi,object,pronoun,9,0
+Marathi,object,noun,187,1
+Marathi,object,short,93,0
+Marathi,object,name,4,0
+Marathi,possessor,pronoun,1,0
+Marathi,possessor,noun,68,0
+Marathi,possessor,short,48,0
+Marathi,possessor,name,9,0
+Marathi,adposition,pronoun,58,0
+Marathi,adposition,noun,169,0
+Marathi,adposition,short,116,0
+Marathi,adposition,name,13,0
+Mbya Guarani,object,pronoun,11,3
+Mbya Guarani,object,noun,139,146
+Mbya Guarani,object,short,69,65
+Mbya Guarani,object,name,2,0
+Mbya Guarani,possessor,pronoun,25,0
+Mbya Guarani,possessor,noun,139,10
+Mbya Guarani,possessor,short,110,10
+Mbya Guarani,possessor,name,2,0
+Mbya Guarani,adposition,pronoun,441,0
+Mbya Guarani,adposition,noun,433,0
+Mbya Guarani,adposition,short,269,0
+Mbya Guarani,adposition,name,13,0
+Middle French,object,pronoun,109,2
+Middle French,object,noun,21,301
+Middle French,object,short,3,29
+Middle French,object,name,0,1
+Middle French,possessor,pronoun,236,2
+Middle French,possessor,noun,0,464
+Middle French,possessor,short,0,332
+Middle French,possessor,name,0,284
+Middle French,adposition,pronoun,0,57
+Middle French,adposition,noun,3,1291
+Middle French,adposition,short,0,512
+Middle French,adposition,name,0,346
+Moksha,object,pronoun,3,3
+Moksha,object,noun,41,126
+Moksha,object,short,27,74
+Moksha,object,name,1,1
+Moksha,possessor,pronoun,12,1
+Moksha,possessor,noun,125,0
+Moksha,possessor,short,95,0
+Moksha,possessor,name,9,0
+Moksha,adposition,pronoun,5,0
+Moksha,adposition,noun,65,0
+Moksha,adposition,short,43,0
+Moksha,adposition,name,1,0
+Munduruku,object,pronoun,0,0
+Munduruku,object,noun,45,4
+Munduruku,object,short,34,3
+Munduruku,object,name,0,0
+Munduruku,possessor,pronoun,0,0
+Munduruku,possessor,noun,21,20
+Munduruku,possessor,short,19,18
+Munduruku,possessor,name,0,0
+Munduruku,adposition,pronoun,1,0
+Munduruku,adposition,noun,88,0
+Munduruku,adposition,short,69,0
+Munduruku,adposition,name,2,0
+Naija,object,pronoun,0,2122
+Naija,object,noun,2,4270
+Naija,object,short,1,1456
+Naija,object,name,0,158
+Naija,possessor,pronoun,1938,1
+Naija,possessor,noun,298,356
+Naija,possessor,short,208,164
+Naija,possessor,name,60,64
+Naija,adposition,pronoun,0,465
+Naija,adposition,noun,0,3058
+Naija,adposition,short,0,874
+Naija,adposition,name,0,254
+Nayini,object,pronoun,1,0
+Nayini,object,noun,3,0
+Nayini,object,short,0,0
+Nayini,object,name,0,0
+Nayini,possessor,pronoun,0,3
+Nayini,possessor,noun,1,1
+Nayini,possessor,short,0,1
+Nayini,possessor,name,0,0
+Nayini,adposition,pronoun,0,0
+Nayini,adposition,noun,0,3
+Nayini,adposition,short,0,3
+Nayini,adposition,name,0,0
+Neapolitan,object,pronoun,0,0
+Neapolitan,object,noun,0,1
+Neapolitan,object,short,0,0
+Neapolitan,object,name,0,0
+Neapolitan,possessor,pronoun,0,0
+Neapolitan,possessor,noun,0,0
+Neapolitan,possessor,short,0,0
+Neapolitan,possessor,name,0,0
+Neapolitan,adposition,pronoun,0,0
+Neapolitan,adposition,noun,0,1
+Neapolitan,adposition,short,0,0
+Neapolitan,adposition,name,0,0
+Nheengatu,object,pronoun,9,195
+Nheengatu,object,noun,18,727
+Nheengatu,object,short,3,266
+Nheengatu,object,name,0,14
+Nheengatu,possessor,pronoun,648,0
+Nheengatu,possessor,noun,405,12
+Nheengatu,possessor,short,275,6
+Nheengatu,possessor,name,45,0
+Nheengatu,adposition,pronoun,275,0
+Nheengatu,adposition,noun,833,4
+Nheengatu,adposition,short,385,3
+Nheengatu,adposition,name,19,0
+North Sami,object,pronoun,11,50
+North Sami,object,noun,139,1037
+North Sami,object,short,87,577
+North Sami,object,name,2,11
+North Sami,possessor,pronoun,121,1
+North Sami,possessor,noun,665,6
+North Sami,possessor,short,446,5
+North Sami,possessor,name,116,0
+North Sami,adposition,pronoun,44,0
+North Sami,adposition,noun,328,40
+North Sami,adposition,short,178,27
+North Sami,adposition,name,18,0
+Northwest Gbaya,object,pronoun,0,2
+Northwest Gbaya,object,noun,2,229
+Northwest Gbaya,object,short,0,169
+Northwest Gbaya,object,name,0,1
+Northwest Gbaya,possessor,pronoun,0,0
+Northwest Gbaya,possessor,noun,2,7
+Northwest Gbaya,possessor,short,2,7
+Northwest Gbaya,possessor,name,0,2
+Northwest Gbaya,adposition,pronoun,0,2
+Northwest Gbaya,adposition,noun,0,83
+Northwest Gbaya,adposition,short,0,62
+Northwest Gbaya,adposition,name,0,10
+Norwegian,object,pronoun,266,3016
+Norwegian,object,noun,177,19996
+Norwegian,object,short,26,6125
+Norwegian,object,name,3,509
+Norwegian,possessor,pronoun,2422,1125
+Norwegian,possessor,noun,4322,1087
+Norwegian,possessor,short,2824,524
+Norwegian,possessor,name,1354,270
+Norwegian,adposition,pronoun,131,2626
+Norwegian,adposition,noun,110,55469
+Norwegian,adposition,short,47,22205
+Norwegian,adposition,name,4,5950
+Old Church Slavonic,object,pronoun,514,2853
+Old Church Slavonic,object,noun,2652,5467
+Old Church Slavonic,object,short,1078,2046
+Old Church Slavonic,object,name,47,142
+Old Church Slavonic,possessor,pronoun,333,3569
+Old Church Slavonic,possessor,noun,355,1882
+Old Church Slavonic,possessor,short,135,730
+Old Church Slavonic,possessor,name,4,29
+Old Church Slavonic,adposition,pronoun,60,2338
+Old Church Slavonic,adposition,noun,154,10765
+Old Church Slavonic,adposition,short,48,4798
+Old Church Slavonic,adposition,name,5,424
+Old East Slavic,object,pronoun,1030,2491
+Old East Slavic,object,noun,7487,9775
+Old East Slavic,object,short,2941,3371
+Old East Slavic,object,name,152,404
+Old East Slavic,possessor,pronoun,2804,3767
+Old East Slavic,possessor,noun,2566,5567
+Old East Slavic,possessor,short,996,1481
+Old East Slavic,possessor,name,32,132
+Old East Slavic,adposition,pronoun,34,5042
+Old East Slavic,adposition,noun,279,44605
+Old East Slavic,adposition,short,103,17092
+Old East Slavic,adposition,name,9,5600
+Old French,object,pronoun,4629,326
+Old French,object,noun,2417,5514
+Old French,object,short,471,874
+Old French,object,name,129,172
+Old French,possessor,pronoun,4666,7
+Old French,possessor,noun,130,2557
+Old French,possessor,short,69,1445
+Old French,possessor,name,41,769
+Old French,adposition,pronoun,1,1506
+Old French,adposition,noun,9,14453
+Old French,adposition,short,0,4967
+Old French,adposition,name,0,1462
+Old Irish,object,pronoun,0,0
+Old Irish,object,noun,0,24
+Old Irish,object,short,0,3
+Old Irish,object,name,0,1
+Old Irish,possessor,pronoun,29,0
+Old Irish,possessor,noun,6,32
+Old Irish,possessor,short,6,16
+Old Irish,possessor,name,0,4
+Old Irish,adposition,pronoun,0,0
+Old Irish,adposition,noun,0,46
+Old Irish,adposition,short,0,13
+Old Irish,adposition,name,0,2
+Old Turkish,object,pronoun,0,0
+Old Turkish,object,noun,5,0
+Old Turkish,object,short,0,0
+Old Turkish,object,name,0,0
+Old Turkish,possessor,pronoun,0,0
+Old Turkish,possessor,noun,1,0
+Old Turkish,possessor,short,1,0
+Old Turkish,possessor,name,1,0
+Old Turkish,adposition,pronoun,0,0
+Old Turkish,adposition,noun,11,0
+Old Turkish,adposition,short,6,0
+Old Turkish,adposition,name,4,0
+Ottoman Turkish,object,pronoun,11,0
+Ottoman Turkish,object,noun,346,5
+Ottoman Turkish,object,short,140,1
+Ottoman Turkish,object,name,3,0
+Ottoman Turkish,possessor,pronoun,16,0
+Ottoman Turkish,possessor,noun,530,183
+Ottoman Turkish,possessor,short,267,134
+Ottoman Turkish,possessor,name,56,10
+Ottoman Turkish,adposition,pronoun,5,0
+Ottoman Turkish,adposition,noun,114,6
+Ottoman Turkish,adposition,short,27,5
+Ottoman Turkish,adposition,name,2,0
+Pashto,object,pronoun,0,2
+Pashto,object,noun,42,0
+Pashto,object,short,14,0
+Pashto,object,name,0,0
+Pashto,possessor,pronoun,3,5
+Pashto,possessor,noun,31,0
+Pashto,possessor,short,19,0
+Pashto,possessor,name,5,0
+Pashto,adposition,pronoun,2,2
+Pashto,adposition,noun,10,58
+Pashto,adposition,short,1,23
+Pashto,adposition,name,0,6
+Paumari,object,pronoun,8,2
+Paumari,object,noun,14,22
+Paumari,object,short,7,1
+Paumari,object,name,0,0
+Paumari,possessor,pronoun,1,0
+Paumari,possessor,noun,8,1
+Paumari,possessor,short,3,1
+Paumari,possessor,name,1,0
+Paumari,adposition,pronoun,0,0
+Paumari,adposition,noun,1,0
+Paumari,adposition,short,1,0
+Paumari,adposition,name,1,0
+Persian,object,pronoun,130,3
+Persian,object,noun,20880,92
+Persian,object,short,5627,19
+Persian,object,name,295,1
+Persian,possessor,pronoun,1,6340
+Persian,possessor,noun,1229,55683
+Persian,possessor,short,533,23585
+Persian,possessor,name,54,3299
+Persian,adposition,pronoun,0,331
+Persian,adposition,noun,12585,62349
+Persian,adposition,short,2719,15927
+Persian,adposition,name,261,1667
+Pesh,object,pronoun,23,0
+Pesh,object,noun,58,3
+Pesh,object,short,32,0
+Pesh,object,name,0,0
+Pesh,possessor,pronoun,0,4
+Pesh,possessor,noun,15,35
+Pesh,possessor,short,11,30
+Pesh,possessor,name,0,0
+Pesh,adposition,pronoun,93,0
+Pesh,adposition,noun,54,0
+Pesh,adposition,short,22,0
+Pesh,adposition,name,0,0
+Phrygian,object,pronoun,0,0
+Phrygian,object,noun,91,16
+Phrygian,object,short,84,4
+Phrygian,object,name,0,0
+Phrygian,possessor,pronoun,2,1
+Phrygian,possessor,noun,9,7
+Phrygian,possessor,short,9,4
+Phrygian,possessor,name,8,4
+Phrygian,adposition,pronoun,0,0
+Phrygian,adposition,noun,0,62
+Phrygian,adposition,short,0,43
+Phrygian,adposition,name,0,34
+Polish,object,pronoun,831,1332
+Polish,object,noun,1718,12910
+Polish,object,short,722,4681
+Polish,object,name,48,288
+Polish,possessor,pronoun,2891,75
+Polish,possessor,noun,207,20675
+Polish,possessor,short,74,9617
+Polish,possessor,name,15,2186
+Polish,adposition,pronoun,0,1913
+Polish,adposition,noun,101,42922
+Polish,adposition,short,15,17128
+Polish,adposition,name,0,2639
+Pomak,object,pronoun,552,249
+Pomak,object,noun,78,1260
+Pomak,object,short,27,650
+Pomak,object,name,1,16
+Pomak,possessor,pronoun,81,187
+Pomak,possessor,noun,8,62
+Pomak,possessor,short,5,28
+Pomak,possessor,name,0,2
+Pomak,adposition,pronoun,0,129
+Pomak,adposition,noun,1,1775
+Pomak,adposition,short,1,1029
+Pomak,adposition,name,0,159
+Portuguese,object,pronoun,1322,1641
+Portuguese,object,noun,366,48181
+Portuguese,object,short,105,5027
+Portuguese,object,name,80,592
+Portuguese,possessor,pronoun,1316,14
+Portuguese,possessor,noun,641,63206
+Portuguese,possessor,short,184,18099
+Portuguese,possessor,name,148,5401
+Portuguese,adposition,pronoun,0,1308
+Portuguese,adposition,noun,7,190182
+Portuguese,adposition,short,2,35122
+Portuguese,adposition,name,0,9706
+Romanian,object,pronoun,8508,1251
+Romanian,object,noun,2601,21702
+Romanian,object,short,1167,7534
+Romanian,object,name,31,278
+Romanian,possessor,pronoun,6774,4711
+Romanian,possessor,noun,146,24203
+Romanian,possessor,short,58,11242
+Romanian,possessor,name,4,1207
+Romanian,adposition,pronoun,0,5854
+Romanian,adposition,noun,51,84265
+Romanian,adposition,short,6,33790
+Romanian,adposition,name,0,5353
+Russian,object,pronoun,1968,1875
+Russian,object,noun,6524,42894
+Russian,object,short,2480,11755
+Russian,object,name,236,825
+Russian,possessor,pronoun,7801,704
+Russian,possessor,noun,1188,104787
+Russian,possessor,short,408,44654
+Russian,possessor,name,58,10627
+Russian,adposition,pronoun,1,5506
+Russian,adposition,noun,323,143685
+Russian,adposition,short,38,45222
+Russian,adposition,name,3,8695
+Sanskrit,object,pronoun,3,0
+Sanskrit,object,noun,8034,1393
+Sanskrit,object,short,3870,648
+Sanskrit,object,name,1,0
+Sanskrit,possessor,pronoun,18,1
+Sanskrit,possessor,noun,5382,626
+Sanskrit,possessor,short,4401,500
+Sanskrit,possessor,name,10,0
+Sanskrit,adposition,pronoun,1,0
+Sanskrit,adposition,noun,232,286
+Sanskrit,adposition,short,130,148
+Sanskrit,adposition,name,1,0
+Scottish Gaelic,object,pronoun,0,286
+Scottish Gaelic,object,noun,1,920
+Scottish Gaelic,object,short,0,227
+Scottish Gaelic,object,name,0,13
+Scottish Gaelic,possessor,pronoun,837,11
+Scottish Gaelic,possessor,noun,2,2285
+Scottish Gaelic,possessor,short,2,1032
+Scottish Gaelic,possessor,name,0,278
+Scottish Gaelic,adposition,pronoun,0,2443
+Scottish Gaelic,adposition,noun,0,7022
+Scottish Gaelic,adposition,short,0,1799
+Scottish Gaelic,adposition,name,0,733
+Serbian,object,pronoun,83,20
+Serbian,object,noun,125,2718
+Serbian,object,short,43,562
+Serbian,object,name,6,72
+Serbian,possessor,pronoun,512,3
+Serbian,possessor,noun,7,5553
+Serbian,possessor,short,3,2419
+Serbian,possessor,name,0,944
+Serbian,adposition,pronoun,0,69
+Serbian,adposition,noun,0,8321
+Serbian,adposition,short,0,2480
+Serbian,adposition,name,0,1034
+Sinhala,object,pronoun,0,0
+Sinhala,object,noun,20,0
+Sinhala,object,short,5,0
+Sinhala,object,name,0,0
+Sinhala,possessor,pronoun,5,0
+Sinhala,possessor,noun,14,0
+Sinhala,possessor,short,8,0
+Sinhala,possessor,name,2,0
+Sinhala,adposition,pronoun,0,0
+Sinhala,adposition,noun,13,0
+Sinhala,adposition,short,5,0
+Sinhala,adposition,name,2,0
+Skolt Sami,object,pronoun,11,5
+Skolt Sami,object,noun,59,33
+Skolt Sami,object,short,46,23
+Skolt Sami,object,name,0,0
+Skolt Sami,possessor,pronoun,3,0
+Skolt Sami,possessor,noun,14,0
+Skolt Sami,possessor,short,14,0
+Skolt Sami,possessor,name,1,0
+Skolt Sami,adposition,pronoun,3,0
+Skolt Sami,adposition,noun,14,6
+Skolt Sami,adposition,short,6,4
+Skolt Sami,adposition,name,0,0
+Slovak,object,pronoun,609,355
+Slovak,object,noun,531,3059
+Slovak,object,short,196,954
+Slovak,object,name,65,106
+Slovak,possessor,pronoun,914,5
+Slovak,possessor,noun,229,3550
+Slovak,possessor,short,202,1429
+Slovak,possessor,name,167,227
+Slovak,adposition,pronoun,0,554
+Slovak,adposition,noun,1,7322
+Slovak,adposition,short,0,2906
+Slovak,adposition,name,0,526
+Slovenian,object,pronoun,2553,238
+Slovenian,object,noun,2076,7882
+Slovenian,object,short,812,1630
+Slovenian,object,name,95,102
+Slovenian,possessor,pronoun,2452,68
+Slovenian,possessor,noun,42,10864
+Slovenian,possessor,short,20,4321
+Slovenian,possessor,name,6,701
+Slovenian,adposition,pronoun,0,718
+Slovenian,adposition,noun,3,25176
+Slovenian,adposition,short,0,7793
+Slovenian,adposition,name,0,1623
+Soi,object,pronoun,1,0
+Soi,object,noun,3,0
+Soi,object,short,1,0
+Soi,object,name,0,0
+Soi,possessor,pronoun,0,1
+Soi,possessor,noun,1,1
+Soi,possessor,short,0,1
+Soi,possessor,name,0,0
+Soi,adposition,pronoun,0,0
+Soi,adposition,noun,0,1
+Soi,adposition,short,0,1
+Soi,adposition,name,0,0
+South Levantine Arabic,object,pronoun,0,14
+South Levantine Arabic,object,noun,3,35
+South Levantine Arabic,object,short,0,13
+South Levantine Arabic,object,name,0,2
+South Levantine Arabic,possessor,pronoun,0,13
+South Levantine Arabic,possessor,noun,1,36
+South Levantine Arabic,possessor,short,1,22
+South Levantine Arabic,possessor,name,0,2
+South Levantine Arabic,adposition,pronoun,0,8
+South Levantine Arabic,adposition,noun,0,49
+South Levantine Arabic,adposition,short,0,22
+South Levantine Arabic,adposition,name,0,1
+Spanish,object,pronoun,2018,975
+Spanish,object,noun,223,30212
+Spanish,object,short,16,2437
+Spanish,object,name,2,449
+Spanish,possessor,pronoun,9966,46
+Spanish,possessor,noun,333,51765
+Spanish,possessor,short,65,16411
+Spanish,possessor,name,10,6924
+Spanish,adposition,pronoun,14,1318
+Spanish,adposition,noun,329,128706
+Spanish,adposition,short,49,28700
+Spanish,adposition,name,0,13749
+Spanish Sign Language,object,pronoun,1,2
+Spanish Sign Language,object,noun,45,44
+Spanish Sign Language,object,short,30,25
+Spanish Sign Language,object,name,0,0
+Spanish Sign Language,possessor,pronoun,0,1
+Spanish Sign Language,possessor,noun,6,14
+Spanish Sign Language,possessor,short,4,9
+Spanish Sign Language,possessor,name,0,0
+Spanish Sign Language,adposition,pronoun,0,1
+Spanish Sign Language,adposition,noun,1,5
+Spanish Sign Language,adposition,short,0,3
+Spanish Sign Language,adposition,name,0,0
+Swedish,object,pronoun,45,1755
+Swedish,object,noun,112,7026
+Swedish,object,short,27,2125
+Swedish,object,name,3,142
+Swedish,possessor,pronoun,2083,7
+Swedish,possessor,noun,2009,33
+Swedish,possessor,short,1487,19
+Swedish,possessor,name,374,0
+Swedish,adposition,pronoun,18,976
+Swedish,adposition,noun,55,18750
+Swedish,adposition,short,17,6702
+Swedish,adposition,name,0,832
+Swedish Sign Language,object,pronoun,4,5
+Swedish Sign Language,object,noun,5,45
+Swedish Sign Language,object,short,4,24
+Swedish Sign Language,object,name,0,0
+Swedish Sign Language,possessor,pronoun,10,2
+Swedish Sign Language,possessor,noun,3,2
+Swedish Sign Language,possessor,short,1,2
+Swedish Sign Language,possessor,name,0,0
+Swedish Sign Language,adposition,pronoun,0,1
+Swedish Sign Language,adposition,noun,0,13
+Swedish Sign Language,adposition,short,0,9
+Swedish Sign Language,adposition,name,0,0
+Swiss German,object,pronoun,19,3
+Swiss German,object,noun,26,4
+Swiss German,object,short,4,2
+Swiss German,object,name,0,0
+Swiss German,possessor,pronoun,1,0
+Swiss German,possessor,noun,1,47
+Swiss German,possessor,short,0,25
+Swiss German,possessor,name,0,16
+Swiss German,adposition,pronoun,0,12
+Swiss German,adposition,noun,0,113
+Swiss German,adposition,short,0,45
+Swiss German,adposition,name,0,22
+Tagalog,object,pronoun,1,13
+Tagalog,object,noun,0,75
+Tagalog,object,short,0,50
+Tagalog,object,name,0,6
+Tagalog,possessor,pronoun,0,2
+Tagalog,possessor,noun,5,29
+Tagalog,possessor,short,0,17
+Tagalog,possessor,name,0,4
+Tagalog,adposition,pronoun,0,1
+Tagalog,adposition,noun,1,303
+Tagalog,adposition,short,1,187
+Tagalog,adposition,name,0,36
+Tamil,object,pronoun,32,0
+Tamil,object,noun,591,1
+Tamil,object,short,234,1
+Tamil,object,name,28,0
+Tamil,possessor,pronoun,34,1
+Tamil,possessor,noun,473,1
+Tamil,possessor,short,389,1
+Tamil,possessor,name,360,0
+Tamil,adposition,pronoun,19,0
+Tamil,adposition,noun,296,1
+Tamil,adposition,short,109,0
+Tamil,adposition,name,43,0
+Tatar,object,pronoun,2,0
+Tatar,object,noun,90,0
+Tatar,object,short,26,0
+Tatar,object,name,0,0
+Tatar,possessor,pronoun,11,0
+Tatar,possessor,noun,56,0
+Tatar,possessor,short,25,0
+Tatar,possessor,name,9,0
+Tatar,adposition,pronoun,2,0
+Tatar,adposition,noun,42,0
+Tatar,adposition,short,10,0
+Tatar,adposition,name,1,0
+Teko,object,pronoun,0,3
+Teko,object,noun,107,78
+Teko,object,short,77,62
+Teko,object,name,0,1
+Teko,possessor,pronoun,3,0
+Teko,possessor,noun,37,26
+Teko,possessor,short,34,26
+Teko,possessor,name,7,0
+Teko,adposition,pronoun,0,0
+Teko,adposition,noun,60,1
+Teko,adposition,short,39,1
+Teko,adposition,name,1,0
+Telugu,object,pronoun,150,0
+Telugu,object,noun,316,2
+Telugu,object,short,209,2
+Telugu,object,name,17,0
+Telugu,possessor,pronoun,146,1
+Telugu,possessor,noun,56,1
+Telugu,possessor,short,40,1
+Telugu,possessor,name,3,0
+Telugu,adposition,pronoun,13,0
+Telugu,adposition,noun,38,0
+Telugu,adposition,short,25,0
+Telugu,adposition,name,11,0
+Telugu English,object,pronoun,5,2
+Telugu English,object,noun,43,2
+Telugu English,object,short,30,2
+Telugu English,object,name,0,0
+Telugu English,possessor,pronoun,12,0
+Telugu English,possessor,noun,11,2
+Telugu English,possessor,short,6,2
+Telugu English,possessor,name,0,0
+Telugu English,adposition,pronoun,1,0
+Telugu English,adposition,noun,2,2
+Telugu English,adposition,short,2,0
+Telugu English,adposition,name,0,0
+Thai,object,pronoun,2,72
+Thai,object,noun,39,1280
+Thai,object,short,3,552
+Thai,object,name,0,51
+Thai,possessor,pronoun,0,0
+Thai,possessor,noun,14,710
+Thai,possessor,short,0,308
+Thai,possessor,name,0,145
+Thai,adposition,pronoun,0,139
+Thai,adposition,noun,2,1884
+Thai,adposition,short,1,556
+Thai,adposition,name,0,257
+Tswana,object,pronoun,0,0
+Tswana,object,noun,0,8
+Tswana,object,short,0,6
+Tswana,object,name,0,0
+Tswana,possessor,pronoun,0,6
+Tswana,possessor,noun,0,2
+Tswana,possessor,short,0,2
+Tswana,possessor,name,0,2
+Tswana,adposition,pronoun,0,0
+Tswana,adposition,noun,0,0
+Tswana,adposition,short,0,0
+Tswana,adposition,name,0,0
+Tupinamba,object,pronoun,1,0
+Tupinamba,object,noun,124,57
+Tupinamba,object,short,79,36
+Tupinamba,object,name,2,4
+Tupinamba,possessor,pronoun,6,0
+Tupinamba,possessor,noun,135,44
+Tupinamba,possessor,short,100,39
+Tupinamba,possessor,name,23,2
+Tupinamba,adposition,pronoun,0,0
+Tupinamba,adposition,noun,168,6
+Tupinamba,adposition,short,106,4
+Tupinamba,adposition,name,3,0
+Turkish,object,pronoun,955,164
+Turkish,object,noun,24525,510
+Turkish,object,short,7949,320
+Turkish,object,name,419,14
+Turkish,possessor,pronoun,911,23
+Turkish,possessor,noun,21120,81
+Turkish,possessor,short,12425,60
+Turkish,possessor,name,2959,14
+Turkish,adposition,pronoun,280,0
+Turkish,adposition,noun,9672,8
+Turkish,adposition,short,3091,2
+Turkish,adposition,name,388,0
+Turkish German,object,pronoun,110,61
+Turkish German,object,noun,876,309
+Turkish German,object,short,379,74
+Turkish German,object,name,40,6
+Turkish German,possessor,pronoun,179,5
+Turkish German,possessor,noun,106,12
+Turkish German,possessor,short,87,7
+Turkish German,possessor,name,25,4
+Turkish German,adposition,pronoun,149,53
+Turkish German,adposition,noun,199,756
+Turkish German,adposition,short,91,162
+Turkish German,adposition,name,16,62
+Ukrainian,object,pronoun,435,398
+Ukrainian,object,noun,855,5195
+Ukrainian,object,short,335,1294
+Ukrainian,object,name,20,66
+Ukrainian,possessor,pronoun,1106,88
+Ukrainian,possessor,noun,21,9467
+Ukrainian,possessor,short,5,3567
+Ukrainian,possessor,name,1,891
+Ukrainian,adposition,pronoun,0,757
+Ukrainian,adposition,noun,6,12856
+Ukrainian,adposition,short,1,3954
+Ukrainian,adposition,name,0,616
+Umbrian,object,pronoun,2,1
+Umbrian,object,noun,72,2
+Umbrian,object,short,47,0
+Umbrian,object,name,0,0
+Umbrian,possessor,pronoun,0,0
+Umbrian,possessor,noun,4,16
+Umbrian,possessor,short,3,8
+Umbrian,possessor,name,0,2
+Umbrian,adposition,pronoun,0,0
+Umbrian,adposition,noun,39,17
+Umbrian,adposition,short,10,7
+Umbrian,adposition,name,5,2
+Upper Sorbian,object,pronoun,8,5
+Upper Sorbian,object,noun,104,208
+Upper Sorbian,object,short,18,30
+Upper Sorbian,object,name,1,4
+Upper Sorbian,possessor,pronoun,76,1
+Upper Sorbian,possessor,noun,20,439
+Upper Sorbian,possessor,short,10,208
+Upper Sorbian,possessor,name,3,69
+Upper Sorbian,adposition,pronoun,0,8
+Upper Sorbian,adposition,noun,0,932
+Upper Sorbian,adposition,short,0,232
+Upper Sorbian,adposition,name,0,70
+Urdu,object,pronoun,333,13
+Urdu,object,noun,4282,130
+Urdu,object,short,1042,1
+Urdu,object,name,78,0
+Urdu,possessor,pronoun,626,10
+Urdu,possessor,noun,6013,37
+Urdu,possessor,short,2006,16
+Urdu,possessor,name,533,6
+Urdu,adposition,pronoun,1925,32
+Urdu,adposition,noun,16954,203
+Urdu,adposition,short,4550,98
+Urdu,adposition,name,1269,17
+Uyghur,object,pronoun,91,0
+Uyghur,object,noun,1668,2
+Uyghur,object,short,720,1
+Uyghur,object,name,2,0
+Uyghur,possessor,pronoun,209,0
+Uyghur,possessor,noun,1145,3
+Uyghur,possessor,short,694,3
+Uyghur,possessor,name,11,0
+Uyghur,adposition,pronoun,27,0
+Uyghur,adposition,noun,343,1
+Uyghur,adposition,short,136,0
+Uyghur,adposition,name,1,0
+Uzbek,object,pronoun,17,0
+Uzbek,object,noun,193,0
+Uzbek,object,short,65,0
+Uzbek,object,name,6,0
+Uzbek,possessor,pronoun,39,0
+Uzbek,possessor,noun,167,1
+Uzbek,possessor,short,95,0
+Uzbek,possessor,name,26,0
+Uzbek,adposition,pronoun,6,0
+Uzbek,adposition,noun,133,0
+Uzbek,adposition,short,36,0
+Uzbek,adposition,name,3,0
+Veps,object,pronoun,1,2
+Veps,object,noun,1,49
+Veps,object,short,0,15
+Veps,object,name,0,0
+Veps,possessor,pronoun,24,0
+Veps,possessor,noun,31,2
+Veps,possessor,short,17,2
+Veps,possessor,name,8,0
+Veps,adposition,pronoun,2,1
+Veps,adposition,noun,12,0
+Veps,adposition,short,5,0
+Veps,adposition,name,0,0
+Vietnamese,object,pronoun,1,14
+Vietnamese,object,noun,12,4037
+Vietnamese,object,short,6,1539
+Vietnamese,object,name,2,113
+Vietnamese,possessor,pronoun,0,8
+Vietnamese,possessor,noun,23,2567
+Vietnamese,possessor,short,14,1312
+Vietnamese,possessor,name,0,309
+Vietnamese,adposition,pronoun,0,20
+Vietnamese,adposition,noun,4,2645
+Vietnamese,adposition,short,1,847
+Vietnamese,adposition,name,0,213
+Warlpiri,object,pronoun,5,2
+Warlpiri,object,noun,36,7
+Warlpiri,object,short,34,6
+Warlpiri,object,name,0,0
+Warlpiri,possessor,pronoun,0,0
+Warlpiri,possessor,noun,0,2
+Warlpiri,possessor,short,0,2
+Warlpiri,possessor,name,0,0
+Warlpiri,adposition,pronoun,0,0
+Warlpiri,adposition,noun,1,0
+Warlpiri,adposition,short,1,0
+Warlpiri,adposition,name,0,0
+Welsh,object,pronoun,13,7
+Welsh,object,noun,3,347
+Welsh,object,short,1,58
+Welsh,object,name,0,11
+Welsh,possessor,pronoun,657,101
+Welsh,possessor,noun,4,3233
+Welsh,possessor,short,3,1220
+Welsh,possessor,name,0,416
+Welsh,adposition,pronoun,0,539
+Welsh,adposition,noun,2,4815
+Welsh,adposition,short,1,877
+Welsh,adposition,name,0,279
+Western Armenian,object,pronoun,112,86
+Western Armenian,object,noun,2904,1938
+Western Armenian,object,short,934,275
+Western Armenian,object,name,52,33
+Western Armenian,possessor,pronoun,1025,0
+Western Armenian,possessor,noun,5515,132
+Western Armenian,possessor,short,2694,32
+Western Armenian,possessor,name,704,3
+Western Armenian,adposition,pronoun,136,9
+Western Armenian,adposition,noun,3361,593
+Western Armenian,adposition,short,1005,243
+Western Armenian,adposition,name,202,26
+Western Sierra Puebla Nahuatl,object,pronoun,7,4
+Western Sierra Puebla Nahuatl,object,noun,20,311
+Western Sierra Puebla Nahuatl,object,short,0,72
+Western Sierra Puebla Nahuatl,object,name,0,7
+Western Sierra Puebla Nahuatl,possessor,pronoun,7,1
+Western Sierra Puebla Nahuatl,possessor,noun,9,162
+Western Sierra Puebla Nahuatl,possessor,short,5,46
+Western Sierra Puebla Nahuatl,possessor,name,0,5
+Western Sierra Puebla Nahuatl,adposition,pronoun,0,13
+Western Sierra Puebla Nahuatl,adposition,noun,0,122
+Western Sierra Puebla Nahuatl,adposition,short,0,60
+Western Sierra Puebla Nahuatl,adposition,name,0,7
+Wolof,object,pronoun,600,463
+Wolof,object,noun,46,1650
+Wolof,object,short,8,432
+Wolof,object,name,3,121
+Wolof,possessor,pronoun,341,2
+Wolof,possessor,noun,9,1471
+Wolof,possessor,short,6,727
+Wolof,possessor,name,0,312
+Wolof,adposition,pronoun,0,68
+Wolof,adposition,noun,0,1862
+Wolof,adposition,short,0,363
+Wolof,adposition,name,0,171
+Xavante,object,pronoun,0,0
+Xavante,object,noun,45,22
+Xavante,object,short,29,5
+Xavante,object,name,0,0
+Xavante,possessor,pronoun,1,0
+Xavante,possessor,noun,25,16
+Xavante,possessor,short,24,14
+Xavante,possessor,name,0,0
+Xavante,adposition,pronoun,3,0
+Xavante,adposition,noun,82,3
+Xavante,adposition,short,51,3
+Xavante,adposition,name,0,0
+Xibe,object,pronoun,26,0
+Xibe,object,noun,886,0
+Xibe,object,short,279,0
+Xibe,object,name,4,0
+Xibe,possessor,pronoun,93,0
+Xibe,possessor,noun,1280,0
+Xibe,possessor,short,616,0
+Xibe,possessor,name,68,0
+Xibe,adposition,pronoun,21,0
+Xibe,adposition,noun,1377,0
+Xibe,adposition,short,394,0
+Xibe,adposition,name,53,0
+Yakut,object,pronoun,2,0
+Yakut,object,noun,115,4
+Yakut,object,short,67,0
+Yakut,object,name,3,0
+Yakut,possessor,pronoun,14,0
+Yakut,possessor,noun,2,0
+Yakut,possessor,short,2,0
+Yakut,possessor,name,2,0
+Yakut,adposition,pronoun,0,0
+Yakut,adposition,noun,1,0
+Yakut,adposition,short,0,0
+Yakut,adposition,name,0,0
+Yoruba,object,pronoun,9,126
+Yoruba,object,noun,15,309
+Yoruba,object,short,6,112
+Yoruba,object,name,1,4
+Yoruba,possessor,pronoun,1,132
+Yoruba,possessor,noun,10,267
+Yoruba,possessor,short,10,165
+Yoruba,possessor,name,1,18
+Yoruba,adposition,pronoun,2,100
+Yoruba,adposition,noun,6,336
+Yoruba,adposition,short,4,131
+Yoruba,adposition,name,0,10
+Yupik,object,pronoun,0,0
+Yupik,object,noun,54,62
+Yupik,object,short,26,11
+Yupik,object,name,0,0
+Yupik,possessor,pronoun,1,0
+Yupik,possessor,noun,41,23
+Yupik,possessor,short,2,11
+Yupik,possessor,name,0,0
+Yupik,adposition,pronoun,0,0
+Yupik,adposition,noun,0,0
+Yupik,adposition,short,0,0
+Yupik,adposition,name,0,0
+Zaar,object,pronoun,4,304
+Zaar,object,noun,1,596
+Zaar,object,short,1,384
+Zaar,object,name,0,24
+Zaar,possessor,pronoun,2,160
+Zaar,possessor,noun,2,119
+Zaar,possessor,short,1,73
+Zaar,possessor,name,0,19
+Zaar,adposition,pronoun,0,45
+Zaar,adposition,noun,0,336
+Zaar,adposition,short,0,178
+Zaar,adposition,name,0,31
