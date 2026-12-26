@@ -69,6 +69,7 @@ import empirical_examples
 import fronted_verbs
 import gaps
 import antecedents
+import bound
 import irreflexive
 import meanings
 import reciprocals
@@ -763,6 +764,11 @@ class Arrows(unittest.TestCase):
         m = meanings                                                                    # if pronouns could be passed on, Per would be possible in both
         ham, hans = [(m.PASSED, m.pronoun('Per', True)[0][1])], [(m.W(m.XP, m.PASSED), m.his('Per', True)[0][1])]
         self.assertEqual([{m.people(x) for x in m.interpret(m.S[f'Jon ba Per snakke om {s}'][0], i)} for s, i in (('_', ham), ('grammatikken _s', hans))], [{'Per'}] * 2)
+
+    def test_bound(self):
+        self.assertEqual(bound.failures(), [])
+        self.assertFalse(bound.bound('Every man reads his book', condition=True))
+        self.assertEqual([s for s in bound.BOUND if bool(bound.bound(s, order=False)) != bound.BOUND[s]], ['His mother loves everyone'])
 
     def test_reflexives(self):
         self.assertEqual(reflexives.failures(), [])

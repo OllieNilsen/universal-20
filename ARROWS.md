@@ -2043,7 +2043,46 @@ The second only composes the first with what comes later. So passing on adds not
 - Jacobson's shift gives a word a second entry, for a pronoun. The entries for passing on do not get one. This is the same statement as the previous one, seen from the verb.
 - *Bak* hands its argument to the verb's phrase, which has a subject, and *omtaler av* to the noun phrase, which does not. This is why *bak ham* is out with Per, and *omtaler av ham* is not out with Jon. It is in the types for these words, and not explained.
 
-*What this does not do.* The pronoun refers to a given person, z. A pronoun that is bound by *ingen* or *alle* needs either variables, as in finding 66, or that words also pass on that a pronoun is lacking, which is what Jacobson does. That would be passing on without limits, unlike that for *seg*, and has not been tried. *Vi fortalte Jon om seg selv*, with Jon, is not covered either: it needs a reading where the antecedent is an object.
+*What this does not do.* The pronoun refers to a given person, z. A pronoun that is bound by *ingen* or *alle* needs either variables, as in finding 66, or that words also pass on that a pronoun is lacking, which is what Jacobson does. That would be passing on without limits, unlike that for *seg*. Finding 69 takes the first way. *Vi fortalte Jon om seg selv*, with Jon, is not covered either: it needs a reading where the antecedent is an object.
+
+**69. Bound pronouns** (`python/bound.py`). In finding 68, a pronoun refers to a given person. This finding is about *Every man thinks that Mary praised him*, where *him* varies with *every man*.
+
+*Two ways.* In Jacobson's variable-free semantics, each word on the way passes on that a pronoun is lacking. In our terms, that is what words do for *seg*, but then every word has to do it, across finite clauses too, and once more for each further pronoun. The other way has variables: the meaning of a pronoun depends on an assignment, and types do not see this. The second is taken here. Barker (2002) shows that the first needs two more operations for *Everyone's mother loves him*, and that these let \**His mother loves everyone* in again.
+
+*How it works.* All meanings depend on an assignment. A quantifier with variable i takes a phrase P, and says that for every a, P(a) holds when i is a. Derivations are as in finding 68, and nothing is added to the types for pronouns.
+
+| | Bound, derived | Reported |
+|---|---|---|
+| *Every candidate praises him* | no | no |
+| *Every man thinks that Mary praised him* | yes | yes |
+| *Every man asked Mary to talk about him* | yes | yes |
+| *Every man reads his book* | yes, but no for Norwegian *hans* | the same |
+| *Every candidate thinks that he praised him*, both bound | no | no |
+| *Every man believes that no man praised him* | yes | yes |
+| *We told every man that Mary praised him* | yes | yes |
+| *Everyone's mother loves him* | yes | yes |
+| *Everyone's mother's dog loves him* | yes | yes |
+| *A man from every city loves it* | yes | yes |
+| *His mother loves everyone* | no, with the condition below | no |
+| *No man won, and he cried* | no | no |
+
+*What comes for free.*
+
+- *Principle B*: Jacobson's condition compares people and not variables. So it excludes the first sentence, where the pronoun is bound, and also the fifth, where the two pronouns are bound by the same quantifier at a distance. This is her argument against accounts with coindexation, which need something extra for the fifth.
+- *Binding out of noun phrases*: *everyone's* takes the noun and then the verb phrase, as *sin* does, and *a man from* passes on that its object is lacking, as nouns do in finding 63. So both quantifiers have the verb phrase in what they take. There is no need for c-command, which Barker (2012) argues against on other grounds. *Everyone's mother's dog* needs no more than *everyone's mother*.
+- *No man won, and he cried*: *no man* only takes *won*.
+
+*What does not: crossover.* I expected that *everyone* could not bind *his* in *His mother loves everyone*, since it only asks for the verb. This was wrong. *Loves everyone* then takes its subject, and the subject has a pronoun in it that also depends on the assignment, so it gets caught. It cannot simply be excluded that a quantifier binds into what its phrase takes later, since *every man* does so in *We told every man that Mary praised him*. What separates the two is order:
+
+> A quantifier only binds pronouns that come after it.
+
+This is also enough if objects can have scope over the subject. Shan and Barker (2006) derive crossover from evaluation from left to right, and this is the same idea. It fits our system, where the listener hears one word at a time: when a pronoun is heard, there has to be something for it to refer to. But it is a condition on meanings here, and it is not derived from the rules.
+
+*A known problem for order.* In *His mother, every man loves*, the pronoun comes first and can still be bound. With the condition as it is, this is excluded. It has not been tried. The same question arises for fronted phrases with *sin*.
+
+*Exceptions.* For *Every man believes that no man praised him*, the program leaves each man out of *no man* when it is about him. Jacobson notes this for her own account, and does not know if it is right. It follows from leaving out people for whom the meaning is not defined.
+
+*Read:* Barker (2002), *Remark on Jacobson 1999*, the first sections. Barker (2012), *Quantificational binding does not require c-command*, and Shan and Barker (2006), *Explaining crossover and superiority as left-to-right evaluation*, only in summaries. The first, fifth and sixth sentences are adapted from Jacobson's handout, and *everyone's mother*, *his mother* and *every city* from Barker. The judgements for the rest are the usual ones, and have no source here.
 
 ## Next
 
