@@ -63,9 +63,9 @@ A type is a syntactic category which also says what the expression selects. I wi
 
 The arrow is the implication of linear logic \citep{girard1987}. That is, $A\wants B$ can be read as `if there is an $A$, there is a $B$', with the proviso that the $A$ is used up in the process. In linear logic, everything has to be used exactly once, and this is what makes it suitable for syntax: a noun that has been taken by one adjective cannot be taken by another as well, and no word can be left over. Note that the arrow does not say on which side the argument is found, and that there is only one arrow. In this respect, it differs from the two slashes of categorial grammar, where $B/A$ wants an $A$ on its right, and $A\backslash B$ wants one on its left \citep{lambek1958}.
 
-We will need two more ways of making types. First, if $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. A noun phrase, for instance, is a domain if its words cannot be mixed with those of the clause. I will come back to this in section~\ref{sec:domains}.
+Apart from the arrow, there are two ways of making types, and there will be no others. First, if $A$ is a type, $\dom A$ is the type of a finished domain that gives an $A$. A noun phrase, for instance, is a domain if its words cannot be mixed with those of the clause. I will come back to this in section~\ref{sec:domains}.
 
-Second, if $F$ is a functor, $\marked{F}$ is the type of a functor that can be kept. As we have seen, the leading idea is that functors cannot be kept, so this is an exception, and it has to be stated in the lexicon for each word that has it. The reason for having it is that there are languages where a finite verb can precede an adverb while its object follows the adverb, as in French. This is what is usually described as head movement. The spade is an arbitrary symbol, and I will refer to it as a \emph{mark}. It comes with a rule of its own, and I postpone both the rule and the discussion to section~\ref{sec:wait}. Until then, all functors are without a mark.
+Second, if $F$ is a functor, $\marked{F}$ is the type of a functor that can be kept. As we have seen, the leading idea is that functors cannot be kept, so this is an exception, and it has to be stated in the lexicon for each word that has it. The reason for having it is that there are languages where a finite verb can precede an adverb while its object follows the adverb, as in French. This is what is usually described as head movement. The spade is an arbitrary symbol, and I will refer to it as a \emph{mark}. I return to it in section~\ref{sec:wait}, and until then, the examples only contain functors without a mark.
 
 An expression \emph{can wait} if its type is an atom, or $\dom A$, or $\marked{F}$. In other words, the only things that cannot wait are functors without a mark.
 
@@ -109,7 +109,7 @@ The idea of dividing the left side in this way is not new. In logic, zones have 
 
 \subsection{Rules}
 
-The rules are given in table~\ref{tab:rules}. Each line corresponds to a rule of inference in the sense of the previous section, with the conclusion in the second column and the premises in the third.
+The rules are given in table~\ref{tab:rules}. These are all the rules that there are, and nothing will be added to them later. Each line corresponds to a rule of inference in the sense of the previous section, with the conclusion in the second column and the premises in the third.
 
 \begin{table}[t]
 \centering
@@ -123,6 +123,7 @@ The rules are given in table~\ref{tab:rules}. Each line corresponds to a rule of
 \rn{Fit} & $\use{\cdot}{A}{\cdot}{A}$ & & \\
 \rn{End} & $\seq{A}{\cdot}{A}$ & & \\
 \midrule
+\rn{Act} & $\use{\Delta}{\marked{F}}{\Omega}{B}$ & $\use{\Delta}{F}{\Omega}{B}$ & \\
 \rn{Domain} & $\seq{\Delta}{\Omega,\Omega'}{B}$ & $\seq{\cdot}{\Omega}{\dom A}$ \ and \ $\use{\Delta}{A}{\Omega'}{B}$ & \\
 \bottomrule
 \end{tabular}
@@ -130,9 +131,9 @@ The rules are given in table~\ref{tab:rules}. Each line corresponds to a rule of
 \label{tab:rules}
 \end{table}
 
-The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor without a mark, and this is how the principle in \eqref{ex:principle} is expressed. The two central rules, then, are \rn{Ask} and \rn{Keep}, and as long as there are no marks, an expression that is subject to one of them is not subject to the other. The last rule, \rn{Domain}, will be discussed in section~\ref{sec:domains}. The only rule that is not in the table is the one for marked functors, which is added in section~\ref{sec:wait}.
+The rules can be read as instructions. A word is heard, and is then in use. If it is a functor, it asks for its argument. The argument has to be made from some of what has been kept and from the words that come next. When this has been done, what the functor gives is in use, and one goes on with the rest. What is in use may also be exactly what was wanted, and then we are done. If it is something that can wait, it can be kept. There is no rule for keeping a functor without a mark, and this is how the principle in \eqref{ex:principle} is expressed. The two central rules, then, are \rn{Ask} and \rn{Keep}, and as long as there are no marks, an expression that is subject to one of them is not subject to the other. The last two rules are for the two kinds of types that were added to the arrow. \rn{Act} says that when a functor with a mark is in use, the mark can be ignored, and \rn{Domain} says that a finished domain can be used as what it gives. They will be discussed in sections~\ref{sec:wait} and~\ref{sec:domains}.
 
-Two of the rules, \rn{Fit} and \rn{End}, have no premises, and this is where branches end. The others are all about what is on the left of the turnstile. \rn{Ask} is the left rule ${\wants}$L from section~\ref{sec:sequents}. All that is different is that the material for the argument is taken from both zones, and that what comes from $\Omega$ is what comes next. In the same way, \rn{Domain} contains a left rule for $\dom$.\footnote{The left rule for $\dom$ would lead from $\use{\Delta}{A}{\Omega'}{B}$ to $\use{\Delta}{\dom A}{\Omega'}{B}$. \rn{Domain} puts this together with a proof of $\dom A$. The combination of the two is an instance of cut, which is discussed in section~\ref{sec:cut}.} The rule for marked functors is a left rule too. There are no right rules at all. In particular, there is no ${\wants}$R, and hence no hypothetical reasoning. This is why A-bar dependencies are beyond the reach of the system as it stands. A string can only be shown to be a functor if this is what some word is or gives. It also matters for single words. In the Lambek calculus, for instance, an expression of type $a$ is also something that asks for whatever wants an $a$. This is known as type lifting, and it requires a right rule. Here, an expression only has such a type if the lexicon says so. This will be important in sections~\ref{sec:u20} and~\ref{sec:holmberg}.
+Two of the rules, \rn{Fit} and \rn{End}, have no premises, and this is where branches end. The others are all about what is on the left of the turnstile. \rn{Ask} is the left rule ${\wants}$L from section~\ref{sec:sequents}. All that is different is that the material for the argument is taken from both zones, and that what comes from $\Omega$ is what comes next. In the same way, \rn{Act} is a left rule for the mark, and \rn{Domain} contains one for $\dom$.\footnote{The left rule for $\dom$ would lead from $\use{\Delta}{A}{\Omega'}{B}$ to $\use{\Delta}{\dom A}{\Omega'}{B}$. \rn{Domain} puts this together with a proof of $\dom A$. The combination of the two is an instance of cut, which is discussed in section~\ref{sec:cut}.} There are no right rules at all. In particular, there is no ${\wants}$R, and hence no hypothetical reasoning. This is why A-bar dependencies are beyond the reach of the system as it stands. A string can only be shown to be a functor if this is what some word is or gives. It also matters for single words. In the Lambek calculus, for instance, an expression of type $a$ is also something that asks for whatever wants an $a$. This is known as type lifting, and it requires a right rule. Here, an expression only has such a type if the lexicon says so. This will be important in sections~\ref{sec:u20} and~\ref{sec:holmberg}.
 
 \rn{Hear} and \rn{Keep} do not mention any connective. They merely say where a type is. In Gentzen's terminology, rules that are not about connectives are called \emph{structural}, so I should make clear what I mean when I say that there are no structural rules here. I mean that no rule copies a word, deletes a word, or changes the order of the words to come. What has been kept does lack an order, but a word can only get there by being heard, in its turn.
 
@@ -185,7 +186,7 @@ Proofs are convenient for showing what follows from the rules, but they are not 
 
 \begin{enumerate}
 \item If it is what the last open argument asks for, that argument is supplied, and what the functor then gives is made.
-\item If it is a functor $A\wants B$, an open argument $A$ is added on top of the others.
+\item If it is a functor $A\wants B$, with or without a mark, an open argument $A$ is added on top of the others.
 \item If it can wait, it is kept.
 \end{enumerate}
 
@@ -223,9 +224,9 @@ $\seq{\Delta}{\Omega}{A}$ can be proved iff a listener who has kept $\Delta$ and
 \end{theorem}
 
 \begin{proof}
-From proofs to listeners, by induction on the proof. \rn{End} and \rn{Fit} supply the argument, and \rn{Hear} and \rn{Keep} are steps of the listener. In \rn{Ask}, with $A'\wants C$ in use, the listener adds an open argument $A'$. By induction, it can be supplied by hearing $\Omega$ and using $\Delta$. Now there is a $C$, and the former open argument is the last one again. By induction, it can be supplied by hearing $\Omega'$ and using $\Delta'$. \rn{Domain} is the same, with an empty $\Delta$.
+From proofs to listeners, by induction on the proof. \rn{End} and \rn{Fit} supply the argument, and \rn{Hear}, \rn{Keep} and \rn{Act} are steps of the listener. In \rn{Ask}, with $A'\wants C$ in use, the listener adds an open argument $A'$. By induction, it can be supplied by hearing $\Omega$ and using $\Delta$. Now there is a $C$, and the former open argument is the last one again. By induction, it can be supplied by hearing $\Omega'$ and using $\Delta'$. \rn{Domain} is the same, with an empty $\Delta$.
 
-From listeners to proofs, by induction on the number of steps from when $A$ is asked for until it is supplied. The open arguments form a stack, so everything that is asked for in between is also supplied in between. The words heard from when such an argument is asked for until it is supplied form an unbroken part of $\Omega$. The listener uses some of what was kept before it, and leaves nothing that was kept after it. By induction, there is a proof of it from just this. This is the first premise of \rn{Ask} or \rn{Domain}, and what remains is the second. The other steps are \rn{Hear}, \rn{Keep}, \rn{Fit} and \rn{End}.
+From listeners to proofs, by induction on the number of steps from when $A$ is asked for until it is supplied. The open arguments form a stack, so everything that is asked for in between is also supplied in between. The words heard from when such an argument is asked for until it is supplied form an unbroken part of $\Omega$. The listener uses some of what was kept before it, and leaves nothing that was kept after it. By induction, there is a proof of it from just this. This is the first premise of \rn{Ask} or \rn{Domain}, and what remains is the second. The other steps are \rn{Hear}, \rn{Keep}, \rn{Act}, \rn{Fit} and \rn{End}.
 \end{proof}
 
 The stack of open arguments, then, is nothing but proofs inside proofs, and the second condition amounts to saying that a proof has to use everything it has. This means that the listener is not an addition to the logic, but merely a way of talking about it. I will switch freely between the two views.
@@ -250,7 +251,7 @@ Open arguments can be supplied in any order & 6 & 24 & 120 & 720\\
 \section{The main theorem}
 \label{sec:theorem}
 
-A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
+A proof shows where each argument of a word comes from. So it gives a tree, in which the daughters of a word are its arguments, from the first one to the last. More precisely, let $w$ have the type $A_1\wants(\dots(A_k\wants B)\dots)$, or the same with a mark, and suppose that it takes $k$ arguments in the proof. Each argument $A_j$ is given by some word when this word has all of its own arguments. That word is the $j$-th daughter of $w$. I write $T_j(w)$ for the $j$-th daughter together with everything below it. A functor that is itself an argument, and takes nothing, has no daughters.
 
 In \word{N Dem A}, for instance, \word{Dem} has the daughter \word{A}, and \word{A} has the daughter \word{N}. So $T_1(\mathit{Dem})$ consists of \word{A} and \word{N}, and $T_1(\mathit{A})$ consists of \word{N} alone. Syntacticians will recognize this as a dependency tree, with the difference that a modifier is the mother of what it modifies, and not the other way around. The tree says what combines with what, but it does not say anything about order. The real question, then, is which orders go with a given tree. Let us leave domains aside for the moment.
 
@@ -280,7 +281,7 @@ Let us see what this means for our two examples, where all arguments are complet
 \emph{If the mother has not been heard,} then by (ii), what has just been finished can wait, so it is kept. When $w$ has been heard and comes to this argument, it is taken from there.
 \end{proof}
 
-I have also tested the theorem on random trees with up to six words, some with several arguments, some with arguments that cannot wait, and some with the exceptional functors of section~\ref{sec:wait} (\script{one_theorem.py}). In more than 400,000 orders, the two conditions agreed each time with a program that searches for derivations.
+I have also tested the theorem on random trees with up to six words, some with several arguments, some with arguments that cannot wait, and some with marked functors (\script{one_theorem.py}). In more than 400,000 orders, the two conditions agreed each time with a program that searches for derivations.
 
 \section{Universal 20}
 \label{sec:u20}
@@ -345,18 +346,7 @@ Whenever some phrase is complete, there is more than one order, since the phrase
 
 The principle in \eqref{ex:principle} excludes orders where a functor precedes a word that is higher than it, while its argument follows. But such orders exist. In \word{Jean embrasse souvent Marie} (Jean kisses often Marie), the verb precedes the adverb, and the object follows it. This is what \citet{pollock1989} and others have attributed to movement of the verb. English does not have this order.
 
-This is where we need the marked functors from section~\ref{sec:system}. Recall that $\marked{F}$ is the type of a functor that can wait. The marked version of $A\wants B$ is thus $\marked{(A\wants B)}$. By definition, \rn{Keep} applies to marked functors. What remains to be added is the rule \rn{Act}. It says that when a marked functor is in use, the mark can be ignored:
-
-\begin{center}
-\AXC{$\use{\Delta}{F}{\Omega}{B}$}
-\RL{\rn{Act}}
-\UIC{$\use{\Delta}{\marked{F}}{\Omega}{B}$}
-\DP
-\end{center}
-
-When a word with a mark is heard, it thus has a choice between asking and being kept. By \rn{Act}, it can ask for its argument like any other functor, or else, by \rn{Keep}, it can be kept. Once it has been kept, however, it can no longer ask for anything, since \rn{Act} only applies to what is in use. Hence, it can only be used by something that asks for it, of type $\marked{(A\wants B)}\wants C$. Thus, the principle holds for these words as well: what waits cannot act.
-
-The previous results carry over. For the listener, \rn{Act} merely means that a marked functor may add an open argument like any other functor, and theorem~\ref{thm:equivalence} holds as before. In theorem~\ref{thm:main}, a word that uses \rn{Act} has the daughters that it would have without the mark, and a word that has been kept has none. The proof only refers to what can wait and what cannot, so it does not have to be changed.
+This is where we need functors with a mark. Recall that $\marked{F}$ is the type of a functor that can wait. The marked version of $A\wants B$ is thus $\marked{(A\wants B)}$. Two of the rules in table~\ref{tab:rules} apply to such a functor when it is in use, namely \rn{Act} and \rn{Keep}. When a word with a mark is heard, it thus has a choice between asking and being kept. By \rn{Act}, it can ask for its argument like any other functor, or else, by \rn{Keep}, it can be kept. Once it has been kept, however, it can no longer ask for anything, since \rn{Act} only applies to what is in use. Hence, it can only be used by something that asks for it, of type $\marked{(A\wants B)}\wants C$. Thus, the principle holds for these words as well: what waits cannot act.
 
 Readers who know linear logic may wonder how the mark is related to its operator $!$, which is known as \emph{bang}, or `of course'. A $!A$ is something that can be used as often as one likes. This comes about by means of four rules \citep[see][]{dm2023}. A $!A$ on the left can be copied (\emph{contraction}), it can be deleted (\emph{weakening}), and it can be used as an ordinary $A$ (\emph{dereliction}). The fourth rule is a right rule (\emph{promotion}), which says that something is a $!A$ if it is an $A$ and has itself been made only from things with a bang. Our mark is not a bang. A verb with a mark is used exactly once, like any other word, and it cannot be copied or deleted. Nor is there a right rule, so nothing acquires a mark unless the lexicon says so. \rn{Act} corresponds to dereliction, and this is all that the two have in common.
 
