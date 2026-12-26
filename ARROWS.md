@@ -2132,7 +2132,7 @@ As in Baker's account, Quechua and Bemba differ in the causative: whether the ca
 
 *What this does not do.* Affixes and words are treated alike, and nothing says which morphemes are prefixes. *By*-phrases, case and the dative causee in Romance are left out. There is no account of verbs that do not passivize.
 
-*Read:* Baker (1985), the parts on Chamorro, Quechua and Bemba; Hyman (2003), *Suffix ordering in Bantu*, section 2 in part, in a prepublication version; Lødrup (2017), *Reflexive sentences with* la *'let' in Norwegian*, sections 1 to 3; Lødrup (2022). Reinhart and Siloni (2005) only through Reuland (2018). A paper on Huave, *A note on Huave morpheme ordering: local dislocation or generalized U20?*, that affix orders there follow the patterns of Universal 20. This is close to what is done here, but I have only seen a summary.
+*Read:* Baker (1985), the parts on Chamorro, Quechua and Bemba; Hyman (2003), *Suffix ordering in Bantu*, section 2 in part, in a prepublication version; Lødrup (2017), *Reflexive sentences with* la *'let' in Norwegian*, sections 1 to 3; Lødrup (2022). Reinhart and Siloni (2005) only through Reuland (2018). A paper on Huave, *A note on Huave morpheme ordering: local dislocation or generalized U20?*, argues that affix orders there follow the patterns of Universal 20. This is close to what is done here, but I have only seen a summary.
 
 ## Next
 
