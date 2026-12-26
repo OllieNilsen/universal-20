@@ -2251,13 +2251,39 @@ Neither mentions time, positions or diamonds. But Williams has a similar differe
 
 *Restructuring.* Take an infinitive without tense to have level 1, one with a future level 2, and a clause with *that* level 3, as in the three domains of Wurmbrand (2015). Let the position of clitics and scrambled phrases be of level 0, 1 or 2. This gives the three types in Wurmbrand's table: out of nothing, out of infinitives without tense, and out of futures as well. There, the types also come from where this position is, though the reason is another one (freezing). The numbers were chosen to fit, but they exclude something: no language should have clitics that climb out of futures and not out of infinitives without tense.
 
-*This is better than finding 72.* The passive has a position too. If it can be of level 0 or 1, and that is independent of where clitics go, we get the four cells of the table without three kinds of lacking. In Norwegian, the passive is of level 1 and scrambling of level 0. In Polish, scrambling is of level 2 and the passive of level 0. What is excluded is a passive that reaches into an infinitive that is bigger than what the passive applies to. So long passives should only be found with small infinitives. This has not been checked in the literature.
+*This is better than finding 72.* The passive has a position too. If it can be of level 0 or 1, and that is independent of where clitics go, we get the four cells of the table without three kinds of lacking. In Norwegian, the passive is of level 1 and scrambling of level 0. In Polish, scrambling is of level 2 and the passive of level 0. What is excluded is a passive that reaches into an infinitive that is bigger than what the passive applies to. So long passives should only be found with small infinitives. (Finding 74 looks at this. As a claim about verbs, it is wrong.)
 
 *Binding.* The reflexive applies to a verb with its subject lacking, which is low. So it should not reach into a finite clause, and only into small infinitives. This fits *seg* in most varieties. In Askim, *seg* gets out of a finite clause under *høre* (finding 65), and then *høre* has to pass on, against (b). Williams has French *tous* as a counterexample. So (b) has exceptions, and they should be lexical.
 
 *Not done:* clusters and long-distance agreement; head-final orders; the examples of finding 31 with real words; whether (a) can be reduced to something that holds of all words that complete a phrase.
 
 *Read:* Williams (2003), chapter 3, for finding 29, and not again. Wurmbrand (2015), as for finding 72.
+
+**74. Are long passives only found with small infinitives?** This is the prediction from finding 73. It has to be split in two.
+
+*As a claim about verbs, it is wrong.* The infinitive under *decide* or *promise* can have a time of its own, and that under *try* or *dare* cannot. If the first kind is always bigger, long passives should be found under *try* only.
+
+- **German.** According to Wöllstein-Leisten (2001), as cited by Keine and Bhatt (2016), the verbs with long passives include *beschließen* 'decide', *beabsichtigen* 'intend', *anbieten* 'offer' and *vorschlagen* 'suggest', next to *versuchen* 'try' and *vergessen* 'forget'. I only have this from a search result, and have not been able to open the paper. Speakers are said to differ.
+- **Dutch.** Kovač and Schoenmakers (2025) asked speakers for judgements on a scale from 0 to 100%. This is their table for long passives, with means:
+
+| | Mean | Highest and lowest verbs that they mention |
+|---|---|---|
+| *try, dare, forget, avoid* | 42.0 | the first three together 45.7, *avoid* 33.3 |
+| *decide, promise, advise, refuse* and others | 35.6 | *advise against* 47.9, *refuse* 40.0, *decide* 25.8, *promise* 23.8 |
+| *begin, cease* and others | 16.9 | the last ones 19.4, *begin* 12.4 |
+
+The difference between the first two rows goes in the direction that we expect, but is not significant. *Decide* and *promise* are near the bottom, and *advise against* is above *try*. The verbs in the last row have small infinitives, and are the worst. The authors have a separate reason for that: these verbs are bad already with an implicit subject that controls (43.4 against 64.7).
+
+*What the types say.* Finding 73 only says that the position of the passive has to be at least as high as the infinitive is big. There are two ways to have a long passive with *decide*:
+
+1. *The passive has a higher position.* This is close to what Kovač and Schoenmakers say: languages differ in how much can be between the two voices. Then a speaker who accepts long passives with *decide* should accept them with *try* too, other things being equal. But a passive above the level of tense does not fit with morphology, where the passive is closer to the verb than tense (finding 71).
+2. *The infinitive is small also under* decide, *in these sentences.* The future is then part of the meaning of *decide*, and not of the infinitive. This is the better option for us, since it keeps the passive low.
+
+*A test that would decide.* With the second option, a long passive under *decide* should not allow a time adverb or a negation that belongs to the infinitive only. There is some support for this. According to a search result, Keine and Bhatt say that an adverb in a long passive in German cannot modify the lower verb only. If this holds for time adverbs under *beschließen*, the prediction is right about sentences, although it is wrong about verbs.
+
+*Where this leaves finding 73.* The table for what can leave a clause is not affected. But the levels cannot be read off the verbs. They have to be found for each sentence, by adverbs and negation, or the account can be made to fit anything. The numbers for Wurmbrand's types in finding 73 have the same weakness.
+
+*Read:* Kovač and Schoenmakers (2025), *An experimental-syntactic take on long passive in Dutch*, sections 2, 3, 4 and 6.3 in part. Not read: Keine and Bhatt (2016), *Interpreting verb clusters*; Müller, *Long-distance passives by structure removal*; Wöllstein-Leisten (2001).
 
 ## Next
 
