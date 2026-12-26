@@ -2084,6 +2084,56 @@ This is also enough if objects can have scope over the subject. Shan and Barker 
 
 *Read:* Barker (2002), *Remark on Jacobson 1999*, the first sections. Barker (2012), *Quantificational binding does not require c-command*, and Shan and Barker (2006), *Explaining crossover and superiority as left-to-right evaluation*, only in summaries. The first, fifth and sixth sentences are adapted from Jacobson's handout, and *everyone's mother*, *his mother* and *every city* from Barker. The judgements for the rest are the usual ones, and have no source here.
 
+**70. Passives, causatives and the Mirror Principle** (`python/voice.py`). A reflexive changes how many arguments a verb has, and so do the passive and the causative. This finding asks what types they have, and what follows for the order of morphemes.
+
+*One type for three things.* Write P for s ⊸ t, a verb phrase, and R for o ⊸ P, a transitive verb. Then:
+
+| | Type | Meaning |
+|---|---|---|
+| *seg selv*, *each other*, a reflexive affix | R ⊸ P | y does R to y |
+| *ham* (finding 67) | R ⊸ P | y does R to z |
+| passive | R ⊸ P | someone does R to x |
+| causative of an intransitive | P ⊸ R | c makes o P |
+| causative without a causee | R ⊸ R | c has o R-ed |
+
+This is of interest since many languages use the same form for reflexives and passives or middles, such as Romance *se*. The types say that these can replace each other everywhere, with a difference in meaning only. That is a condition for such a change, and not an explanation of it. Reinhart and Siloni (2005) treat them as operations of one kind.
+
+*The Mirror Principle.* Baker (1985) says that the order of affixes shows the order in which they apply: what applies first is closer to the verb. Take 1 to be what applies last, and 3 the verb. Then 1-2-3, 1-3-2, 2-3-1 and 3-2-1 respect the principle, and 2-1-3 and 3-1-2 do not. This is what the system gives:
+
+| Entries | Orders |
+|---|---|
+| plain | 1-2-3, 1-3-2, 2-3-1, 3-2-1 |
+| 2 also asks for 1 before it asks for 3 | also 2-1-3 |
+| 1 passes on that 3 is lacking | also 3-1-2 |
+
+*Why it follows.* The listener can only keep atoms. Dem, Num and A can wait for each other, and so 3-1-2 is fine in noun phrases. But what passives and causatives apply to is a verb that still lacks arguments. This is a functor, and it cannot be kept. So 2 has to be next to 3, or some word has a special entry. In this sense, the Mirror Principle is not a separate principle, but what is left of the word orders when nothing can wait.
+
+*Plain entries give Baker's examples, with their meanings:*
+
+| | Derived meaning |
+|---|---|
+| Quechua *maqa-naku-chi*, beat-RECIP-CAUS | cause(x, beat(y, y)) |
+| Quechua *maqa-chi-ku*, beat-CAUS-REFL | cause(x, beat(someone, x)) |
+| Bemba *mon-an-ya*, see-RECIP-CAUS | cause(x, see(y, y)) |
+| Bemba *mon-eshy-ana*, see-CAUS-RECIP | cause(x, see(x, y)) |
+| Chamorro *na'-in-saolak*, CAUS-PASS-spank | cause(x, spank(someone, y)) |
+
+As in Baker's account, Quechua and Bemba differ in the causative: whether the causee is left out or is an object. For Bemba, the reciprocal also has to pass on that the second object is lacking.
+
+*The exceptions need the entries that we already had:*
+
+- **3-1-2, Chichewa.** Hyman (2003) reports that *mang-its-an*, tie-CAUS-RECIP, means "cause each other to tie", but also "cause to tie each other". *Mang-an-its* only has the second. The odd reading is derived if the causative passes on that the verb is lacking. The other order has no odd reading if the reciprocal does not pass on. So it is the causative that passes on, and causatives are among the restructuring verbs in many languages. Hyman has a template instead (causative, applicative, reciprocal, passive). His fixed order of causative and applicative would need the same entry for the causative, but the reciprocal and applicative have not been looked at here.
+- **2-1-3, the long passive.** In *Dette unngås å gjøre* (Lødrup 2022), *-s* is on *unngå*, and what it applies to, "avoid doing", has *gjøre* after it. So *unngå* has to ask for the passive before it asks for the infinitive.
+- **2-1-3, *la seg*.** *Ola lot seg behandle* is the same: *la* asks for *seg* and then for the verb. This is just what a verb does that takes an object before its infinitive.
+
+*La seg.* With the causative without a causee, *la seg behandle* means that x has someone treat x, as in Quechua *maqa-chi-ku*. But Lødrup (2017) shows that it is no longer causative. The subject need not have a role with *la* at all, as in *At jorden er flat lar seg neppe hevde*, and he argues that it is a passive. In our terms, *la seg* went from "x has someone R x" to "someone does R to x". Both are R ⊸ P, so only the meaning has changed.
+
+*Predictions, not checked:* reciprocals and passives should not have the odd readings that causatives have, unless they pass on elsewhere too. And an exception of the form 2-1-3 should be found with 2s that can take something before their complement.
+
+*What this does not do.* Affixes and words are treated alike, and nothing says which morphemes are prefixes. *By*-phrases, case and the dative causee in Romance are left out. There is no account of verbs that do not passivize.
+
+*Read:* Baker (1985), the parts on Chamorro, Quechua and Bemba; Hyman (2003), *Suffix ordering in Bantu*, section 2 in part, in a prepublication version; Lødrup (2017), *Reflexive sentences with* la *'let' in Norwegian*, sections 1 to 3; Lødrup (2022). Reinhart and Siloni (2005) only through Reuland (2018). A paper on Huave, *A note on Huave morpheme ordering: local dislocation or generalized U20?*, that affix orders there follow the patterns of Universal 20. This is close to what is done here, but I have only seen a summary.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
