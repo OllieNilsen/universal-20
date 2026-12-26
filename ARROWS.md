@@ -1766,7 +1766,7 @@ The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). 
 
 So this is a tendency in the types of verbs, and not a theorem.
 
-*What the literature says.* Read: the relevant parts of Biberauer (2018) and of Etxepare and Haddican (2018), both in Bailey and Sheehan's *Order and structure in syntax I*, and an abstract by Biberauer (Göttingen, 2018). Known through them: Holmberg (2000), Biberauer, Holmberg and Roberts (2014), Sheehan et al. (2017), Biberauer (2013, 2017).
+*What the literature says.* Read: the relevant parts of Biberauer (2018) and of Etxepare and Haddican (2017), both in Bailey and Sheehan's *Order and structure in syntax I*, and an abstract by Biberauer (Göttingen, 2018). Known through them: Holmberg (2000), Biberauer, Holmberg and Roberts (2014), Sheehan et al. (2017), Biberauer (2013, 2017).
 
 - *The condition* holds within one extended projection. Head-initial noun phrases and prepositional phrases before a final verb are fine, and so are fronted verb phrases, as in Sardinian. With our types, this is also where the restriction has to stop: a determiner takes its noun and can then ask for the verb.
 - *The data:* Finnish and Basque have Aux V O, Aux O V and O V Aux, but not V O Aux. In German, \*gesprochen mit ihr hat* is bad and *gesprochen hat mit ihr* is good. The second is a 2-1-3 if *mit ihr* is below the verb. The same goes for Old English V Aux O.
