@@ -2648,9 +2648,38 @@ Something leaves a clause only for a place that is at least as high as the claus
 1. *Greek.* Farkas and Giannakidou (1996), now read, say that an account with time will not do for the scope of *every*. 'Suggest' and 'make sure' both have complements about the future, and only the second lets *every* out. For them, it depends on whether the subject brings the event about. Moreover, only subjects get out in Greek, and in French and Icelandic only objects. So scope that is not heard seems to be something else than quantifiers that move. But then Wang's account supports ours less than it seems to.
 2. *Icelandic 'say' with a subjunctive* has to be of level 2. That fits the meaning, since what is said can be true or false. Whether its time is independent, I do not know: its tense is said to agree with the verb above.
 3. *French* en. Kayne has *N'en presque rien dire* 'to say almost nothing about it' (cited by Cinque), where *en* is above *rien*. Then *en* should be able to leave infinitives under *promettre*, and it does not. The pattern is literary. *Le* cannot be separated from the verb like this, but the table in finding 84 is about *en* and *y*.
-4. *The sizes were chosen* to fit the table. What is not chosen is that the order and the reach have to agree. An independent test would be time adverbs: a clause that quantifiers leave should not take one that conflicts with the verb above.
+4. *The sizes were chosen* to fit the table. What is not chosen is that the order and the reach have to agree. An independent test would be time adverbs: a clause that quantifiers leave should not take one that conflicts with the verb above. (Finding 86 does this, and the test has to be put differently.)
 
 *Read:* Farkas and Giannakidou (1996), *How clause-bounded is the scope of universals?*, sections 2 to 6 in part; Wang (2024), *Semantics of finite complement clauses and scope islandhood*, sections 1, 2.1 in part, 4 and 5.
+
+**86. Time adverbs.** Finding 85 says that quantifiers leave clauses whose event is not placed in time, and that these should not take a time adverb of their own that conflicts with the verb above. All data here are from the literature, and no source has a quantifier and a time adverb in the same sentence. So this tests the sizes, and not the sentences themselves.
+
+*As it was put, the test fails.* In infinitives about the future, a second adverb is fine: *Leo decided yesterday to tame an elephant tomorrow* (Wurmbrand 2015), and Icelandic *Í gærdag vonaðist hún til að lesa bókina á morgun* 'Yesterday she hoped to read the book tomorrow' (Sigurðsson, *Mood in Icelandic*). Negative objects leave infinitives under *promise* and *plan*, which are of this kind.
+
+*Put in a better way,* the question is whether the clause can choose its time. Infinitives and subjunctives cannot be in the past of the verb above, unless they have a perfect:
+
+| Clause (Icelandic, Sigurðsson) | *tomorrow*, *tonight* | *yesterday* | Quantifiers get out |
+|---|---|---|---|
+| infinitive under 'hope' or 'regret' | good | * | yes, under 'promise', 'order', 'try' |
+| subjunctive under 'think' | good | * | not known |
+| subjunctive under 'say' | should be good | only with a perfect | no, in the one example, which has a perfect |
+| subjunctive under 'want' | not given | not given | yes, for some |
+| indicative under 'discover' | not given | good | no, under 'know' |
+
+*What holds up.* The indicative is different from the rest: it can be placed in time freely, and nothing gets out. Infinitives cannot, and quantifiers get out. So the line between levels 1 and 2 has support that does not come from quantifiers. The smallest infinitives do not even take *tomorrow*: *Leo tried to tame an elephant (\*tomorrow)*. This fits the line between 0 and 1.
+
+*What does not.* For Sigurðsson, all subjunctives in argument clauses depend on the verb above for their time, also under 'say' and 'think'. So time does not separate 'say' from 'want', and finding 85 needs that. Two ways out:
+
+1. *The perfect.* The bad example has *hafi fengið* 'has received', and the perfect places the event in the past of 'say'. The good ones have no perfect. But French has a perfect in *Il aurait tous fallu que tu ne les aies pas vus* (Sportiche, cited by Cinque), and *tous* gets out.
+2. *Content.* It is not about time, but about whether the clause is something that can be true or false, as for Wang. Then 'say' is out also without a perfect. But for some speakers of French, *tout* gets out under *croire* 'believe' with a conditional (*Ils auraient tout cru que je mangerais*, from Pica, cited by Cinque). That is content, with a time that depends on the verb above.
+
+So neither covers both languages. Speakers may differ in where the line is.
+
+*The sentence that decides for Icelandic* is one under 'say' without a perfect, with the negative object in the clause above: *Hún hefur ekkert sagt að hann gæti keypt*, meant as 'She has not said that he could buy anything'. I made it up from the two examples in finding 84, so it has to be checked by a speaker. If it is good, it is about time. If it is bad, it is about content.
+
+*For finding 85,* the levels and the program are as before. What is less certain is what level 2 is.
+
+*Read:* Sigurðsson, *Mood in Icelandic* (lingbuzz 000579), sections 2.5 in part, 3.3 in part, 3.4 and 4; Wurmbrand (2015), as before.
 
 ## Next
 
