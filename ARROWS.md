@@ -1655,6 +1655,46 @@ The type of the noun phrase is the usual lifted type. That of the adverb is its 
 
 *Not tested:* focus particles, particle phrases and fronted verbs. In Hungarian (finding 53), a verb in front was taken later. Whether that can be stated in this way is open.
 
+**57. What the stricter rule does to the results** (`python/strict_waiting.py`). In findings 55 and 56, a word with a mark is taken by the next word. This checks theorem 1, the main theorem, the corollary on waiting words, and cut with this rule. The main theorem needs a new condition, and the other two do not survive as they stand. But there is a way out, which is to do without the mark.
+
+*The rule.* F♠ is not kept. Act is as before. Instead of Keep for marked words, there is
+
+> Take: Δ ; [F♠] F♠ ⊸ C, Ω ⊢ B from Δ ; [C] Ω ⊢ B
+
+and what wants an F♠ cannot ask for it.
+
+*Theorem 1* is not affected. Take is one step in a sequent and the same step for the listener, and the store only has complete phrases.
+
+*The main theorem* gets a third condition:
+
+> (iii) If A_j is marked, then j = 1, and the last word of T₁(w) comes directly before w.
+
+*Proof.* Necessary: F♠ is in use when the last word of T_j(w) has been heard, and only Take can use it as an F♠. Then w is the next word, and F♠ is its first argument. Sufficient: in the proof of finding 50, a marked phrase whose mother has not been heard was kept. By (iii), the mother is the next word, so Take applies, and w goes on with its second argument. The other steps are about what is asked for or kept, and are the same. ∎ *Tested* on random trees, also with marked phrases of several words: about 700,000 orders with one seed and 1,600,000 with another, right each time.
+
+*The corollary on waiting words fails.* There, word k is taken by phrase k + 1. If k has to come directly before k + 1, nothing is gained: the orders are just those without 2-1-3 (counted for up to five words). V X O, with the object taking the verb, is lost.
+
+*Cut fails,* but only in one place. Let w = F♠ ⊸ C, and take the string x ⊸ w, x. It has the type of w, but it cannot stand after F♠, since its first word does not take F♠. In a test with random types, a word was replaced by such a string. If the word takes a marked functor, the result was never derived (8,766 cases). If not, it always was (81,402 cases).
+
+*Without the mark.* Under the stricter rule, F♠ does one of two things: it acts as F, or the next word takes it and gives C. The second can be said with a type. Let v be an atom that no word gives, let the verb be (v ⊸ C) ⊸ C beside F, and let what takes it be v ⊸ C. So the verb does not wait at all. It asks for the word that takes it, which is a phrase that lacks a verb. This is the usual lifted type, and clitics already have it (55).
+
+> **Proposition.** Everything that is derived with Take is derived with the lifted types. The reverse holds if v ⊸ C is only the type of single words.
+
+*Proof.* v ⊸ C cannot ask, since nothing gives v, and it cannot be kept, since it is a functor. So it has to be given when it is wanted. If the next word is v ⊸ C, it fits at once and gives C, as with Take. If no word gives v ⊸ C after it has asked for something, there is no other way. ∎
+
+The mark, Act, Take and the exception in Keep can then all go. The rules are those for complete phrases and functors, and domains. Hence theorem 1, the main theorem with (i) and (ii), and cut hold with the proofs that we have, and without a case for waiting words. The string that was a problem for cut is now fine.
+
+*Tested on the lexicons.* Replacing every mark in this way:
+
+| | Compared with the marks |
+|---|---|
+| Italian (55) | the same for every order of the words of every string (378 orders) |
+| French (55) | the same (678 orders) |
+| Norwegian (56) | all 37 judgements are right |
+
+*The corollary comes back, but not quite.* Let k ask for a phrase i that lacks it, for any i < k. Then all orders where k is the 2 of every 2-1-3 are derived (checked up to seven words). From five words on there can be a few more, such as 3 5 1 4 2 with k = 4. In these, k is the 2 or the 3 of every 2-1-3. The reason is that the parts of the phrase that lacks k are complete, and can come before k. There are 4 such orders for five words (k = 4, 60 instead of 56), and 10 and 35 for six (k = 4 and 5). I have no proof of the general statement.
+
+*What this would cost.* (1) The section on words that can wait has to be rewritten, and the statement of the corollary changes. (2) The verb needs a type for each phrase that can take it. This looks less like head movement, and more like a verb that wants its adverb. (3) Hungarian verbs in front, which are taken later (53), have not been tried.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
@@ -1662,7 +1702,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
-4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). If this is adopted, Act and Keep for marked words can be simplified, and the corollary on waiting words, cut and the main theorem have to be checked for the new version. Hungarian verbs in front are the open case (53).
+4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57). To be decided: whether the formal paper should do this. Hungarian verbs in front are the open case (53).
 
 *Parked,* since it goes beyond the base orders:
 

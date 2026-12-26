@@ -65,6 +65,7 @@ import open_lifting
 from open_lifting import avoids_213
 import pairs
 import one_theorem
+import strict_waiting
 import taken_only
 import topics
 import plain
@@ -712,6 +713,16 @@ class Arrows(unittest.TestCase):
             self.assertEqual(plain, {p for p in every if taken_only.only_two(p, None)})
             for w in range(1, n):
                 self.assertEqual(plain | {p for p in every if o.can_be_heard(p, o.chain(n, w))}, {p for p in every if taken_only.only_two(p, w)})
+
+    def test_strict_waiting(self):
+        """A marked functor that the next word has to take, and the same without marks."""
+        s = strict_waiting
+        s.main_theorem(2)
+        self.assertEqual(s.cut(), (True, True, False))
+        for n in (3, 4, 5):
+            s.corollary(n)
+        self.assertEqual((s.romance('it'), s.romance('fr')), ((378, []), (678, [])))
+        self.assertEqual(s.norwegian(), (37, []))
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

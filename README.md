@@ -86,6 +86,7 @@ python3 one_theorem.py             # one condition on trees behind Universal 20,
 python3 first_look.py              # clusters, Hungarian and clitics in the new system, a first look (ARROWS.md, finding 53)
 python3 next_word.py               # Norwegian when a verb that waits is taken by the next word (ARROWS.md, finding 56)
 python3 climbing.py                # Italian and French clitics that climb (ARROWS.md, finding 55)
+python3 strict_waiting.py          # what finding 56's rule does to the theorems, and how to do without the mark (ARROWS.md, finding 57; 30 s)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
