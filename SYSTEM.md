@@ -1,6 +1,6 @@
 # The system, on one page
 
-As of finding 51 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
+As of finding 52 in [ARROWS.md](ARROWS.md), where the proofs and programs are. Numbers in brackets refer to findings.
 
 ## Types
 
@@ -41,7 +41,7 @@ Languages, and words, differ in four ways:
 
 ## What follows
 
-**The main theorem** (50). A derivation gives a tree, with the arguments of a word as its daughters. If everything that is taken is complete, or has a mark, an order can be heard with a tree if and only if, for every word w and each argument of w, all words between w and the last word of the argument belong to that argument or an earlier one of w.
+**The main theorem** (50, 52). A derivation gives a tree, with the arguments of a word as its daughters. An order can be derived with a tree if and only if, for every word w and each argument of w, (i) all words between w and the last word of the argument belong to that argument or an earlier one of w, and (ii) if the argument cannot wait, its last word comes after w. What cannot wait is a functor without a mark. The results below are corollaries.
 
 | | Status |
 |---|---|

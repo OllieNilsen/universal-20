@@ -623,9 +623,19 @@ class Arrows(unittest.TestCase):
 
     def test_one_theorem(self):
         o = one_theorem
-        for kind in ('plain', 'marks', 'domains'):              # compare fails if the condition is wrong for an order
+        for kind in ('plain', 'marks', 'stuck', 'domains'):     # compare fails if the condition is wrong for an order
             trees, orders, heard = o.compare(kind, 3, seed=1)
             self.assertTrue(0 < heard < orders)
+        for n in range(2, 6):                                   # every grammar of who_lacks.py
+            for kinds in product(who_lacks.KINDS, repeat=n - 1):
+                tree, stuck = o.grammar(kinds)
+                self.assertEqual({p for p in permutations(range(1, n + 1)) if o.can_be_heard(p, tree, stuck=stuck)}, holmberg_at_once.orders(who_lacks.grammar(kinds), 'c'))
+        for adverbs in (1, 2, 3):                               # Holmberg's Generalization, and no V X O with weak pronouns
+            for waits in (False, True):
+                h = o.holmberg(adverbs, waits)
+                between = lambda p, x, y: p.index(x) < p.index(y) and any(w[0] == 'X' for w in p[p.index(x):p.index(y)])
+                self.assertFalse(any(between(p, 'O', 'V') for k in ('weak', 'asks') for p in h[k]) or any(between(p, 'V', 'O') for p in h['weak']))
+                self.assertEqual((any(between(p, 'O', 'V') for p in h['complete']), any(between(p, 'V', 'O') for p in h['full'])), (True, waits))
         for n in range(3, 7):
             every = list(permutations(range(1, n + 1)))
             plain = {p for p in every if o.can_be_heard(p, o.chain(n))}

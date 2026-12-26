@@ -1461,8 +1461,8 @@ It does not hold the other way around. The words of a phrase can be mixed with o
 | | Types |
 |---|---|
 | finite verb *så* | !(o ⊸ l) |
-| weak pronoun *'n* | o |
-| full object *Ola* | o, or !(o ⊸ l) ⊸ l |
+| weak pronoun *'n* | o (one that lacks something, see finding 52) |
+| full object *Ola* | the same, or !(o ⊸ l) ⊸ l |
 
 In *så Ola ikke* and *så 'n ikke*, the verb asks for its object at once, and what comes out of this waits for *ikke*. In *så ikke Ola*, the verb is kept, and *Ola* asks for it. *'n* cannot do this.
 
@@ -1558,6 +1558,18 @@ It also shows in cut. In ordered linear logic, a phrase can only be cut in for s
 3. His algorithm works within one extended projection. He says that "further mechanisms are required to embed one domain in another". The theorem in finding 50 covers words with several arguments, and domains inside domains.
 
 He gets the 14 orders with less, and he was first. What is added here is the third point, waiting words, the phrases that are not complete, and Holmberg's Generalization. In the text, I have found nothing on head movement or verb second. He suggests that A-bar movement uses another kind of memory, so his division is the same as ours.
+
+**52. The theorem with phrases that are not complete** (`python/one_theorem.py`). Finding 50 left out the phrases that lack something or ask for their functor. One more condition includes them:
+
+> **Theorem.** An order can be derived with a given tree if and only if, for every word w and every j, (i) all words between w and the last word of T_j(w) belong to T₁(w), …, T_j(w), and (ii) if the j-th argument cannot wait, its last word comes after w.
+
+What cannot wait is a functor without a mark. If a phrase asks for word i, word i is a daughter of that phrase, and cannot wait. The proof is that of finding 50. (ii) is necessary since such an argument cannot be kept, and it is used in the last step, where what has just been finished is kept if its mother has not been heard.
+
+With this, the theorems of finding 46 follow from the same source: no grammar has 2-1-3; without complete phrases there is exactly one order; and Holmberg's Generalization. So does the proposition about weak pronouns in finding 49: an adverb between a verb and its object is foreign. The proofs are in the draft of the formal paper, `paper/formal.tex`.
+
+*Tested* with random trees as before, now also with arguments that cannot wait, and for all grammars of finding 42 with up to five words.
+
+*A correction to finding 49.* The type of weak pronouns was given as o there. It has to be one that lacks something, x ⊸ o, as it is in the program. If it were complete, \**Jeg har 'n ikke sett* would be derived.
 
 ## Next
 
