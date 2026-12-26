@@ -2447,7 +2447,7 @@ The types are given for every level below negation, for clauses without other ad
 - *Splitting it up* needs nothing. *Ikke* and *noenting* are two words with the types that they have anyway.
 - *Its place among adverbs* is that of negation: *leste tydeligvis ingenting lenger* is the only order of these words, with *tydeligvis* above negation and *lenger* below it.
 
-*Infinitives.* The second type is that of something that scrambles, with the level of negation. So finding 75 predicts that speakers with *har ingenting lest* can also have it leave infinitives, if these are small enough, and that it does not leave finite clauses. With the words of finding 73, *ingenting* can leave clauses of size 0 and 1, and not of size 2 and 3. I did not know the facts when I wrote the types. In K. R. Christensen (2005):
+*Infinitives.* The second type is that of something that scrambles, with the level of negation. So finding 75 predicts that speakers with *har ingenting lest* can also have it leave infinitives, if these are small enough, and that it does not leave finite clauses (but see finding 83 on subjunctives). With the words of finding 73, *ingenting* can leave clauses of size 0 and 1, and not of size 2 and 3. I did not know the facts when I wrote the types. In K. R. Christensen (2005):
 
 - Icelandic *Jón hefur ekkert reynt að gera*, literally 'Jon has nothing tried to do', and Danish *De har intet forsøgt at gøre* are good.
 - Icelandic \**Hún hefur enga peninga sagt að hún hafi fengið*, literally 'She has no money said that she has received', is out, and so is the same in Danish.
@@ -2527,7 +2527,7 @@ This is one choice in the lexicon, and *any* and *noenting* are the same in the 
 
 *Read:* Engels (2009), all but the end; Garbacz (2014), *Quantifier movement*. K. R. Christensen (2005) as before. Not read: Engels (2011, 2012).
 
-**82. Is the link between word order and infinitives new?** Findings 75, 79 and 81 say that an object can leave an infinitive only if it is of a kind that can precede a participle in a simple clause. This is a search for earlier versions. I did not find it stated as a generalization, but it has close relatives, and the facts are known.
+**82. Is the link between word order and infinitives new?** Findings 75, 79 and 81 say that an object can leave an infinitive only if it is of a kind that can precede a participle in a simple clause. This is a search for earlier versions. At first I did not find it stated. *This was wrong: Engels (2011) states it for negative objects* (finding 83). The rest of this finding is from before I had read that article and Svenonius (2000).
 
 - *Wurmbrand (2015)* comes closest. In her account, clitics and scrambled phrases go to a position that belongs to the lowest, the middle or the highest domain of the clause. If it is the lowest, nothing gets out of infinitives. So a low position and no climbing go together for her as well. The reasons differ. For her, something that has reached its position in the infinitive is frozen there. For us, the position has to be as high as the infinitive is big. She does not connect this to Holmberg's Generalization or participles in the parts that I have read, and she speaks of languages, not of kinds of objects. In a footnote, she asks whether a higher position implies that the lower ones are possible too, in one language.
 - *Svenonius (2000), as cited by Fox and Pesetsky (2005).* Icelandic quantifiers cross a participle, and leave control infinitives. Both facts are there, but not the link, in what I have read.
@@ -2538,7 +2538,40 @@ This is one choice in the lexicon, and *any* and *noenting* are the same in the 
 
 *An asymmetry with Fox and Pesetsky.* In Icelandic, \**Ég setti mörg glös eitur í* 'I put many glasses poison in' is out, and good with a participle. When the verb moves, what it was next to cannot be passed. They derive this, and we do not (finding 81).
 
-*Read:* Wurmbrand (2015), section 5; Fox and Pesetsky (2005), section 5 in part; Engels (2009). Not read, and the likeliest places for an earlier statement: Svenonius (2000), *Quantifier movement in Icelandic*; Engels (2011, 2012); Kayne (1998).
+*Read:* Wurmbrand (2015), section 5; Fox and Pesetsky (2005), section 5 in part; Engels (2009). Svenonius (2000) and one of the articles by Engels (2011) have been read since (finding 83). Not read: Kayne (1998); Engels's article in *Syntax* (2011).
+
+**83. Engels (2011) and Svenonius (2000).** Both have now been read. They settle the question in finding 82, and they contain a problem for finding 73.
+
+*The link is known.* Engels (2011), in the *Nordic Journal of Linguistics*, says that negative shift across a preposition or out of an infinitive is only possible in varieties that also allow it across a verb that has not moved. This is the first prediction of finding 79. She also has the other implication in finding 81: if the object can leave an infinitive when the verb above has moved, it can when it has not. Both are built into her account: negation can only reach the infinitive or the preposition through the verb. She has two more varieties than in 2009, both Swedish, and both cross a verb and leave infinitives below a participle.
+
+*That it goes by object is half known.* Svenonius shows that in Icelandic, definite objects and bare plurals cannot precede a participle, and that quantified ones can: negative ones have to, and others may. So Holmberg's Generalization is about kinds of movement, and not about languages. The quantified ones also leave infinitives: *Hann hefur margar bækur lofað að lesa*, literally 'He has many books promised to read'. He does not say whether definite objects can. What is left for us is the claim that they cannot, and the reason for the link. This is a prediction that has not been tested.
+
+*The problem: how high, and how far.* For us, an object that leaves a clause of level k goes to a position of level k or higher (finding 73). Svenonius has two facts that do not go well with this:
+
+1. *The position is low.* Quantified objects cannot precede any adverb of the clause: *Hann getur ennþá fáar bækur lesið*, literally 'He can still few books read', but not with *fáar bækur* before *ennþá*. Shifted definite objects do precede adverbs.
+2. *They still get out of big clauses.* They leave infinitives under *promise*. For some speakers, they also leave subjunctive clauses, with a complementizer, a subject and a finite verb: *Hún hafði margt viljað að hann gæti keypt*, literally 'She had many wanted that he could buy'. Engels has the same with *ekkert* 'nothing'. Indicative clauses are out for everybody.
+
+A subjunctive clause should be bigger than what is below the lowest adverbs. So finding 73 excludes this, and so does the program for finding 79, where only clauses of size 0 and 1 can be left. In finding 79, I cited that finite clauses are out. That is only right for indicatives.
+
+*Ways out,* none of them tested:
+
+- *Want* passes on what its clause lacks, against assumption (b) in finding 73. We already need this for *høre* in Askim (finding 65). Then it should depend on the verb above, and not only on the mood. All the examples of the two authors have *vilja* 'want'.
+- The height of a position among adverbs, and how big a clause something can leave, are two different things. Then finding 73 loses much of its content.
+- It is about scope. For Svenonius, this is quantifier raising that can be heard, and what matters is mood. This would explain why indicatives are out. It does not by itself give the link to participles.
+
+I prefer the first, since it makes a prediction: other verbs with subjunctive clauses should differ.
+
+*Another thing that we do not derive.* With a simple verb, the object can only move if nothing is crossed: \**Jón sagði ekkert Sveini* 'Jon said nothing Svein' is out, and *Jón hefur ekkert sagt Sveini* is good. The same goes for infinitives in Icelandic: \**Hann skipaði henni engum að giftast*, literally 'He ordered her nobody to marry'. Our types have two entries here, and either can be lacking (finding 81). That says what is possible, and not why.
+
+*Norwegian.* Svenonius has *Kyssa har jeg ingen av dem* 'Kissed have I none of them', which is good, as with pronouns. The first type of *ingenting* takes a phrase that lacks a verb, so this should be possible. It has not been run.
+
+*Three other papers.*
+
+- *Brody (2018), 'Movement', precedence, c-command.* A manuscript of a few pages. Syntax only builds strings, which are the paths from the top of the tree to each word. A moved phrase can only be added to an earlier part of the same string, so it lands higher. That it is also pronounced earlier needs one more assumption, about when two things have to be next to each other. As here, the lexicon does not fix the order of sisters, and it is not assumed that specifiers come first. Unlike here, there is a structure that is spelled out afterwards. Universal 20 is not discussed.
+- *Caha, De Clercq, Starke and Vanden Wyngaerd (2026), The Nanosyntax of the Adjective.* Only parts of 1.2 and 4.1 read. They note that roots in Czech differ in two ways, and that Cinque (2005) has the same two for noun phrases: how high something moves, and how big it is.
+- *De Clercq et al., Nanosyntax.* As in finding 30.
+
+*Read:* Svenonius (2000), all but parts of 1.2; Engels (2011), sections 2.4 to 4 and the notes.
 
 ## Next
 

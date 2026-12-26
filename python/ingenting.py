@@ -73,8 +73,8 @@ DATA = [('har lest ingenting', False, False), ('har ingenting lest', False, True
 MORE = ['leste tydeligvis ingenting', 'leste ingenting lenger', 'leste ikke noenting lenger', 'har tydeligvis ingenting lest', 'har ikke lest ingenting']
 
 
-# Engels (2009), figure 6: can a negative object cross a verb, and leave an infinitive below a participle (in situ) or a finite verb in front (moved)?
-ENGELS = {'WJ1': (1, 1, 1), 'WJ2, Icelandic': (1, 1, 0), 'Faroese': (1, 1, 1), 'DaL1': (1, 1, 0), 'DaL2': (1, 0, 0), 'Scan1': (1, 0, 0), 'Scan2, Norwegian': (0, 0, 0)}
+# Engels (2009), figure 6, and the two Swedish groups from Engels (2011), table 5: can a negative object cross a verb, and leave an infinitive below a participle (in situ) or a finite verb in front (moved)?
+ENGELS = {'WJ1': (1, 1, 1), 'WJ2, Icelandic': (1, 1, 0), 'Faroese': (1, 1, 1), 'DaL1': (1, 1, 0), 'DaL2': (1, 0, 0), 'SwL1': (1, 1, 0), 'SwL2': (1, 1, 0), 'Scan1': (1, 0, 0), 'Scan2, Norwegian': (0, 0, 0)}
 
 
 def failures():
