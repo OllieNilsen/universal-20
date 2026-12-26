@@ -1892,6 +1892,49 @@ So this is again a matter of which words have a type for passing on. The first p
 
 *Read:* Hellan (2005), *Implementing Norwegian reflexives in an HPSG grammar*, section 2 and the start of 3; Lødrup (2008), *Local binding without coargumenthood*; Stausland Johnsen (2008), *Tense and binding in perception verb complements*, sections 1–3, 5.2.4–5.2.5, 7 and 8. Hellan (1988) only through these. The Askim judgements are those of the author and his family.
 
+**65. Reflexivity and restructuring** (`python/reflexives.py`). Two questions after finding 64: how this compares to Reinhart and Reuland (1993), and whether the words that let *seg* out are the ones with other restructuring effects.
+
+*Reinhart and Reuland.* For them, binding theory is about predicates and not about anaphors. *Self* makes a predicate reflexive, and *zich* or *seg* does not. A predicate with two coindexed arguments has to be marked as reflexive (Condition B), either by *self* or in the lexicon, as with *wash*, and a predicate that is marked as reflexive has to be reflexive (Condition A).
+
+*What is the same.* Our type for *seg selv*, (o ⊸ (s ⊸ t)) ⊸ (s ⊸ t), takes a relation and gives a property. They mention this alternative in a footnote, with reference to Keenan (1987), and set it aside, since arguments that only get case also count for Condition A. Reuland (2018) describes *self* as an operator on predicates.
+
+*What they add.* Finding 64 stipulated that there are two things to lack, o and w. Their distinction says what these are:
+
+- o is what a verb lacks as an argument of its own. This is where *seg selv* belongs.
+- w is what is lacking in any other way: when it has been passed on, or when a preposition such as *rundt* or *bak* has a relation of its own. Then no verb has the same argument twice, and Condition B has nothing to say.
+- Verbs such as *vaske* are marked in the lexicon. This remains a list, for them as well as for us.
+
+This makes the two sorts less arbitrary. They are still stipulated in the types, and we do not derive Condition B.
+
+*Complex predicates.* For *Max heard himself criticize Lucie*, they let the lower verb raise to the higher one, overtly in Dutch and covertly in English, and this makes a complex predicate that counts for binding. That is what passing on does here, without movement. *\*Jon hørte seg*, but *Jon hørte seg bli omtalt*, with *seg selv* possible in both, is derived if the object of *høre* with a clause can be an o, since it gets its case there, or a w, since it is not an argument in the meaning.
+
+*Where we differ.*
+
+- A noun phrase with a possessor is a syntactic predicate for them, which excludes *your picture of herself*. But they doubt the judgement themselves, and report that speakers do not agree on it. If noun phrases never have subjects, as in Williams (1985), there is no contrast to explain. This fits Lødrup's example with *MMs beskyldninger*, and it is one more reason not to build on finding 63.
+- *Seg* has to move to tense for them, so tense closes the domain. For us, it is a matter of which words pass on. Askim, where *seg* gets out of a finite clause under *høre*, favours the second, unless such clauses have no tense, which is what Stausland Johnsen argues.
+- \**Jon omtaler ham* violates Condition B and their Chain Condition. We have nothing on this.
+- They leave reciprocals open. In a footnote, they give *John and Mary's houses appealed to each other's taste*, where the antecedent is inside the subject. The type of *each other* in finding 62 does not allow that. So either there is another use of *each other*, or it is wrong that it has no variable.
+
+*A chain of verbs.* In Hellan's (1988) *Jon bad oss forsøke å få deg til å snakke pent om seg*, there are three verbs above *snakke*. It is derived only if *bad*, *forsøke* and *få* all pass on. If one of them does not, there is no antecedent at all. This is what we expect from clitic climbing as well, and it gives a way to test verbs with subject control, where *seg* is otherwise uninformative.
+
+*Do the verbs match?* What the sources say:
+
+| | *seg* gets out (Askim) | Other effects |
+|---|---|---|
+| *se*, *høre* | yes | participle copied in Askim: *Jeg har hørt deg syngi før*. Not in Jämtland |
+| *la*, *få*, *lære*, *tvinge* | marginal | none found in what was read |
+| *forsøke* | only inside the chain above | copying, long passive (Lødrup) |
+| *gidde* | not given | copying in Askim |
+| *forvente* | not given | no copying in Askim |
+| *anbefale*, *be* | no | passive with participle: *Boken ble anbefalt oversatt*, *Bilen bes flyttet* |
+| *beordre*, *oppfordre* | no | none found |
+
+*What this shows.* Perception verbs match in Askim, and *beordre* and *oppfordre* do not contradict it. *Anbefale* and *be* look like counterexamples, but Engdahl (2022) keeps this passive apart from the long passive, and gives reasons not to see it as a complex predicate, following Ørsnes (2006). For most verbs, only one of the two columns has been filled in, so the correlation is not established. Lødrup's verbs mostly have subject control, and Stausland Johnsen's do not, which is why the two lists hardly meet. Note also that the judgements in the first column are from one family.
+
+*A test that would decide.* Put the verbs with subject control under one that lets *seg* out for the speaker, as in *Jon ba oss forsøke å snakke om seg*, and compare *forsøke*, *unngå* and *slutte*, which have long passives or copying, to *forvente* and others that have neither. If it is the same words that pass on, *seg* should be worse with the second group.
+
+*Read:* Reinhart and Reuland (1993), sections 1, 2.2, 4, 5.4, 7.1 and parts of 3, 5 and 6; Reuland (2018), *Reflexives and reflexivity*, in part; Lødrup (2022), *The grammatical realization of the long passive in Norwegian*, sections 1 and 2; Engdahl (2022), sections 1 and 2 in part; the second appendix in Stausland Johnsen (2008). Hellan's long example is from Reuland (2018).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
