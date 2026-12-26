@@ -52,8 +52,8 @@ def upper(m, lacks, out):
     return f[:TOP - m] + [filler(m)] + f[TOP - m:]
 
 
-def derived(words):
-    return any(strict(ws, A[TOP]) for ws in product(*words))
+def derived(words, top=TOP):
+    return any(strict(ws, A[top]) for ws in product(*words))
 
 
 def leaves(k, m, way):
@@ -62,14 +62,15 @@ def leaves(k, m, way):
     return derived(upper(m, lacks, [W(C, A[k])]) + [embeds(k, way, [C])] + complement(k, way))
 
 
-def leaves_any(k, m, answer):
-    """The same as CLAUSE, but every word of the upper clause can ask for what asks for it, with any result, and the clause asks for a phrase of level answer"""
+def leaves_any(k, m, answer, top=3):
+    """The same as CLAUSE, but every word of the upper clause can ask for what asks for it, with any result, and the clause asks for a phrase of level answer.
+    top: the highest level, lower than elsewhere since there are many entries"""
     ask = W(W(A[k], A[answer]), W(C, A[answer]))
-    every = lambda types: types + [W(a, lift(b, W(C, z))) for a, b in types for z in A]
-    f = [every(step(j, [C, A[k]])) for j in range(TOP, 0, -1)]
+    every = lambda types: types + [W(a, lift(b, W(C, z))) for a, b in types for z in A[:top + 1]]
+    f = [every(step(j, [C, A[k]])) for j in range(top, 0, -1)]
     low = [[ask]] if k == 0 else [[W(W(C, A[k - 1]), ask)]] + complement(k, 'clause')[1:]
     verb = W(A[k], A[0])
-    return derived(f[:TOP - m] + [filler(m)] + f[TOP - m:] + [[verb] + [lift(verb, W(C, z)) for z in A]] + low)
+    return derived(f[:top - m] + [filler(m)] + f[top - m:] + [[verb] + [lift(verb, W(C, z)) for z in A[:top + 1]]] + low, top)
 
 
 def leaves_two(small, big, m):
