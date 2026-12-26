@@ -70,6 +70,7 @@ import fronted_verbs
 import gaps
 import antecedents
 import irreflexive
+import meanings
 import reciprocals
 import reflexives
 import strict_waiting
@@ -755,6 +756,13 @@ class Arrows(unittest.TestCase):
 
     def test_irreflexive(self):
         self.assertEqual(irreflexive.failures(), [])
+
+    def test_meanings(self):
+        self.assertEqual(meanings.failures(), [])
+        self.assertTrue(meanings.same_strings())
+        m = meanings                                                                    # if pronouns could be passed on, Per would be possible in both
+        ham, hans = [(m.PASSED, m.pronoun('Per', True)[0][1])], [(m.W(m.XP, m.PASSED), m.his('Per', True)[0][1])]
+        self.assertEqual([{m.people(x) for x in m.interpret(m.S[f'Jon ba Per snakke om {s}'][0], i)} for s, i in (('_', ham), ('grammatikken _s', hans))], [{'Per'}] * 2)
 
     def test_reflexives(self):
         self.assertEqual(reflexives.failures(), [])

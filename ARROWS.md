@@ -2010,9 +2010,40 @@ English has the condition in the word only. Norwegian has it in the pronoun as w
 
 *Conclusion:* Jacobson's way is better. It is local, it gets Dutch right, and it needs no comparison. The statement in finding 66 describes Norwegian correctly, but as a consequence of what *ham* means.
 
-*Limits.* The meanings are put together by hand in the program, along the lines of the types in findings 64 and 66. They are not computed from derivations. The English column has the usual judgements for the translations, and only the first ones are from Reinhart and Reuland (1993).
+*Limits.* The meanings are put together by hand in the program, along the lines of the types in findings 64 and 66. Finding 68 computes them from derivations. The English column has the usual judgements for the translations, and only the first ones are from Reinhart and Reuland (1993).
 
 *Read:* Jacobson's handout for the workshop that the paper comes from, not the published paper; Barbiers (2000), *On the interpretation of movement and agreement: PPs and binding*, and Broekhuis (2021), *Simplex reflexives in Dutch*, for the examples. Hestvik (1992) is known only through others.
+
+**68. Meanings from the types** (`python/meanings.py`). In finding 67, the meanings were put together by hand. Here each word has a type and a meaning, and the derivation gives the meaning of the sentence.
+
+*It takes one rule.* When a word gets what it asks for, its meaning is applied to it. That is all, because the system has no hypothetical reasoning: no step makes a new function, so there is no rule for meanings beyond application. What would be abstraction elsewhere is in the lexicon.
+
+*Passing on has a meaning too.* The verb with its own argument, and the verb that passes it on:
+
+> *ba*, asks for a phrase P: "y asks d to P"
+>
+> *ba*, passing on, asks for a G that wants such a phrase: G(P ↦ "y asks d to P")
+
+The second only composes the first with what comes later. So passing on adds nothing to what the word means, and this is a check on the entries that were given for form alone.
+
+*Result.* Twelve sentences with *seg selv*, *seg* or *sin*, and *ham* or *hans*. All of them get the antecedents that are reported, and the pronouns also get those of the English translations. For example:
+
+| | Reading | Meaning |
+|---|---|---|
+| *Jon ba Per snakke om seg selv* | Per | ask(Jon, Per, talk about(Per, Per)) |
+| *Jon ba Per snakke om seg* | Jon | ask(Jon, Per, talk about(Per, Jon)) |
+| *Jon ba Per snakke om ham* | Jon | the same |
+| *Jon ba Per snakke om grammatikken sin* | Jon or Per | ask(Jon, Per, talk about(Per, grammar of(Jon))), or with Per |
+| *Jon ba Per snakke om grammatikken hans* | Jon | the first of these |
+
+*What had to be stated, and was hidden before:*
+
+- *Sin* makes an ordinary object with its noun, and this can be passed on as a w. If the noun phrase is a w from the start, *seg* gets into places where only *boken sin* belongs, such as \**Jon ba Per snakke om seg* for Per.
+- *Ham* and *hans* never are a w. If they could be, both could be Per in the sentences above: they would only have to differ from Jon, who is the subject of what they take. So w is what is passed on, and *seg* and *sin* are the words that ask for it. The test for the program checks this for both.
+- Jacobson's shift gives a word a second entry, for a pronoun. The entries for passing on do not get one. This is the same statement as the previous one, seen from the verb.
+- *Bak* hands its argument to the verb's phrase, which has a subject, and *omtaler av* to the noun phrase, which does not. This is why *bak ham* is out with Per, and *omtaler av ham* is not out with Jon. It is in the types for these words, and not explained.
+
+*What this does not do.* The pronoun refers to a given person, z. A pronoun that is bound by *ingen* or *alle* needs either variables, as in finding 66, or that words also pass on that a pronoun is lacking, which is what Jacobson does. That would be passing on without limits, unlike that for *seg*, and has not been tried. *Vi fortalte Jon om seg selv*, with Jon, is not covered either: it needs a reading where the antecedent is an object.
 
 ## Next
 
