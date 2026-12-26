@@ -5,8 +5,8 @@ ikke         X2, an ordinary adverb
 ingenting    takes what ikke takes, but lacking an object, and gives what ikke gives:
   verb       (w -o a1) -o (u -o a2)       when the finite verb is in front. It turns a missing verb with its object into one without it, as Ola does
   object     (o -o a1) -o a2              when the verb is there. This is a scrambled object, with the level of negation
-  It is not of type o, so a verb cannot ask for it.
-SPLIT        speakers with the first type only, FULL those with both
+  It is not of type o, so a verb cannot ask for it. English nothing is o, and has neither of the two (finding 81)
+SPLIT        speakers with the first type only, FULL those with both. ENGLISH: I've read nothing
 The levels can be skipped: a clause without an adverb of level j has an empty one, which is why the types are given for all levels up to that of negation.
 
 python3 ingenting.py"""
@@ -18,7 +18,7 @@ from strict_waiting import strict
 from verb_first import A, F, O, an_object
 
 NEG, TOP = 2, 3
-SPLIT, FULL = ('verb',), ('verb', 'object')
+SPLIT, FULL, ENGLISH = ('verb',), ('verb', 'object'), ('o',)
 NAMES = {'lenger': 1, 'ikke': 2, 'tydeligvis': 3}
 
 
@@ -34,7 +34,7 @@ def adverb(j):
 
 
 def ingenting(types):
-    out = []
+    out = [O] if 'o' in types else []
     if 'verb' in types:
         out += [W('u', A[NEG])] + [W(a, W('u', A[NEG])) for a in takes(NEG, 'w')]
     if 'object' in types:
@@ -73,9 +73,15 @@ DATA = [('har lest ingenting', False, False), ('har ingenting lest', False, True
 MORE = ['leste tydeligvis ingenting', 'leste ingenting lenger', 'leste ikke noenting lenger', 'har tydeligvis ingenting lest', 'har ikke lest ingenting']
 
 
+# Engels (2009), figure 6: can a negative object cross a verb, and leave an infinitive below a participle (in situ) or a finite verb in front (moved)?
+ENGELS = {'WJ1': (1, 1, 1), 'WJ2, Icelandic': (1, 1, 0), 'Faroese': (1, 1, 1), 'DaL1': (1, 1, 0), 'DaL2': (1, 0, 0), 'Scan1': (1, 0, 0), 'Scan2, Norwegian': (0, 0, 0)}
+
+
 def failures():
     wrong = [(s, t) for s, split, full in DATA for t, want in ((SPLIT, split), (FULL, full)) if good(s, t) != want]
     wrong += [t for t in (SPLIT, FULL) if orders('leste tydeligvis ingenting lenger', t) != {'leste tydeligvis ingenting lenger'}]
+    wrong += [s for s, want in (('har lest ingenting', True), ('har ingenting lest', False)) if good(s, ENGLISH) != want]
+    wrong += [v for v, (verb, situ, moved) in ENGELS.items() if situ > verb or moved > situ]
     wrong += [k for k in range(4) if leaves(k) != (k < NEG)]
     return wrong + [(s, t) for s, t in (('har ingenting tydeligvis lest', FULL), ('leste ingenting ikke', FULL), ('leste ikke ingenting', FULL)) if good(s, t)]
 

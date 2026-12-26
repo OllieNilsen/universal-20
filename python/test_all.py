@@ -78,6 +78,7 @@ import object_levels
 import verb_first
 import try_first
 import ingenting
+import lacking
 import meanings
 import reciprocals
 import reflexives
@@ -788,6 +789,9 @@ class Arrows(unittest.TestCase):
 
     def test_ingenting(self):
         self.assertEqual(ingenting.failures(), [])
+
+    def test_lacking(self):
+        self.assertEqual(lacking.failures(), [])
 
     def test_embedding(self):
         self.assertEqual(embedding.failures(), [])
