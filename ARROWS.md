@@ -1775,6 +1775,11 @@ So this is a tendency in the types of verbs, and not a theorem.
 - *The Dutch cluster:* the atlas example is *dat iedereen gaan zwemmen is* 'that everybody has gone swimming' (2-3-1), found in Belgium. This and the location are from search summaries. The atlas pages could not be opened.
 - *2-1-3 clusters* are rare but attested, according to Zwart (2018, in the same volume), who gives Luxemburgish *geleiert hues schwätzen* (learned have speak) from Bruch (1973). So Salzmann's Swiss German is not the only problem for the ban on 2-1-3. In all of Zwart's cases, verb 1 is a temporal auxiliary, and verb 2 is a participle.
 
+*Ways out for the exceptions.* These languages would have to be looked at one by one, so the paper only mentions this in footnotes.
+
+- *2-3-1.* Verb 3 may cliticize to verb 2, so that the cluster has two parts (mentioned by Salzmann 2012). Or *gaan zwemmen* is a complex adjectival participle, and *is* is a copula (a Dutch analysis, known through a search summary). It could then be complete and stand on either side of *is*. Biberauer's own analysis is in a talk from 2013 that was not found.
+- *2-1-3.* The participle may ask for a phrase that lacks it, like a finite verb. Corollary 6 already allows this for word 2, and the object still comes first, as in *hollänesch geleiert hues schwätzen*. Or the participle and the auxiliary are a domain, and count as one word that takes verb 3. This is close to Zwart, for whom the periphrastic past is one unit in syntax. It does not help to make verb 3 a domain, since it is still below verb 2. Why verb 2 is a participle is not explained. Extraposition of verb 3 is what Salzmann (2019) argues against (abstract only).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
