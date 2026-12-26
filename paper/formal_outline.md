@@ -2,7 +2,7 @@
 
 *Plan:* this paper has the system and the proofs. The empirical paper is revised after it, and uses the same system, so that there is only one formalism to learn. Numbers in brackets are findings in [ARROWS.md](../ARROWS.md). The system itself is on one page in [SYSTEM.md](../SYSTEM.md).
 
-**Working title:** *Nothing waits that can act: Universal 20 without movement or sides*
+**Working title:** *Nothing waits that can act: Base word order in a logic without directions*
 
 **The claim in one sentence:** if a word that wants something asks for it as soon as it is heard, Universal 20 and Holmberg's Generalization follow for the same reason, namely that a need cannot be met by something that contains the need below it.
 
