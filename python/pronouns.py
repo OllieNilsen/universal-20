@@ -1,59 +1,71 @@
-"""Research for the second paper: can the polarity of pronouns replace the mark on weak pronouns, and the verbs that wait in Romance? See ARROWS.md, finding 10.
+"""Finding 66. Pronouns, and why *Jon omtaler ham is bad.
 
-Norwegian: a weak pronoun is an entity that the verb predicts, so nothing can come between them. Run with the judgements and incremental_norwegian.py.
-Romance: a verb form can predict its accusative, its dative, both or neither. Within a variety, a verb wants its two pronouns in one order. Clitics are plain
-entities. Compared with the varieties in clitic_orders.py.
+What a pronoun refers to is a variable, which types do not see. So types allow every antecedent. What is added is competition:
+OWN       a pronoun cannot have an antecedent that a reflexive in its place has when nothing is passed on
+SIMPLE    the same without the last condition, for comparison. A pronoun can then never be used where a reflexive can
+
+A sentence is a list of words, each with its types and its types for passing on. The place of the pronoun or reflexive is None.
+antecedents: the phrase that lacks each of them. shape: what sin gives, if it is a possessor.
 
 python3 pronouns.py"""
 from itertools import product
 
-import clitic_orders
-import incremental_norwegian as norwegian
-import polarity
+from reciprocals import I, T1, T2, W, lift, need
+from strict_waiting import strict
 
-DATA = norwegian.D + norwegian.NEW + norwegian.PREDICTED
-
-
-def predicted(words, on=norwegian.ALL):
-    """The judgements with weak pronouns that are predicted. The verb looks for its next argument as soon as it comes, or as soon as it has got the one before,
-    and the goal has to be met at once. So the word before a weak pronoun is the main verb, or another argument of it that comes after it."""
-    words = list(words)
-    auxiliary = any(w[0] == 'v' and w != 'v9' for w in words)                                 # then the subject is no argument of the main verb
-    for i, w in enumerate(words):
-        if w in ('Ow', 'Iw'):
-            before = words[i - 1] if i else ''
-            if before != 'v9' and not ('v9' in words[:i] and before[:1] in ('I', 'O', '' if auxiliary else 'S') and before):
-                return False
-    return norwegian.derives(words, on)
+X1, X2, F2, XP = W('s1', T1), W('s2', I), W('s2', T2), W('p', 'd')                       # the subject of the upper clause is lacking, of an infinitive, of a finite clause; a possessor is
+DP = lift('d', X1)                                                                      # a noun phrase as an object: it asks for the phrase that lacks it
+M = lambda a: lift(a, X1)
+WORDS = {'o': 'seg selv', 'w': 'seg'}
+verb = lambda *lacks: ([lift(W(x, X1), X1) for x in lacks], [])
+name = lambda s, clause: ([lift(s, clause)], [])
 
 
-def clitics(first, last, x):
-    """{order: which pronouns are predicted} for a verb that takes first, then last. x: with an adverb."""
-    name = {'A': 'a', 'D': 'd', 'S': 's'}
-    lexicon = {'V': (name[first], (name[last], 'l0')), first: name[first], last: name[last], **({'X': ('l0', 'l1')} if x else {})}
-    out = {}
-    for n in ('', name[first], name[last], name[first] + name[last]):
-        for o in polarity.orders(lexicon, 'l1' if x else 'l0', negative='l' + n):
-            out.setdefault(' '.join(o), n or 'none')
+SENTENCES = {
+    # sentence: (words, antecedents, those of the pronoun as reported). Sources in finding 66
+    'Jon omtaler _': ([name('s1', T1), verb('o'), None], {'Jon': X1}, []),
+    'Jon vasker _': ([name('s1', T1), verb('o', 'w'), None], {'Jon': X1}, []),
+    'Per så en slange bak _': ([name('s1', T1), verb('w'), None], {'Per': X1}, []),
+    'Jon ba Per snakke om _': (
+        [name('s1', T1), ([need('d', X2, X1)], [need('d', M(X2), X1)]), (['d'], []), ([lift(W('o', X2), X2)], [W(lift('w', X1), M(X2))]), None],
+        {'Jon': X1, 'Per': X2}, ['Jon']),
+    'Jon sa at Per snakket om _': ([name('s1', T1), ([W(T2, X1)], []), name('s2', T2), ([lift(W('o', F2), F2)], []), None], {'Jon': X1, 'Per': F2}, ['Jon']),
+    'Jon leste noen omtaler av _': (
+        [name('s1', T1), ([W(DP, X1)], []), ([W(lift('o', DP), DP)], [W(lift('o', X1), DP), W(lift('w', X1), DP)]), None], {'Jon': X1}, ['Jon'])}
+
+
+def reflexive(words, antecedents, passing=True):
+    """word -> the antecedents that it has"""
+    at, out = words.index(None), {w: set() for w in WORDS.values()}
+    for ts in product(*[w[0] + w[1] * passing if w else [None] for w in words]):
+        for x, w in WORDS.items():
+            out[w] |= {a for a, X in antecedents.items() if strict(ts[:at] + (lift(x, X),) + ts[at + 1:], T1)}
     return out
 
 
-def missing(pronouns, orders):
-    return min(([o for o in orders if o not in clitics(*f, 'X' in o)] for f in (pronouns, pronouns[::-1])), key=len)
+def pronoun(words, antecedents, simple=False, has=WORDS.values()):
+    """The antecedents that are left for a pronoun. has: the reflexives of the language"""
+    r = reflexive(words, antecedents, passing=simple)
+    return sorted(set(antecedents) - set().union(*[r[w] for w in has]))
+
+
+def possessive():
+    """Jon leser boken sin, here in the order his book. Sin gives a noun phrase itself, once it has the noun, so no other word passes on, and *hans is bad"""
+    return strict((lift('s1', T1), W(DP, X1), W(XP, DP), XP), T1)
+
+
+def failures():
+    return [(s, pronoun(w, a), want) for s, (w, a, want) in SENTENCES.items() if pronoun(w, a) != want] + [('boken sin', False)] * (not possessive())
 
 
 if __name__ == '__main__':
-    old = [n for n, g, w in DATA if norwegian.derives(w) != bool(g)]
-    new = [(n, '*' * (not g) + ' '.join(w)) for n, g, w in DATA if predicted(w) != bool(g)]
-    print(f'Norwegian, {len(DATA)} judgements. Wrong with the mark: {old}\n  with predicted pronouns: {len(new)}', new)
-    print('  without the mark or prediction:', [n for n, g, w in DATA if norwegian.derives(w, norwegian.ALL - {"weak"}) != bool(g)])
-    for f in ('AD', 'DA'):
-        print(f'\nThe verb takes {f[0]}, then {f[1]}:', clitics(*f, False))
-    paper, count = clitic_orders.results(), dict(both=0, paper=0, polarity=0, neither=0)
-    for name, pronouns, orders, _ in clitic_orders.DATA:
-        if len(orders) > 1:
-            m, p = missing(pronouns, orders), not isinstance(paper[name], list)
-            count['both' if p and not m else 'paper' if p else 'polarity' if not m else 'neither'] += 1
-            print(f'  {name:22} {", ".join(orders):32}', 'derived' if not m else f'not derived: {m}', '' if p else '| nor in the first paper')
-    print(count)
-    print('One clitic, an adverb:', {o: next((n for n in ('', 'e') if tuple(o.split()) in polarity.orders({'V': ('e', 'l0'), 'O': 'e', 'X': ('l0', 'l1')}, 'l1', negative='l' + n)), None) for o in ('O V X', 'O X V', 'X O V', 'V O X', 'X V O', 'V X O')})
+    show = lambda r: ', '.join(sorted(r)) or 'none'
+    print(f"{'':31}{'seg selv':11}{'seg':8}{'pronoun':10}{'reported':11}simple competition")
+    for s, (w, a, want) in SENTENCES.items():
+        r = reflexive(w, a)
+        print(f"{s:31}{show(r['seg selv']):11}{show(r['seg']):8}{show(pronoun(w, a)):10}{show(want):11}{show(pronoun(w, a, simple=True))}")
+    print('Jon leser boken sin without passing on, so *hans:', possessive())
+    print('In a language without a word like seg, such as English:')
+    for s in ('Per så en slange bak _', 'Jon leste noen omtaler av _', 'Jon omtaler _'):
+        w, a, _ = SENTENCES[s]
+        print(f"  {s:29} pronoun: {show(pronoun(w, a, has=['seg selv']))}")

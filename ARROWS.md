@@ -1935,6 +1935,42 @@ This makes the two sorts less arbitrary. They are still stipulated in the types,
 
 *Read:* Reinhart and Reuland (1993), sections 1, 2.2, 4, 5.4, 7.1 and parts of 3, 5 and 6; Reuland (2018), *Reflexives and reflexivity*, in part; Lødrup (2022), *The grammatical realization of the long passive in Norwegian*, sections 1 and 2; Engdahl (2022), sections 1 and 2 in part; the second appendix in Stausland Johnsen (2008). Hellan's long example is from Reuland (2018).
 
+**66. Pronouns** (`python/pronouns.py`). Why \**Jon omtaler ham* is bad when *ham* is Jon, and why *Jon ba meg snakke om ham* is fine.
+
+*A pronoun is not something that is lacking.* It can have its antecedent across anything, as in *Jon sa at jeg omtalte ham*, and it need not have one in the sentence. If the link to the antecedent were passed on by words, it would be restricted in the way that *seg* is. So what a pronoun refers to is a variable, which types do not see. The difference between *seg* and *ham* is then the one that Dotlačil and Nilsen have between *each other* and *the others* (finding 62).
+
+*It follows that types do not exclude* \**Jon omtaler ham*. Something has to be added. The usual idea is competition: a pronoun is not used where a reflexive could have been. But simple competition is wrong for Norwegian, since Hellan (2005) has both *seg* and *ham* in *Jon ba meg snakke om* _, with Jon as the antecedent.
+
+*What works:*
+
+> A pronoun cannot have an antecedent that a reflexive in its place would have without anything being passed on.
+
+| | *seg selv* | *seg* | Pronoun, derived | Reported |
+|---|---|---|---|---|
+| *Jon omtaler* _ | Jon | – | – | – |
+| *Jon vasker* _ | Jon | Jon | – | – |
+| *Per så en slange bak* _ | – | Per | – | – |
+| *Jon ba Per snakke om* _ | Per | Jon | Jon | Jon |
+| *Jon sa at Per snakket om* _ | Per | – | Jon | Jon |
+| *Jon leste noen omtaler av* _ | Jon | Jon | Jon | Jon, to some extent |
+| *Jon leser boken* _ | | *sin* | not *hans* | not *hans* |
+
+So pronouns and reflexives overlap exactly where something is passed on. *Sin* is of interest here. In finding 63, *each other's* does itself what a noun does when it passes on, and *sin* is of the same kind. No other word passes anything on, and so *hans* is bad.
+
+*Languages without a word like* seg. If there is no word that asks for a w, there is nothing to compete with. A pronoun should then be possible where Norwegian has *seg* without passing on. This is right for English *Max saw a gun near him*. Reuland (2018) says that Frisian allows a pronoun wherever Dutch has *zich*, also with *wash*, and a complex form is needed with *admire*. That is also as expected. English \**Max heard him sing* and *Max washed him* are not: English must then lack the types with w for verbs, and have them for prepositions only. Reinhart and Reuland have their Chain Condition for this.
+
+*An objection.* Jacobson (2007) argues against all accounts of this kind. The grammar cannot know what a free pronoun refers to, and a sentence should not be judged by a comparison with another derivation. In her account, a verb needs a shifted meaning in order to take a pronoun as its object, and this meaning leaves out the cases where the two arguments are the same. This is local, and it could be stated here as well, as part of the meaning of the word that asks for the pronoun. It would give the same result for *omtale*, and for *be* and *snakke om*. But it does not say why *bak ham* is bad in Norwegian and good in English, since it makes no reference to whether there is a word like *seg*. This would have to be stated for each preposition.
+
+*What we could give back.* Jacobson leaves reflexives open. Her problem with the idea that they reduce the number of arguments, which is our type, is that it does not extend to cases at a distance, such as reflexives inside picture nouns. Passing on is an answer to this: the noun passes on that its object is lacking, and the reflexive still takes a relation (finding 63).
+
+*What is stipulated:* the statement above, and that a pronoun is not itself passed on. The second is natural, since it has nothing to look for, but without it, *ham* could be Per in *Jon ba Per snakke om ham*.
+
+*Not covered:* *Vi sparket Jon ut av haven sin/hans* and other cases with an object as the antecedent; accidental coreference (*everyone hates Jon. Even Jon hates him*); *ham selv*. The marginal pronouns in peripheral adjuncts (*ifølge ham selv*) have not been looked at.
+
+*Prediction, not checked:* a speaker who does not get *seg* out of a clause under a given verb should have only the pronoun there, and nobody should find both bad.
+
+*Read:* Hellan (2005) and Lødrup (2008), as in finding 64; Reuland (2018) in part; Jacobson's own summary of the 2007 paper, in her annotated bibliography, and not the paper itself. Hestvik (1992), on why Norwegian pronouns avoid subjects, and Safir (2004), on competition, are only known through others.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
