@@ -2421,6 +2421,52 @@ This is assumption (a) of finding 73. A full object has the type (w ⊸ aⱼ) �
 
 *Data.* Øystein Nilsen confirms that \**Jeg prøvde den ikke å lese* is bad. That \**Jeg prøvde å lese ikke den* is bad is my own assumption, and has not been checked with a source or a speaker.
 
+**79. *Ingenting*** (`python/ingenting.py`). Øystein Nilsen points out this pattern in Norwegian:
+
+| | Most speakers | Some speakers |
+|---|---|---|
+| *Jeg har lest ingenting* | * | * |
+| *Jeg har ingenting lest* | * | good |
+| *Jeg har ikke lest noenting* | good | good |
+
+*Jeg leste ingenting* is good for all. In the literature this is called negative shift. The same pattern is reported by K. R. Christensen (2005), after K. K. Christensen (1986) and Svenonius (2002): \**lest ingen romaner* is out, and *ingen romaner lest* is literary or formal.
+
+*The idea.* *Ingenting* is *ikke* and an object in one word. So it takes what *ikke* takes, but lacking an object, and gives what *ikke* gives. Let negation give level 2:
+
+| Type of *ingenting* | When | Speakers |
+|---|---|---|
+| (w ⊸ a₁) ⊸ (u ⊸ a₂) | the finite verb is in front | all |
+| (o ⊸ a₁) ⊸ a₂ | the verb follows | some |
+
+The types are given for every level below negation, for clauses without other adverbs. *Noenting* is an ordinary full object.
+
+*Result.* The table above is derived, and *leste ingenting* for all.
+
+- *\*Lest ingenting* is out since *ingenting* is not of type o. No verb can ask for it. This is the reverse of *'n*, which is only o.
+- *The two groups differ in one type,* and it is the difference in finding 77. The first type is that of object shift, where a verb is missing. The second is that of scrambling, where an object is missing. Most Norwegians only have the first kind for all objects.
+- *Splitting it up* needs nothing. *Ikke* and *noenting* are two words with the types that they have anyway.
+- *Its place among adverbs* is that of negation: *leste tydeligvis ingenting lenger* is the only order of these words, with *tydeligvis* above negation and *lenger* below it.
+
+*Infinitives.* The second type is that of something that scrambles, with the level of negation. So finding 75 predicts that speakers with *har ingenting lest* can also have it leave infinitives, if these are small enough, and that it does not leave finite clauses. With the words of finding 73, *ingenting* can leave clauses of size 0 and 1, and not of size 2 and 3. I did not know the facts when I wrote the types. In K. R. Christensen (2005):
+
+- Icelandic *Jón hefur ekkert reynt að gera*, literally 'Jon has nothing tried to do', and Danish *De har intet forsøgt at gøre* are good.
+- Icelandic \**Hún hefur enga peninga sagt að hún hafi fengið*, literally 'She has no money said that she has received', is out, and so is the same in Danish.
+
+Christensen compares this to scrambling out of infinitives in German, and has no answer to why control infinitives are open.
+
+*This also bears on finding 76.* Icelandic was predicted not to let objects out of infinitives, since it obeys Holmberg's Generalization. Negative objects do not obey it (*Jón hefur engar bækur lesið*, literally 'Jon has no books read'), and they do leave infinitives. So the connection holds within one language, object by object: O X V and leaving infinitives go together. For other objects in Icelandic, the test is still missing.
+
+*Predictions, not checked:*
+
+1. Speakers who reject *har ingenting lest* should also reject *har ingenting prøvd å lese*.
+2. With a verb like *decide*, whose infinitive has a future (size 2), it should be worse than with *try*. This depends on the number that negation is given, and on the size of the infinitive in the sentence (finding 74).
+
+*What is stipulated.* That *ingenting* does not have the type o. Finland Swedish has *Jag har haft ingenting* …, with the object in its place, so this differs between languages. Also, speakers can lack the second type, and nothing says why.
+
+*A detail.* In Icelandic the example with *reynt* is reported to be ambiguous. It can also mean 'tried to do nothing', where the negation belongs to the infinitive. This is not covered.
+
+*Read:* K. R. Christensen (2005), *Interfaces: Negation – Syntax – Brain*, sections 2.3.13.3 and 2.4 in part. Not read: K. K. Christensen (1986), Svenonius (2002), Engels (2011, 2012), who describes much more variation, also with prepositions and indirect objects.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
