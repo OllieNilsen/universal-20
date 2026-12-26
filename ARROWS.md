@@ -1764,7 +1764,16 @@ The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). 
 
 *V Aux O* is a 2-1-3 if the object is below the verb. In the literature on the condition it is listed as possible. It can be derived if the object is above the verb.
 
-So this is a tendency in the types of verbs, and not a theorem. The literature is only known through search summaries so far.
+So this is a tendency in the types of verbs, and not a theorem.
+
+*What the literature says.* Read: the relevant parts of Biberauer (2018) and of Etxepare and Haddican (2018), both in Bailey and Sheehan's *Order and structure in syntax I*, and an abstract by Biberauer (Göttingen, 2018). Known through them: Holmberg (2000), Biberauer, Holmberg and Roberts (2014), Sheehan et al. (2017), Biberauer (2013, 2017).
+
+- *The condition* holds within one extended projection. Head-initial noun phrases and prepositional phrases before a final verb are fine, and so are fronted verb phrases, as in Sardinian. With our types, this is also where the restriction has to stop: a determiner takes its noun and can then ask for the verb.
+- *The data:* Finnish and Basque have Aux V O, Aux O V and O V Aux, but not V O Aux. In German, \*gesprochen mit ihr hat* is bad and *gesprochen hat mit ihr* is good. The second is a 2-1-3 if *mit ihr* is below the verb. The same goes for Old English V Aux O.
+- *2-3-1 clusters* are counted as potential counterexamples by Biberauer as well, from Swiss German, West Flemish and Afrikaans, together with final particles and circumpositions. She argues that the final element is not in the same projection, or that the structure is another one. For the clusters, this is in Biberauer (2013), which has not been read.
+- *Cecchetto (2013),* as reported there: a selecting head that follows, and is not adjacent to the head it selects, is hard to parse. This is close to our listener, where a V O that comes before Aux has to be kept, or has to ask for it.
+- *The Dutch cluster:* the atlas example is *dat iedereen gaan zwemmen is* 'that everybody has gone swimming' (2-3-1), found in Belgium. This and the location are from search summaries. The atlas pages could not be opened.
+- *2-1-3 clusters* are rare but attested, according to Zwart (2018, in the same volume), who gives Luxemburgish *geleiert hues schwätzen* (learned have speak) from Bruch (1973). So Salzmann's Swiss German is not the only problem for the ban on 2-1-3. In all of Zwart's cases, verb 1 is a temporal auxiliary, and verb 2 is a participle.
 
 ## Next
 
