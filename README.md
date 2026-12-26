@@ -97,6 +97,7 @@ python3 irreflexive.py             # The same without competition, after Jacobso
 python3 meanings.py                # Meanings from the types, for reflexives and pronouns (finding 68)
 python3 bound.py                   # Pronouns that are bound by quantifiers, and crossover (finding 69)
 python3 voice.py                   # Passives, reflexives and causatives, and the Mirror Principle (findings 70 and 71)
+python3 long_passives.py           # Long passives, clitic climbing and crossed control (finding 72)
 python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for

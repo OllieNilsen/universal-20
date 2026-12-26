@@ -1931,7 +1931,7 @@ This makes the two sorts less arbitrary. They are still stipulated in the types,
 
 *What this shows.* Perception verbs match in Askim, and *beordre* and *oppfordre* do not contradict it. *Anbefale* and *be* look like counterexamples, but Engdahl (2022) keeps this passive apart from the long passive, and gives reasons not to see it as a complex predicate, following Ørsnes (2006). For most verbs, only one of the two columns has been filled in, so the correlation is not established. Lødrup's verbs mostly have subject control, and Stausland Johnsen's do not, which is why the two lists hardly meet. Note also that the judgements in the first column are from one family.
 
-*A test that would decide.* Put the verbs with subject control under one that lets *seg* out for the speaker, as in *Jon ba oss forsøke å snakke om seg*, and compare *forsøke*, *unngå* and *slutte*, which have long passives or copying, to *forvente* and others that have neither. If it is the same words that pass on, *seg* should be worse with the second group.
+*A test that would decide.* Put the verbs with subject control under one that lets *seg* out for the speaker, as in *Jon ba oss forsøke å snakke om seg*, and compare *forsøke*, *unngå* and *slutte*, which have long passives or copying, to *forvente* and others that have neither. If it is the same words that pass on, *seg* should be worse with the second group. (Finding 72 makes this test weaker: across languages, long passives and clitic climbing do not go together.)
 
 *Read:* Reinhart and Reuland (1993), sections 1, 2.2, 4, 5.4, 7.1 and parts of 3, 5 and 6; Reuland (2018), *Reflexives and reflexivity*, in part; Lødrup (2022), *The grammatical realization of the long passive in Norwegian*, sections 1 and 2; Engdahl (2022), sections 1 and 2 in part; the second appendix in Stausland Johnsen (2008). Hellan's long example is from Reuland (2018).
 
@@ -2173,6 +2173,47 @@ As in Baker's account, Quechua and Bemba differ in the causative: whether the ca
 Point 2 on North Sámi and point 4 on Chichewa show the same kind of gap: a morpheme can be impossible in a place where its type fits.
 
 *Read:* Julien (2013), the parts on causatives, passives and *-goahtit*; Hyman (2003), sections 2 and 3 in part; a review of Julien (2002) by Galani on the LINGUIST List. Vinka (2002), *Causativization in North Sámi*, and Julien (2016), *Transitivity Alternations in North Sámi*, have not been read.
+
+**72. Long passives and other restructuring effects** (`python/long_passives.py`). In finding 70, *try* passes on that its infinitive lacks an object, and this gives the long passive. In finding 55, clitics climb since verbs pass on that a clitic is lacking. If this is one property, languages with long passives should have clitic climbing or scrambling out of infinitives, and the other way around.
+
+*It is not one property.* Wurmbrand (2015) compares 24 languages. This counts the languages in the first table there:
+
+| | Climbing or scrambling | None |
+|---|---|---|
+| Long passive | 11, such as Italian, Spanish, German, Japanese | 1, Norwegian |
+| No long passive | 9, such as Dutch, Polish, Czech, Mandarin | 3: English, French, Brazilian Portuguese |
+
+So there is no connection to speak of. Wurmbrand concludes that there are two kinds of restructuring: one has to do with voice, and is found with certain verbs in certain languages, and the other with the size of the infinitive. (Four of the nine have a long reflexive passive, and it is left open whether they have the long passive too. Acehnese has a question mark.)
+
+*What this means for passing on.* A verb does not pass on in general, but passes on that something of a certain kind is lacking. We already have three kinds, for other reasons:
+
+| What is passed on | Effect |
+|---|---|
+| o, an argument of the verb's own (finding 65) | long passive, since the passive asks for o |
+| w, a phrase that is lacking in another way (findings 64 to 68) | scrambling, long-distance *seg* |
+| e, a clitic (finding 55) | clitic climbing |
+
+A language can then have any combination, and this is what the program finds. It fits the table, but it is not a prediction: nothing is excluded. What is of interest is that the passive belongs with *seg selv* and not with *seg*, on the grounds of finding 65. A verb that passes on o has the object of the infinitive as an argument of its own.
+
+*A problem with English.* It has no long passive in the table, so *want* should not pass on o. But in finding 62, *They wanted to kiss each other*, where each wants to kiss the other, is derived by passing on o. Either *each other* can also take w, as *seg* does, or passing on o is not enough for a long passive.
+
+*Crossed control.* Bryant, Kovač and Wurmbrand (2023) discuss sentences where the passive is on the lower verb, but someone else does the trying. Engdahl (2022) has them from Swedish:
+
+| | Someone tries | The subject tries |
+|---|---|---|
+| *Nu ska lasten försöka bärgas*, cargo try salvage-PASS | yes | usually not (*??Representanten försökte väljas om*) |
+| \**Lasten ska försöka bli bärgad*, with *bli* | no | yes (*Representanten försökte bli omvald*) |
+
+1. *With* -s, *the first reading follows from plain entries.* The passive applies to [*try salvage*], and the order is 2-3-1. The passive just happens to be pronounced on the verb next to it. So we get try(someone, salvage(someone, x)) without anything new, where Bryant et al. have an agreement relation between two voice heads. This fits Julien's view that affixes are syntactic heads, and that a word is what we perceive when they are next to each other.
+2. *With* bli, *it does not follow, which is right.* The passive is then before the lower verb, and the order would be 2-1-3, which is not derived with plain entries. What remains is the reading where the subject tries.
+3. *Not derived:* why the second reading is bad with *-s*. Engdahl relates it to the control that a subject of *try* has to have.
+4. *Not explained:* why it is only found with *försöka*, *söka* and *våga*, is rare, and is mostly rejected in Norwegian and Danish, which have *-s* too. The Norwegian and Danish examples have *å* or *at* before the infinitive (\**Slike ting forsøker ofte å gjøres*, Lødrup 2014), and the Swedish ones do not, so this may be what makes the difference. We have to say that Swedish *orka* does not pass on o. Swedish does not have \**Bilen försöktes reparerad* either, but that is with a participle.
+
+*Passives on both verbs.* Chamorro and Indonesian have PASS-*try* PASS-*kill*, and Japanese *eat*-PASS-*begin*-PASS, with one passive in the meaning. This is not derived, since both passives would count. One of them would have to be without meaning, as agreement. Engdahl, following Julien and Lødrup (2013), says this about double passives in Scandinavian, such as *Håret trengs ikke å vaskes*: only the main verb is passive.
+
+*Prediction, not checked:* where the passive is a prefix or a word before the verb, the reading where someone else tries should need a special entry (2-1-3) or agreement. With a passive suffix and *try* before the verb, it should come free if the verb passes on o. Indonesian and Chamorro, with prefixes, have agreement, but Indonesian also has verbs without any marking.
+
+*Read:* Wurmbrand (2015), *Restructuring cross-linguistically*, sections 1 to 6.1; Bryant, Kovač and Wurmbrand (2023), *Forward, backward, crossed: Voice restructuring and its semantics*; Engdahl (2022), sections 4 and 5 in part. Julien and Lødrup (2013) only through Engdahl. The data file behind Wurmbrand's table has not been seen.
 
 ## Next
 
