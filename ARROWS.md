@@ -2527,6 +2527,19 @@ This is one choice in the lexicon, and *any* and *noenting* are the same in the 
 
 *Read:* Engels (2009), all but the end; Garbacz (2014), *Quantifier movement*. K. R. Christensen (2005) as before. Not read: Engels (2011, 2012).
 
+**82. Is the link between word order and infinitives new?** Findings 75, 79 and 81 say that an object can leave an infinitive only if it is of a kind that can precede a participle in a simple clause. This is a search for earlier versions. I did not find it stated as a generalization, but it has close relatives, and the facts are known.
+
+- *Wurmbrand (2015)* comes closest. In her account, clitics and scrambled phrases go to a position that belongs to the lowest, the middle or the highest domain of the clause. If it is the lowest, nothing gets out of infinitives. So a low position and no climbing go together for her as well. The reasons differ. For her, something that has reached its position in the infinitive is frozen there. For us, the position has to be as high as the infinitive is big. She does not connect this to Holmberg's Generalization or participles in the parts that I have read, and she speaks of languages, not of kinds of objects. In a footnote, she asks whether a higher position implies that the lower ones are possible too, in one language.
+- *Svenonius (2000), as cited by Fox and Pesetsky (2005).* Icelandic quantifiers cross a participle, and leave control infinitives. Both facts are there, but not the link, in what I have read.
+- *Fox and Pesetsky (2005), and Engels after them.* Something that crosses a verb has to stop at the left edge of the verb phrase. To leave an infinitive, it has to do that too. So the implication should follow in their system as well. This is my inference. Engels (2009) has it in her table without a comment.
+- *K. R. Christensen (2005)* compares negative objects that leave infinitives to scrambling in German, and has no explanation.
+
+*What can be claimed.* Not the facts, and not that low positions go with no climbing. What may be new is to state it for each kind of object, so that one language can have both kinds, and to connect it to Holmberg's Generalization. Icelandic shows this best: definite objects need the verb to move, and negative ones do not, and it is the negative ones that are known to leave infinitives. Whether definite ones can is still not known (finding 76).
+
+*An asymmetry with Fox and Pesetsky.* In Icelandic, \**Ég setti mörg glös eitur í* 'I put many glasses poison in' is out, and good with a participle. When the verb moves, what it was next to cannot be passed. They derive this, and we do not (finding 81).
+
+*Read:* Wurmbrand (2015), section 5; Fox and Pesetsky (2005), section 5 in part; Engels (2009). Not read, and the likeliest places for an earlier statement: Svenonius (2000), *Quantifier movement in Icelandic*; Engels (2011, 2012); Kayne (1998).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
