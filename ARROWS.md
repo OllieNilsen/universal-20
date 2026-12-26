@@ -1580,11 +1580,38 @@ With this, the theorems of finding 46 follow from the same source: no grammar ha
 
 *Not tested:* the Italian and French strings, Corsican *lu*, *me se*, Hungarian noun phrases and *utálni*, and the Norwegian conditions.
 
+**54. Dutch and German clusters, with arguments that ask for the verb** (`python/dutch.py`). In finding 53, the arguments of verbs were complete. This cannot be right for Dutch and German, because a complete argument can also follow its verb. So suppose that they are of the kind that asks for the verb, as clitics are.
+
+*One assumption is added,* and it is about words: a verb that takes a verb phrase can also take one that lacks something, and then lacks this itself. I call it *passing on*. It is a second type for the verb, V(L) ⊸ V(L + own argument), and not a rule. In HPSG, this is known as argument composition (Hinrichs and Nakazawa 1994, known through summaries). Clitics that climb need the same thing. Words that do not have it block climbing, such as *non* and *vouloir* in the first paper.
+
+*Result.* For two and three verbs, each with an argument, the arguments come first and in the order of their verbs, and the verbs come in every order without 2-1-3. Each choice of types gives a single order:
+
+| Verbs | Orders |
+|---|---|
+| Two | A1 A2 V1 V2, A1 A2 V2 V1 |
+| Three | A1 A2 A3, and then 1-2-3, 1-3-2, 2-3-1, 3-1-2 or 3-2-1 |
+
+*Why.* A phrase with the argument Ai asks for something that lacks Ai, and this is only finished with the last of the verbs. Nothing that is heard here can be kept, since no phrase is complete. So everything that is heard after Ai and before the last verb belongs to it, and what comes before Ai asks for more. It follows that A1 is first, then A2, and so on.
+
+*3-1-2* does not need a complete phrase either. The verbs 1 and 2 go together, by passing on, and lack verb phrase 3, which asks for them. So verb 3 behaves as an argument here. This is close to the suggestion that verb 3 is an adjective or a noun in this order.
+
+*The store.* There is no need to decide whether what is kept is a stack. Nothing is kept in these clusters, and the main theorem applies as it is.
+
+*Languages differ in their words:*
+
+- *Scrambling* in German: the cluster lacks its arguments in any order. Then A2 A1 is derived as well, and the arguments still precede the verbs. In Dutch, the order of arguments is reported to be fixed (Haider, through a search summary).
+- *Verb projection raising* in West Flemish and Swiss German (Haegeman and van Riemsdijk 1986, known through its summary): a verb can also take a phrase that has some of its arguments. This gives A1 V1 A2 V2.
+- *English:* the verb asks for its own argument first, and for the verb phrase after it. The arguments lack something. This gives V1 A1 V2 A2 (*saw John help Mary*). The other order that is derived for two verbs, V2 A2 V1 A1, needs a verb phrase that is complete.
+
+*What it costs.* Without a limit on what a verb can pass on, there are infinitely many types. The first version had a similar problem with open arguments. And passing on must not be free: if *ikke* had it in Norwegian, and weak pronouns asked for what lacks them, \**Jeg har 'n ikke sett* would be derived.
+
+*Not tested:* arguments of different kinds in one clause, verbs with two arguments, adverbs between the arguments, more than three verbs with arguments. The orders of verbs alone were tested for up to five verbs.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
-1. Is the store of haves a stack (44, 45, 53), given what is known about scrambling?
+1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
 3. How strong the grammar is without a limit on open arguments (7).
 4. Which words can ask for one that waits (49).

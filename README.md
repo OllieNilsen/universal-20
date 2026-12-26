@@ -79,6 +79,7 @@ python3 cut.py                     # a phrase can stand wherever a word of its t
 python3 taken_only.py              # a word that waits can only be taken, so *Jeg så ikke 'n is out (ARROWS.md, finding 49)
 python3 one_theorem.py             # one condition on trees behind Universal 20, waiting words and domains (ARROWS.md, finding 50; 30 s)
 python3 first_look.py              # clusters, Hungarian and clitics in the new system, a first look (ARROWS.md, finding 53)
+python3 dutch.py                   # verb clusters with arguments that ask for the verb (ARROWS.md, finding 54; 30 s)
 python3 incremental_norwegian.py    # the Norwegian judgements in that system, with six conditions (ARROWS.md)
 python3 systems.py                  # what is left to assume if functors follow, if they precede, or if words have sides, and what each assumption is needed for
 python3 movement.py                 # a simpler statement about weak pronouns, and an experiment with movement in Norwegian clauses that is not part of the paper

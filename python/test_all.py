@@ -22,6 +22,7 @@ import crossing
 import deficiency
 import holmberg
 import hungarian
+import dutch
 import equivalence
 import fronted
 import heads
@@ -641,6 +642,18 @@ class Arrows(unittest.TestCase):
         self.assertIn(('V1', 'A1', 'V2', 'A2'), f.orders(['V1', 'A1', 'V2', 'A2'], (f.arguments(2, True), ())))
         missing = [name.split(' ')[0] for name, pronouns, data, own in f.clitic_orders.DATA if not f.variety(pronouns, data)]
         self.assertEqual(missing, ['S.', 'Zonza', 'Quenza', 'Sartè', 'Murcian', 'Judeo-Spanish', 'Ebro'])
+
+    def test_dutch(self):
+        d = dutch
+        for n in (2, 3):
+            found, most = d.orders(n, d.strict(n))
+            self.assertEqual(found, {(*(f'a{i}' for i in range(1, n + 1)), *o) for o in permutations(range(1, n + 1)) if d.no_213(o)})
+            self.assertEqual(most, 1)                               # one order for each choice of types
+        for n in (2, 3, 4):
+            self.assertEqual(d.orders(n)[0], {o for o in permutations(range(1, n + 1)) if d.no_213(o)})
+        self.assertEqual(d.show(d.orders(2, ('a1', 'a2'))[0]), ['a2 a1 1 2', 'a2 a1 2 1'])
+        self.assertIn(('a1', 1, 'a2', 2), d.raised(2))
+        self.assertIn((1, 'a1', 2, 'a2'), d.english(2))
 
     def test_one_theorem(self):
         o = one_theorem
