@@ -68,7 +68,8 @@ import one_theorem
 import empirical_examples
 import fronted_verbs
 import gaps
-import pronouns
+import antecedents
+import irreflexive
 import reciprocals
 import reflexives
 import strict_waiting
@@ -749,8 +750,11 @@ class Arrows(unittest.TestCase):
     def test_reciprocals(self):
         self.assertEqual(reciprocals.failures(), [])
 
-    def test_pronouns(self):
-        self.assertEqual(pronouns.failures(), [])
+    def test_antecedents(self):
+        self.assertEqual(antecedents.failures(), [])
+
+    def test_irreflexive(self):
+        self.assertEqual(irreflexive.failures(), [])
 
     def test_reflexives(self):
         self.assertEqual(reflexives.failures(), [])

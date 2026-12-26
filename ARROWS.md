@@ -1935,7 +1935,9 @@ This makes the two sorts less arbitrary. They are still stipulated in the types,
 
 *Read:* Reinhart and Reuland (1993), sections 1, 2.2, 4, 5.4, 7.1 and parts of 3, 5 and 6; Reuland (2018), *Reflexives and reflexivity*, in part; Lødrup (2022), *The grammatical realization of the long passive in Norwegian*, sections 1 and 2; Engdahl (2022), sections 1 and 2 in part; the second appendix in Stausland Johnsen (2008). Hellan's long example is from Reuland (2018).
 
-**66. Pronouns** (`python/pronouns.py`). Why \**Jon omtaler ham* is bad when *ham* is Jon, and why *Jon ba meg snakke om ham* is fine.
+**66. Pronouns** (`python/antecedents.py`). Why \**Jon omtaler ham* is bad when *ham* is Jon, and why *Jon ba meg snakke om ham* is fine.
+
+*Correction:* The statement below makes a wrong prediction for Dutch, and finding 67 replaces it with something local.
 
 *A pronoun is not something that is lacking.* It can have its antecedent across anything, as in *Jon sa at jeg omtalte ham*, and it need not have one in the sentence. If the link to the antecedent were passed on by words, it would be restricted in the way that *seg* is. So what a pronoun refers to is a variable, which types do not see. The difference between *seg* and *ham* is then the one that Dotlačil and Nilsen have between *each other* and *the others* (finding 62).
 
@@ -1970,6 +1972,47 @@ So pronouns and reflexives overlap exactly where something is passed on. *Sin* i
 *Prediction, not checked:* a speaker who does not get *seg* out of a clause under a given verb should have only the pronoun there, and nobody should find both bad.
 
 *Read:* Hellan (2005) and Lødrup (2008), as in finding 64; Reuland (2018) in part; Jacobson's own summary of the 2007 paper, in her annotated bibliography, and not the paper itself. Hestvik (1992), on why Norwegian pronouns avoid subjects, and Safir (2004), on competition, are only known through others.
+
+**67. Pronouns without competition** (`python/irreflexive.py`). Finding 66 excludes \**Jon omtaler ham* by comparing it to the sentence with a reflexive. Jacobson (2007) argues against such comparisons, and does it with the meaning of the verb. This finding tries her way.
+
+*Her proposal.* A verb cannot take a pronoun as it is. It first has to be shifted, and the shifted meaning is not defined when the two arguments are the same. So *praise him* means "praise z", for those who are not z. Nothing is compared, the condition is part of one word, and it is the same whether the pronoun is bound or just happens to refer to Bush. She calls the proposal tentative herself: verbs with three arguments are not covered, and *Even Bush himself didn't praise him* should be worse than it is.
+
+*Two places for the condition.* In our terms, it could be in the word that asks for the pronoun, as she has it, or in the pronoun. The second is of interest because of what the reflexive does. Both have the type (x ⊸ (s ⊸ t)) ⊸ (s ⊸ t):
+
+> *seg*, *seg selv*: takes R, and gives the property of y that R(y)(y)
+>
+> *ham*, for z: takes R, and gives the property of y that R(z)(y), where y is not z
+
+So the pronoun would be the reflexive's opposite, with the same type.
+
+| | In the word | In the pronoun | Both | Norwegian | English |
+|---|---|---|---|---|---|
+| *Jon omtaler ham* | – | – | – | – | – |
+| *Per så en slange bak ham* | Per | – | – | – | Per |
+| *Jon ba Per snakke om ham* | Jon | Jon | Jon | Jon | Jon |
+| *Jon leste noen omtaler av ham* | Jon | Jon | Jon | Jon | Jon |
+| *Jon leser boken hans* | Jon | – | – | – | Jon |
+| *Vi fortalte Jon om ham* | – | Jon | – | – | – |
+| *Vi sparket Jon inne i haven hans* | Jon | Jon | Jon | Jon | Jon |
+| *Vi hørte Jon snakke om pengene hans* | Jon | – | – | – | Jon |
+
+English has the condition in the word only. Norwegian has it in the pronoun as well. The condition in the word has been extended to all the word's own arguments here, for *fortelle*. *Jon ba Per snakke om ham* needs no special statement: *ham* takes what *snakke om* gives, whose subject is Per, so it is only Per who is excluded.
+
+*Dutch decides against competition.* It has *zich*, so finding 66 predicts that a pronoun is out wherever *zich* is possible in the same clause. But Barbiers (2000) has *Jan zette de baby naast zich/'m*, and Broekhuis (2021) has *De hond legde het bot naast zich/'m*, with the subject as the antecedent in both. This is as in English, and as Jacobson expects. Whether a language has a word like *seg* does not tell what its pronouns do.
+
+*What the difference between Norwegian and Dutch is.* A property of the pronoun, which has to be learned: *ham* and *hans* cannot be the subject of what they take. This is what Hestvik (1992) calls antisubject orientation. It is also close to Hellan (2005), who has *seg* and *sin* where there is a predicate with a subject, and no *ham* or *hans* there.
+
+*What we lose.* Frisian *Ringo waske him* followed from the absence of a word like *zich* (finding 66). Now *waskje* must be able to take a pronoun without the condition, where *bewûnderje* cannot. This is again the list of verbs like *vaske*. Reuland (2018) relates it to case.
+
+*What is still stipulated.* That a pronoun is not passed on: if it were, *ham* could be Per in *Jon ba Per snakke om ham*. And the two conditions in Norwegian overlap for *omtale*.
+
+*A disagreement in the source.* For *Vi sparket Jon ut av haven sin/hans*, Hellan has both in (6) and (9), but stars *hans* in (19). It is left out of the table. If *ut av haven* has Jon as its subject, only *sin* is expected, and if it can also be a mere place, both are.
+
+*Conclusion:* Jacobson's way is better. It is local, it gets Dutch right, and it needs no comparison. The statement in finding 66 describes Norwegian correctly, but as a consequence of what *ham* means.
+
+*Limits.* The meanings are put together by hand in the program, along the lines of the types in findings 64 and 66. They are not computed from derivations. The English column has the usual judgements for the translations, and only the first ones are from Reinhart and Reuland (1993).
+
+*Read:* Jacobson's handout for the workshop that the paper comes from, not the published paper; Barbiers (2000), *On the interpretation of movement and agreement: PPs and binding*, and Broekhuis (2021), *Simplex reflexives in Dutch*, for the examples. Hestvik (1992) is known only through others.
 
 ## Next
 
