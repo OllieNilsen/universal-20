@@ -2596,7 +2596,7 @@ So the prediction in finding 83 holds, for one verb. That *hafi* is a subjunctiv
 
 His examples are *Il n'a rien exigé que tu fasses* 'He has demanded that you do nothing' and \**J'y veux que tu ailles* 'I want you to go there'. With *dire*, a subjunctive, which then is an order, is marginal, and an indicative is out. He concludes that what matters for the quantifiers is an irrealis context, and notes the parallel with Icelandic. None of De Cat's eleven informants accepted the subjunctives, so this is a matter of some speakers. Adverbs like *mieux* behave as the quantifiers do.
 
-*So height does not decide how far something goes.* Clitics are higher than these quantifiers, since they precede the finite verb. But the quantifiers go further. Three accounts were tried:
+*So height does not decide how far something goes.* (Finding 85 takes this back: French clitics are only high because the finite verb is.) Clitics are higher than these quantifiers, since they precede the finite verb. But the quantifiers go further. Three accounts were tried:
 
 | | Can it give the French table? |
 |---|---|
@@ -2620,6 +2620,37 @@ But a phrase can have the type and come last, and then it leaves without precedi
 *Not covered.* Subjects cannot leave subjunctives in either language, and objects can. In Icelandic, the quantifier has to be above all the verbs that are not finite. The dative with *sembler* blocks *tous*. Why *promettre* is different for clitics and quantifiers follows here from the infinitive being a full clause, which is assumed.
 
 *Read:* Cinque (2006), *Restructuring and Functional Heads*, chapter 3. Kayne (1975), Pollock (1978) and De Cat (2000) are known through it. *Tous* and *tout* in infinitives and in subjunctives should be checked in Kayne before any of this is used in a paper.
+
+**85. Why quantifiers get out of irrealis clauses** (`python/own_time.py`). Finding 84 let some verbs pass on what quantifiers leave behind. That was a description. Here is an account with levels only, where no verb is special. It replaces the third account in finding 84.
+
+*The mistake in finding 84.* It said that clitics are higher than quantifiers in French. But clitics go with the finite verb, and the finite verb is in front. In infinitives, where the verb stays lower, they are below negation and next to the verb: *ne pas le faire*. So the place of the clitic itself is low, and the finite verb takes it along.
+
+*The levels,* by what the clause still lacks:
+
+| Level | | Size of | Place of |
+|---|---|---|---|
+| 0 | no subject yet | restructuring infinitives | clitics |
+| 1 | a subject, but the event is not placed in time | infinitives under *promettre*, irrealis clauses | quantifiers |
+| 2 | the event is placed in time | indicative clauses | higher adverbs |
+
+Something leaves a clause only for a place that is at least as high as the clause is big (finding 73). This gives the table in finding 84. The same numbers give the word order: a higher adverb, the quantifier, the clitic and the verb, in this order, in infinitives, and with the clitic and the finite verb in front in finite clauses. With a clitic of level 2, both come out wrong.
+
+> **Checked** for one clitic, one quantifier and one adverb, all orders of the words. For the finite clause, the clitic and the verb are one word.
+
+*What this gets back.* Assumption (b) in finding 73 needs no new exceptions. Position and reach go together again, as in finding 75. It also fits Svenonius: quantifiers in Icelandic are above the verbs that are not finite and below all adverbs, and they leave infinitives and irrealis clauses.
+
+*Why should quantifiers be at level 1?* This has to come from their meaning. A quantifier needs a predicate of events to work on. Once the event has been placed in time, or the clause has become something that one can believe or say, there is none. Svenonius has a similar idea. Wang (2024) proposes this for scope in English and Greek: *every* combines with predicates of events, clauses under *make sure* are such predicates, and clauses under *believe* have propositional content and are not. So *every* gets out of the first and not the second. In our terms, a quantifier asks for a phrase that lacks an object *and* a time. This is one requirement, and it gives both how high it can be and how far it can go. The types in the program have levels, and do not have this in them yet.
+
+*Why should clitics be at level 0?* They would need a phrase that lacks its subject. This is the old division between the Specified Subject Condition and the Tensed S Condition (Chomsky 1973, from memory): some things stop at a subject, and others at tense.
+
+*Problems.*
+
+1. *Greek.* Farkas and Giannakidou (1996), now read, say that an account with time will not do for the scope of *every*. 'Suggest' and 'make sure' both have complements about the future, and only the second lets *every* out. For them, it depends on whether the subject brings the event about. Moreover, only subjects get out in Greek, and in French and Icelandic only objects. So scope that is not heard seems to be something else than quantifiers that move. But then Wang's account supports ours less than it seems to.
+2. *Icelandic 'say' with a subjunctive* has to be of level 2. That fits the meaning, since what is said can be true or false. Whether its time is independent, I do not know: its tense is said to agree with the verb above.
+3. *French* en. Kayne has *N'en presque rien dire* 'to say almost nothing about it' (cited by Cinque), where *en* is above *rien*. Then *en* should be able to leave infinitives under *promettre*, and it does not. The pattern is literary. *Le* cannot be separated from the verb like this, but the table in finding 84 is about *en* and *y*.
+4. *The sizes were chosen* to fit the table. What is not chosen is that the order and the reach have to agree. An independent test would be time adverbs: a clause that quantifiers leave should not take one that conflicts with the verb above.
+
+*Read:* Farkas and Giannakidou (1996), *How clause-bounded is the scope of universals?*, sections 2 to 6 in part; Wang (2024), *Semantics of finite complement clauses and scope islandhood*, sections 1, 2.1 in part, 4 and 5.
 
 ## Next
 

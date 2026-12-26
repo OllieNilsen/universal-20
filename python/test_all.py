@@ -78,6 +78,7 @@ import object_levels
 import verb_first
 import try_first
 import ingenting
+import own_time
 import subjunctives
 import lacking
 import meanings
@@ -793,6 +794,9 @@ class Arrows(unittest.TestCase):
 
     def test_subjunctives(self):
         self.assertEqual(subjunctives.failures(), [])
+
+    def test_own_time(self):
+        self.assertEqual(own_time.failures(), [])
 
     def test_lacking(self):
         self.assertEqual(lacking.failures(), [])
