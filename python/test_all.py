@@ -734,6 +734,8 @@ class Arrows(unittest.TestCase):
         self.assertTrue(all(g.se_settings().values()))
         self.assertEqual(g.show(g.cluster(2, ('a2', 'b2', 'a1'))), ['a1 b2 a2 1 2', 'a1 b2 a2 2 1'])
         self.assertEqual(len(g.cluster(2, ('a2', 'a1'), adverb=True)), 6)
+        self.assertEqual(g.show(g.final_over_final(3)), ['1 2 3', '1 3 2', '3 1 2', '3 2 1'])
+        self.assertIn((4, 2, 3, 1), g.final_over_final(4))
         for clause in hungarian.CLAUSES:
             self.assertEqual(g.with_object(clause), {(*map(int, o), 'O') for o in fronted_verbs.orders(5, True, clause)})
         self.assertEqual(g.show(g.with_place('nonneutral')), ['1 2 3 5 4'])

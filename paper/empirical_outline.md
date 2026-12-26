@@ -1,6 +1,6 @@
 # Outline of the revised empirical paper
 
-The formal paper (`formal.tex`) has the system (Ask-or-Keep) and the proofs. This paper applies it, and cites it for the rest. The research is in `ARROWS.md`, findings 53 to 60. It is a new text, and not a revision of `new.txt`, which was written in the old system.
+The formal paper (`formal.tex`) has the system (Ask-or-Keep) and the proofs. This paper applies it, and cites it for the rest. The research is in `ARROWS.md`, findings 53 to 61. It is a new text, and not a revision of `new.txt`, which was written in the old system.
 
 **Title.** As now: *From Universal 20 to Holmberg's Generalization: Base order in noun phrases, verb clusters, clauses and clitics*.
 
@@ -38,6 +38,7 @@ To be said where it is used, and again in section 8.
 
 - *Universal 25.* It is about which kinds of phrase pronouns and noun phrases can be in one language. One paragraph, with the two languages that are reported as exceptions.
 - *Swiss German 2-1-3* (Salzmann 2019), a possible counterexample.
+- *The Final-over-Final Condition* (\*V O Aux). One paragraph in section 4, with a pointer from section 5. It does not follow from the ban on 2-1-3, wherever the object is. For three words, it follows if verb phrases are not complete and a verb that asks for what is below it cannot then ask for its auxiliary. Hungarian obeys this. Dutch 2-3-1 clusters (*is go swim*) and final particles do not. So it is presented as a tendency in the types of verbs, and not as a result. *V Aux O* needs an object above the verb. To read first: Holmberg (2000), Biberauer, Holmberg and Roberts, and Sheehan et al. (2017) (finding 61).
 - Why some orders are common.
 
 ## What goes

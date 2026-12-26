@@ -128,6 +128,19 @@ def cluster(n, order, adverb=False, complete=False):
     return derived(words, ('v1' if complete else ('z', 'v1'),))
 
 
+def final_over_final(n):
+    """Orders of 1 > ... > n if no phrase is complete, and a word that asks for what is below it cannot then ask for what is above it."""
+    X, lex = dutch.lexica(n, None)
+    lack = lambda t: ('z', t) if isinstance(t, str) else tuple(map(lack, t))
+    out = set()
+    for types in lex:
+        if any(t[0] == X[i + 1] and t[1] != X[i] for i, t in enumerate(types[:-1], 1)):
+            continue
+        words = [lack(t) for t in types]
+        out |= {o for o in permutations(range(1, n + 1)) if strict(tuple(words[w - 1] for w in o), ('z', 'v1'))}
+    return out
+
+
 # ---- Hungarian
 
 def with_object(clause, n=5):
@@ -221,6 +234,8 @@ if __name__ == '__main__':
     print('Two verbs, V2 with two arguments:', show(cluster(2, ('a2', 'b2', 'a1'))))
     print('   both with two:', show(cluster(2, ('a2', 'b2', 'a1', 'b1'))))
     print('   an adverb above:', show(cluster(2, ('a2', 'a1'), adverb=True)), '| and if the clause can wait, also', show(cluster(2, ('a2', 'a1'), adverb=True, complete=True) - cluster(2, ('a2', 'a1'), adverb=True)), '| an adverb of V2 that it wants, like an argument:', show(cluster(2, ('a2', 'm2', 'a1')) | cluster(2, ('m2', 'a2', 'a1'))))
+    for n in (3, 4):
+        print('Final-over-Final,', n, show(final_over_final(n)))
     for clause in ('nonneutral', 'neutral', 'focus'):
         print('Hungarian, object,', clause, show(with_object(clause)))
     for clause in ('nonneutral', 'neutral', 'focus'):

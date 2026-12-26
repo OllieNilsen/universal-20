@@ -1752,6 +1752,20 @@ The proof is in `paper/formal.tex`. It uses the main theorem with (i) and (ii). 
 
 *Not derived:* Universal 25. *Not tested:* Hungarian infinitives with their own focus or negation, and clusters of more than three verbs with arguments.
 
+**61. The Final-over-Final Condition** (`final_over_final` in `python/gaps.py`). It says that a head-final phrase does not contain a head-initial one, as in \*V O Aux (Holmberg 2000; Biberauer, Holmberg and Roberts).
+
+*It does not follow from the ban on 2-1-3.* With Aux above V, V O Aux ends in a word that is higher than V. So it cannot be a 2-1-3, whether the object is below the verb (2-3-1), between the two (3-2-1), or above the auxiliary (3-1-2).
+
+*What gives it,* for three words, are two assumptions about types: no phrase is complete, and a verb that asks for what is below it cannot then ask for what is above it. This leaves 1-2-3, 1-3-2, 3-1-2 and 3-2-1. It is not general. With four words, 4-2-3-1 is still derived.
+
+*For it:* all the Hungarian orders of finding 59 obey it. Only the lowest word asks for the verbs above it there, and this is the same restriction.
+
+*Against it:* *is go swim* is 2-3-1 in about 128 Dutch dialects (SAND). Final particles, as in Mandarin, can follow V O. In noun phrases, 2-3-1 is common (A N Num), and there phrases are complete.
+
+*V Aux O* is a 2-1-3 if the object is below the verb. In the literature on the condition it is listed as possible. It can be derived if the object is above the verb.
+
+So this is a tendency in the types of verbs, and not a theorem. The literature is only known through search summaries so far.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
