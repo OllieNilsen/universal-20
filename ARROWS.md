@@ -2415,7 +2415,7 @@ This is assumption (a) of finding 73. A full object has the type (w ⊸ aⱼ) �
 - An object that scrambles leaves infinitives also when the finite verb is in front, as it should in German.
 - The Icelandic sentence that finding 76 asks for comes out as bad, if Icelandic objects are like Norwegian ones here.
 
-*A wrong order, and what it takes to exclude it.* With the type above, \**Jeg prøvde å lese ikke den* is derived for k ≥ 1. The infinitive asks for the adverb after it, and the object comes last. It is avoided if the infinitive can be taken, but cannot ask. The adverb that completes level k then takes it. This is the difference between *'n* and *Ola* in finding 49 again. But the condition that the infinitive goes with level k is now in the type of the adverb, and not of the infinitive. So it is stated in another place than in finding 73, and I do not have a reason for it. Both versions give the same condition on what leaves.
+*A wrong order, and what it takes to exclude it.* With the type above, \**Jeg prøvde å lese ikke den* is derived for k ≥ 1. The infinitive asks for the adverb after it, and the object comes last. It is avoided if the infinitive can be taken, but cannot ask. The adverb that completes level k then takes it. This is the difference between *'n* and *Ola* in finding 49 again. But the condition that the infinitive goes with level k is now in the type of the adverb, and not of the infinitive. So it is stated in another place than in finding 73, and I do not have a reason for it. (Finding 80 has one.) Both versions give the same condition on what leaves.
 
 *Not covered.* Adverbs inside the infinitive, objects of the upper verb, long passives, final verbs, infinitives that precede an adverb (*Jeg prøvde å lese den i går*), and more than one infinitive. The orders all begin with the finite verb, since nothing else can complete the clause.
 
@@ -2456,16 +2456,76 @@ Christensen compares this to scrambling out of infinitives in German, and has no
 
 *This also bears on finding 76.* Icelandic was predicted not to let objects out of infinitives, since it obeys Holmberg's Generalization. Negative objects do not obey it (*Jón hefur engar bækur lesið*, literally 'Jon has no books read'), and they do leave infinitives. So the connection holds within one language, object by object: O X V and leaving infinitives go together. For other objects in Icelandic, the test is still missing.
 
-*Predictions, not checked:*
+*Predictions* (checked in finding 81: the first holds, and the second does not seem to):
 
 1. Speakers who reject *har ingenting lest* should also reject *har ingenting prøvd å lese*.
 2. With a verb like *decide*, whose infinitive has a future (size 2), it should be worse than with *try*. This depends on the number that negation is given, and on the size of the infinitive in the sentence (finding 74).
 
-*What is stipulated.* That *ingenting* does not have the type o. Finland Swedish has *Jag har haft ingenting* …, with the object in its place, so this differs between languages. Also, speakers can lack the second type, and nothing says why.
+*What is stipulated.* That *ingenting* does not have the type o. English *I've read nothing* is good, and Finland Swedish had *Jag har haft ingenting* …, so this differs between languages (finding 81). Also, speakers can lack the second type, and nothing says why.
 
 *A detail.* In Icelandic the example with *reynt* is reported to be ambiguous. It can also mean 'tried to do nothing', where the negation belongs to the infinitive. This is not covered.
 
 *Read:* K. R. Christensen (2005), *Interfaces: Negation – Syntax – Brain*, sections 2.3.13.3 and 2.4 in part. Not read: K. K. Christensen (1986), Svenonius (2002), Engels (2011, 2012), who describes much more variation, also with prepositions and indirect objects.
+
+**80. Why some phrases cannot ask** (`python/lacking.py`). *Ola* can be asked for by a verb, and can also fill the place of a missing verb. *'n* can only be asked for (49, 77). The same goes for an infinitive that lacks its object (78). Is there a common reason?
+
+*The proposal.* Both lack something. For the infinitive, it is an object. For *'n*, it is what makes a pronoun strong, in the sense of Cardinaletti and Starke. Call it e, so *'n* is e ⊸ o. Our words have two devices that involve what is lacking:
+
+1. asking for a phrase that lacks it, (o ⊸ X) ⊸ X,
+2. passing on, (c ⊸ A) ⊸ (c ⊸ B), where a word hands on what *its argument* lacks.
+
+The type that would let these phrases ask is (r ⊸ aₖ) ⊸ (o ⊸ (s ⊸ aₖ)). Here the word hands on what *it itself* lacks. This is neither of the two. So the bad order \**prøvde å lese ikke den* came from a type that I should not have used, and nothing has to be said to exclude it. What is complete has nothing to hand on, so *Ola* and complete infinitives are free to ask.
+
+*Then why is* så ikke 'n *out?* An infinitive that lacks something can be taken by an adverb, which passes on the lack. If adverbs treat *'n* in the same way, they pass on e. An o that is passed on can be found later, by a topic or a scrambled object. But nothing asks for a clause that lacks e. Only a verb that is there can take care of it. So the adverbs need no exception for *'n*.
+
+> **Checked** with one and two adverbs. All adverbs take both kinds of phrases and pass on what they lack.
+
+| | |
+|---|---|
+| *så 'n ikke*, *har ikke sett 'n* | derived |
+| \**så ikke 'n* | not derived |
+| *så ikke Ola* | derived |
+| *Hvem snakket du ikke med?* 'Who did you not talk to?' | derived, with *med* lacking its object |
+
+The last one is why the simplest version does not work, where nothing that lacks something can follow a missing verb.
+
+*Finding 73 again.* There, a clause that lacks c asks for a phrase of its own level, which is the type that has now been given up. I have tested the other version, where the clause cannot ask, and the word that completes level k takes a clause of size k. The table is the same: c can leave for level m if and only if m ≥ k. This is closer to what Williams says, that a clause of size k is embedded when the clause above reaches level k. Assumption (a) is now about the word that completes a level.
+
+*What is left to explain.* Why only a verb that is there can supply e. And *Ola*'s own type, (w ⊸ a) ⊸ (u ⊸ a), is a third device: with u as o ⊸ w, it is type lifting over the missing verb.
+
+**81. Engels on negative shift, and English.** Engels (2009, the working paper version of Engels 2011) compares seven varieties of Scandinavian. This tests the two predictions of finding 79.
+
+| | Crosses a verb | Leaves an infinitive, participle above | Leaves an infinitive, finite verb above in front |
+|---|---|---|---|
+| Western Jutlandic, some; Faroese | yes | yes | yes |
+| Western Jutlandic, others; Icelandic; some Danish | yes | yes | no |
+| other Danish; literary style | yes | no | no |
+| colloquial style; Norwegian | no | no | no |
+
+1. *Those who reject* har ingenting lest *should reject* har ingenting prøvd å lese*.* This holds. No variety has the second and not the first. The other way round, there are varieties that only have the first. We allow that, since the infinitive can be too big.
+2. *It should be worse with future infinitives.* This does not seem right. *Promise* and *plan* are good in Danish and Icelandic: *Hún hefur engan lofað að kyssa*, literally 'She has nobody promised to kiss'. Either negation is higher than the level that I gave it, or these infinitives are small. The number was arbitrary, so this is not a problem for the types, but it takes away the prediction.
+
+*The third column* has a type of its own in our terms, since the verb and the object are then both missing: (o ⊸ (s ⊸ a₁)) ⊸ (s ⊸ a₂), as in finding 78. So it is expected that it can be lacking. That it implies the second column is not explained.
+
+*Most Norwegians.* Engels's Norwegian informants did not accept *har ingenting sagt* at all, not even in a formal style. Garbacz (2014) reports that it is rejected at almost all places in Norway, with one exception in Lofoten, although it is attested in the dialect corpus. So the speakers who accept it are few.
+
+*Not covered:* a negative object that crosses an indirect object (possible only if the verb has not moved) or a preposition. The first may follow from the order in which a verb wants its objects.
+
+*English.* Øystein Nilsen points out that *I've read nothing* is good. So *nothing* is an ordinary object in English, of type o, and has neither of the types of *ingenting*:
+
+| | *nothing* | *ingenting* |
+|---|---|---|
+| type | o | negation with an object lacking |
+| after a participle | good | * |
+| before a participle | * | good for some |
+
+This is one choice in the lexicon, and *any* and *noenting* are the same in the two languages. Finland Swedish was like English in 1917 (Bergroth, cited by Engels), but does not seem to be so today.
+
+*Is there a reason for the choice?* English verbs do not move over adverbs, and there is no object shift. So the first type of *ingenting* would be of no use. The Finland Swedish of Bergroth did not have object shift of pronouns either (cited by Vikner). So it may be that negative objects can only be fused with negation in languages where objects otherwise take the place of a missing verb. But French has *Je n'en ai trouvé aucun*, with the verb moving, and the evidence is two varieties. I would not build on this.
+
+*What this costs.* If *nothing* is o, the types do not say how it can negate the clause, as in *She's read nothing, and neither have I*. This has to come from its meaning. Finding 79 has the negation in the type, so the two languages now get it in different ways.
+
+*Read:* Engels (2009), all but the end; Garbacz (2014), *Quantifier movement*. K. R. Christensen (2005) as before. Not read: Engels (2011, 2012).
 
 ## Next
 
