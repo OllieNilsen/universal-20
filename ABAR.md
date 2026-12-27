@@ -289,6 +289,19 @@ The factive and the split are problems for accounts by meaning, and what passing
 
 *Whether* is the clearest of these. For Abrusán, the question is bad because every complete answer amounts to one with *that*, and this follows from manners excluding each other: if John behaved politely, he did not behave impolitely. But he can be allowed to do both. So *allowed* should make the question good (this is my inference, she does not discuss it), and it does not. On our side, *whether* asks for a clause that lacks nothing, and where the modal is makes no difference (*checked* in `python/supposing.py`), while *which* supposes its gap.
 
+*What this depends on* (a question from Øystein Nilsen). There are two steps, and only the first is independent of Abrusán:
+
+1. *Not* passes on a manner. This only needs the judgement that *How is John not allowed to behave?* is good.
+2. *Whether* does not. This needs a reason to expect that a modal would help if it did, and the reason comes from her account. She has the same starting point for both cases (manners exclude each other), but not the same explanation:
+
+| | *not* | *know whether*, *wonder whether* |
+|---|---|---|
+| Plain | a complete answer is a contradiction | a complete answer is possible, but always amounts to *knows that not* |
+| With *allowed* | no contradiction | it no longer amounts to that |
+| With *required* | contradiction | amounts to that again |
+
+*Checked* on a model with three manners (`python/whether.py`). For *know* the result is clear. For *wonder*, it is her suggestion that such an answer does not fit the meaning of the verb, and this is the weakest part. So the expectation is the same, but someone who has another account of the negative cases need not share it, and then the *whether* judgement says nothing about passing on. *Know* is thus a better test than *wonder*: *How do you know whether John is allowed to behave?*
+
 *One thing to control for:* the example has tense, and Abrusán notes that tense can make a weak island strong, for some speakers and languages. If *Which problem are you wondering whether John is allowed to solve?* is as bad, the example shows nothing about manners. If it is clearly better, it is what we need.
 
 ## Reading
