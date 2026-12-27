@@ -309,7 +309,7 @@ The factive and the split are problems for accounts by meaning, and what passing
 | *How do you know whether John is allowed to behave?* | bad |
 | *Which problem do you know whether John is allowed to solve?* | better |
 
-The second one is the control for tense, which can make weak islands strong for some speakers (Abrusán). Since it is better, tense is not all there is to the first. And with *know*, the modal should have helped if Abrusán's account is right and *whether* passes on manners. So *whether* does not pass them on, or her account of these cases has to change. This is one speaker, and "better" is not "good".
+The second one is the control for tense, which can make weak islands strong for some speakers (Abrusán). Since it is better, tense is not all there is to the first. And with *know*, the modal should have helped if Abrusán's account is right and *whether* passes on manners. So *whether* does not pass them on, or her account of these cases has to change. *(On hold, since a good long question with the same words was not asked for. See the end of section 13.)* This is one speaker, and "better" is not "good".
 
 It is still a stipulation that *whether* does not pass on a manner, while *that* does. That is the next thing to explain, together with how it is learned (point 3 in section 8).
 
@@ -341,7 +341,7 @@ This covers all the question words, factives perhaps, and none of the good cases
 | *Hvordan vet du ikke om Jon får lov til å oppføre seg?* | bad |
 | *Hvilket problem vet du ikke om Jon får lov til å løse?* | fine |
 
-This is the clearest pair so far. In English, the second one is only "better". Here it is fine, so neither tense nor the embedded question as such is a problem, and only the manner is. The modal does not help, as in English. (*Ikke* is in the main clause in both, so it is not what makes the difference.)
+*(On hold, see the end of this section.)* This is the clearest pair so far. In English, the second one is only "better". Here it is fine, so neither tense nor the embedded question as such is a problem, and only the manner is. The modal does not help, as in English. (*Ikke* is in the main clause in both, so it is not what makes the difference.)
 
 It is what the split leads one to expect: *om* lets in a gap that is supposed, and does not pass on a manner. But it is not the language with *whether* passing on a manner that answer (3) allows for. If no such language is found, this speaks for (2) as something more than what each child happens to learn. Two related languages say little about that.
 
@@ -352,10 +352,27 @@ It is what the split leads one to expect: *om* lets in a gap that is supposed, a
 | *Hvordan angrer du på at Jon fikk lov til å oppføre seg?* | bad |
 | *Hvilket problem angrer du på at Jon fikk lov til å løse?* | fine |
 
-So factives are like *om*, and here too the modal does not help. Abrusán's account of factives leads one to expect that it should, as she says herself, and her English example was unclear. This one is not.
+*(On hold, see below.)* So factives are like *om*, and here too the modal does not help. Abrusán's account of factives leads one to expect that it should, as she says herself, and her English example was unclear. This one is not.
 
 - *At* is the word that is found under *tro* 'think' as well, and there it has to pass on a manner. So either there are two *at*, one of which gives a fact, or it is *angre på* that does not pass on. (2) as it stands is compatible with both: what *angre* asks for is not a statement.
 - *To control for:* *angre på* has a preposition, and this could be what is in the way. *Regne med* 'expect' has one too, and is not factive. If *Hvordan regner du med at Jon får lov til å oppføre seg?* is fine, prepositions are not the problem. It also shows whether *hvordan* can cross *at* and *få lov til* at all.
+
+**The control fails, so the judgements above show less than I said.** *Hvordan regner du med at Jon får lov til å oppføre seg?* is also odd (Øystein Nilsen, 27 December 2026). It is sort of okay as an echo question, when one asks the other speaker to repeat something in astonishment, and so is the one with *angre på*. Echo questions are a different thing, and do not tell us what can be passed on.
+
+There is no *om* and no factive in it, so something else makes it odd. It could be:
+
+1. the preposition, or that *regne med* is not a verb that lets manners through,
+2. *få lov til å oppføre seg* with a manner, which may be odd in itself,
+3. that *hvordan* does not easily cross *at* in any case.
+
+With (2) or (3), the bad examples with *om*, *angre på*, and perhaps English *whether*, are bad for a reason that has nothing to do with these words. I never asked for a good long question with the same words, and should have. Until there is one, the conclusions in sections 12 and 13 that rest on these judgements (*whether*, *om*, factives) are **on hold**. What does not depend on them: that *not* passes on manners (from Abrusán's examples), and that the *which* questions are fine.
+
+*To be asked,* one step at a time, with *hvordan* about the behaving:
+
+> a. *Hvordan får Jon lov til å oppføre seg?*
+> b. *Hvordan tror du Jon oppførte seg?*
+> c. *Hvordan tror du Jon får lov til å oppføre seg?*
+> d. *Hvordan tror du at Jon får lov til å oppføre seg?*
 
 ## Reading
 
