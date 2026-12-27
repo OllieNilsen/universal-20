@@ -280,6 +280,7 @@ def norwegian(part=0, of=1):
 
 if __name__ == '__main__':
     seconds = float(sys.argv[1]) if len(sys.argv) > 1 else 5
+    print('main theorem without marks, as in the formal paper: %d orders, %d derived. Right each time' % main_theorem(seconds, marked_share=0)[:2])
     print('main theorem with the new condition: %d orders, %d derived, %d of them with marks. Right each time' % main_theorem(seconds))
     print('cut: with the word %s, the string has its type %s, with the string %s' % cut())
     print('cut with random types:', random_cut(seconds))

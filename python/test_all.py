@@ -908,6 +908,7 @@ class Arrows(unittest.TestCase):
         """A marked functor that the next word has to take, and the same without marks."""
         s = strict_waiting
         s.main_theorem(2)
+        s.main_theorem(2, marked_share=0)
         self.assertEqual(s.cut(), (True, True, False))
         for n in (3, 4, 5):
             s.corollary(n)
