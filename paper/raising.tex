@@ -10,32 +10,34 @@
 \newcommand{\wants}{\multimap}
 \newcommand{\word}[1]{\emph{#1}}
 \newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
-\title{Passing on\\[4pt]\large The death of raising}
+\title{Passing on\\[4pt]\large Raising and reconstruction without movement}
 \author{Øystein Nilsen}
 \date{First draft, 27 December 2026. Computation and drafting by Claude (Anthropic).}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Raising, in the sense of A-movement, dies in this paper. It has seemed safe for half a century, and the arguments that protect it are good ones. I list the eight strongest, as a believer would put them: expletives and idioms, case, floated quantifiers, low scope, trapped subjects, binding into the subject, Condition~C, and Romance dative reflexives. I then go through them one by one, in a system where nothing moves, and where a raising verb is a word that passes on what its complement lacks. The first three only show that \word{seem} does not care about its subject. Low scope follows if indefinites are individuals that are picked out by choice functions \citep{reinhart1997}, and this also explains why other subjects do not have it. Trapped subjects, binding into the subject and Condition~C follow from when a noun is interpreted, given that a name is redundant once its referent is in the context \citep{schlenker2005}. The dative reflexives show that types must say whether an argument is external, which is what one expects if binding theory is about predicates \citep{rr1993}. At the end, there is nothing left that needs a lower position. What remains open is Condition~C in questions.
+\noindent The subject of a raising verb has never been anywhere else. This goes against half a century of research, and there are good arguments against it. I start from the eight strongest: expletives and idioms, case, floated quantifiers, low scope, trapped subjects, binding into the subject, Condition~C, and Romance dative reflexives. I then go through them one by one, in a system where nothing moves, and where a raising verb is a word that passes on what its complement lacks. The first three only show that \word{seem} does not care about its subject. Low scope follows if indefinites are individuals that are picked out by choice functions \citep{reinhart1997}, and this also explains why other subjects do not have it. Trapped subjects, binding into the subject and Condition~C follow from when a noun is interpreted, given that a name is redundant once its referent is in the context \citep{schlenker2005}. The dative reflexives show that types must say whether an argument is external, which is what one expects if binding theory is about predicates \citep{rr1993}. None of the eight arguments requires a lower position. What remains open is Condition~C in questions.
 \end{abstract}
 
 \section{Introduction}
 
-By the end of this paper, raising will be dead. In what follows, I first state the arguments that have kept it alive, and then go through them one by one.
+In \word{She seems angry at me}, \word{she} has never been anywhere else. It did not start out next to \word{angry}, it has not left anything behind there, and it is not interpreted there.
 
-In \word{She seems angry at me}, the subject is an argument of \word{angry}, and not of \word{seem}. The standard way of accounting for this is to say that \word{she} starts out as the subject of \word{angry}, and that it moves from there to the subject position of \word{seem}. The clause then contains two positions for one and the same phrase. This has been a successful assumption. Quantifiers can be stranded in the lower position, idioms are put together there, and at LF, the subject may be interpreted there.
+This is not what most of us have been taught. \word{She} is an argument of \word{angry}, and not of \word{seem}, and the standard way of accounting for this is to say that it starts out as the subject of \word{angry} and moves from there to the subject position of \word{seem}. The clause then contains two positions for one and the same phrase. A great deal has been built on this assumption. It is what chains and traces were made for, and what reconstruction goes back to. If it is wrong, one has to ask what else we have been wrong about.
 
-In \citet{nilsen2026}, I present a logic for base orders in which nothing moves, the Ask-or-Keep calculus. If raising is movement, then that system is at best incomplete. If the system is right, on the other hand, the subject has never been in the lower position, and the arguments must show something else. The question is what.
+There are also good reasons to believe in it. Quantifiers can be stranded in the lower position, idioms are put together there, and the subject can be interpreted as if it had never left. It would therefore be natural to expect that the claim above fails sooner or later, when we come to the more difficult cases. In what follows, I go through these cases, and I have tried to leave out none of the arguments that seem strong to me.
 
-It is important to be clear about what the claim is. There are raising verbs. What has to go is the idea that their subject has been somewhere else. Moreover, I do not claim that the facts below are incompatible with movement. The claim is that raising rests on a small number of arguments, that each of these can be answered without it, and that in some cases, the answer explains something that movement does not. An assumption that nothing depends on cannot be saved by the observation that it might still be true. I am not the first to suggest this. In particular, \citet{jacobson1990} analyses raising as function composition, and what I call passing on is closely related to this.
+In \citet{nilsen2026}, I present a logic for base orders in which nothing moves, the Ask-or-Keep calculus. If raising is movement, then that system is at best incomplete. If the system is right, on the other hand, the arguments for movement must show something else, and the question is what.
 
-The paper is organized as follows. In section~\ref{sec:believer}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by four programs, \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
+It is important to be clear about what the claim is. There are raising verbs. What is at issue is whether their subject has been somewhere else. Moreover, I do not claim that the facts below are incompatible with movement. The claim is that raising rests on a small number of arguments, that each of these can be answered without it, and that in some cases, the answer explains something that movement does not. I am not the first to suggest this. In particular, \citet{jacobson1990} analyses raising as function composition, and what I call passing on is closely related to this.
+
+The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by four programs, \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
 
 \section{The case for raising}
-\label{sec:believer}
+\label{sec:case}
 
-In this section, I put the case for raising as strongly as I can, and as someone who believes in it would. Objections are left for later.
+In this section, I put the case for raising as strongly as I can. Objections are left for later.
 
 \begin{enumerate}
 \item \emph{Expletives and idioms.} In \word{The cat is likely to be out of the bag}, the cat need not be an animal. An idiom has to be put together somewhere, and \word{the cat} and \word{out of the bag} are only together in the lower clause. The same goes for \word{there}, which needs its \word{be}. Control verbs do not allow either, and this is because their subject has never been below.
@@ -115,7 +117,7 @@ In our case, it is excluded. \word{Praised} lacks a subject, so it is a functor,
 
 What is heard in the lower clause is therefore an adverb, and not something that the subject has left behind.
 
-This takes care of the first three arguments. The ones that remain are of another kind. They are about meaning and binding, and they do not merely say that the subject has been in the lower position. Most of them say that it is interpreted there.
+One can accept all of this and still believe in raising. The arguments that remain are of another kind. They are about meaning and binding, and they do not merely say that the subject has been in the lower position. Most of them say that it is interpreted there.
 
 \section{Reconstruction}
 \label{sec:recon}
@@ -193,6 +195,8 @@ If raising always leaves a copy, one expects every subject to have a low reading
 For an account in terms of copies, the question is why the lower copy can only be interpreted in some cases. The same question arises if a quantifier can be passed on. But if low scope comes from choice functions, it is what we expect. \word{Every coin} and \word{nobody} are not individuals. They cannot be paraphrased by choosing a member of a set, and so there is no function to close. They are quantifiers, and as such, they have scope where they apply. A quantifier has the type $(s\wants t)\wants t$, so it asks for a phrase that lacks a subject, and what it gets in \word{Every coin is likely to land heads} is \word{is likely to land heads}. It cannot wait for \word{land heads} to ask for it, since only expressions that want nothing can be kept.
 
 In other words, Lasnik's generalization and the freedom of indefinites with respect to islands are two sides of the same coin. Indefinites can be interpreted lower than where they are heard, and higher as well, because they are not what has scope. So it is not only that the fourth argument has an answer. Movement also leads us to expect more than we find. If there were a lower copy, \word{every coin} should have been able to return to it, and if Lasnik is right, it does not.
+
+This leaves the possibility that only indefinites move back, for whatever reason. What we need, then, is something that shows the lower position itself, and not just what an indefinite can mean.
 
 This is not entirely without problems. In Reinhart's view, the relevant class consists of indefinites without a modifier, like \word{some}, \word{three} and \word{many}. \word{At least three} is a quantifier, and it does not scope out of islands. But \word{at least one soldier} can have low scope in Fox's example. If both observations are correct, being an individual is one thing, and being able to have scope outside of an island is another. One possibility is that \word{at least one} also gives an individual, but that its function has to be closed within the smallest finite clause. I leave this open.
 
@@ -272,12 +276,14 @@ For raising, \eqref{ex:integrity} has a consequence. In (\ref{ex:class}a), the f
 
 So what looks like an interpretation in a lower position is an interpretation at a later time. The condition in \eqref{ex:condition} makes a prediction that seems worth testing: in \word{Someone from his class seems to have praised everyone}, it should not be possible for \word{everyone} to bind \word{his}, although the subject can have low scope. I have not found any report of such cases.
 
+Scope, the lack of it, and binding can all be accounted for without a lower position. If there is something in the lower clause after all, it should be possible to detect it in another way. It should matter what the subject contains, and not only what it means. This is what Condition~C has been taken to show, and to see whether it does, we first need a theory of binding.
+
 \section{Reflexivity}
 \label{sec:refl}
 
 \subsection{Two kinds of predicates}
 
-The two arguments that remain are both about binding, and I have said little about this so far. The theory that I will adopt is that of \citet{rr1993}, where binding conditions are about predicates and not about noun phrases. They distinguish between two kinds of predicates. The \emph{semantic} predicate formed of a head consists of the head and its arguments at the level of meaning. The \emph{syntactic} predicate consists of the head, everything that it assigns a role or case to, and a subject, whether or not the subject has a role. A predicate is \emph{reflexive} if two of its arguments are coindexed, and it is \emph{reflexive-marked} if it is lexically reflexive or has an argument like \word{himself}, which they call a \textsc{self} anaphor. The conditions are the following:
+The theory that I will adopt is that of \citet{rr1993}, where binding conditions are about predicates and not about noun phrases. They distinguish between two kinds of predicates. The \emph{semantic} predicate formed of a head consists of the head and its arguments at the level of meaning. The \emph{syntactic} predicate consists of the head, everything that it assigns a role or case to, and a subject, whether or not the subject has a role. A predicate is \emph{reflexive} if two of its arguments are coindexed, and it is \emph{reflexive-marked} if it is lexically reflexive or has an argument like \word{himself}, which they call a \textsc{self} anaphor. The conditions are the following:
 
 \begin{exe}
 \ex\label{ex:rr}
@@ -420,7 +426,7 @@ The same reasoning tells us that a definite subject should be fine, as it has no
 
 It also makes a prediction about questions that is more problematic. In \word{Which picture of Harry did he frame?}, the noun is heard before \word{he}, and nothing prevents it from being interpreted at once. We therefore expect that \word{he} can be Harry. The literature disagrees about this. \citet{stockwell2021} report an experiment in which speakers preferred someone else as the one who framed the picture, and they cite two earlier studies that call the effect into question. If there is an effect, \eqref{ex:when} is too permissive for questions. Note that it would not do to say that fronted phrases are always interpreted late, since raised subjects are not. I have to leave this open.
 
-There are also things that have not been addressed. One is what it takes for a name to serve another purpose, as in (\ref{ex:linguist}a). Another is that languages may differ. Names are reported to be possible in some languages where English requires a pronoun, and \eqref{ex:names} does not say why this should be so. I would therefore not say that the case is closed. But Condition~C no longer looks like an argument for a lower copy. What it is sensitive to is what has been heard when a noun is interpreted, and this is something that every account has to be able to talk about.
+There are also things that have not been addressed. One is what it takes for a name to serve another purpose, as in (\ref{ex:linguist}a). Another is that languages may differ. Names are reported to be possible in some languages where English requires a pronoun, and \eqref{ex:names} does not say why this should be so. These questions remain. But Condition~C no longer looks like an argument for a lower copy. What it is sensitive to is what has been heard when a noun is interpreted, and this is something that every account has to be able to talk about.
 
 \section{Dative reflexives (argument 8)}
 \label{sec:si}
@@ -488,9 +494,7 @@ So what do dative reflexives show? They show that the grammar has to distinguish
 \section{Conclusion}
 \label{sec:conclusion}
 
-Let us return to the list in section~\ref{sec:believer}. Expletives, idioms, case and floated quantifiers show that raising verbs pass on what their complement lacks, whatever it is. Low scope shows that indefinites are individuals that are chosen, and trapped subjects show that this has to be done in time. Binding into the subject and Condition~C show that a noun can be interpreted later than it is heard. Dative reflexives show that external arguments are different from other subjects. None of this requires that the subject has been in the lower clause, and there is nothing else on the list. Without the arguments, raising is the assumption of a position that nothing depends on. This is the sense in which it is dead.
-
-What survives is a distinction between what a word lacks and what its meaning applies to, and this is the distinction that the theory of reflexivity is built on.
+Let us return to the list in section~\ref{sec:case}. Expletives, idioms, case and floated quantifiers show that raising verbs pass on what their complement lacks, whatever it is. Low scope shows that indefinites are individuals that are chosen, and trapped subjects show that this has to be done in time. Binding into the subject and Condition~C show that a noun can be interpreted later than it is heard. Dative reflexives show that external arguments are different from other subjects.
 
 The following had to be stated:
 
@@ -505,13 +509,15 @@ The following had to be stated:
 
 The first is what replaces movement. The second is needed for indefinites in general, and it has nothing to do with raising. The third gives the conditions on trapped subjects and on binding into the subject, and together with the fourth, it gives Condition~C. It is natural in a system where words are heard one after the other, but it has been stated and not derived. The fifth and the sixth are about words. 
 
-If the experiment in \citet{stockwell2021} is right about questions, then names in fronted phrases are not as free as \eqref{ex:when} makes them. This is not about raising. It is about the other kind of movement, which has not been discussed here, and which remains to be looked at.
+If the experiment in \citet{stockwell2021} is right about questions, then names in fronted phrases are not as free as \eqref{ex:when} makes them. This is not about raising, but about the other kind of movement, which has not been discussed here.
+
+A lower position is not on the list above. One can of course still assume that there is one. But then it is a position where nothing is heard, where \word{every coin} and \word{nobody} are never interpreted, and which is not needed for those subjects that seem to be interpreted there. I see no reason to believe in such a position. What we have is a distinction between what a word lacks and what its meaning applies to. \word{Seem} lacks a subject that its meaning does not apply to, and this is all there is to raising. In \word{She seems angry at me}, \word{she} is where it has always been.
 
 \section*{Draft status (remove before sharing)}
 
 \begin{itemize}
-\item \emph{The list in section~\ref{sec:believer}} follows Fox, Lasnik, Johnson and Dobrovie-Sorin. Arguments that have been left out should be added there if they are heftier than these. One candidate is British English agreement: \word{A northern team are likely to be in the final} is said to have only high scope, unlike the version with \word{is} (Sauerland and Elbourne 2002, as cited by Maru\v{s}i\v{c} 2008). Lasnik also mentions subjects that bind something in the higher clause, but these work like \eqref{ex:soldier}.
-\item \emph{For section~\ref{sec:trapped}:} \citet{ruys2011} has been read. Barss (1986), Huang (1993) and Sauerland and Elbourne (2002) are known only through Ruys and Maru\v{s}i\v{c}, and van de Koot (2004) only from a search result. They have to be read and cited properly. \eqref{ex:trap} is my formulation (Claude's), and so is the prediction about subjects that follow the predicate. The example with \word{win the lottery} in section~\ref{sec:believer} is constructed after Ruys's.
+\item \emph{The list in section~\ref{sec:case}} follows Fox, Lasnik, Johnson and Dobrovie-Sorin. Arguments that have been left out should be added there if they are heftier than these. One candidate is British English agreement: \word{A northern team are likely to be in the final} is said to have only high scope, unlike the version with \word{is} (Sauerland and Elbourne 2002, as cited by Maru\v{s}i\v{c} 2008). Lasnik also mentions subjects that bind something in the higher clause, but these work like \eqref{ex:soldier}.
+\item \emph{For section~\ref{sec:trapped}:} \citet{ruys2011} has been read. Barss (1986), Huang (1993) and Sauerland and Elbourne (2002) are known only through Ruys and Maru\v{s}i\v{c}, and van de Koot (2004) only from a search result. They have to be read and cited properly. \eqref{ex:trap} is my formulation (Claude's), and so is the prediction about subjects that follow the predicate. The example with \word{win the lottery} in section~\ref{sec:case} is constructed after Ruys's.
 \item \emph{Read, in the relevant parts:} \citet{fox1999}, \citet{rr1993}, \citet{dobrovie2006}, \citet{lasnik2019} (a handout), \citet{johnson}, \citet{reinhart1997} (the version in the Utrecht repository), Winter (1997), \citet{schwarz2001} (the long version) and \citet{mirrazi2025}.
 \item \emph{Known only through these, and to be read before they are cited as here:} \citet{partee1971}, \citet{may1977}, \citet{lasnik1998}, \citet{chomsky1995}, \citet{kayne1975}, \citet{burzio1986}, \citet{rizzi1986}, \citet{sportiche1988}, \citet{cresti1995}, \citet{rullmann1995} and Pesetsky (1995). \citet{jacobson1990} and \citet{sb2006} are known through summaries, \citet{jacobson2007} through a handout, \citet{chierchia2001} through \citet{schwarz2001}, and \citet{reinhart1983} and \citet{gr1993} through \citet{rr1993} and general knowledge.
 \item \emph{Not read, and should be discussed:} Kratzer (1998), who leaves the function free and lets it depend on a bound variable, and Schwarz (2011). I know Kratzer's proposal from Winter and Schwarz. Chierchia (2001) also has a restriction like weak crossover on which quantifiers a choice can depend on, and this bears on section~\ref{sec:binding}. Sauerland and Elbourne (2002), who derive low scope from movement in the phonology; Boeckx (2001); Romero (1998); Belletti and Rizzi (1988), on binding into the experiencer's domain. Reinhart and Siloni (2005) are said to propose that Romance reflexivization is triggered by an external argument, which would support section~\ref{sec:si}.
