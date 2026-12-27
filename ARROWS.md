@@ -2949,13 +2949,58 @@ This is the French table of finding 84, with the sizes and places of finding 85,
 
 *Not solved:* why there should be different kinds, for clitics and quantifiers. The Greek and Icelandic problems of finding 85 are as before.
 
+**101. Quantifier movement in Icelandic** (`python/icelandic.py`), with verbs that pass everything on (finding 100). The facts are those of Svenonius (2000) and Engels (2011) in findings 81 to 84, and one from K. R. Christensen.
+
+*The types.*
+
+| | Type | |
+|---|---|---|
+| *ekkert* 'nothing' | (q ⊸ a) ⊸ a₁, or the place of the object of a missing verb | only asks |
+| *margar bækur* 'many books' | the same, and o | asks, or is asked for |
+| *bókina* 'the book' | o, and can shift over adverbs when the verb is missing | is asked for |
+| *bækur* 'books' | o | is asked for |
+
+What a quantifier leaves behind, q, has level 1. Verbs pass it on, and so do the words at the edge of infinitives and of subjunctives under *want* (size 1). Adverbs and indicative clauses (level 2) do not.
+
+*Result.* English words stand for the Icelandic ones, and capitals for a finite verb in front.
+
+| Derived | Not derived |
+|---|---|
+| has nothing read, has many read, has read many | \*has read nothing, \*has the-book read, \*has books read |
+| has not many read | \*has many not read |
+| has nothing told Svein, TOLD Svein nothing | \*TOLD nothing Svein |
+| has many promised to read | \*ORDERED her nobody to marry |
+| has nothing wanted that he could buy (some speakers) | \*has nothing known that he can buy |
+
+> **Checked:** 17 good and 7 bad strings, all as reported. The subject is left out. The types were written with the facts known, so this is a fit.
+
+*What is new.* Findings 81 and 83 could describe \**sagði ekkert Sveini* 'said nothing Svein' and \**skipaði henni engum að giftast* 'ordered her nobody to marry', but gave no reason. One claim covers both:
+
+> Only a verb that is there can lack q. A phrase that is missing its verb does not lack q as well.
+
+So when the verb is in front, *ekkert* can only stand where the verb wants its object, after the indirect object. When there is a participle, the participle can lack q, and *ekkert* is free to come first. It is the same claim as in finding 80, where only a verb that is there can supply what a weak pronoun lacks. So quantifier movement and Holmberg's Generalization are mirror images in Icelandic: a weak pronoun needs a verb that is there to its left, and a moved quantifier needs one to its right. This also gives the effect that Fox and Pesetsky derive from order preservation (*setti mörg glös eitur í*, finding 82). Varieties like Faroese, where *nothing* also leaves infinitives when the verb is in front, need one more type (finding 81).
+
+*In situ.* According to Christensen (2005, handout from Lund), *Ég hef fengið engin stig* 'I have received no points' is good if it means 'I scored zero points', but it cannot negate the sentence. *Engin stig* before the participle has both readings. So negation goes with the type that asks, and the amount reading goes with o. This corrects findings 79 and 81: \**has read nothing* is out only as sentential negation.
+
+*Predictions* (no source has them):
+
+1. Definite objects and bare plurals do not leave infinitives: \**hefur bókina lofað að lesa*. This is still the missing test from finding 76.
+2. *Hefur engum skipað henni að giftast*, literally 'has nobody ordered her to marry', should be better than the bad sentence with the finite verb in front.
+3. *Hann lofaði engum að giftast*, with *promise* in front, should not mean 'He promised to marry nobody'.
+
+*A tension with the raising paper.* If *bókina* is complete, it can be kept until the participle comes, and then \**has the-book read* is derived. So objects must lack something (finding 54). In the raising paper, subjects are atoms, and are kept until the lower verb comes. So subjects and objects differ in this, and that has to be said there.
+
+*Not covered:* subjects cannot leave subjunctives; heavy quantified phrases do not move well; and *say* against *want* is by the size of the clause, which findings 85 and 86 do not settle.
+
+*Read:* K. R. Christensen (2005), *Quantifiers and Phases* (handout, Lund). Svenonius (2000) and Engels (2011) as in finding 83, not reread. Rögnvaldsson (1987) is only known through Christensen, since the copy could not be opened.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic,** starting from Svenonius (2000) and findings 82 to 86.
+- **Quantifier movement in Icelandic.** Finding 101. Open: three predictions for speakers of Icelandic, and why objects lack something when subjects do not.
 - **The empirical paper** has no level embedding yet, and should get a section on it (findings 73, 75, 77, 99 and 100). This is done in the session for that paper.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 

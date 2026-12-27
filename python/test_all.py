@@ -54,6 +54,7 @@ import displacement
 import ak_raising
 import raising_levels
 import one_level
+import icelandic
 import choice
 import names
 import derived_subjects
@@ -826,6 +827,10 @@ class Arrows(unittest.TestCase):
         for used in (False, True):
             got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
             self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_icelandic(self):
+        self.assertEqual(icelandic.failures(), [])
+        self.assertEqual([icelandic.good(s) for s in icelandic.PREDICTED[:4]], [False, False, True, False])
 
     def test_one_level(self):
         self.assertEqual(one_level.failures(), [])
