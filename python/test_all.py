@@ -302,6 +302,7 @@ class Arrows(unittest.TestCase):
         for how in ('listed', 'raised_pass'):
             self.assertIn((back, back), passing.report(3, **{how: True})[1])
         self.assertTrue(passing.one_choice(3))
+        self.assertEqual(passing.scopes(), {'A B': {'AB'}, 'B A': {'AB', 'BA'}, 'A B C': {'ABC'}, 'C A B': {'CAB', 'ACB', 'ABC'}})
 
     def test_supposing(self):
         """A-bar dependencies (ABAR.md): the data, the silent word, cut, and heights."""

@@ -171,10 +171,40 @@ This matters for the empirical paper as well. The proposition on arguments is co
 - With Pass as an operation, a finite list of basic types gives the Dutch order for any number of verbs. But the proof in FORMAL.md ("Power", 1), that open arguments without a bound are too strong, probably applies then. *Not checked.*
 - Finding 63 said that a word that asks for a phrase that lacks it does not pass on, and finding 64 weakened it. This is the same choice.
 
+## 10. Is German scrambling passing on by arguments?
+
+Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (sections 2.1, 2.2 and 2.5 read), which are his claims and judgements.
+
+| Haider | Here | Fits? |
+|---|---|---|
+| All orders of a verb's arguments, and scrambling can be repeated | raised words pass on, any number of times | yes |
+| Never obligatory. The base order is always there | Pass only adds types | yes, derived |
+| The base order depends on the verb (*interessieren* has ACC > NOM) | the order in which the verb wants its arguments | yes |
+| The binder and the bindee are where they are heard, with no reconstruction (his 14, 15) | what comes first applies to the rest | yes, not checked in the program |
+| Clause-bound. Orders across infinitives are clause union, where the verbs form a cluster | the verbs have to pass on, and *daß* does not | yes, if *daß* does not |
+| Never across the verb, and only in OV languages | arguments that pass on precede the verbs. If the verb asks for them, their order is fixed (Icelandic) | yes |
+| Dutch does not reorder arguments | they do not pass on | stated |
+| **Scrambled orders have two scopes, and base orders one** (Frey 1993) | only surface scope with Pass alone | **needs an addition** |
+
+**Scope.** *daß mindestens einige Fragen fast ALLe Schüler beantworten konnten* (his 25b) also has the scope of the base order. If a raised word can pass on, instead of an *x*, that a *quantifier* over *x* is lacking, *(x ⊸ (a ⊸ t)) ⊸ (((x ⊸ t) ⊸ t) ⊸ t)*, this is derived. The scrambled quantifier is then used below the word that it has crossed. *Checked* (`scopes()` in `python/passing.py`): A B and A B C have one scope, B A has two, and C A B has three (CAB, ACB, ABC). This is also what Frey's principle gives in these cases. The base order has one scope since nothing is passed on by a raised word there. The raising paper passes on quantifiers in the same way (there as an alternative to choice functions), but here the entry is an extra assumption. It must not be extended to reciprocals, or \**daß man aneinander die Bilder anglich* would be derived.
+
+**What does not follow, or is disputed:**
+
+- Which *phrases* scramble. For us, it is the words that are crossed that need an entry, and not the ones that scramble. Haider reports that a scrambled indefinite loses its existential reading, and that stress matters. We say nothing about this.
+- Why German has it and Dutch does not. Haider looks for this in case. We state it.
+- The scope facts are less clear than Haider has it. Philipp and Zimmermann (2020) report experiments with inverse scope in base orders as well. (Known from the abstract.)
+- Scrambling out of infinitives that are not in a cluster (the "third construction") is controversial.
+- Rambow and Joshi take scrambling across infinitives to be unbounded, and Haider takes it to be clause union within one clause. We are closer to Haider: the verbs have to pass on.
+
+**An older version of this idea.** In HPSG, verbs attract the arguments of their complement (Hinrichs and Nakazawa), and the order is then free among them. The part that may be new is that it is the *arguments* that pass on. *Not searched properly.*
+
+**Not read:** Frey (1993), Fanselow, Müller, Abels's chapter on word order, and Rambow (1996), the last two because their sites are blocked here.
+
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
 - Cinque, *On a selective "violation" of the Complex NP Constraint*, [manuscript](https://iris.unive.it/retrieve/e4239ddb-56ee-7180-e053-3705fe0a3322/Cinque.Extraction%20from%20CNPs.pdf).
 - Szabolcsi and den Dikken, *Islands*, [manuscript](https://babel.ucsc.edu/~hank/islands.pdf), sections 1 to 4.2.3 and parts of the rest.
 - Rambow and Joshi (1994), *A processing model for free word-order languages*, [arXiv](https://arxiv.org/abs/cmp-lg/9504011), the pages on scrambling only.
+- Haider, *Mittelfeld Phenomena (Scrambling in Germanic)*, in the Blackwell Companion to Syntax, [copy](https://tildeweb.au.dk/au132769/papers/cambridge/Haider-2005-Mittelfeld-Phenomena-SynCom43.pdf), the sections named above.
 - To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).

@@ -138,6 +138,29 @@ def one_choice(n):
     return all((tuple(range(1, n + 1)), v) in clusters for _, v in clusters)
 
 
+def scopes():
+    """Scope when a raised word passes on that x is lacking, or that a quantifier over x is. Base order A > B > C; the verb wants the lowest first."""
+    def quantifier(name):
+        return lambda f: name + f(name.lower())
+
+    def use(q, P, k):
+        """q takes a phrase that wants x first, and then k other arguments."""
+        return q(P) if k == 0 else lambda y: use(q, lambda x: P(x)(y), k - 1)
+
+    def high(q, P, k=0):
+        return lambda x: use(q, P(x), k)
+
+    def low(q, P, k=0):
+        return lambda r: use(q, lambda y: use(r, lambda x: P(x)(y), k), k)
+    A, B, C = map(quantifier, 'ABC')
+    two, three = (lambda b: lambda a: ''), (lambda c: lambda b: lambda a: '')
+    b_high, b_low = high(B, three, 1), low(B, three, 1)
+    return {'A B': {use(A, use(B, two, 1), 0)},
+            'B A': {use(B, high(A, two), 0), low(A, two)(B)},
+            'A B C': {use(A, use(B, use(C, three, 2), 1), 0)},
+            'C A B': {use(C, high(A, b_high), 0), low(A, b_high)(C), use(A, b_low(C), 0)}}
+
+
 def inverted(found, n):
     return sum(pick(s, 'A') != tuple(range(1, n + 1)) for s in found)
 
@@ -154,3 +177,4 @@ if __name__ == '__main__':
             print(f"{n} pairs, {', '.join(how) or 'PASS and RAISE only'}: {len(found)} strings, {inverted(found, n)} with some argument before a higher one. "
                   f"Arguments first: verbs {show(1)}, arguments {show(0)}. Inverse cross-serial: {(back, back) in clusters}")
     print('Scrambling: the straight order is always there as well:', one_choice(2), one_choice(3))
+    print('Scopes:', {k: sorted(v) for k, v in scopes().items()})
