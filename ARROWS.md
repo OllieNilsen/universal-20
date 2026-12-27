@@ -2903,6 +2903,13 @@ So the condition in finding 95 gets a third part: the noun is interpreted no lat
 
 *Too much is derived:* with s as an atom, *seem win she* is possible, and so is a subject before *how*. The first is a possible order for some languages, and English has to exclude it. The second is about questions, which the formal paper does not cover. When and where f is closed belongs to the meaning and not to the calculus.
 
+**98. Cases to investigate: subjects that come last.** Now a point in section 5 of the raising paper. In a language where the subject follows the whole predicate, compare *seem win someone* and *seem win every child*.
+
+- *Scope:* the indefinite should only have high scope (finding 96). Low scope would refute the condition on time.
+- *Order:* the indefinite can come last with the usual types. The quantifier needs a predicate that asks for a quantifier. So we expect languages where only the first is possible, and not the opposite.
+
+*Candidates:* Malagasy (quantified subjects occur, Keenan 2007; the article allows indefinite readings, Paul, Giusti and Lebani 2022), Tzotzil and Fijian. Indefinite subjects after the verb are restricted in some Mayan languages. If the order comes from fronting the predicate, only the second point is a test. Known from abstracts and search results only.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

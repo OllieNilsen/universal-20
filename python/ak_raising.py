@@ -56,12 +56,14 @@ S = {   # the word or phrase, and its type
     'all': M, 'praised': P, 'praise': W(OBJ, P), 'herself': OBJ, 'everyone (object)': OBJ,
     'seem to': W(EXP, M), 'herself (experiencer)': EXP, 'every professor (experiencer)': EXP,
     'how': W(P, W(Q, 't')), 'is (inverted)': W('s', Q),
+    'win (asks for a quantifier)': W(Q, 't'), 'seem (passes on a quantifier)': W(W(Q, 't'), W(Q, 't')),
     'si': W(W('d', W('ext', 't')), P), 'entrust': W('d', W('ext', 't')), 'entrusted': W('d', P),
 }
 GOOD = [('she', 'seem', 'win'), ('someone', 'seem', 'likely', 'win'), ('every coin', 'likely', 'win'), ('there', 'seem (there)', 'be there'), ('the cat (idiom)', 'likely (cat)', 'be out of the bag'),
         ('she', 'seem', 'all', 'win'), ('she', 'praise', 'herself'), ('someone', 'praise', 'everyone (object)'), ('she', 'seem to', 'herself (experiencer)', 'win'),
-        ('someone', 'seem to', 'every professor (experiencer)', 'win'), ('how', 'likely', 'win', 'is (inverted)', 'someone'), ('she', 'si', 'entrust')]
-BAD = [('she', 'praised', 'all'), ('she', 'si', 'entrusted'), ('someone', 'seem to', 'si', 'win'), ('there', 'seem', 'win'), ('seem', 'she', 'win'), ('win', 'she', 'seem')]
+        ('someone', 'seem to', 'every professor (experiencer)', 'win'), ('how', 'likely', 'win', 'is (inverted)', 'someone'), ('she', 'si', 'entrust'),
+        ('seem', 'win', 'someone'), ('seem (passes on a quantifier)', 'win (asks for a quantifier)', 'every coin')]             # the subject last
+BAD = [('seem', 'win', 'every coin'), ('she', 'praised', 'all'), ('she', 'si', 'entrusted'), ('someone', 'seem to', 'si', 'win'), ('there', 'seem', 'win'), ('seem', 'she', 'win'), ('win', 'she', 'seem')]
 
 
 def derivable(words):
