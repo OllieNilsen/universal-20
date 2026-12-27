@@ -93,9 +93,10 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 
 This matters for the empirical paper as well. The proposition on arguments is correct, but that the arguments come "in the order of the hierarchy" depends on the types of the verbs, and is not a corollary. A possible way out: say what passing on is, namely that a word adds nothing *before* what it passes on. That would have to be a condition on types.
 
-**Two more points from Abels.**
+**Three more points from Abels.**
 
 - *Successive cyclic movement can be heard, also with* who. In Kîîtharaka (41), the verb of every clause that *ûû* 'who' has crossed has a marker, and with *who* left in place, it does not. For us, a word that is marked in this way should be one that passes something on. But *who* is about individuals, which are supposed. So individuals must be able to do both: **what sets manners apart is that they cannot be supposed, and not that individuals cannot be passed on.** This is compatible with the split. A prediction is that the marker should be missing when *who* leaves a weak island. I have no data on this.
+- *Weak crossover in German* (20-22, from Wiltschko): *welchen Studenten* can bind *seine Eltern* in the clause where it starts, but not in a higher clause that it has left. He takes this to show that scrambling feeds wh-movement. Here this would follow if binding is from the place of the gap, and never from the filler: the gap can come before the subject in its own clause, as a scrambled object can, but not before a word outside the domain. English would differ in that the gap cannot precede the subject. *Not checked,* and that the filler does not bind is an assumption.
 - *Müller's generalization:* a remnant is not moved by the same type of movement that created it. We do not derive this.
 
 **Left periphery.** The abstract of Abels (2012) says that what can cross what at a distance fully predicts Rizzi's local order. Here, let an operator of height *h* take a clause of size *k* < *h* and give one of size *h*. *Checked* for four heights: *h* can precede *k* in one clause exactly when *h* can leave a clause with *k* in front. Both are the condition k < h, so neither has to be stated in terms of the other. Recursive topics would need k ≤ h.
