@@ -2765,6 +2765,18 @@ If words only pass on what they pass on in simple clauses, m is the highest leve
 
 *In the paper:* section 8 of the empirical paper. The Polish examples with and without *żeby* (Wurmbrand 2015, (6c,d)) show the effect of one word inside the infinitive with the same verb above.
 
+*Simple clauses in Italian and Polish.* If something leaves infinitives of size 1 or more, it should be separable from its verb by an adverb or an auxiliary in a simple clause.
+
+| | Separated in a simple clause | Source |
+|---|---|---|
+| Italian clitics | yes, *L'ho già scoperto* | Cinque (2006, p. 62, n. 62) |
+| Polish clitics | yes, *Piotr mu go wczoraj zwrócił* | Marušič, Mišmaš and Žaucer (2024), (12e) |
+| Polish full objects | not found | Wiland (2009, p. 107) has *Jan szybko książkę posłał Marii*, with the adverb first |
+
+The last one is a real test. If Polish objects cannot precede any adverb or auxiliary without the verb, the assumption about simple clauses is wrong, since they leave the infinitive under *postanowił*. The sentence to ask a speaker about is *Jan książkę wczoraj przeczytał* (constructed). Haider and Szucsich (2021) say that all 24 orders of *Marek dał Ewie kwiaty* are good, so it would be surprising if it were bad.
+
+*Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
