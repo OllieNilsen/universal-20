@@ -96,6 +96,7 @@ import meanings
 import reciprocals
 import reflexives
 import strict_waiting
+import supposing
 import taken_only
 import topics
 import plain
@@ -290,6 +291,22 @@ class Arrows(unittest.TestCase):
 
     def test_one_type(self):
         self.assertEqual(one_type.failures(), [])
+
+    def test_supposing(self):
+        """A-bar dependencies (ABAR.md): the data, the silent word, cut, and heights."""
+        for sentences, lexicon in ((supposing.ENGLISH_DATA, supposing.ENGLISH), (supposing.NORWEGIAN_DATA, supposing.NORWEGIAN),
+                                   (supposing.CINQUE_DATA, supposing.CINQUE), (supposing.CLIMBING_DATA, supposing.CLIMBING), (supposing.ABELS_DATA, supposing.ABELS)):
+            for s, goal, want in sentences:
+                if want is not None:
+                    self.assertEqual(supposing.derives(s, lexicon, goal), want, s)
+        self.assertTrue(supposing.derives('lo voglio non vedere', supposing.CLIMBING, 'f', everywhere=True))
+        self.assertTrue(supposing.derives("har jeg 'a ikke sett", supposing.NAIVE, supposing.T))
+        self.assertEqual([len(supposing.fronting(n)) for n in range(2, 6)], [1, 2, 5, 14])
+        self.assertTrue(supposing.filler_first(4))
+        self.assertGreater(supposing.silent_word(2)[1], 0)
+        self.assertGreater(supposing.cut(2)[2], 0)
+        local, long = supposing.heights(3)
+        self.assertEqual(local, long)
 
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])

@@ -1,0 +1,125 @@
+# A-bar dependencies in the Ask-or-Keep calculus
+
+Research notes, 27 December 2026 (Claude). A proposal to discuss, not a draft of a paper. Everything marked *checked* is in `python/supposing.py`.
+
+**Status of the literature.** Abels (2007) has been read in the main parts (sections 2 and 6, and parts of 3 to 5). Abels (2009, 2012) are known from abstracts only. Cinque (1990), *Types of A′-Dependencies*, has **not been read**. It is not on any site that I could reach. A few points are confirmed by Cinque's later paper on the Complex NP Constraint (read in part). The rest is general knowledge, marked (†), and has to be checked against the book.
+
+## 1. The proposal in short
+
+1. A-bar movement is **supposing**. A filler asks for a clause with a gap, *x* ⇝ *C*, and to make one, the listener puts a silent *x* in the store of what has been kept.
+2. Nothing else in the calculus changes. No structural rule is needed, since the store has no order anyway.
+3. There are then **two ways of leaving something behind**: words can *pass on* what is lacking (⊸), or a gap can be *supposed* (⇝). My suggestion is that this is Cinque's distinction between successive cyclic and long movement. The raising paper and the empirical paper are only about the first.
+4. Domains get a size, and gaps get a height. One condition on the two gives islands and the order of operators in the left periphery. This is Williams's idea, and close to Abels', but section 5 has data that neither covers as it stands.
+
+## 2. The rules
+
+| | To prove | it is enough to prove | |
+|---|---|---|---|
+| Suppose | Δ ; Ω ⊢ x ⇝ C | Δ, x ; Ω ⊢ C | x is an atom that no word gives |
+| Domain | Δ, G ; Ω, Ω′ ⊢ B | G ; Ω ⊢ □ₖA and Δ ; [A] Ω′ ⊢ B | G has only gaps, all higher than k |
+
+The other five rules are as they were. Without gaps, Domain is also as it was, apart from the size.
+
+**Why a second arrow?** The ordinary right rule for ⊸ would destroy results that we have. Then any string that lacks something passes it on, whether or not its words do. *Checked:* \**lo voglio non vedere* and \**Jean les veut voir* are derived with it, and not without it (section 7 of the empirical paper). It would also remove the point about *that* in section 3 of the raising paper.
+
+So ⊸ and ⇝ divide the work: ⊸ has a left rule only, and ⇝ has a right rule only. **⊸ is what words do, and ⇝ is what strings do.** No word is ever used as a ⇝, it can only ask for one.
+
+**Why only atoms?** The store only has what can wait. If functors could be supposed, *a* ⊢ (*a* ⊸ *b*) ⊸ *b* would be derived, which is type lifting, and "nothing waits that can act" would be gone.
+
+## 3. What follows
+
+**A gap is a silent word next to its filler.**
+
+> Let no domain intervene. Then ·;Ω ⊢ x ⇝ C if and only if ·; x, Ω ⊢ C.
+
+*Proof.* By Suppose, the left side is x ; Ω ⊢ C. A silent *x* at the front can only be heard and kept (or, if Ω is empty, fit), and this gives the same sequent. ∎ *Checked* on about 190,000 random strings.
+
+So the main theorem applies as it stands, with one more word. There is no gap in the place where the phrase is "missing". This differs from the usual view of traces, and it is the same conclusion as in the raising paper: nothing is in the lower position.
+
+**Fillers come first.** A filler asks for an x ⇝ C. This is not an atom, so it cannot be kept, and by (ii) of the main theorem, it ends after the filler. No direction is stated. *Checked* for hierarchies of up to 5 words. This is the same reason as for Holmberg's Generalization.
+
+**The base orders are not affected.** Types without ⇝ derive what they did, as Suppose never applies. With the lowest word in front, the others come in 1, 2, 5, 14, 42 orders: Universal 20 holds below the filler. This is what finding 13 found for Norwegian.
+
+**Cut.** ⇝ has no left rule, so an x ⇝ C in use can only fit, and it can be replaced by a string without any new case. A domain with gaps in it was proved with its own gaps only. This is a sketch and not a full proof. *Checked:* no counterexample in about 15,600 random cases where both premises hold, 6,700 of them with gaps or domains.
+
+**A before A-bar.** A raising verb asks for *s* ⊸ *t*. A clause with a gap is an *s* ⇝ *t*, and nothing turns the one into the other. So \**John seems that Mary saw* is out, whatever *that* passes on, while *Who seems to win?* is fine. This is the ban on improper movement, and here it follows from there being no right rule for ⊸.
+
+- The only way from A-bar to A is a word that takes a ⇝ and gives a ⊸. *Easy* in *John is easy to please* is such a word. So "improper" movement is possible, but always with a word that says so.
+
+## 4. Cinque's types
+
+As I remember them (†), the four cases differ in what they are sensitive to. That clitic left dislocation obeys the Complex NP Constraint is confirmed by the later paper.
+
+| | Strong islands | Weak islands | Here |
+|---|---|---|---|
+| Hanging topic | no | no | no dependency: an ordinary pronoun |
+| Clitic left dislocation | yes | no | supposed, and a clitic takes the gap: x ⊸ (type of the clitic) |
+| Long wh-movement, topicalization | yes | no | supposed, and the verb takes the gap |
+| Successive cyclic wh-movement | yes | yes | passed on, word by word |
+
+- *Strong islands* are domains that let no gap in. *Weak islands* are words that do not pass on, like *non* for clitics.
+- *Which book do you wonder whether John fixed?* against \**How do you wonder whether John fixed it?* *Checked,* with clitic left dislocation and an adjunct island as well.
+- **Who can be moved long?** For Cinque (†), it is referential phrases. In the raising paper, *individuals* can wait and quantifiers cannot. The two may be one: a gap has to be an atom, so only what stands for an individual can leave a gap in the store. Manners, amounts and predicates have to be passed on. Prepositional phrases like *al quale* can also be moved long, so "individual" has to include them. **I think this is the most promising idea here,** but that individuals are atoms and manners are not is an assumption.
+- **Parasitic gaps.** The logic is linear, so one filler cannot fill two gaps. Cinque argues independently that some gaps are base-generated silent pronouns, and that only noun phrases can be. That parasitic gaps are among them is (†).
+- This also bears on the question left open in finding 100, why there are different *kinds* of lacking: there are two mechanisms.
+
+## 5. Abels' types
+
+Abels (2007) orders the types of movement, and generalizes the ban on improper movement (his 13): a constituent cannot undergo a movement if it has been *affected* by a later type. A phrase is affected if it moves, or if something moves out of it, or if it is inside something that moves. For German, his table (17) has A < scrambling < wh < topicalization. (His summary in (37) has scrambling before A.)
+
+| Case | His examples | Here | Status |
+|---|---|---|---|
+| The same phrase moves twice, A < A-bar | *\*What seems that it was said?* | no right rule for ⊸ | derived |
+| A-movement out of a wh-phrase | *\*Oscar was asked how likely to win it was* (27b) | *how* gives a clause that lacks nothing | derived from the type of *how*. *Checked* |
+| wh-movement out of a topic, against topicalization out of a wh-phrase | \* (30b) against ?? (30a) | the clause with a topic is bigger, so only higher gaps get in | from heights, which are stated |
+| Remnants left by A or scrambling, in front | *How likely to win the race is John?*, *Ein Buch gelesen hat darüber keiner* | the phrase lacks something (⊸) | derived, like *kysset* |
+| Remnants left by wh, as topics | ?? *Hans zu geben weiß ich nicht, was Fritz abgelehnt hat* (35b) | possible if the higher verb asks for the object of the missing infinitive, as *har* does | *checked*, with extra types |
+| Remnants left by a later type, moved by an earlier one | \* throughout | nothing excludes these in general | **open** |
+
+So the first cut in the order, A before A-bar, comes from having two mechanisms. The rest of it has to be stated as heights. His ban also covers remnants, and ours does not yet.
+
+**Where one height is not enough.** Abels rejects Williams's version because of three cases. Here they come out differently:
+
+- *French* il a tout fallu que je leur enlève: this is passing on, and lexical (finding 84). Heights are only about gaps, so it is no counterexample. The same goes for exceptional case marking.
+- *Kîîtharaka* (41d): a wh-phrase has crossed one *atî* 'that', and stands to the right of the next. This is possible here only if *atî* completes a domain of a fixed, small size, although there is a wh-phrase in it. Then the size of a domain cannot always be read off its contents, and the wh-phrase should not make the clause an island. This has to be looked at.
+
+**Cross-serial dependencies.** Abels argues that the remnant movement analysis of these in Nilsen (2003) violates his ban, and that it also allows the inverse order, which is not found. Neither objection applies here. Nothing moves, and if arguments cannot be kept, the proposition on arguments in the empirical paper only gives the straight order.
+
+**Left periphery.** The abstract of Abels (2012) says that what can cross what at a distance fully predicts Rizzi's local order. Here, let an operator of height *h* take a clause of size *k* < *h* and give one of size *h*. *Checked* for four heights: *h* can precede *k* in one clause exactly when *h* can leave a clause with *k* in front. Both are the condition k < h, so neither has to be stated in terms of the other. Recursive topics would need k ≤ h.
+
+## 6. Compared with the raising paper
+
+| | Raising | A-bar |
+|---|---|---|
+| Who does it | words, by their types | the listener, when a filler asks for it |
+| Stops at | the first word that does not pass on | the first domain that is too big |
+| The phrase itself | is kept, and used late | acts at once, and only a silent *x* is kept |
+
+- *What stays.* The type of *how* there, (s ⊸ t) ⊸ (((s ⊸ t) ⊸ t) ⊸ t), is called a stand-in. With section 4, it can stay: a predicate is passed on, so ⊸ is the right arrow.
+- *Learning.* The paper says that words only pass on what they pass on in simple clauses. Then *that* should not pass on a manner either, and *How do you think that he fixed it?* needs evidence from long questions. This is a cost.
+- *Condition C.* (when) there says that a noun is interpreted from when it is heard until it is used. If the noun of a *which*-phrase counts as used when its gap is, it can be interpreted early or late. This gives *Which of his pictures does every boy like?*, and also *Which picture of Harry did he frame?*, in line with Stockwell et al. (2021).
+- **Weak crossover is a problem.** The condition on binding there says that a quantifier binds what is used after it is heard. A *wh*-phrase is heard first, so \**Who does his mother love?* is predicted to be fine. Perhaps binding counts from when the *gap* is used, and not from when the filler is heard. The German facts in Abels (22) point that way: a long wh-phrase can bind into its own clause, but not into the higher one. Not worked out.
+
+## 7. Compared with the empirical paper
+
+- *Passing on* is what that paper has for Dutch arguments, climbing and French verbs. None of it needs ⇝, and it should not get it (section 2 above).
+- *The position in front* of Norwegian clauses can now be filled: *Marit så jeg ikke*, \**'a har jeg ikke sett*. *Checked,* and *Sett har jeg 'a ikke* and \**Sett har jeg ikke 'a* too. The auxiliary asks for the object of the missing participle, so the pronoun comes before *ikke*, as with *så 'n ikke*.
+- **What a filler leaves must be an atom that no word gives.** My first version let *har* pass on that a real participle was lacking. Then a spoken participle can supply it, and \**Har jeg 'a ikke sett* is derived, against Holmberg's Generalization. With an atom like the *v* of the formal paper, it is not. This is a condition on the lexicon, for both ways of leaving something behind.
+- **Objects are the main tension.** To derive Holmberg's Generalization, Norwegian objects lack something, so they are functors and cannot be supposed. So every verb needs a second type that asks for a silent atom, *o\**. This is regular, but it is stated.
+- *Not settled:* *Sett har jeg Marit ikke* is derived. Finding 12 has \**Kysset har jeg Marit ikke*, but the formal paper now allows *Jeg så Ola ikke* with contrast.
+
+## 8. Open
+
+1. Gaps before their fillers. If fillers always come first, relative clauses before the noun (Japanese, Turkish) cannot have a filler after the gap. Either the verb's ending makes the relative, or they are not like English relatives. Rightward movement (extraposition, heavy noun phrases) is also excluded.
+2. Wh in situ, and multiple questions.
+3. Which domains are how big. Nothing explains why adjuncts are strong islands. Cinque's later paper has real extractions from relative clauses in Italian, as in *Giorgio, al quale non conosco nessuno che sarebbe disposto ad affidare i propri risparmi*, so the size cannot simply be that of relative clauses.
+4. Weak crossover, and whether noun phrases let gaps in (*who did you see a picture of*).
+5. What to do in the formal paper: it says that there is one arrow and that nothing will be added to its rules. I would leave it as it is, and treat this in a separate paper.
+
+**For Øystein to decide first:** whether the split between passing on and supposing should carry Cinque's distinction. Everything in section 4 depends on it. The alternative is that all A-bar movement is supposed, and that weak islands come from heights alone.
+
+## Reading
+
+- Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
+- Cinque, *On a selective "violation" of the Complex NP Constraint*, [manuscript](https://iris.unive.it/retrieve/e4239ddb-56ee-7180-e053-3705fe0a3322/Cinque.Extraction%20from%20CNPs.pdf).
+- To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Szabolcsi and den Dikken, *Islands*.
