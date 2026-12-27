@@ -188,6 +188,17 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 
 **Scope.** *daß mindestens einige Fragen fast ALLe Schüler beantworten konnten* (his 25b) also has the scope of the base order. If a raised word can pass on, instead of an *x*, that a *quantifier* over *x* is lacking, *(x ⊸ (a ⊸ t)) ⊸ (((x ⊸ t) ⊸ t) ⊸ t)*, this is derived. The scrambled quantifier is then used below the word that it has crossed. *Checked* (`scopes()` in `python/passing.py`): A B and A B C have one scope, B A has two, and C A B has three (CAB, ACB, ABC). This is also what Frey's principle gives in these cases. The base order has one scope since nothing is passed on by a raised word there. The raising paper passes on quantifiers in the same way (there as an alternative to choice functions), but here the entry is an extra assumption. It must not be extended to reciprocals, or \**daß man aneinander die Bilder anglich* would be derived.
 
+**This does not agree with the raising paper.** There, passing on a quantifier is considered and rejected, since *every coin* would then have low scope too, and low scope comes from indefinites being individuals, with a function that can be closed low. The two make different predictions for German:
+
+| | Scrambled indefinite over a universal | Scrambled universal or negative over another quantifier | Base order, indefinite over universal |
+|---|---|---|---|
+| Passing on a quantifier (footnote in the empirical paper) | two scopes | two | one |
+| Choice functions (raising paper) | two | **one** | **two**, if the verb can close the function |
+
+In all of Haider's examples of ambiguity, the scrambled phrase is an indefinite, so they do not tell the two apart. Choice functions then cover the scrambled orders without a new type. But they do not derive his contrast with the base order, unless closing by the verb is restricted. Philipp and Zimmermann's result for base orders goes the other way. Some of his indefinites are modified (*mehr als einem Test*, *mindestens ein Bild*), which is the open problem with *at least one soldier* again.
+
+*Test:* a scrambled universal over something that is not an indefinite, as in *daß fast jeden Studenten höchstens zwei Lehrer kennen*. Can *höchstens zwei* have scope over *fast jeden*?
+
 **What does not follow, or is disputed:**
 
 - Which *phrases* scramble. For us, it is the words that are crossed that need an entry, and not the ones that scramble. Haider reports that a scrambled indefinite loses its existential reading, and that stress matters. We say nothing about this.
@@ -230,9 +241,10 @@ So the noun phrases that make weak islands should be the ones that lack low scop
 **What does not follow:**
 
 - *Negation, "always" and "whether".* They are not raised words, and *think* and *want* do pass on. It has to be stated that they do not. For Szabolcsi and Zwarts, it follows from what they mean. Our account covers noun phrases only.
+- *Several events.* *How did you never behave?* is good, and *How didn't you behave last night?* is not (Szabolcsi's slides). If it is negation as a word that does not pass on, this is unexpected.
 - *One time only.* ??*Which soldiers didn't destroy this house?* is about individuals, and is still bad (survey, 29b). For us it should be fine.
 - *Pair-list readings.* *How did every boy behave?* with *every boy* over *how* is good. It needs a quantifier that takes a question, and is not in the program.
-- *Modified numerals.* The survey has *at most three* and *exactly three* as interveners. *At least one soldier* has low scope in Fox's example, which is already a problem in the raising paper. It should then not make a weak island.
+- *Modified numerals.* Szabolcsi (2008, slides) lists *wh*-phrases, *only*, *no*, *every*, *each*, and *less* or *more than five* as interveners, and gives \**how two or more girls behaved*. This fits, since modified numerals are quantifiers for Reinhart. But *at least one soldier* has low scope in Fox's example, which is already a problem in the raising paper. It should then not make a weak island.
 
 **A conflict with section 10.** German arguments pass on, as this is what scrambling is. Then *wie* should be able to have scope over *jeder Junge*. If it cannot, passing on has to be limited to certain kinds: individuals, and quantifiers over them because of scope, but not manners. *To be asked:* does *Wie hat sich jeder Junge benommen?* have the reading where one manner is shared by all, without taking this for granted?
 
@@ -243,4 +255,5 @@ So the noun phrases that make weak islands should be the ones that lack low scop
 - Szabolcsi and den Dikken, *Islands*, [manuscript](https://babel.ucsc.edu/~hank/islands.pdf), sections 1 to 4.2.3 and parts of the rest.
 - Rambow and Joshi (1994), *A processing model for free word-order languages*, [arXiv](https://arxiv.org/abs/cmp-lg/9504011), the pages on scrambling only.
 - Haider, *Mittelfeld Phenomena (Scrambling in Germanic)*, in the Blackwell Companion to Syntax, [copy](https://tildeweb.au.dk/au132769/papers/cambridge/Haider-2005-Mittelfeld-Phenomena-SynCom43.pdf), the sections named above.
+- Szabolcsi (2008), *What natural classes of (weak) islands?*, [slides](https://annaszabolcsi.com/wp-content/uploads/2020/07/szabolcsi-maryland-islands.pdf). Szabolcsi and Zwarts (1993) is known through these and the survey.
 - To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).
