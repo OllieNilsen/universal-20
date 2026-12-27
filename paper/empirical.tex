@@ -194,9 +194,44 @@ Each $A_i$ has one argument. For $i<n$, this is the $X_i$ which $A_{i+1}$ gives,
 
 The proposition does not mention verbs, and we will use it again for clitics. For clusters, it says that the arguments precede all the verbs, no matter how the verbs themselves are ordered. For two and three verbs, the program finds exactly this: the arguments come first, in the order of their verbs, and the verbs come in each of the orders without a 2-1-3 pattern (\script{dutch.py}, \script{gaps.py}). Each choice of types gives a single order. It does not make any difference if a verb has two arguments, as in \eqref{ex:dutch}.
 
+Proposition~\ref{prop:arguments} does not say in which order the verbs want their arguments, and hence not that the arguments come in the same order as the verbs in the hierarchy. According to \citet{abels2007}, there is an asymmetry here. Dependencies like the one in \eqref{ex:dutch} are found, but the inverse of it, A\textsubscript{3} A\textsubscript{2} A\textsubscript{1} V\textsubscript{3} V\textsubscript{2} V\textsubscript{1}, is not found without an upper bound. He notes that remnant movement, as in \citet{nilsen2003}, gives the one as easily as the other. So we should ask whether the present system is any better. If a word could have any type whatsoever, it would not be. Nothing would then prevent \word{zag} from wanting its own argument before those of \word{voeren}, and the result would be the wrong order. But \word{zag} has the type in \eqref{ex:dutchtypes} because it passes something on, and this leaves no choice. Without passing on, it takes a $\lk v_2$ and gives an $a\wants\lk v_1$. If it passes on that an $x$ is lacking, it takes an $x\wants\lk v_2$ and gives an $x\wants(a\wants\lk v_1)$. What is passed on is wanted first, and the verb's own argument comes after it.
+
+\begin{proposition}\label{prop:inverse}
+Suppose that no argument in the clause can be kept, that every verb wants the phrase of the verb below it before its own argument, and that verbs and adverbs get other types only by passing on, or by asking for the verb above them. Suppose, furthermore, that the arguments ask for a phrase that lacks them, and do not pass anything on. Then the argument of a verb precedes the arguments of all lower verbs, no matter how the verbs are ordered.
+\end{proposition}
+
+\begin{proof}
+Let $a_i$ be what is lacking when the argument $A_i$ of verb $i$ is. Without passing on, verb $i$ takes a phrase and gives an $a_i\wants\lk v_i$. If it passes something on, that is wanted before $a_i$. The same holds for every higher verb and every adverb that passes on $a_i$ together with something else, since what they take is given back in the same order. A phrase that asks for the verb above it gives what this verb would have given, so this makes no difference. Hence, if a phrase lacks $a_i$ and also something that comes from below verb $i$, it does not want $a_i$ first. But $A_i$ asks for a phrase that wants $a_i$ first. In this phrase, nothing from below verb $i$ is lacking, so it contains all the lower verbs and their arguments. Since it cannot be kept, it follows $A_i$.
+\end{proof}
+
+It follows that the inverse order is excluded for any number of verbs, and so is A\textsubscript{3} A\textsubscript{2} A\textsubscript{1} with the verbs in any other order. For up to four verbs, the program finds the same (\script{passing.py}). Note that we did not have to say anything about directions, or about the order in which things happen.
+
+The proposition has conditions, and the last one is needed. If an argument can pass something on, just like a verb or an adverb, it does not have to be the first one that is lacking. German has sentences of this kind. The following are from \citet{rj1994}:
+
+\begin{exe}
+\ex\label{ex:scrambling}
+\begin{xlist}
+\ex \gll \dots daß niemand den Kühlschrank zu reparieren versprochen hat\\ \dots{} that no-one the refrigerator to repair promised has\\
+\trans `\dots that no-one has promised to repair the refrigerator'
+\ex \gll \dots daß den Kühlschrank niemand zu reparieren versprochen hat\\ \dots{} that the refrigerator no-one to repair promised has\\
+\end{xlist}
+\end{exe}
+
+\noindent In (\ref{ex:scrambling}b), \word{den Kühlschrank} belongs to the lower verb, but precedes the argument of the higher one. Since the verbs have the opposite order of those in \eqref{ex:dutch}, this is A\textsubscript{2} A\textsubscript{1} V\textsubscript{2} V\textsubscript{1}, which is the inverse order with two verbs. It is derived if \word{niemand} takes a phrase that lacks both arguments, and passes on that the lower one is lacking. I suggest that this is what scrambling is. In other words, languages with scrambling are those where arguments can pass something on. Now, a word that passes something on also has the type that it had to begin with. This gives us the following:
+
+\begin{corollary}\label{cor:inverse}
+Suppose that the conditions in proposition~\ref{prop:inverse} hold, except that arguments may pass on what is lacking. Then a language that has the inverse order also has the one where the arguments come in the order of the hierarchy, with the verbs in the same order.
+\end{corollary}
+
+\begin{proof}
+Let the verbs have the types that they have in the inverse order. Together, they lack all the arguments, and they want them from the lowest to the highest. If no argument passes anything on, $A_n$ can ask for the verbs, $A_{n-1}$ for what $A_n$ gives, and so on.
+\end{proof}
+
+\noindent So there can be no language where the inverse order is the only one, whereas Dutch is a language that only has the opposite. This is somewhat different from what Abels says. For him, inverse dependencies are impossible if there is no upper bound. \citet{rj1994} claim that there is no such bound on scrambling in German, although they find that the sentences become less acceptable as they get longer. If they are right, it is not the order as such that is excluded, but only a language where it has to be used.
+
 An adverb that belongs to the whole cluster takes a phrase and gives one of the same kind. If it passes on what the phrase lacks, it can stand anywhere among the arguments, but not between the verbs, and not after them. The latter depends on the assumption that the clause lacks something, just like its parts. If a clause were complete, it could be kept, and the adverb could follow it.
 
-Other languages have other types. In German, the arguments can be scrambled. This amounts to saying that verbs may lack their arguments in different orders. In West Flemish and Swiss German, a verb can also take a phrase that has already found some of its arguments, which gives orders like A\textsubscript{1} V\textsubscript{1} A\textsubscript{2} V\textsubscript{2}. This is known as verb projection raising \citep{hr1986}. In English, finally, it is the verb that asks for its arguments, first for the noun phrase and then for the verb phrase. This gives \word{saw John help Mary}.
+Other languages have other types. In German, the arguments can be scrambled, which was discussed above. In West Flemish and Swiss German, a verb can also take a phrase that has already found some of its arguments, which gives orders like A\textsubscript{1} V\textsubscript{1} A\textsubscript{2} V\textsubscript{2}. This is known as verb projection raising \citep{hr1986}. In English, finally, it is the verb that asks for its arguments, first for the noun phrase and then for the verb phrase. This gives \word{saw John help Mary}.
 
 It should be noted that these languages are not context-free, at least if one takes case into account. In Swiss German, each verb determines the case of its own arguments \citep{shieber1985}. In the present system, the case can be written on what is lacking, so that it has to match.
 
@@ -642,7 +677,7 @@ The following results are corollaries, given what kinds of phrases there are:
 
 \begin{enumerate}
 \item There is no 2-1-3 pattern in noun phrases or verb clusters, unless word 2 asks for a phrase that lacks it.
-\item Arguments that ask for a phrase that lacks them precede all of the verbs in a cluster, in the order of the hierarchy.
+\item Arguments that ask for a phrase that lacks them precede all of the verbs in a cluster. If they do not pass anything on, they come in the order of the hierarchy, and if they do, this is still one of the orders. Inverse cross-serial dependencies are thus never the only possibility.
 \item An object that is asked for by the verb, or asks for it, does not precede an adverb without the verb.
 \item Clitics have the same order before and after the verb, and pronouns that the verb asks for have the opposite one.
 \item An object that is asked for by the verb does not leave an infinitive. Other objects do so only if all the words of the infinitive pass on that the object is lacking.
@@ -653,7 +688,7 @@ The first and the third of these bring us back to the title. Universal~20 and Ho
 The rest depends on the types of words. This is what had to be stipulated:
 
 \begin{enumerate}
-\item \emph{Clusters.} Dutch and German arguments ask for a phrase that lacks them, and verbs pass on what their complement lacks. A clause lacks something, just like the phrases inside it. Verbs tend not to ask for something above them after they have asked for something below them.
+\item \emph{Clusters.} Dutch and German arguments ask for a phrase that lacks them, and verbs pass on what their complement lacks. German arguments can pass something on as well. A verb wants the phrase of the verb below it before its own argument. A clause lacks something, just like the phrases inside it. Verbs tend not to ask for something above them after they have asked for something below them.
 \item \emph{Hungarian.} Something is in front of the finite verb in neutral clauses and in clauses with a focused infinitive, and in the former, it is the lowest word. The lowest word asks for the verbs above it, but not for the finite one. Prefixes, \word{a szobában} and \word{utálni} have fewer types than other words.
 \item \emph{Norwegian.} The clause without its topic begins with the finite verb. Only a focus particle takes a clause of this kind. Verbs want their object before their particle phrase, and they have a separate type for \word{det meg ikke}. Weak pronouns cannot be a verb phrase without its verb.
 \item \emph{Clitics.} Verbs want their pronouns in one order in every context. It has to be stated which phrases a clitic asks for, that clitics form groups, which words do not pass on, which pronouns are weak, and that \word{se} does not pass on the dative after the verb.
@@ -688,6 +723,7 @@ Program & What it checks\\
 \midrule
 \script{empirical_examples.py} & All types printed in this paper: each set gives the order in the text, and no other. Table~\ref{tab:np}\\
 \script{dutch.py}, \script{gaps.py} & Orders of verbs and their arguments, section~\ref{sec:clusters}\\
+\script{passing.py} & Inverse cross-serial dependencies, proposition~\ref{prop:inverse} and corollary~\ref{cor:inverse}\\
 \script{fronted_verbs.py} & Hungarian. Objects, subjects and \word{a szobában} are in \script{gaps.py}\\
 \script{next_word.py}, \script{gaps.py} & The Norwegian judgements\\
 \script{climbing.py}, \script{strict_waiting.py} & The Italian and French strings\\
@@ -701,6 +737,7 @@ Program & What it checks\\
 
 \begin{itemize}
 \item Example \eqref{ex:dutch} was quoted from memory, and has to be checked against \citet{steedman2000}.
+\item Example \eqref{ex:scrambling} is (6a,b) in the manuscript of \citet{rj1994} (arXiv cmp-lg/9504011). The page has to be added. They mark a similar example with three verbs as ??. \citet{abels2007} has been read in the manuscript version.
 \item \citet{holmberg2000} and \citet{bhr2014} are known through \citet{biberauer2018} and \citet{eh2017}. \citet{salzmann2019} is known through its abstract. \citet{barbiers2018} is known through \citet{vc2019}, which has been read in the relevant parts, and so has \citet{an2025}.
 \item Example \eqref{ex:pas} is known from a search extract of the manuscript of \citet{rowlett2007}, where it is part of (50). The page in the published book has to be added. Example \eqref{ex:vouloir} is quoted from Kayne by Paradís (2024, \emph{Isogloss} 10(4), example 7), and has not been checked in \citet{kayne1989}. The glosses, and the translation of \eqref{ex:pas}, are mine (Claude's).
 \item \citet{cinque2009} has been read in the prepublication version. The claim in the introduction that the link between Universal~20 and Holmberg's Generalization has not been noted before rests on a limited search (finding 87 in \texttt{ARROWS.md}). It is not in \citet{nilsen2005} (draft of August 2004). The other replies to Fox and Pesetsky in the same volume have not been checked.

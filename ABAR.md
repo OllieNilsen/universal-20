@@ -89,9 +89,9 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 **Cross-serial dependencies.** Abels has two objections to the remnant movement analysis in Nilsen (2003), and to Koopman and Szabolcsi (2000).
 
 1. It violates his ban, since verb phrases and adverb phrases have to feed each other. This does not apply here, as nothing moves.
-2. It could just as well give the inverse order, *C B A V3 V2 V1*, which he claims is never found without a bound (his 51). **This does apply here.** (An earlier version of these notes said that it did not. That was wrong.) *Checked:* if a verb wants its own argument *after* those that it passes on, the order is straight, and if it wants it *before* them, the order is inverse. Nothing prefers the one to the other. He says the same of Steedman's account and of Bresnan et al. (his note 30), and we are in the same position.
+2. It could just as well give the inverse order, *C B A V3 V2 V1*, which he claims is never found without a bound (his 51). **This does apply here.** (An earlier version of these notes said that it did not. That was wrong.) *Checked:* if a verb wants its own argument *after* those that it passes on, the order is straight, and if it wants it *before* them, the order is inverse. Nothing in a list of types prefers the one to the other (but see section 9). He says the same of Steedman's account and of Bresnan et al. (his note 30), and we are in the same position.
 
-This matters for the empirical paper as well. The proposition on arguments is correct, but that the arguments come "in the order of the hierarchy" depends on the types of the verbs, and is not a corollary. A possible way out: say what passing on is, namely that a word adds nothing *before* what it passes on. That would have to be a condition on types.
+This matters for the empirical paper as well. The proposition on arguments is correct, but that the arguments come "in the order of the hierarchy" depends on the types of the verbs, and is not a corollary. This has now been put right there (section 9).
 
 **Three more points from Abels.**
 
@@ -139,12 +139,42 @@ This matters for the empirical paper as well. The proposition on arguments is co
 2. *Why some words do not pass on a manner.* It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
 3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
 4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
-5. *Which order a verb wants its arguments in,* so that inverse cross-serial orders are excluded (section 5).
+5. *Inverse cross-serial orders.* Done, see section 9.
 6. Checking all of this against Cinque (1990) itself.
+
+## 9. Inverse cross-serial orders: what permits them, and what to change
+
+`python/passing.py`. No phrase can be kept here, so the main theorem fixes everything except which types there are.
+
+**What permits them.** Not the rules. ⊸ has no right rule, so *a ⊸ (b ⊸ v)* never becomes *b ⊸ (a ⊸ v)*. It is the *lexicon*: types are listed one by one, and a verb that takes *b ⊸ v₂* may be listed as giving *b ⊸ (a ⊸ v₁)* or *a ⊸ (b ⊸ v₁)*. The types do not say that only the first is a case of passing on. It is: from *A ⊸ B* we get *(x ⊸ A) ⊸ (x ⊸ B)* (Geach's rule, composition, B), and what is passed on is wanted first. The second also needs a permutation.
+
+**The change.** List only basic types, and get the others from two operations:
+
+- *Raise:* *a* gives *(a ⊸ X) ⊸ X*, where X is a phrase.
+- *Pass:* *A ⊸ B* gives *(x ⊸ A) ⊸ (x ⊸ B)*.
+
+| Verbs with one argument each | Two pairs | Three pairs | Orders of the arguments, if they come first |
+|---|---|---|---|
+| Raise, and Pass for verbs only | 3 strings | 12 | the straight one only (also for four pairs, 54 strings) |
+| Pass for raised words as well | 5 | 43 | all |
+| Types listed freely | 5 | 47 | all |
+| Basic type with the verb's own argument first | 5 | 31 | some inverted, but not the inverse cross-serial order |
+
+**It should not be a rule of the calculus.** Raise and Pass, used freely on each other's results, give every permutation: C = B(T(BBT))(BBT) (*checked* as a term). In a calculus with sides, the slashes stop this. Here, nothing would. So Pass has to be stated of words, and whether raised words have it is where languages differ. This leaves all theorems of the formal paper as they are, since they hold for every lexicon.
+
+**Scrambling.** German has the inverse order with two pairs: *daß den Kühlschrank niemand zu reparieren versprochen hat* (Rambow and Joshi 1994, their 6b). So excluding it altogether would be wrong. It is what we get if raised words pass on. Since Pass only adds types, the straight order is then there as well. **So the inverse order can never be the only one.** The proof is in the empirical paper (section on verbs and their arguments).
+
+**What it costs, and what is open.**
+
+- Three assumptions remain: a verb wants its verb phrase before its own argument, X is a phrase and not a verb that lacks its verb phrase, and raised words pass on only in some languages.
+- Abels says that there is no *unbounded* inverse order. Rambow and Joshi say that scrambling has no bound, but mark an example with three verbs as ??. We side with neither.
+- With Pass as an operation, a finite list of basic types gives the Dutch order for any number of verbs. But the proof in FORMAL.md ("Power", 1), that open arguments without a bound are too strong, probably applies then. *Not checked.*
+- Finding 63 said that a word that asks for a phrase that lacks it does not pass on, and finding 64 weakened it. This is the same choice.
 
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
 - Cinque, *On a selective "violation" of the Complex NP Constraint*, [manuscript](https://iris.unive.it/retrieve/e4239ddb-56ee-7180-e053-3705fe0a3322/Cinque.Extraction%20from%20CNPs.pdf).
 - Szabolcsi and den Dikken, *Islands*, [manuscript](https://babel.ucsc.edu/~hank/islands.pdf), sections 1 to 4.2.3 and parts of the rest.
+- Rambow and Joshi (1994), *A processing model for free word-order languages*, [arXiv](https://arxiv.org/abs/cmp-lg/9504011), the pages on scrambling only.
 - To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).

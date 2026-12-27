@@ -96,6 +96,7 @@ import meanings
 import reciprocals
 import reflexives
 import strict_waiting
+import passing
 import supposing
 import taken_only
 import topics
@@ -291,6 +292,16 @@ class Arrows(unittest.TestCase):
 
     def test_one_type(self):
         self.assertEqual(one_type.failures(), [])
+
+    def test_passing(self):
+        self.assertTrue(passing.permutation())
+        for n, count in ((2, 3), (3, 12)):
+            found, clusters = passing.report(n)
+            self.assertEqual((len(found), passing.inverted(found, n)), (count, 0))
+        back = (3, 2, 1)
+        for how in ('listed', 'raised_pass'):
+            self.assertIn((back, back), passing.report(3, **{how: True})[1])
+        self.assertTrue(passing.one_choice(3))
 
     def test_supposing(self):
         """A-bar dependencies (ABAR.md): the data, the silent word, cut, and heights."""

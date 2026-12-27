@@ -90,6 +90,7 @@ python3 strict_waiting.py          # what finding 56's rule does to the theorems
 python3 fronted_verbs.py           # Hungarian verbal complexes without words that wait (ARROWS.md, finding 59)
 python3 gaps.py                    # Other clitic varieties, clusters with more arguments, Hungarian objects, Norwegian focus particles (ARROWS.md, finding 60)
 python3 empirical_examples.py      # The types printed in the new empirical paper, paper/empirical.tex, and its tables
+python3 passing.py                 # Inverse cross-serial dependencies: what permits them, and what excludes them (ABAR.md, section 9)
 python3 reciprocals.py             # Each other, and which antecedents it can have (findings 62 and 63)
 python3 reflexives.py              # Norwegian seg and seg selv (findings 64 and 65)
 python3 antecedents.py             # When a pronoun can be used instead of a reflexive (finding 66)
