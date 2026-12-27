@@ -281,11 +281,15 @@ Letting them all pass on costs little. In the five plain clauses I tried, three 
 | Negation, *every* | yes | meaning |
 | *How did Mary regret that Bill behaved?* | no: ??*regret that Bill might have behaved* ("not very clear", she says) | *regret* or its *that* does not pass on |
 | German *was ... für ein Buch* across *nicht* | no: \**Was darf Jan nicht für ein Buch lesen?* (Wagner) | *nicht* does not pass on what the split needs |
-| *whether* | not known to me | open |
+| *How are you wondering whether John behaved?* | no: \**wondering whether John is allowed to behave* (Øystein Nilsen, 27 December 2026) | *whether* does not pass on |
 
 The factive and the split are problems for accounts by meaning, and what passing on is good for. This is a suggestion, and rests on few judgements.
 
-**What it means for the decision in section 8.** The split between supposing and passing on still stands, and gives long movement to individuals only. But it does less than I said: it does not explain negative and quantifier islands, which were a large part of Cinque's evidence for it. What it has to rest on is factives, *whether*, the split, and strong islands. To judge whether this is enough, the *whether* case is the one to settle: *How are you wondering whether John is allowed to behave?*
+**What it means for the decision in section 8.** The split between supposing and passing on still stands, and gives long movement to individuals only. But it does less than I said: it does not explain negative and quantifier islands, which were a large part of Cinque's evidence for it. What it rests on is *whether*, factives, the split, and strong islands.
+
+*Whether* is the clearest of these. For Abrusán, the question is bad because every complete answer amounts to one with *that*, and this follows from manners excluding each other: if John behaved politely, he did not behave impolitely. But he can be allowed to do both. So *allowed* should make the question good (this is my inference, she does not discuss it), and it does not. On our side, *whether* asks for a clause that lacks nothing, and where the modal is makes no difference (*checked* in `python/supposing.py`), while *which* supposes its gap.
+
+*One thing to control for:* the example has tense, and Abrusán notes that tense can make a weak island strong, for some speakers and languages. If *Which problem are you wondering whether John is allowed to solve?* is as bad, the example shows nothing about manners. If it is clearly better, it is what we need.
 
 ## Reading
 

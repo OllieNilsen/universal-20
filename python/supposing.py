@@ -277,6 +277,7 @@ THROUGH = ('s', (MANNER, 't'))
 PASSES = {**WEAK, 'every-boy': [(IV, 't'), (THROUGH, (MANNER, 't'))], 'no-boy': [(IV, 't'), (THROUGH, (MANNER, 't'))],    # quantifiers, negation and modals let a manner out
           'not': [(IV, IV), (THROUGH, THROUGH)], 'allowed': [(IV, IV), (THROUGH, THROUGH)], 'certainly': [(IV, IV), (THROUGH, THROUGH)]}
 STAYS = {**PASSES, 'not': WEAK['not']}                                                         # the same, but negation does not
+WHETHER_DATA = [('how you wonder whether john allowed fix it', False), ('which you wonder whether john allowed fix', True)]   # a modal does not help here
 MODAL_DATA = ['how john not allowed fix it', 'how john certainly not fix it', 'how john not fix it']   # Fox and Hackl, Abrusan: good, good, and bad because of its meaning
 
 
