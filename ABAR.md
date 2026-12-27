@@ -357,7 +357,7 @@ It is what the split leads one to expect: *om* lets in a gap that is supposed, a
 - *At* is the word that is found under *tro* 'think' as well, and there it has to pass on a manner. So either there are two *at*, one of which gives a fact, or it is *angre på* that does not pass on. (2) as it stands is compatible with both: what *angre* asks for is not a statement.
 - *To control for:* *angre på* has a preposition, and this could be what is in the way. *Regne med* 'expect' has one too, and is not factive. If *Hvordan regner du med at Jon får lov til å oppføre seg?* is fine, prepositions are not the problem. It also shows whether *hvordan* can cross *at* and *få lov til* at all.
 
-**The control fails, so the judgements above show less than I said.** *Hvordan regner du med at Jon får lov til å oppføre seg?* is also odd (Øystein Nilsen, 27 December 2026). It is sort of okay as an echo question, when one asks the other speaker to repeat something in astonishment, and so is the one with *angre på*. Echo questions are a different thing, and do not tell us what can be passed on.
+**The control fails, so the judgements above show less than I said.** *Hvordan regner du med at Jon får lov til å oppføre seg?* is also odd (Øystein Nilsen, 27 December 2026). It is sort of okay as an echo question, when one asks the other speaker to repeat something in astonishment, and so is the one with *angre på*.
 
 There is no *om* and no factive in it, so something else makes it odd. It could be:
 
@@ -367,7 +367,16 @@ There is no *om* and no factive in it, so something else makes it odd. It could 
 
 With (2) or (3), the bad examples with *om*, *angre på*, and perhaps English *whether*, are bad for a reason that has nothing to do with these words. I never asked for a good long question with the same words, and should have. Until there is one, the conclusions in sections 12 and 13 that rest on these judgements (*whether*, *om*, factives) are **on hold**. What does not depend on them: that *not* passes on manners (from Abrusán's examples), and that the *which* questions are fine.
 
-*To be asked,* one step at a time, with *hvordan* about the behaving:
+**What an antecedent can do** (after a remark by Øystein Nilsen; the elaboration is mine). When something has just been said about how Jon may behave, *hvordan* can get another meaning, and there are two candidates:
+
+- *A certain manner,* the one that was mentioned. That is like an individual, and could then be supposed. This would be the same as when a list of options makes weak islands better (Kroch; *How didn't John behave: wisely or impolitely?*), which Szabolcsi and Zwarts take to turn manners into individuals. The echo reading would then be *support* for the split: the same word, supposed with one meaning and passed on with the other.
+- *What was said,* as in "what was the word you used?". Then it is not about movement at all.
+
+The two differ in strong islands. What is supposed cannot leave them, but a question about what was said should not care. So: after someone has said that they left because Jon behaved in some astonishing way, is *Hvordan gikk du fordi Jon oppførte seg?* possible, about the behaving?
+
+In any case, a judgement with *hvordan* only counts if the question is asked out of the blue. This holds for the ones above as well.
+
+*To be asked,* one step at a time and out of the blue, with *hvordan* about the behaving:
 
 > a. *Hvordan får Jon lov til å oppføre seg?*
 > b. *Hvordan tror du Jon oppførte seg?*
