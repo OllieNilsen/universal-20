@@ -83,6 +83,7 @@ import long_passives
 import embedding
 import object_levels
 import leaving
+import scope_islands
 import icelandic_orders
 import icelandic_scope
 import one_type
@@ -290,6 +291,9 @@ class Arrows(unittest.TestCase):
 
     def test_one_type(self):
         self.assertEqual(one_type.failures(), [])
+
+    def test_scope_islands(self):
+        self.assertEqual(scope_islands.failures(), [])
 
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])
