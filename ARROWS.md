@@ -2910,6 +2910,21 @@ So the condition in finding 95 gets a third part: the noun is interpreted no lat
 
 *Candidates:* Malagasy (quantified subjects occur, Keenan 2007; the article allows indefinite readings, Paul, Giusti and Lebani 2022), Tzotzil and Fijian. Indefinite subjects after the verb are restricted in some Mayan languages. If the order comes from fronting the predicate, only the second point is a test. Known from abstracts and search results only.
 
+**99. Raising and the Level Embedding Conjecture** (`python/raising_levels.py`). Øystein Nilsen asks whether finding 73 fits with the paper on raising. As it was, it did not say. In finding 73, the ban on improper movement needs assumption (b), that verbs do not pass anything on, and raising verbs do. With one type t for all clauses, \**She seems that wins* was not excluded.
+
+*Solution.* Verbs can pass on. What matters is which words inside the complement do. The words up to the level m where a subject is asked for have to pass on a lacking subject, already in simple clauses. The words above m never see one there, so there is no evidence that they pass it on. If they do not, no phrase bigger than m lacks a subject.
+
+| Size of the complement | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| All words pass on | yes | yes | yes | yes |
+| Words up to 2 pass on | yes | yes | yes | no |
+
+This is Williams's table for one m, with verbs that pass on, and for one and two raising verbs. It replaces (b) in finding 73 for subjects. I expect it to do so for other things as well, but have not tested this for clitics and topics.
+
+*Not excluded:* \**She seems wins*, with a finite complement of level 2. Williams's generalization does not exclude it either, if the subject is of level 2. *Exceptions* are lexical: a *that* that passes on. The quantifiers in findings 84 and 85 remain a problem.
+
+*In the papers:* The conjecture is not mentioned in the empirical paper or the formal one. It is now in section 3 of the raising paper.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

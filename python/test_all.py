@@ -52,6 +52,7 @@ import cut
 import demonstratives
 import displacement
 import ak_raising
+import raising_levels
 import choice
 import names
 import derived_subjects
@@ -824,6 +825,13 @@ class Arrows(unittest.TestCase):
         for used in (False, True):
             got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
             self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_raising_levels(self):
+        top = raising_levels.TOP
+        for m in (1, 2, top):
+            self.assertEqual([raising_levels.raises(k, m) for k in range(top + 1)], [k <= m for k in range(top + 1)])
+            self.assertTrue(raising_levels.simple(m) and raising_levels.with_that(m))
+        self.assertTrue(all(raising_levels.twice(a, b, 2) == (max(a, b) <= 2) for a in range(top + 1) for b in range(top + 1)))
 
     def test_ak_raising(self):
         for ws in ak_raising.GOOD:

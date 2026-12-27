@@ -39,7 +39,7 @@ In \citet{nilsen2026}, I present a logic for base orders in which nothing moves,
 
 It is important to be clear about what the claim is. There are raising verbs. What is at issue is whether their subject has been somewhere else. Moreover, I do not claim that the facts below are incompatible with movement. The claim is that raising rests on a small number of arguments, that each of these can be answered without it, and that in some cases, the answer explains something that movement does not. I am not the first to suggest this. In particular, \citet{jacobson1990} analyses raising as function composition, and what I call passing on is closely related to this.
 
-The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the calculus and the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by programs. \script{ak_raising.py} proves that they follow from the rules of AK, and the readings are derived by \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
+The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the calculus and the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by programs. \script{ak_raising.py} and \script{raising_levels.py} prove that they follow from the rules of AK, and the readings are derived by \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
 
 \section{The case for raising}
 \label{sec:case}
@@ -136,7 +136,35 @@ More generally, let $c$ be anything that can be lacking. A raising verb then has
 
 It should be mentioned what this says about word order. Of the six orders of \word{she}, \word{seem} and \word{win}, only two can be derived: \word{she seem win} and \word{seem win she}. \word{Win} cannot come before \word{seem}, since it is a functor and cannot be kept until \word{seem} asks for it, and \word{she} cannot come between them, since it would then have to be used by \word{win}. That the subject comes first in English and last in some other languages has to be stated. The system only says what is possible.
 
-This is all that is needed for the first three arguments. It leaves us with the question of what can be lacking. An individual can, and so can \word{there}. As we will see in section~\ref{sec:recon}, there may be no need for quantifiers to be on this list.
+\subsection{The size of the complement}
+\label{sec:size}
+
+If raising verbs simply pass on what is lacking, one may ask why this should stop at an infinitive. A subject cannot be raised out of a finite clause with \word{that}:
+
+\begin{exe}
+\ex[*]{\label{ex:hyper} She seems that wins.}
+\end{exe}
+
+In terms of movement, \eqref{ex:hyper} is improper. \citet{williams2003} proposes that it follows from the way in which clauses are built up. A clause is built in levels, and by the Level Embedding Conjecture, a clause can only be embedded when the clause above it has been built up to the same level. A \word{that}-clause is embedded late, and by then, the subject position of the higher clause is already in place. More generally, what comes out of a clause can only go to a position that is at least as high as that clause is big.
+
+Our types have to say something about this as well. So far, $t$ has stood for clauses of all sizes. Suppose instead that a verb phrase gives a $t_0$, and that there are words that take it to $t_1$, $t_2$ and $t_3$: \word{to}, the ending of the finite verb, and \word{that}. In a simple clause, the subject is asked for when the clause has size $t_2$ at the latest. The words below this point see a phrase that lacks a subject, and have to pass this on. \word{That} is above it. In a simple clause, it never sees a phrase that lacks a subject, and hence, there is nothing that would lead a learner to assume that it can pass one on:
+
+\begin{exe}
+\ex\label{ex:levels}
+\begin{xlist}
+\ex finite ending: $(s\wants t_1)\wants(s\wants t_2)$
+\ex \word{that}: $t_2\wants t_3$
+\ex \word{seem}: $(s\wants t_1)\wants(s\wants t_0)$
+\end{xlist}
+\end{exe}
+
+It then follows that no phrase of the size $t_3$ lacks a subject. Even if there were a \word{seem} that wanted one, it would not find it, and \eqref{ex:hyper} cannot be derived. This is Williams's generalization for subjects, and nothing has been said about when clauses are embedded, or about what raising verbs can take. The same reasoning applies if something other than a subject is lacking. If it is asked for higher up, more words will pass it on, and it can come out of bigger clauses.
+
+I should add two things. First, this does not exclude raising out of a finite clause without \word{that}, \word{*She seems wins}. Its size is $t_2$, and the subject position is as high as that. In English, this has to be excluded by what \word{seem} takes. Second, \eqref{ex:levels} is about words. A language could have a word like \word{that} which does pass on a subject, and raising out of finite clauses has been reported. What the system says is that such a language needs an entry which its simple clauses give no evidence for. In what follows, I leave out the levels and write $t$ for all of them.
+
+\subsection{What can be lacking}
+
+What has been said is all that is needed for the first three arguments. It leaves us with the question of what can be lacking. An individual can, and so can \word{there}. As we will see in section~\ref{sec:recon}, there may be no need for quantifiers to be on this list.
 
 \section{The first three}
 \label{sec:easy}
@@ -591,7 +619,7 @@ Let us return to the list in section~\ref{sec:case}. Expletives, idioms, case an
 The following had to be stated:
 
 \begin{enumerate}
-\item Raising verbs pass on what their complement lacks.
+\item Raising verbs pass on what their complement lacks. So do other words, but only up to the point where it is asked for in a simple clause.
 \item Indefinites are individuals, picked out by a choice function \citep{reinhart1997}. The function is closed around a phrase that lacks at most a subject, or by a verb that uses the indefinite.
 \item A noun is interpreted at some point from where its phrase is heard until it is used, not below the point where its function is closed, and not after the phrase that the function is closed around.
 \item A name cannot be used if its referent is already in the context, unless it serves some other purpose \citep{schlenker2005}.
@@ -609,6 +637,7 @@ A lower position is not on the list above. One can of course still assume that t
 
 \begin{itemize}
 \item \emph{The list in section~\ref{sec:case}} follows Fox, Lasnik, Johnson and Dobrovie-Sorin. Arguments that have been left out should be added there if they are heftier than these. One candidate is British English agreement: \word{A northern team are likely to be in the final} is said to have only high scope, unlike the version with \word{is} (Sauerland and Elbourne 2002, as cited by Maru\v{s}i\v{c} 2008). Lasnik also mentions subjects that bind something in the higher clause, but these work like \eqref{ex:soldier}.
+\item \emph{For section~\ref{sec:size}:} Chapter 3 of \citet{williams2003} has been read. \eqref{ex:levels} and the argument from learning are mine (Claude's), and differ from how Williams derives the generalization. Example \eqref{ex:hyper} is constructed. The literature on raising out of finite clauses (hyperraising, for instance in Bantu and Brazilian Portuguese) has not been read, and has to be cited. There are known exceptions to the generalization for objects, such as quantifiers that leave subjunctives in French and Icelandic (findings 84 and 85).
 \item \emph{For section~\ref{sec:trapped}:} \citet{ruys2011} has been read. Barss (1986), Huang (1993) and Sauerland and Elbourne (2002) are known only through Ruys and Maru\v{s}i\v{c}, and van de Koot (2004) only from a search result. The same goes for Keenan (2007) and Paul, Giusti and Lebani (2022) (abstracts), and for what is said about Mayan (Broadwell on Kaqchikel and an LFG analysis of Tz'utujil). I have not found any work on the scope of subjects of raising verbs in these languages, and I have not checked which verbs in them are raising verbs. They have to be read and cited properly. \eqref{ex:trap} is my formulation (Claude's), and so is the prediction about subjects that follow the predicate. The example with \word{win the lottery} in section~\ref{sec:case} is constructed after Ruys's.
 \item \emph{Read, in the relevant parts:} \citet{fox1999}, \citet{rr1993}, \citet{dobrovie2006}, \citet{lasnik2019} (a handout), \citet{johnson}, \citet{reinhart1997} (the version in the Utrecht repository), Winter (1997), \citet{schwarz2001} (the long version) and \citet{mirrazi2025}.
 \item \emph{Known only through these, and to be read before they are cited as here:} \citet{partee1971}, \citet{may1977}, \citet{lasnik1998}, \citet{chomsky1995}, \citet{kayne1975}, \citet{burzio1986}, \citet{rizzi1986}, \citet{sportiche1988}, \citet{cresti1995}, \citet{rullmann1995} and Pesetsky (1995). \citet{jacobson1990} and \citet{sb2006} are known through summaries, \citet{jacobson2007} through a handout, \citet{chierchia2001} through \citet{schwarz2001}, and \citet{reinhart1983} and \citet{gr1993} through \citet{rr1993} and general knowledge.
