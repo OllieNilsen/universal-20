@@ -314,6 +314,9 @@ class Arrows(unittest.TestCase):
         self.assertTrue(supposing.derives('lo voglio non vedere', supposing.CLIMBING, 'f', everywhere=True))
         self.assertTrue(supposing.derives("har jeg 'a ikke sett", supposing.NAIVE, supposing.T))
         self.assertTrue(supposing.derives('how every-boy fix it', supposing.PASSES, 'q'))
+        for s in supposing.MODAL_DATA:
+            self.assertEqual([supposing.derives(s, lexicon, 'q') for lexicon in (supposing.STAYS, supposing.PASSES)], [False, True], s)
+        self.assertEqual(supposing.new_orders(), ['it not fix john badly', 'not fix it john badly', 'not it fix john badly'])
         self.assertEqual([len(supposing.fronting(n)) for n in range(2, 6)], [1, 2, 5, 14])
         self.assertTrue(supposing.filler_first(4))
         self.assertGreater(supposing.silent_word(2)[1], 0)

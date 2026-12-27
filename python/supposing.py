@@ -262,7 +262,7 @@ ABELS = {
 ABELS_DATA = [('ich weiss was fritz refused geben', 't', True), ('geben ich weiss was fritz refused', 'top', True), ('was-asked how likely win it aux', 't', True), ('oscar was-asked how likely win it aux', 't', False)]
 
 
-# --- 6. weak islands: who can be supposed, and who gets in the way --------------------------------------------------------
+# --- 6. weak islands (WEAK: nothing but verbs and 'that' lets a manner out; PASSES: all words do, see ABAR.md, 12) --------------------------------------------------------
 # A manner is what an adverb is, a functor from verb phrases to verb phrases. Nothing waits that can act, so it cannot be supposed, only passed on.
 # 'every boy' is a quantifier: it asks for a phrase that lacks a subject and nothing else. 'a boy' is an individual (choice functions, as in the raising paper): an atom.
 MANNER = (IV, IV)
@@ -273,7 +273,18 @@ WEAK = {
     'think': [('cp', IV), ((MANNER, 'cp'), ('s', (MANNER, 't')))], 'that': [('t', (DOMAIN, 1, 'cp')), ((MANNER, 't'), (DOMAIN, 1, (MANNER, 'cp')))],
     'wonder': [('wh', IV)], 'whether': [('t', (DOMAIN, 2, 'wh'))],
 }
-PASSES = {**WEAK, 'every-boy': [(IV, 't'), (('s', (MANNER, 't')), (MANNER, 't'))]}                # what it would take for a quantifier to let a manner out
+THROUGH = ('s', (MANNER, 't'))
+PASSES = {**WEAK, 'every-boy': [(IV, 't'), (THROUGH, (MANNER, 't'))], 'no-boy': [(IV, 't'), (THROUGH, (MANNER, 't'))],    # quantifiers, negation and modals let a manner out
+          'not': [(IV, IV), (THROUGH, THROUGH)], 'allowed': [(IV, IV), (THROUGH, THROUGH)], 'certainly': [(IV, IV), (THROUGH, THROUGH)]}
+STAYS = {**PASSES, 'not': WEAK['not']}                                                         # the same, but negation does not
+MODAL_DATA = ['how john not allowed fix it', 'how john certainly not fix it', 'how john not fix it']   # Fox and Hackl, Abrusan: good, good, and bad because of its meaning
+
+
+def new_orders(bags=('john not fix it badly', 'every-boy fix it badly', 'every-boy not fix it badly', 'every-boy not allowed fix it badly', 'every-boy not fix it')):
+    """Orders of plain clauses that are derived only because words let manners out."""
+    before = {**PASSES, 'every-boy': WEAK['every-boy'], 'not': WEAK['not'], 'allowed': [(IV, IV)]}
+    orders = [' '.join(o) for bag in bags for o in sorted(set(permutations(bag.split())))]
+    return [o for o in orders if derives(o, PASSES, 't') and not derives(o, before, 't')]
 WEAK_DATA = [
     ('every-boy fix it badly', 't', True), ('a-boy fix it badly', 't', True), ('you think that every-boy fix it badly', 't', True),
     ('how john fix it', 'q', True), ('how a-boy fix it', 'q', True), ('how every-boy fix it', 'q', False), ('how no-boy fix it', 'q', False), ('how john not fix it', 'q', False),

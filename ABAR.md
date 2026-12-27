@@ -136,7 +136,7 @@ This matters for the empirical paper as well. The proposition on arguments is co
 **What this commits us to, in the order I would take it:**
 
 1. *Why only individuals can be supposed.* An answer is in section 11: the rest are functors.
-2. *Why some words do not pass on a manner.* Section 11 has an answer for noun phrases, but not for negation. It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
+2. *Why some words do not pass on a manner.* For negation and quantifiers, the question was wrong: they do pass it on, and the bad cases are bad because of what they mean (section 12). It remains for *whether*, *regret* and the like.
 3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
 4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
 5. *Inverse cross-serial orders.* Done, see section 9.
@@ -232,7 +232,7 @@ This is about points 1 and 2 of the list in section 8. Both may come from what t
 
 In the survey, these are what is sensitive to weak islands, including the last one, which is due to Cresti. Cresti and Rullmann require that what leaves a weak island is of type *e*, without saying why. Here there is a reason, and it is the one that makes functors follow. So we no longer need a silent atom for manners: *how* asks for a clause that lacks an adverb, and the type is the same as that of *badly*. What is left as an assumption is that individuals are atoms, and the raising paper has it already.
 
-**2. Who gets in the way.** *How did every boy behave?* does not have the reading where *how* has scope over *every boy*. *How did a boy behave?* is fine (survey, 26 and 28).
+**2. Who gets in the way.** *(Withdrawn, see section 12. It is kept because the facts are the ones to explain.)* *How did every boy behave?* does not have the reading where *how* has scope over *every boy*. *How did a boy behave?* is fine (survey, 26 and 28).
 
 - *Every boy* is a quantifier. It asks for a phrase that lacks a subject. If the phrase also lacks a manner, *every boy* has to pass this on, and raised words do not do so in English.
 - *A boy* is an individual that is picked by a choice function. It is an atom, it is asked for by the verb, and there is nothing that it would have to pass on.
@@ -252,6 +252,41 @@ So the noun phrases that make weak islands should be the ones that lack low scop
 
 **A conflict with section 10.** German arguments pass on, as this is what scrambling is. Then *wie* should be able to have scope over *jeder Junge*. If it cannot, passing on has to be limited to certain kinds: individuals, but not manners. Now that quantifiers are not passed on, this is a simple statement: German arguments pass on that an *individual* is lacking. *To be asked:* does *Wie hat sich jeder Junge benommen?* have the reading where one manner is shared by all, without taking this for granted?
 
+## 12. Negation and quantifiers do pass on manners
+
+Section 11 says that *every boy* and *not* do not pass on a manner. This cannot be right. Fox and Hackl observed that a modal can make a negative island good, and Abrusán (2007) has the same for manners:
+
+| | Judgement | *how* past *not*? |
+|---|---|---|
+| *How didn't John behave?* | bad | yes |
+| *How is John not allowed to behave?* | good | yes |
+| *How did John certainly not behave?* | good | yes |
+| *How many pounds does every boy weigh?* (at least that much) | reading missing | past *every boy* |
+| *How many pounds are you sure that every boy weighs?* (Spector) | reading there | past *every boy* |
+
+If *not* does not pass on a manner, no modal above or below it can help, since the manner has to get past *not* all the same. *Checked:* with *not* as in section 11, the good ones are out along with the bad one. With *not* passing on, all three are derived (`STAYS`, `PASSES`, `MODAL_DATA` in `python/supposing.py`). So the grammar has to let all of them through, and something else rules out the bad one. For Abrusán, it is that the question has no most informative true answer: manners come with their contraries, and John behaved in some way or other. With *allowed*, the contraries can hold in different worlds.
+
+Letting them all pass on costs little. In the five plain clauses I tried, three orders come in, such as *it not fix john badly*. The same orders without *not* are already allowed by the types for *fix*.
+
+**What this changes:**
+
+- The link in section 11 between weak islands and low scope with raising verbs is withdrawn. Indefinites are not clearly harmless either: ??*How much did some men score?* (Abrusán, and Honcoop).
+- The conflict with German is gone. It is no problem if *jeder Junge* lets a manner through.
+- That functors cannot be supposed still stands, as does the reason for it.
+
+**A test for what is syntax.** If an island goes away with a modal, it is about meaning. If it does not, it may be about what a word passes on. With the judgements in Abrusán:
+
+| | Better with a modal? | So it may be |
+|---|---|---|
+| Negation, *every* | yes | meaning |
+| *How did Mary regret that Bill behaved?* | no: ??*regret that Bill might have behaved* ("not very clear", she says) | *regret* or its *that* does not pass on |
+| German *was ... für ein Buch* across *nicht* | no: \**Was darf Jan nicht für ein Buch lesen?* (Wagner) | *nicht* does not pass on what the split needs |
+| *whether* | not known to me | open |
+
+The factive and the split are problems for accounts by meaning, and what passing on is good for. This is a suggestion, and rests on few judgements.
+
+**What it means for the decision in section 8.** The split between supposing and passing on still stands, and gives long movement to individuals only. But it does less than I said: it does not explain negative and quantifier islands, which were a large part of Cinque's evidence for it. What it has to rest on is factives, *whether*, the split, and strong islands. To judge whether this is enough, the *whether* case is the one to settle: *How are you wondering whether John is allowed to behave?*
+
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
@@ -260,4 +295,5 @@ So the noun phrases that make weak islands should be the ones that lack low scop
 - Rambow and Joshi (1994), *A processing model for free word-order languages*, [arXiv](https://arxiv.org/abs/cmp-lg/9504011), the pages on scrambling only.
 - Haider, *Mittelfeld Phenomena (Scrambling in Germanic)*, in the Blackwell Companion to Syntax, [copy](https://tildeweb.au.dk/au132769/papers/cambridge/Haider-2005-Mittelfeld-Phenomena-SynCom43.pdf), the sections named above.
 - Szabolcsi (2008), *What natural classes of (weak) islands?*, [slides](https://annaszabolcsi.com/wp-content/uploads/2020/07/szabolcsi-maryland-islands.pdf). Szabolcsi and Zwarts (1993) is known through these and the survey.
+- Abrusán (2007), *Contradiction and grammar: The case of weak islands*, MIT dissertation, [PDF](https://semanticsarchive.net/Archive/mI3M2ZiY/abrusan.Contradiction%20and%20Grammar%20The%20case%20of%20weak%20islands.dissertation.pdf). Read in part: chapter 1, the sections on negative manner questions, factives and *every*. Fox and Hackl's observation is known through it.
 - To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).
