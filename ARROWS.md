@@ -2078,7 +2078,7 @@ The second only composes the first with what comes later. So passing on adds not
 
 This is also enough if objects can have scope over the subject. Shan and Barker (2006) derive crossover from evaluation from left to right, and this is the same idea. It fits our system, where the listener hears one word at a time: when a pronoun is heard, there has to be something for it to refer to. But it is a condition on meanings here, and it is not derived from the rules.
 
-*A known problem for order.* In *His mother, every man loves*, the pronoun comes first and can still be bound. With the condition as it is, this is excluded. It has not been tried. The same question arises for fronted phrases with *sin*.
+*The condition is corrected in finding 90.* *A known problem for order.* In *His mother, every man loves*, the pronoun comes first and can still be bound. With the condition as it is, this is excluded. It has not been tried. The same question arises for fronted phrases with *sin*.
 
 *Exceptions.* For *Every man believes that no man praised him*, the program leaves each man out of *no man* when it is about him. Jacobson notes this for her own account, and does not know if it is right. It follows from leaving out people for whom the meaning is not defined.
 
@@ -2749,6 +2749,76 @@ So the first is a point for us, and the third is not. The fourth is where a theo
 So the ban on 2-1-3 is not a fact about what we find. It is about what we find as long as no word asks for a phrase that lacks it. If this type is available to any verb, the ban says little about clusters, and the interesting question is why it is so rare there.
 
 *Read:* Ackema and Neeleman, sections 1, 2 in part and 6; Van Craenenbroeck et al., sections 2 to 4 in part and the notes cited.
+
+**90. Raising without movement, and the arguments that it is movement** (`python/raising.py`). Findings 70 and 72 have the passive and control without movement. Can raising be done in the same way, and what about reconstruction?
+
+*The types.* *Seem* takes a phrase that lacks a subject, and gives one that lacks a subject. In other words, it passes on. What is passed on can be a person (s), or a quantifier, (s ⊸ t) ⊸ t. A subject can ask for a phrase that lacks a person, and an indefinite can also ask for one that lacks a quantifier.
+
+| Lacking | *Someone seems to win* |
+|---|---|
+| a person | some(x, seem(win(x))) |
+| a quantifier | seem(some(x, win(x))) |
+
+This is what is called semantic reconstruction (Cresti 1995, Rullmann 1995), with passing on in place of a trace of a higher type. With two raising verbs, the scope between them needs one more entry, (s ⊸ t) ⊸ (((s ⊸ t) ⊸ t) ⊸ t).
+
+*Binding and scope go together.* In *At least one soldier seems to himself to be likely to die in every battle* (Fox 1999), the subject only has high scope. This follows, as *himself* asks for a phrase that lacks a person.
+
+*Finding 69 has to be corrected.* It says that a quantifier only binds pronouns that come after it. But Fox gives *Someone from his class seems to every professor to be a genius* as good with *his* bound, and ??*Someone from his class shouted to every professor to be careful* as marginal. The new condition is:
+
+> A quantifier only binds a pronoun if it is heard before the phrase with the pronoun is used.
+
+A quantifier that is lacking is used by the lower verb, and this comes after *every professor*. *Shout* uses its subject itself, and it comes before. So the contrast is derived, and the bound reading only has low scope. The program also has *Someone from his class praised everyone* and *Someone from his class seems to have praised everyone*, both without the bound reading. The second is a prediction, and I have no report of it. The condition should also help with *His mother, every man loves* (69), but this has not been tried.
+
+*Condition C.* Fox's argument against semantic reconstruction is that *A student of David's seems to him to be at the party* only has high scope. Our types derive low scope too, and there is no Condition C here. One possible way out is Reinhart's Rule I: a name is out where a bound pronoun would mean the same. With the new condition, *A student of his seems to David …* has *his* bound by *David* with low scope only. So the name would be excluded with low scope only, which is the correlation. Fox (n. 13) mentions this idea, from Chierchia and Sharvit, and doubts that it extends to plain low scope. Here the two are the same mechanism. But Rule I is assumed and not derived, and nothing in the program implements it. The judgement is not solid either: 8 of 12 speakers had the contrast (Fox, n. 36).
+
+*Older claims about reconstruction.*
+
+- May (1977): *Some politician is likely to address John's constituency* is ambiguous, from lowering. Later, this became the choice of a lower copy.
+- But low scope is much less general than this predicts. Partee (1971) notes that *Nobody is certain to pass the test* does not mean that it is certain that nobody will. Lasnik (1998, 2019) adds *every* and *no* with several predicates, and says that lowering is blocked with basically everything but indefinites. Chomsky (1995) notes that *everyone seems not to be there yet* lacks the reading with negation above *everyone*, and concludes that A-chains do not reconstruct.
+- For us, this is good news. If only indefinites have the second type, it is a property of words. If raising is movement that leaves a copy, the restriction is unexpected. But it is stated here, and not derived.
+
+*Other arguments that raising is movement:*
+
+| Argument | Here |
+|---|---|
+| *There* and idioms: *There is certain to be an argument over that* (Partee 1971), *The cat is quite likely to be out of the bag* (Lasnik) | Passing on. *Seem* asks nothing of what is lacking. *There* is in the program, idioms are not |
+| Floated quantifiers: *The girls seem all to like chocolate* (Sportiche 1988, example from Johnson) | *All* can be an adverb that takes a phrase that lacks a subject, a known alternative. Sportiche's account has a problem with \**The kids were praised all*. Not tried |
+| A subject that binds into the matrix clause, such as *seems to himself* | Derived, see above |
+| Case and the subject position: *she* gets nominative from *seems* and its role from the lower predicate | Nothing to explain, if the lower predicate only says that a subject is lacking. Case is not covered |
+| Dative *si*: \**Gianni si è stato affidato*, \**Gianni si sembra non fare il suo dovere*, but *Gianni è stato affidato a se stesso* (Kayne 1975, Burzio 1986, Rizzi 1986) | **Not derived.** See below |
+
+*Dative* si *is the real problem.* It cannot be bound by the subject of a passive or a raising verb. For Rizzi, this is since *si* comes between the subject and its trace. Here, a passive that lacks a dative and a subject has the same type as an active verb that does, so *si* can apply to it. The types do not say where a subject comes from, and *si* seems to care. But Rizzi's account has problems too: Romanian *îsi* is good with passives, though not with raising verbs. Dobrovie-Sorin (2006) proposes that *si* applies in the lexicon, before the passive. This is close to what we want: an operation on verbs that has to come before other operations. With *seem*, the distinction in finding 65, between an argument of the verb's own and something that is passed on, may be enough. None of this has been worked out.
+
+*Not covered:* sentences where the subject comes last. *Seems to win someone* is derived with these types, as nothing says that the subject has to ask.
+
+*Read:* Fox (1999), sections 1, 3, 4 and 7; Lasnik (2019), a handout, from which May, Partee, Chomsky and Lasnik (1998) are cited; Dobrovie-Sorin (2006), *The SE-anaphor and its role in argument realization*, section 2.2, from which Kayne, Burzio and Rizzi are cited; Johnson, *Transformational Grammar*, on quantifier float, from which Sportiche is cited; Ruys (2011), *Semantic reconstruction and the interpretation of chains*, sections 1 to 3 in part. *Not read:* Sauerland and Elbourne (2002), *Total reconstruction, PF movement, and derivational order*; Boeckx (2001), *Scope reconstruction and A-movement*; Jacobson (1990), *Raising as function composition*; Barss (1986); Belletti and Rizzi (1988).
+
+**91. The arguments from derived subjects** (`python/derived_subjects.py`). Finding 90 left idioms, floated quantifiers and dative *si* open.
+
+*Idioms.* If *the cat* as a part of an idiom has a type of its own, *likely* passes it on, and *try* does not, as it needs its subject.
+
+*Floated* all. With the type of an adverb, (s ⊸ t) ⊸ (s ⊸ t), *The girls seem all to like chocolate* is derived. \**The kids were praised all* is not, since *praised* is a functor and cannot be kept until *all* comes. It has to be stated that the verb phrase does not ask for *all*, as it does for some adverbs.
+
+*Dative* si. Let e be the external argument of a verb, and s a subject, wherever it comes from. Passives, raising verbs and adjectives only lack an s.
+
+| | Asks for | Active | Passive | Adjective | Raising |
+|---|---|---|---|---|---|
+| *si* | d ⊸ (e ⊸ t) | yes | no | no | no |
+| Romanian *îşi* | d ⊸ (s ⊸ t) | yes | yes | yes | no |
+| *herself* | the same, and with a complement lacking too | yes | yes | yes | yes |
+
+This agrees with the facts in Dobrovie-Sorin (2006), but the types were written with these known. *Si* is then a voice, like the passive (70). Finding 70 had one type for reflexives and passives with s only, and that is too simple for *si*.
+
+**92. Raising and Reinhart and Reuland (1993)** (`python/derived_subjects.py`). Øystein Nilsen asks for a connection to a proper theory of binding, and prefers this one. It was compared to our types in finding 65, but not for raising.
+
+- *Two kinds of predicates.* For them, the subject of *seem* belongs to the syntactic predicate of *seem* and not to the semantic one. Condition A is about the first, and Condition B about the second. For us, the first is what the type says is lacking, and the second is what the meaning applies to. They differ whenever something is passed on.
+- *Si.* In note 43, they say that \**Gianni si sembra …* is not about chains. *Si* affects the argument structure of the verb, and *sembrare* has no external argument. This is finding 91, so that is not new.
+- *Condition B* is a condition on the meaning of the verb (Jacobson, 67). It allows \**Lucie seems to her to be beyond suspicion* with *her* as Lucie, since Lucie is not an argument of *seem* in the meaning. They have the Chain Condition for such cases (this application of it is my inference). For us, it is the condition in the pronoun from finding 67: it is not the subject of what it takes. This excludes the sentence, as it is about the type. So the two places for the condition in finding 67 match their two conditions. English must then have the second one too, for verbs, where finding 67 only had it in the word.
+- *Condition C* does not exist for them. They refer to Reinhart (1983) and Grodzinsky and Reinhart (1993), which is the way out in finding 90. But it compares derivations, and finding 67 follows Jacobson in avoiding this.
+
+*A problem for finding 90.* Fox also has *His father seems to every boy to be a genius* with *his* bound. The subject is not an indefinite, so it should not be able to be passed on as a quantifier.
+
+*Read:* Reinhart and Reuland (1993), section 4, 5.1.2 in part, 6.2 and the start of 6.3, for this. Reinhart and Siloni (2005) not yet.
 
 ## Next
 

@@ -51,6 +51,7 @@ import counting_groups
 import cut
 import demonstratives
 import displacement
+import derived_subjects
 import domains
 import individuation
 import keeping
@@ -107,6 +108,7 @@ import narrowing
 import no_lowering
 import nominal_order
 import objects
+import raising
 import razor
 import rivals
 import simple
@@ -806,6 +808,25 @@ class Arrows(unittest.TestCase):
 
     def test_long_passives(self):
         self.assertEqual(long_passives.failures(), [])
+
+    def test_raising(self):
+        read = lambda name: [raising.show(m) for m in raising.read(raising.SCOPE[name])]
+        self.assertEqual(sorted(read('Someone seems to win')), ['seem(some(one, win(x)))', 'some(one, seem(win(x)))'])
+        self.assertEqual(read('Someone seems to win, without low'), ['some(one, seem(win(x)))'])
+        self.assertEqual(read('Someone seems to himself to win'), ['some(one, seem(x, win(x)))'])
+        self.assertEqual(len(read('Someone seems to seem to win')), 2)
+        self.assertEqual(len(read('the same, with an entry for the middle scope')), 3)
+        self.assertTrue(read('There seems to be-a-problem'))
+        self.assertFalse(read('There seems to win'))
+        for used in (False, True):
+            got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
+            self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_derived_subjects(self):
+        self.assertEqual(derived_subjects.failures(), [])
+        her = derived_subjects.pronouns()
+        self.assertEqual(her['raising'], [True, False, False])
+        self.assertEqual(her['active'], [False, False, False])
 
     def test_voice(self):
         self.assertEqual(voice.failures(), [])
