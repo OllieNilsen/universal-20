@@ -198,6 +198,8 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 
 **An older version of this idea.** In HPSG, verbs attract the arguments of their complement (Hinrichs and Nakazawa), and the order is then free among them. The part that may be new is that it is the *arguments* that pass on. *Not searched properly.*
 
+The empirical paper now cites Haider for this, with a footnote on scope.
+
 **Not read:** Frey (1993), Fanselow, Müller, Abels's chapter on word order, and Rambow (1996), the last two because their sites are blocked here.
 
 ## Reading
