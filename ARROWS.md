@@ -2919,13 +2919,44 @@ So the condition in finding 95 gets a third part: the noun is interpreted no lat
 | All words pass on | yes | yes | yes | yes |
 | Words up to 2 pass on | yes | yes | yes | no |
 
-This is Williams's table for one m, with verbs that pass on, and for one and two raising verbs. It replaces (b) in finding 73 for subjects. I expect it to do so for other things as well, but have not tested this for clitics and topics.
+This is Williams's table for one m, with verbs that pass on, and for one and two raising verbs. It replaces (b) in finding 73 for subjects. Finding 100 does the same for clitics, quantifiers and topics.
 
 *Not excluded:* \**She seems wins*, with a finite complement of level 2. Williams's generalization does not exclude it either, if the subject is of level 2. *Exceptions* are lexical: a *that* that passes on. The quantifiers in findings 84 and 85 remain a problem.
 
 *In the papers:* The conjecture is not mentioned in the empirical paper or the formal one. It is now in section 3 of the raising paper.
 
+**100. Level embedding when verbs pass everything on** (`python/one_level.py`). Finding 99 replaced assumption (b) of finding 73, that verbs pass nothing on, but was only tested for subjects. Here it is tested for clitics, quantifiers, objects and topics. No verb is special, and all of them pass on whatever is lacking.
+
+> **Rule.** What is lacking is of a kind, and each kind x has one level m, where it is asked for in a simple clause. The words up to m pass on x, and the words above m do not.
+
+*Result.*
+
+| Out of | Clitic (0) | Quantifier (1) | Topic (3) |
+|---|---|---|---|
+| restructuring infinitive (0) | yes | yes | yes |
+| other infinitive (1), irrealis clause (1) | no | yes | yes |
+| indicative clause (2) | no | no | yes |
+
+This is the French table of finding 84, with the sizes and places of finding 85, which were chosen to fit it.
+
+> **Checked** for levels 0 to 3: x leaves a clause of size k if and only if k ≤ m. With a clause inside a clause, the biggest one decides. If x and y leave the same clause, the lower of the two decides. The orders of verb, object and one or two words above it are the same as in finding 75, so the link between word order and infinitives is kept. One order of words was tested for the embedded clauses, that of English.
+
+*What it costs.* One kind can only have one level. If a clitic and a topic leave the same kind of gap, the words up to the topic pass it on, and the clitic then gets out of everything. So there have to be different kinds, and a verb must be able to lack any of them. Finding 84 needed this for *o* and *q*, for other reasons. It is the difference between A- and A-bar-movement, as a difference between types. In finding 73, one kind was enough, but raising verbs were impossible there.
+
+*What this says about learning.* A child who knows where something is heard in simple clauses knows which clauses it can leave, apart from the sizes of the clauses.
+
+*Not solved:* why there should be different kinds. The Greek and Icelandic problems of finding 85 are as before.
+
 ## Next
+
+*Agreed on 27 December 2026, in this order:*
+
+- **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
+- **Quantifier movement in Icelandic,** starting from Svenonius (2000) and findings 82 to 86.
+- **The empirical paper** has no level embedding yet, and should get a section on it (findings 73, 75, 77, 99 and 100). This is done in the session for that paper.
+- **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
+
+*From before:*
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 
