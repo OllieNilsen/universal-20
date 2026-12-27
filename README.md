@@ -92,6 +92,7 @@ python3 gaps.py                    # Other clitic varieties, clusters with more 
 python3 empirical_examples.py      # The types printed in the new empirical paper, paper/empirical.tex, and its tables
 python3 passing.py                 # Inverse cross-serial dependencies: what permits them, and what excludes them (ABAR.md, section 9)
 python3 whether.py                 # Does a modal help in whether questions about manners, if Abrusan is right about them? (ABAR.md, section 12)
+python3 ../experiment/preposition.py # Draft of a questionnaire: do prepositions stop manners but not individuals? (experiment/PREPOSITION.md)
 python3 reciprocals.py             # Each other, and which antecedents it can have (findings 62 and 63)
 python3 reflexives.py              # Norwegian seg and seg selv (findings 64 and 65)
 python3 antecedents.py             # When a pronoun can be used instead of a reflexive (finding 66)

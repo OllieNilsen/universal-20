@@ -1,0 +1,97 @@
+list,place,part,item,wh,preposition,text
+1,1,question,item2,manner,True,Hvordan er du sikker på at de behandler hundene? – Snilt.
+1,2,question,filler,good,,Hvem håper du at de velger? – Kari.
+1,3,question,item7,individual,False,Hvilke naboer er du stolt at barna behandlet vennlig? – De i første etasje.
+1,4,question,item5,manner,False,Hvordan drømte du at sjefen behandlet kundene? – Frekt.
+1,5,question,item4,individual,True,Hvilke pasienter er du redd for at de behandler dårlig? – De eldste.
+1,6,question,item3,individual,False,Hvilke brev ble dere enige at dere skulle formulere høflig? – De til naboene.
+1,7,question,filler,good,,Når tror du at toget kommer? – Klokka fem.
+1,8,question,filler,good,,Hvordan tror du at de behandlet gjestene? – Høflig.
+1,9,question,filler,bad,,Hvilke bøker sa du at hun hadde lest dem ikke? – De nye.
+1,10,question,filler,bad,,Hvordan gikk du fordi de behandlet gjestene? – Dårlig.
+1,11,question,filler,good,,Hvilke bøker sa du at hun hadde lest? – De nye.
+1,12,question,filler,bad,,Hvilke gjester gikk du fordi de behandlet dårlig? – De fra Bergen.
+1,13,question,filler,bad,,Hvem tror du at kommer ikke han? – Per.
+1,14,question,item1,manner,False,Hvordan håper du at de behandler gjestene? – Høflig.
+1,15,question,item6,manner,True,Hvordan er du glad for at de behandlet kattene? – Forsiktig.
+1,16,question,item8,individual,True,Hvilke glass håper du på at de pakker forsiktig? – De fra bestemor.
+1,17,statement,item1,,True,Jeg håper på at de behandler gjestene høflig.
+1,18,statement,item2,,False,Jeg er sikker at de behandler hundene snilt.
+1,19,statement,item3,,True,Vi ble enige om at vi skulle formulere brevene høflig.
+1,20,statement,item4,,False,Jeg er redd at de behandler pasientene dårlig.
+1,21,statement,item5,,True,Jeg drømte om at sjefen behandlet kundene frekt.
+1,22,statement,item6,,False,Jeg er glad at de behandlet kattene forsiktig.
+1,23,statement,item7,,True,Jeg er stolt av at barna behandlet naboene vennlig.
+1,24,statement,item8,,False,Jeg håper at de pakker glassene forsiktig.
+2,1,question,item3,individual,True,Hvilke brev ble dere enige om at dere skulle formulere høflig? – De til naboene.
+2,2,question,filler,good,,Når tror du at toget kommer? – Klokka fem.
+2,3,question,item1,manner,True,Hvordan håper du på at de behandler gjestene? – Høflig.
+2,4,question,filler,bad,,Hvem tror du at kommer ikke han? – Per.
+2,5,question,item7,individual,True,Hvilke naboer er du stolt av at barna behandlet vennlig? – De i første etasje.
+2,6,question,item6,individual,False,Hvilke katter er du glad at de behandlet forsiktig? – De yngste.
+2,7,question,item4,manner,False,Hvordan er du redd at de behandler pasientene? – Dårlig.
+2,8,question,filler,good,,Hvordan tror du at de behandlet gjestene? – Høflig.
+2,9,question,item8,manner,False,Hvordan håper du at de pakker glassene? – Forsiktig.
+2,10,question,filler,good,,Hvem håper du at de velger? – Kari.
+2,11,question,filler,bad,,Hvilke bøker sa du at hun hadde lest dem ikke? – De nye.
+2,12,question,item2,individual,False,Hvilke hunder er du sikker at de behandler snilt? – De minste.
+2,13,question,filler,bad,,Hvilke gjester gikk du fordi de behandlet dårlig? – De fra Bergen.
+2,14,question,filler,bad,,Hvordan gikk du fordi de behandlet gjestene? – Dårlig.
+2,15,question,filler,good,,Hvilke bøker sa du at hun hadde lest? – De nye.
+2,16,question,item5,manner,True,Hvordan drømte du om at sjefen behandlet kundene? – Frekt.
+2,17,statement,item1,,False,Jeg håper at de behandler gjestene høflig.
+2,18,statement,item2,,True,Jeg er sikker på at de behandler hundene snilt.
+2,19,statement,item3,,False,Vi ble enige at vi skulle formulere brevene høflig.
+2,20,statement,item4,,True,Jeg er redd for at de behandler pasientene dårlig.
+2,21,statement,item5,,False,Jeg drømte at sjefen behandlet kundene frekt.
+2,22,statement,item6,,True,Jeg er glad for at de behandlet kattene forsiktig.
+2,23,statement,item7,,False,Jeg er stolt at barna behandlet naboene vennlig.
+2,24,statement,item8,,True,Jeg håper på at de pakker glassene forsiktig.
+3,1,question,filler,bad,,Hvilke gjester gikk du fordi de behandlet dårlig? – De fra Bergen.
+3,2,question,filler,good,,Hvem håper du at de velger? – Kari.
+3,3,question,item8,manner,True,Hvordan håper du på at de pakker glassene? – Forsiktig.
+3,4,question,filler,bad,,Hvordan gikk du fordi de behandlet gjestene? – Dårlig.
+3,5,question,item7,manner,False,Hvordan er du stolt at barna behandlet naboene? – Vennlig.
+3,6,question,item1,individual,False,Hvilke gjester håper du at de behandler høflig? – De fra Bergen.
+3,7,question,filler,good,,Hvordan tror du at de behandlet gjestene? – Høflig.
+3,8,question,item4,manner,True,Hvordan er du redd for at de behandler pasientene? – Dårlig.
+3,9,question,filler,good,,Hvilke bøker sa du at hun hadde lest? – De nye.
+3,10,question,item5,individual,False,Hvilke kunder drømte du at sjefen behandlet frekt? – De fra Oslo.
+3,11,question,filler,good,,Når tror du at toget kommer? – Klokka fem.
+3,12,question,item3,manner,False,Hvordan ble dere enige at dere skulle formulere brevene? – Høflig.
+3,13,question,item6,individual,True,Hvilke katter er du glad for at de behandlet forsiktig? – De yngste.
+3,14,question,filler,bad,,Hvem tror du at kommer ikke han? – Per.
+3,15,question,filler,bad,,Hvilke bøker sa du at hun hadde lest dem ikke? – De nye.
+3,16,question,item2,individual,True,Hvilke hunder er du sikker på at de behandler snilt? – De minste.
+3,17,statement,item1,,True,Jeg håper på at de behandler gjestene høflig.
+3,18,statement,item2,,False,Jeg er sikker at de behandler hundene snilt.
+3,19,statement,item3,,True,Vi ble enige om at vi skulle formulere brevene høflig.
+3,20,statement,item4,,False,Jeg er redd at de behandler pasientene dårlig.
+3,21,statement,item5,,True,Jeg drømte om at sjefen behandlet kundene frekt.
+3,22,statement,item6,,False,Jeg er glad at de behandlet kattene forsiktig.
+3,23,statement,item7,,True,Jeg er stolt av at barna behandlet naboene vennlig.
+3,24,statement,item8,,False,Jeg håper at de pakker glassene forsiktig.
+4,1,question,item5,individual,True,Hvilke kunder drømte du om at sjefen behandlet frekt? – De fra Oslo.
+4,2,question,filler,good,,Hvem håper du at de velger? – Kari.
+4,3,question,filler,good,,Når tror du at toget kommer? – Klokka fem.
+4,4,question,filler,bad,,Hvordan gikk du fordi de behandlet gjestene? – Dårlig.
+4,5,question,filler,bad,,Hvilke gjester gikk du fordi de behandlet dårlig? – De fra Bergen.
+4,6,question,item4,individual,False,Hvilke pasienter er du redd at de behandler dårlig? – De eldste.
+4,7,question,item7,manner,True,Hvordan er du stolt av at barna behandlet naboene? – Vennlig.
+4,8,question,item1,individual,True,Hvilke gjester håper du på at de behandler høflig? – De fra Bergen.
+4,9,question,item2,manner,False,Hvordan er du sikker at de behandler hundene? – Snilt.
+4,10,question,filler,bad,,Hvilke bøker sa du at hun hadde lest dem ikke? – De nye.
+4,11,question,filler,bad,,Hvem tror du at kommer ikke han? – Per.
+4,12,question,item6,manner,False,Hvordan er du glad at de behandlet kattene? – Forsiktig.
+4,13,question,item3,manner,True,Hvordan ble dere enige om at dere skulle formulere brevene? – Høflig.
+4,14,question,filler,good,,Hvordan tror du at de behandlet gjestene? – Høflig.
+4,15,question,filler,good,,Hvilke bøker sa du at hun hadde lest? – De nye.
+4,16,question,item8,individual,False,Hvilke glass håper du at de pakker forsiktig? – De fra bestemor.
+4,17,statement,item1,,False,Jeg håper at de behandler gjestene høflig.
+4,18,statement,item2,,True,Jeg er sikker på at de behandler hundene snilt.
+4,19,statement,item3,,False,Vi ble enige at vi skulle formulere brevene høflig.
+4,20,statement,item4,,True,Jeg er redd for at de behandler pasientene dårlig.
+4,21,statement,item5,,False,Jeg drømte at sjefen behandlet kundene frekt.
+4,22,statement,item6,,True,Jeg er glad for at de behandlet kattene forsiktig.
+4,23,statement,item7,,False,Jeg er stolt at barna behandlet naboene vennlig.
+4,24,statement,item8,,True,Jeg håper på at de pakker glassene forsiktig.
