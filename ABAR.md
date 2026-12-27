@@ -341,7 +341,7 @@ This covers all the question words, factives perhaps, and none of the good cases
 | *Hvordan vet du ikke om Jon får lov til å oppføre seg?* | bad |
 | *Hvilket problem vet du ikke om Jon får lov til å løse?* | fine |
 
-*(On hold, see the end of this section.)* This is the clearest pair so far. In English, the second one is only "better". Here it is fine, so neither tense nor the embedded question as such is a problem, and only the manner is. The modal does not help, as in English. (*Ikke* is in the main clause in both, so it is not what makes the difference.)
+*(On hold, see the end of this section.)* This is the clearest pair so far. In English, the second one is only "better". Here it is fine, so neither tense nor the embedded question as such is a problem, and only the manner is. The modal does not help, as in English. (I first wrote that *ikke* cannot make the difference, since it is in both. That was wrong, see the end of this section.)
 
 It is what the split leads one to expect: *om* lets in a gap that is supposed, and does not pass on a manner. But it is not the language with *whether* passing on a manner that answer (3) allows for. If no such language is found, this speaks for (2) as something more than what each child happens to learn. Two related languages say little about that.
 
@@ -391,6 +391,22 @@ In any case, a judgement with *hvordan* only counts if the question is asked out
 > b. *Hvordan tror du Jon oppførte seg?*
 > c. *Hvordan tror du Jon får lov til å oppføre seg?*
 > d. *Hvordan tror du at Jon får lov til å oppføre seg?*
+
+**The baselines are fine.** All of a to d are (Øystein Nilsen, 27 December 2026). So *få lov til å oppføre seg* goes well with a manner, and *hvordan* can cross both *tro* and *at*. This leaves:
+
+| | *hvordan* | What it shows now |
+|---|---|---|
+| *tro at* | fine | *tro* and *at* pass on a manner |
+| *regne med at* | odd | not a factive, so either the preposition or the verb does not pass on |
+| *angre på at* | bad | nothing about factives, as it has a preposition too |
+| *vite ikke om* | bad | *om*, or *ikke* |
+| *know whether* | bad | no negation and no preposition: *whether* does not pass on. The best case, but the baseline is Norwegian |
+
+- **The mistake with *ikke*.** By section 12, negation makes questions about manners bad because of what they mean, and not questions about individuals. So *ikke* could be the only thing wrong with the *om* example. *Without it:* *Hvordan vet du om Jon får lov til å oppføre seg?*
+- **Prepositions.** If they are what is in the way, this may fit (2): a preposition asks for a noun phrase, and an *at*-clause after it would be used as one, and not as a statement.
+- **Factives without a preposition:** *Hvordan glemte du at Jon fikk lov til å oppføre seg?*
+
+**What *a* means.** It suggests that there are many ways in which Jon is not allowed to behave, and asks for a list of those in which he is (Øystein Nilsen). This is what the argument from *allowed* in section 12 needs: manners that otherwise exclude each other can be listed together, and the answer is supposed to be complete.
 
 ## Reading
 
