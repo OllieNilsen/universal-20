@@ -302,7 +302,16 @@ The factive and the split are problems for accounts by meaning, and what passing
 
 *Checked* on a model with three manners (`python/whether.py`). For *know* the result is clear. For *wonder*, it is her suggestion that such an answer does not fit the meaning of the verb, and this is the weakest part. So the expectation is the same, but someone who has another account of the negative cases need not share it, and then the *whether* judgement says nothing about passing on. *Know* is thus a better test than *wonder*: *How do you know whether John is allowed to behave?*
 
-*One thing to control for:* the example has tense, and Abrusán notes that tense can make a weak island strong, for some speakers and languages. If *Which problem are you wondering whether John is allowed to solve?* is as bad, the example shows nothing about manners. If it is clearly better, it is what we need.
+*Judgements* (Øystein Nilsen, 27 December 2026), with *how* asking about the behaving:
+
+| | |
+|---|---|
+| *How do you know whether John is allowed to behave?* | bad |
+| *Which problem do you know whether John is allowed to solve?* | better |
+
+The second one is the control for tense, which can make weak islands strong for some speakers (Abrusán). Since it is better, tense is not all there is to the first. And with *know*, the modal should have helped if Abrusán's account is right and *whether* passes on manners. So *whether* does not pass them on, or her account of these cases has to change. This is one speaker, and "better" is not "good".
+
+It is still a stipulation that *whether* does not pass on a manner, while *that* does. That is the next thing to explain, together with how it is learned (point 3 in section 8).
 
 ## Reading
 
