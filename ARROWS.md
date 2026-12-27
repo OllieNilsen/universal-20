@@ -2975,12 +2975,52 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 *Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
 
 
+**102. Quantifier movement in Icelandic** (`python/icelandic.py`). Findings 79 to 86 left two things open: why a quantifier cannot follow a main verb that has moved, except as its own object, and how it can be low in its clause and still leave big clauses. Here the examples of Svenonius (2000) and Engels (2011) are derived with real words.
+
+> **Condition.** A quantifier can ask for a phrase that lacks an object, (o ⊸ P) ⊸ Q, where P is a nonfinite verb phrase. It cannot ask for a phrase that lacks a verb as well.
+
+*What it gives.* A finite auxiliary takes the participle or infinitive, and leaves no missing verb behind. A finite main verb asks for a phrase that lacks it. So a quantifier is good after an auxiliary, and not after a main verb, unless it is the object of that verb:
+
+| After an auxiliary | After a main verb |
+|---|---|
+| *hefur ekkert sagt Sveini* 'has nothing said Svein' | \**sagði ekkert Sveini* |
+| *hefur mörg glös sett eitur í* 'has many glasses put poison in' | \**setti mörg glös eitur í* |
+| *hefur engum skipað henni að giftast* 'has nobody ordered her to marry' | \**skipaði henni engum að giftast* |
+| *hefur engan lofað að kyssa* 'has nobody promised to kiss' (Engels) | \**lofaði engan að kyssa* |
+| *þarft ekkert að segja* 'need nothing to say' | *las ekkert* 'read nothing' |
+
+> **Checked** for 46 judgements. Seven other orders of the same words are derived, with the finite verb first, and they are all ordinary sentences without quantifier movement.
+
+*Compared with Svenonius.* He proposes that quantifier movement and case compete for one position when there is no auxiliary. That covers the same examples. Engels's pair shows that nothing has to stand in between the verb and the quantifier. The present account does not mention case, and the difference is one that we need anyway, between verbs that ask for a phrase that lacks them and auxiliaries that do not. It should also bear on parasitic gaps, which are bad after a main verb, but these have not been looked at.
+
+*Variation is in single entries.*
+
+- Faroese and some varieties of Jutlandic have *lofaði engan að kyssa* (Engels). There, a quantifier also takes an infinitive that lacks its object where the main verb is missing. This is the third type of finding 81. That no variety has this type without the others still does not follow.
+- Speakers who let quantifiers out of subjunctives have a complementizer, a subject and a subjunctive verb that pass on that an object is lacking.
+
+*The low position is not a problem any more.* Finding 85 had to say that infinitives under 'promise' and irrealis clauses have the same size. With finding 101, the question is only which words pass on. Quantifiers precede nonfinite auxiliaries (*mun mikið hafa viljað lesa*) and *að* (*þarft ekkert að segja*) in simple clauses. So these words pass on, and they are all that there is in *lofað að lesa*. Quantifiers do not precede subjects in simple clauses, or any adverb. So speakers have no evidence that the words of a subjunctive clause pass on, and this is where they differ. Infinitives are good for all speakers who move quantifiers at all.
+
+This also supports the prediction in section 8 of the empirical paper: the objects that leave infinitives are the ones that precede a nonfinite auxiliary without their verb.
+
+*A prediction.* An infinitive with an adverb or a negation of its own should not let a quantifier out, since quantifiers never precede adverbs: 'He has many books promised to read not', meant as 'He has promised not to read many books'. In Icelandic, the infinitive then precedes the negation (*lofaði að lesa ekki*). I have not found this in the literature, and it should be checked with a speaker, together with the sentence in finding 86.
+
+*What is stipulated.*
+
+- The condition. It fits finding 80, where a phrase that lacks something does not itself fill the place of a missing verb, but it is not derived from it.
+- Nonfinite verbs do not ask for a phrase with a moved quantifier, so the quantifier is above all of them (\**mun hafa mikið viljað lesa*).
+- Negative objects are not o. Only definite objects shift over adverbs.
+- Why no speaker lets quantifiers out of indicatives. The entry is the same as for subjunctives, on another verb form. Finding 86 is about this.
+
+*Not covered:* subjects of the lower clause, clauses with an adverb in the infinitive, verb movement inside infinitives, \**tala um engan* and pied-piping, small clauses, noun phrases, and meaning. The examples were known when the types were written, and some words have been replaced by others of the same kind.
+
+*Read:* Svenonius (2000) and Engels (2011), as for finding 83. Section 2 of Svenonius, on scope, only in part.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
-- **Quantifier movement in Icelandic,** starting from Svenonius (2000) and findings 82 to 86.
+- **Quantifier movement in Icelandic.** The word order is in finding 102. Open: two sentences to check with a speaker (86, 102), indicatives, and scope.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
