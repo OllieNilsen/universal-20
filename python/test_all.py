@@ -305,6 +305,7 @@ class Arrows(unittest.TestCase):
         self.assertTrue(supposing.filler_first(4))
         self.assertGreater(supposing.silent_word(2)[1], 0)
         self.assertGreater(supposing.cut(2)[2], 0)
+        self.assertEqual(supposing.cross_serial(), [['A B C V1 V2 V3'], ['C B A V1 V2 V3'], ['C B A V3 V2 V1']])
         local, long = supposing.heights(3)
         self.assertEqual(local, long)
 

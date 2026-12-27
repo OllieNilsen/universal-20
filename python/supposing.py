@@ -262,6 +262,20 @@ ABELS = {
 ABELS_DATA = [('ich weiss was fritz refused geben', 't', True), ('geben ich weiss was fritz refused', 'top', True), ('was-asked how likely win it aux', 't', True), ('oscar was-asked how likely win it aux', 't', False)]
 
 
+# --- 6. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
+
+def cross_serial():
+    """Three verbs with an argument each. A verb passes on what its complement lacks, and wants its own argument after that (straight) or before it (inverse)."""
+    v1, v2, v3 = (('z', f'v{i}') for i in (1, 2, 3))
+    ask = lambda x, rest: ((x, rest), rest)
+    v = ('c', v3)
+    straight = {'V1': (('c', ('b', v2)), ('c', ('b', ('a', v1)))), 'V2': (v, ('c', ('b', v2))), 'V3': v, 'A': ask('a', v1), 'B': ask('b', ('a', v1)), 'C': ask('c', ('b', ('a', v1)))}
+    second, first = (v, ('b', ('c', v2))), (('b', ('c', v2)), ('a', ('b', ('c', v1))))
+    arguments = {'C': ask('c', v1), 'B': ask('b', ('c', v1)), 'A': ask('a', ('b', ('c', v1)))}
+    return [[' '.join(o) for o in permutations(w) if prove(tuple(w[x] for x in o), v1)]
+            for w in (straight, {'V1': first, 'V2': second, 'V3': v, **arguments}, {'V1': first, 'V2': second, 'V3': (second, (first, first[1])), **arguments})]
+
+
 def main():
     seconds = float(sys.argv[1]) if len(sys.argv) > 1 else 20
     part = sys.argv[2] if len(sys.argv) > 2 else 'all'
@@ -282,6 +296,7 @@ def data():
             got = derives(s, lexicon, goal)
             loose = derives(s, lexicon, goal, everywhere=True)
             print('  %-45s %-5s %-9s with the ordinary right rule: %s' % (s, got, 'open' if want is None else 'ok' if got == want else 'WRONG', loose))
+    print('Cross-serial, straight; inverse arguments; inverse arguments and verbs:', cross_serial())
     local, long = heights(4)
     print('Heights: local order h k:', sorted(local), '\n         h leaves a clause with k in front:', sorted(long), '\n         the same:', local == long)
 

@@ -2,7 +2,7 @@
 
 Research notes, 27 December 2026 (Claude). A proposal to discuss, not a draft of a paper. Everything marked *checked* is in `python/supposing.py`.
 
-**Status of the literature.** Abels (2007) has been read in the main parts (sections 2 and 6, and parts of 3 to 5). Abels (2009, 2012) are known from abstracts only. Cinque (1990), *Types of A′-Dependencies*, has **not been read**. I could not find the text online. His test for islands is known from Szabolcsi and den Dikken's survey *Islands* (read in part), and a few points are confirmed by Cinque's later paper on the Complex NP Constraint (read in part). The rest is general knowledge, marked (†), and has to be checked against the book.
+**Status of the literature.** Abels (2007) has been read in full (the manuscript, version 2.2). Abels (2009, 2012) are known from abstracts only. Cinque (1990), *Types of A′-Dependencies*, has **not been read**. I could not find the text online. His test for islands is known from Szabolcsi and den Dikken's survey *Islands* (read in part), and a few points are confirmed by Cinque's later paper on the Complex NP Constraint (read in part). The rest is general knowledge, marked (†), and has to be checked against the book.
 
 ## 1. The proposal in short
 
@@ -86,7 +86,17 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 - *French* il a tout fallu que je leur enlève: this is passing on, and lexical (finding 84). Heights are only about gaps, so it is no counterexample. The same goes for exceptional case marking.
 - *Kîîtharaka* (41d): a wh-phrase has crossed one *atî* 'that', and stands to the right of the next. This is possible here only if *atî* completes a domain of a fixed, small size, although there is a wh-phrase in it. Then the size of a domain cannot always be read off its contents, and the wh-phrase should not make the clause an island. This has to be looked at.
 
-**Cross-serial dependencies.** Abels argues that the remnant movement analysis of these in Nilsen (2003) violates his ban, and that it also allows the inverse order, which is not found. Neither objection applies here. Nothing moves, and if arguments cannot be kept, the proposition on arguments in the empirical paper only gives the straight order.
+**Cross-serial dependencies.** Abels has two objections to the remnant movement analysis in Nilsen (2003), and to Koopman and Szabolcsi (2000).
+
+1. It violates his ban, since verb phrases and adverb phrases have to feed each other. This does not apply here, as nothing moves.
+2. It could just as well give the inverse order, *C B A V3 V2 V1*, which he claims is never found without a bound (his 51). **This does apply here.** (An earlier version of these notes said that it did not. That was wrong.) *Checked:* if a verb wants its own argument *after* those that it passes on, the order is straight, and if it wants it *before* them, the order is inverse. Nothing prefers the one to the other. He says the same of Steedman's account and of Bresnan et al. (his note 30), and we are in the same position.
+
+This matters for the empirical paper as well. The proposition on arguments is correct, but that the arguments come "in the order of the hierarchy" depends on the types of the verbs, and is not a corollary. A possible way out: say what passing on is, namely that a word adds nothing *before* what it passes on. That would have to be a condition on types.
+
+**Two more points from Abels.**
+
+- *Successive cyclic movement can be heard, also with* who. In Kîîtharaka (41), the verb of every clause that *ûû* 'who' has crossed has a marker, and with *who* left in place, it does not. For us, a word that is marked in this way should be one that passes something on. But *who* is about individuals, which are supposed. So individuals must be able to do both: **what sets manners apart is that they cannot be supposed, and not that individuals cannot be passed on.** This is compatible with the split. A prediction is that the marker should be missing when *who* leaves a weak island. I have no data on this.
+- *Müller's generalization:* a remnant is not moved by the same type of movement that created it. We do not derive this.
 
 **Left periphery.** The abstract of Abels (2012) says that what can cross what at a distance fully predicts Rizzi's local order. Here, let an operator of height *h* take a clause of size *k* < *h* and give one of size *h*. *Checked* for four heights: *h* can precede *k* in one clause exactly when *h* can leave a clause with *k* in front. Both are the condition k < h, so neither has to be stated in terms of the other. Recursive topics would need k ≤ h.
 
@@ -109,6 +119,7 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 - *The position in front* of Norwegian clauses can now be filled: *Marit så jeg ikke*, \**'a har jeg ikke sett*. *Checked,* and *Sett har jeg 'a ikke* and \**Sett har jeg ikke 'a* too. The auxiliary asks for the object of the missing participle, so the pronoun comes before *ikke*, as with *så 'n ikke*.
 - **What a filler leaves must be an atom that no word gives.** My first version let *har* pass on that a real participle was lacking. Then a spoken participle can supply it, and \**Har jeg 'a ikke sett* is derived, against Holmberg's Generalization. With an atom like the *v* of the formal paper, it is not. This is a condition on the lexicon, for both ways of leaving something behind.
 - **Objects are the main tension.** To derive Holmberg's Generalization, Norwegian objects lack something, so they are functors and cannot be supposed. So every verb needs a second type that asks for a silent atom, *o\**. This is regular, but it is stated.
+- *Adverbs and verbs* (Abels' 48, from Nilsen 2003): in *at det ikke lenger alltid helt kunne ha blitt ordnet*, he takes the adverbs to belong to different verbs. The empirical paper derives the order with all adverbs above all verbs. If *helt* has scope below *kunne*, the order has a 2-1-3 pattern, and other types are needed.
 - *Not settled:* *Sett har jeg Marit ikke* is derived. Finding 12 has \**Kysset har jeg Marit ikke*, but the formal paper now allows *Jeg så Ola ikke* with contrast.
 
 ## 8. Open
@@ -127,7 +138,8 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 2. *Why some words do not pass on a manner.* It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
 3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
 4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
-5. Checking all of this against Cinque (1990) itself.
+5. *Which order a verb wants its arguments in,* so that inverse cross-serial orders are excluded (section 5).
+6. Checking all of this against Cinque (1990) itself.
 
 ## Reading
 
