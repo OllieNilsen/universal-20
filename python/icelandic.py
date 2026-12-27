@@ -1,4 +1,4 @@
-"""Finding 101. Quantifier movement in Icelandic, with verbs that pass everything on (finding 100).
+"""Finding 102. Quantifier movement in Icelandic, with verbs that pass everything on (finding 100).
 
 LEVELS     a0 the verb with its objects, a1 with a moved quantifier, a2 with an adverb or negation. f: the clause without its subject, which is left out of the strings
 q          what a moved quantifier leaves behind. Its level is 1: verbs and the word at the edge of a clause of size 1 pass it on, adverbs and clauses of size 2 do not

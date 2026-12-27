@@ -2949,7 +2949,7 @@ This is the French table of finding 84, with the sizes and places of finding 85,
 
 *Not solved:* why there should be different kinds, for clitics and quantifiers. The Greek and Icelandic problems of finding 85 are as before.
 
-**101. Quantifier movement in Icelandic** (`python/icelandic.py`), with verbs that pass everything on (finding 100). The facts are those of Svenonius (2000) and Engels (2011) in findings 81 to 84, and one from K. R. Christensen.
+**102. Quantifier movement in Icelandic** (`python/icelandic.py`), with verbs that pass everything on (finding 100). The facts are those of Svenonius (2000) and Engels (2011) in findings 81 to 84, and one from K. R. Christensen.
 
 *The types.*
 
@@ -2988,7 +2988,7 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 2. *Hefur engum skipað henni að giftast*, literally 'has nobody ordered her to marry', should be better than the bad sentence with the finite verb in front.
 3. *Hann lofaði engum að giftast*, with *promise* in front, should not mean 'He promised to marry nobody'.
 
-*A tension with the raising paper.* If *bókina* is complete, it can be kept until the participle comes, and then \**has the-book read* is derived. So objects must lack something (finding 54). In the raising paper, subjects are atoms, and are kept until the lower verb comes. So subjects and objects differ in this, and that has to be said there.
+*Objects and subjects.* If *bókina* is complete, it can be kept until the participle comes, and then \**has the-book read* is derived. So objects must lack something (finding 54). In the raising paper, subjects are atoms, and are kept until the lower verb comes. So subjects and objects differ in this. As Øystein Nilsen points out, it is hardly universal, and then it is lexical variation. The raising paper now says so, with a suggestion: a learner has a reason to assume that a phrase can wait only if it is heard before what takes it. Then objects that wait should mainly be found where the object precedes the verb. Not checked.
 
 *Not covered:* subjects cannot leave subjunctives; heavy quantified phrases do not move well; and *say* against *want* is by the size of the clause, which findings 85 and 86 do not settle.
 
@@ -3000,7 +3000,7 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** Finding 101. Open: three predictions for speakers of Icelandic, and why objects lack something when subjects do not.
+- **Quantifier movement in Icelandic.** Finding 102. Open: three predictions for speakers of Icelandic, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** has no level embedding yet, and should get a section on it (findings 73, 75, 77, 99 and 100). This is done in the session for that paper.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
