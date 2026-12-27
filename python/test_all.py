@@ -317,6 +317,7 @@ class Arrows(unittest.TestCase):
         for s, goal, one, two in supposing.POLARITY_DATA:
             self.assertEqual((supposing.derives(s, supposing.ONE, goal), supposing.derives(s, supposing.TWO, goal)), (one, two), s)
         self.assertEqual([supposing.derives('how you wonder which-problem john fix', x, 'q') for x in (supposing.ONE, supposing.WHICH)], [False, True])
+        self.assertTrue(all(supposing.derives(s, supposing.OM, 'q') for s in supposing.OM_WRONG))          # a known mistake, ABAR.md, 13
         for s, want in supposing.WHETHER_DATA + supposing.OM_DATA:
             self.assertEqual(supposing.derives(s, supposing.OM if (s, want) in supposing.OM_DATA else supposing.PASSES, 'q'), want, s)
         for s in supposing.MODAL_DATA:
