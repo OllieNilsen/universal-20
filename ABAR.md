@@ -422,6 +422,19 @@ In any case, a judgement with *hvordan* only counts if the question is asked out
 - **Prepositions** are the new candidate for not passing on a manner. *Håpe* 'hope' takes a clause with and without *på*, so it gives a minimal pair: *Hvordan håper du at Jon får lov til å oppføre seg?* and *Hvordan håper du på at Jon får lov til å oppføre seg?*
 - **With an antecedent,** *hvordan* leaves *angre på at* but not *fordi*, and the control is fine. So it seems to stand for a certain manner, which is supposed.
 
+**Prepositions do not pass on a manner** (judgements by Øystein Nilsen, 27 December 2026, out of the blue):
+
+| | |
+|---|---|
+| *Hvordan håper du at Jon får lov til å oppføre seg?* | fine |
+| *Hvordan håper du **på** at Jon får lov til å oppføre seg?* | weird |
+| *Hvordan glemte du at Jon oppførte seg?* | fine |
+
+- With *håpe*, the verb is the same and only the preposition differs. A question with *hvilket problem* is fine across *angre på at*, so it is the manner that the preposition stops. This is a new pair of the kind that the split predicts, it does not depend on Abrusán's account, and nothing in the meaning of *på* suggests that the question should lack an answer.
+- It fits (2): *på* does not make a statement out of a statement. It asks for what a noun phrase stands for, and gives something that *håpe* asks for. That this is why is a guess.
+- *Glemme* is fine without the modal too. So here there is no weak island at all, which neither Abrusán nor the usual description of factives leads one to expect. It is one verb in one language, and English *regret* may differ. We only need that *glemme* passes on a manner.
+- *Checked:* one lexicon gets all eight examples in `OM_DATA`, where *tro, glemme, håpe* and *at* pass on a manner, and *om* and *på* do not (`OM` in `python/supposing.py`). It is written with the data in view.
+
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).

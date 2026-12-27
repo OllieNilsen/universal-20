@@ -307,6 +307,14 @@ WHICH = {**ONE, 'which-problem': ONE['which-problem'] + [((GAP, 'o*', 3, (MANNER
 POLARITY_DATA = [('you wonder whether john fix it', 't', True, True), ('which you wonder whether john fix', 'q', True, True), ('how you wonder whether john fix it', 'q', False, True)]
 
 
+# Norwegian (judgements by Oystein Nilsen, ABAR.md, 13): tro, glemme, hape and at pass on a manner, om and pa do not. Embedded clauses are simplified ('fix it').
+_through = [('cp', IV), ((MANNER, 'cp'), THROUGH)]
+OM = {**PASSES, 'hvordan': WEAK['how'], 'hvilket': WEAK['which'], 'at': WEAK['that'], 'tro': _through, 'glemme': _through, 'hape': _through + [('pp', IV)],
+      'angre': [('pp', IV)], 'pa': [('cp', 'pp')], 'vite': _through + [('wh', IV), ((MANNER, 'wh'), THROUGH)], 'om': WEAK['whether']}
+OM_DATA = [('hvordan you tro at john fix it', True), ('hvordan you glemme at john fix it', True), ('hvordan you hape at john fix it', True), ('hvordan you hape pa at john fix it', False),
+           ('hvordan you angre pa at john fix it', False), ('hvordan you vite om john fix it', False), ('hvilket you angre pa at john fix', True), ('hvilket you vite om john fix', True)]
+
+
 # --- 7. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
 
 def cross_serial():
