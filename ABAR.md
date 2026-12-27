@@ -197,7 +197,11 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 
 In all of Haider's examples of ambiguity, the scrambled phrase is an indefinite, so they do not tell the two apart. Choice functions then cover the scrambled orders without a new type. But they do not derive his contrast with the base order, unless closing by the verb is restricted. Philipp and Zimmermann's result for base orders goes the other way. Some of his indefinites are modified (*mehr als einem Test*, *mindestens ein Bild*), which is the open problem with *at least one soldier* again.
 
-*Test:* a scrambled universal over something that is not an indefinite, as in *daß fast jeden Studenten höchstens zwei Lehrer kennen*. Can *höchstens zwei* have scope over *fast jeden*?
+*Test:* a scrambled universal over something that is not an indefinite. Øystein Nilsen asks whether my first example, *daß fast jeden Studenten höchstens zwei Lehrer kennen*, is a case of entailment that looks like scope (Reinhart). It is related: if every student is known by at most two teachers, then at most two teachers know every student. So the surface reading entails the inverse one, and a situation where both are true shows nothing. Only one where the surface reading is false does. With *genau zwei*, neither reading entails the other (*checked* on small models), so this is better:
+
+> *daß jeden Studenten genau zwei Lehrer kennen*. A and B know all the students. C, D and E know some of them each. Is it true?
+
+It is false with surface scope, and true if *genau zwei Lehrer* has scope over *jeden Studenten*. In Haider's scrambled examples, the surface reading (there are some questions that ...) also entails the other one, so the second reading is real only if the sentence is accepted when the questions vary with the pupils.
 
 **What does not follow, or is disputed:**
 
