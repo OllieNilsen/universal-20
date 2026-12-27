@@ -2945,13 +2945,16 @@ This is the French table of finding 84, with the sizes and places of finding 85,
 
 *What this says about learning.* A child who knows where something is heard in simple clauses knows which clauses it can leave, apart from the sizes of the clauses.
 
-*Not solved:* why there should be different kinds. The Greek and Icelandic problems of finding 85 are as before.
+*Later decision (Øystein Nilsen, 27 December 2026):* A-bar movement gets a separate treatment, with hypothetical reasoning. The column for topics then does not belong here. A topic would leave a hypothesis behind and not something that verbs pass on, which may be why it is of another kind. This has not been worked out.
+
+*Not solved:* why there should be different kinds, for clitics and quantifiers. The Greek and Icelandic problems of finding 85 are as before.
 
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
+- **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic,** starting from Svenonius (2000) and findings 82 to 86.
 - **The empirical paper** has no level embedding yet, and should get a section on it (findings 73, 75, 77, 99 and 100). This is done in the session for that paper.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
