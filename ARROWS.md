@@ -3225,7 +3225,7 @@ He encodes this with numbers on the types, and says that this describes the patt
 
 > **Checked** in AK, with three words above the verb and all eight choices of which of them pass on. In each case, the object leaves the clauses up to some size, and no bigger ones.
 
-*This removes an assumption.* Findings 100 and 101, and proposition 5 in the empirical paper, assume that for each kind of lack, there is a level m such that words up to m pass it on, and words above do not. This is not needed. Any choice of words gives a cut: m is just the level below the first word that does not pass it on. What the words above that one do makes no difference. The other assumption is still needed for the link to simple clauses: that words only pass on what they pass on there.
+*This removes an assumption.* Findings 100 and 101, and an earlier version of proposition 5 in the empirical paper, assume that for each kind of lack, there is a level m such that words up to m pass it on, and words above do not. This is not needed. Any choice of words gives a cut: m is just the level below the first word that does not pass it on. What the words above that one do makes no difference. The other assumption is still needed for the link to simple clauses: that words only pass on what they pass on there.
 
 *So for Icelandic:* that there is a cut is derived, and also that what leaves a clause under 'say' leaves one under 'want'. Where the cut is has to be stated, for each kind of phrase. Nothing excludes a language where quantifiers leave indicatives. It is a possibility, and Icelandic does not use it.
 
@@ -3255,7 +3255,7 @@ He encodes this with numbers on the types, and says that this describes the patt
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`, with a key next to it; and 'probably' under 'say' and 'want' (107); and whether objects can wait mainly in languages where they precede the verb.
-- **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 can be made simpler (107). Open: whether full objects in Polish can precede an adverb without the verb.
+- **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (107). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
 *From before:*
