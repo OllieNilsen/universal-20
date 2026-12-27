@@ -296,6 +296,17 @@ WEAK_DATA = [
 ]
 
 
+# whether as a word that asks for a clause that lacks a polarity (ABAR.md, 13). ONE: a verb lacks one thing at a time. TWO: it can lack both.
+POLARITY = ('t', 't')
+_objects = ('o', 'o*')
+ONE = {**PASSES, 'whether': [((POLARITY, 't'), (DOMAIN, 2, 'wh')), ((POLARITY, (MANNER, 't')), (DOMAIN, 2, (MANNER, 'wh'))), ((MANNER, (POLARITY, 't')), (DOMAIN, 2, (MANNER, 'wh')))],
+       'wonder': [('wh', IV), ((MANNER, 'wh'), ('s', (MANNER, 't')))], 'which-problem': [((GAP, 'o*', 3, 't'), (DOMAIN, 2, 'wh'))],
+       'fix': PASSES['fix'] + [(x, ('s', (POLARITY, 't'))) for x in _objects]}
+TWO = {**ONE, 'fix': ONE['fix'] + [(x, ('s', (a, (b, 't')))) for x in _objects for a, b in ((MANNER, POLARITY), (POLARITY, MANNER))]}
+WHICH = {**ONE, 'which-problem': ONE['which-problem'] + [((GAP, 'o*', 3, (MANNER, 't')), (DOMAIN, 2, (MANNER, 'wh')))]}
+POLARITY_DATA = [('you wonder whether john fix it', 't', True, True), ('which you wonder whether john fix', 'q', True, True), ('how you wonder whether john fix it', 'q', False, True)]
+
+
 # --- 7. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
 
 def cross_serial():

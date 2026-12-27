@@ -314,6 +314,9 @@ class Arrows(unittest.TestCase):
         self.assertTrue(supposing.derives('lo voglio non vedere', supposing.CLIMBING, 'f', everywhere=True))
         self.assertTrue(supposing.derives("har jeg 'a ikke sett", supposing.NAIVE, supposing.T))
         self.assertTrue(supposing.derives('how every-boy fix it', supposing.PASSES, 'q'))
+        for s, goal, one, two in supposing.POLARITY_DATA:
+            self.assertEqual((supposing.derives(s, supposing.ONE, goal), supposing.derives(s, supposing.TWO, goal)), (one, two), s)
+        self.assertEqual([supposing.derives('how you wonder which-problem john fix', x, 'q') for x in (supposing.ONE, supposing.WHICH)], [False, True])
         for s, want in supposing.WHETHER_DATA:
             self.assertEqual(supposing.derives(s, supposing.PASSES, 'q'), want, s)
         for s in supposing.MODAL_DATA:

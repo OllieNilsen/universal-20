@@ -136,7 +136,7 @@ This matters for the empirical paper as well. The proposition on arguments is co
 **What this commits us to, in the order I would take it:**
 
 1. *Why only individuals can be supposed.* An answer is in section 11: the rest are functors.
-2. *Why some words do not pass on a manner.* For negation and quantifiers, the question was wrong: they do pass it on, and the bad cases are bad because of what they mean (section 12). It remains for *whether*, *regret* and the like.
+2. *Why some words do not pass on a manner.* For negation and quantifiers, the question was wrong: they do pass it on, and the bad cases are bad because of what they mean (section 12). For *whether*, *regret* and the like, see section 13.
 3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
 4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
 5. *Inverse cross-serial orders.* Done, see section 9.
@@ -313,6 +313,29 @@ The second one is the control for tense, which can make weak islands strong for 
 
 It is still a stipulation that *whether* does not pass on a manner, while *that* does. That is the next thing to explain, together with how it is learned (point 3 in section 8).
 
+## 13. Why does *whether* not pass on a manner?
+
+Nothing in the rules forbids it. Nor does the meaning: *whether* applied to a clause that lacks a manner gives a question that lacks a manner, and *which problem do you know whether ...* already asks for something of that kind. So it is about the types of words. I tried three answers.
+
+**1. *Whether* asks for something itself.** Suppose that it asks for a clause that lacks a *polarity*, yes or no. A polarity is a functor from statements to statements, so it has to be passed on, like a manner. Then *how* and *whether* need a clause that lacks two things. If a verb only lacks one thing at a time, *how ... whether* is out, even if *whether* and *wonder* are willing to pass a manner on, while *which ... whether* is fine since its gap is supposed (*checked:* `ONE`, `TWO`).
+
+- *Against:* it says nothing about *How do you wonder which problem to solve?*, where only one thing is passed on. There, it still has to be stated that *which problem* does not pass on (`WHICH`). And "one thing at a time" is not true of German verbs, if scrambling is passing on.
+
+**2. Only statements lack manners.** The words that pass on a manner are *not*, *allowed*, *certainly*, *that*, *think* and *every boy*. They all take a statement, or part of one, and give one back. *Whether*, *which problem* and *how* take a statement and give a question. If the clause under *regret* stands for a fact and not a statement, as has been proposed since Kiparsky and Kiparsky, factives are the same. So:
+
+> A word passes on a manner only if it makes statements out of statements.
+
+This covers all the question words, factives perhaps, and none of the good cases. It does not cover *was ... für*. But it is a generalization, and not an explanation.
+
+**3. It is never learned.** A type that passes something on is an extra type. Not having it is what one starts with, so *whether* needs no explanation, and *that* does. *How do you think that ...* tells the child about *that*. Nothing it hears tells it about *whether*.
+
+- But good questions with *how* and *not* are also rare, since most of them are bad for reasons of meaning. So the child has to generalize from some words to others, and (2) says how far. I think the answer is (2) and (3) together.
+
+**What this predicts.** If it is a matter of types, languages can differ, and there could be one where *How do you know whether John is allowed to behave?* is good. The Scandinavian languages are where to look, as embedded questions are easy to leave.
+
+- Christensen, Kizach and Nyvad (2013) found no clear difference between arguments and adjuncts in Danish. But their adjunct is *hvor* 'where' (*Hvor ved hun godt hvad man kan leje?*). A place is arguably an individual, and then it can be supposed. So this says nothing about manners. (Known from slides by Christensen and Nyvad, 2019, and the abstract. There is also an erratum, which I have not read.)
+- *To be asked,* with *hvordan* about the behaving: *Hvordan vet du ikke om Jon får lov til å oppføre seg?* against *Hvilket problem vet du ikke om Jon får lov til å løse?*
+
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
@@ -322,4 +345,5 @@ It is still a stipulation that *whether* does not pass on a manner, while *that*
 - Haider, *Mittelfeld Phenomena (Scrambling in Germanic)*, in the Blackwell Companion to Syntax, [copy](https://tildeweb.au.dk/au132769/papers/cambridge/Haider-2005-Mittelfeld-Phenomena-SynCom43.pdf), the sections named above.
 - Szabolcsi (2008), *What natural classes of (weak) islands?*, [slides](https://annaszabolcsi.com/wp-content/uploads/2020/07/szabolcsi-maryland-islands.pdf). Szabolcsi and Zwarts (1993) is known through these and the survey.
 - Abrusán (2007), *Contradiction and grammar: The case of weak islands*, MIT dissertation, [PDF](https://semanticsarchive.net/Archive/mI3M2ZiY/abrusan.Contradiction%20and%20Grammar%20The%20case%20of%20weak%20islands.dissertation.pdf). Read in part: chapter 1, the sections on negative manner questions, factives and *every*. Fox and Hackl's observation is known through it.
+- Christensen and Nyvad (2019), *Danish and English WH and RC islands*, [slides](https://tildeweb.au.dk/au572/isl-19).
 - To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).
