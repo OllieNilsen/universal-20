@@ -2894,6 +2894,15 @@ So the condition in finding 95 gets a third part: the noun is interpreted no lat
 
 *Not read:* Barss, Huang, Sauerland and Elbourne (2002), and van de Koot (2004, the site breaks the connection).
 
+**97. Raising in the Ask-or-Keep calculus.** Øystein Nilsen wants the syntax of the raising paper to be cast in AK. The draft had the types, but not the rules. `ak_raising.py` has the rules of the formal paper and nothing else, apart from Domain (noun phrases are single words here). All constructions in the paper are derived, and the bad ones are not.
+
+- *Subjects.* *She* and *someone* are atoms, s, and are kept. *She seems to win* uses the subject once, when *seem to win* is complete.
+- *Quantifiers and scope.* To have low scope, a subject has to wait, and nothing waits that can act. *Every coin* is a functor and has to ask at once. An indefinite with low scope has to be an atom, and this is what choice functions make possible. So Lasnik's generalization follows from the principle behind word order.
+- *Time.* The points mentioned in findings 95 and 96 are those of the derivation: heard (Hear), waiting (Keep), used (Ask).
+- *Words after the verb.* *Herself* and *every battle* are functors, so a verb before them has to ask for their type. This is in the lexicon, as there is no lifting.
+
+*Too much is derived:* with s as an atom, *seem win she* is possible, and so is a subject before *how*. The first is a possible order for some languages, and English has to exclude it. The second is about questions, which the formal paper does not cover. When and where f is closed belongs to the meaning and not to the calculus.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

@@ -51,6 +51,7 @@ import counting_groups
 import cut
 import demonstratives
 import displacement
+import ak_raising
 import choice
 import names
 import derived_subjects
@@ -823,6 +824,14 @@ class Arrows(unittest.TestCase):
         for used in (False, True):
             got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
             self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_ak_raising(self):
+        for ws in ak_raising.GOOD:
+            self.assertTrue(ak_raising.derivable(ws), ws)
+        for ws in ak_raising.BAD:
+            self.assertFalse(ak_raising.derivable(ws), ws)
+        self.assertEqual(ak_raising.orders(('she', 'seem', 'win')), [('she', 'seem', 'win'), ('seem', 'win', 'she')])
+        self.assertEqual(len(ak_raising.orders(('every coin', 'likely', 'win'))), 1)
 
     def test_names(self):
         a = "A student of David's seems to him to be at the party"

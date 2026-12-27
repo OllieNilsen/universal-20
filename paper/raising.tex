@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,array,booktabs,gb4e}
+\usepackage{lmodern,microtype,amsmath,amssymb,array,booktabs,bussproofs,gb4e}
 \noautomath
 \usepackage[margin=2.7cm]{geometry}
 \usepackage[round]{natbib}
@@ -9,6 +9,13 @@
 \usepackage[colorlinks,allcolors=black,urlcolor=blue!60!black]{hyperref}
 \newcommand{\wants}{\multimap}
 \newcommand{\word}[1]{\emph{#1}}
+\newcommand{\seq}[3]{#1\,;\,#2\vdash #3}
+\newcommand{\use}[4]{#1\,;\,[#2]\,#3\vdash #4}
+\newcommand{\dom}{\Box}
+\newcommand{\rn}[1]{\textsc{#1}}
+\EnableBpAbbreviations
+\def\ScoreOverhang{2pt}
+\def\extraVskip{3pt}
 \newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
 \title{Passing on\\[4pt]\large Raising and reconstruction without movement}
 \author{Øystein Nilsen}
@@ -32,7 +39,7 @@ In \citet{nilsen2026}, I present a logic for base orders in which nothing moves,
 
 It is important to be clear about what the claim is. There are raising verbs. What is at issue is whether their subject has been somewhere else. Moreover, I do not claim that the facts below are incompatible with movement. The claim is that raising rests on a small number of arguments, that each of these can be answered without it, and that in some cases, the answer explains something that movement does not. I am not the first to suggest this. In particular, \citet{jacobson1990} analyses raising as function composition, and what I call passing on is closely related to this.
 
-The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by four programs, \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
+The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the calculus and the types. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The derivations have been checked by programs. \script{ak_raising.py} proves that they follow from the rules of AK, and the readings are derived by \script{raising.py}, \script{choice.py}, \script{names.py} and \script{derived_subjects.py}.
 
 \section{The case for raising}
 \label{sec:case}
@@ -55,16 +62,69 @@ The arguments are independent of one another, they come from different corners o
 \section{Passing on}
 \label{sec:system}
 
-An expression of type $a\wants b$ wants an $a$ and gives a $b$. If it wants something, it asks for it as soon as it is heard, and only expressions that want nothing can be kept for later. This is all that we need of the system in \citet{nilsen2026}, to which the reader is referred for the rules. Let $s$ be the type of a subject and $t$ that of a clause. A verb phrase then has the type $s\wants t$. It is a clause that lacks a subject. I will assume that a subject asks for a phrase of this kind:
+\subsection{The Ask-or-Keep calculus}
+
+The syntax in this paper is that of the Ask-or-Keep calculus (AK) in \citet{nilsen2026}. Nothing will be added to it. This section repeats what we need.
+
+There are two kinds of types that matter here. \emph{Atoms}, such as $s$ and $t$, are the types of expressions that do not want anything. If $A$ and $B$ are types, $A\wants B$ is the type of a \emph{functor}, which wants an $A$ and gives a $B$. The arrow does not say on which side the $A$ is found. In addition, $\dom A$ is the type of a finished domain that gives an $A$. I will take noun phrases to be domains. They are put together on their own, and in the following, I write them as if they were single words.
+
+A string of words is a $B$ if $\seq{\cdot}{\Omega}{B}$ can be proved, where $\Omega$ is the types of the words in the order in which they are heard. More generally, $\seq{\Delta}{\Omega}{B}$ says that what has been kept, $\Delta$, and the words to come, $\Omega$, together make a $B$. An expression that is in use is written in square brackets between the two. The rules are the following:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & To prove & it is enough to prove & \\
+\midrule
+\rn{Hear} & $\seq{\Delta}{A,\Omega}{B}$ & $\use{\Delta}{A}{\Omega}{B}$ & \\
+\rn{Ask} & $\use{\Delta,\Delta'}{A\wants C}{\Omega,\Omega'}{B}$ & $\seq{\Delta}{\Omega}{A}$ \ and \ $\use{\Delta'}{C}{\Omega'}{B}$ & \\
+\rn{Keep} & $\use{\Delta}{A}{\Omega}{B}$ & $\seq{\Delta,A}{\Omega}{B}$ & if $A$ is not a functor\\
+\rn{Fit} & $\use{\cdot}{A}{\cdot}{A}$ & & \\
+\rn{End} & $\seq{A}{\cdot}{A}$ & & \\
+\rn{Domain} & $\seq{\Delta}{\Omega,\Omega'}{B}$ & $\seq{\cdot}{\Omega}{\dom A}$ \ and \ $\use{\Delta}{A}{\Omega'}{B}$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A functor asks for its argument at once. The argument is made from what has been kept and from the words that come next. An expression that is not a functor can be kept until something asks for it. There is no rule for keeping a functor. This is the central idea of the system, and it will do much of the work below as well:
+
+\begin{exe}
+\ex\label{ex:principle} Nothing waits that can act. \hfill\citep{nilsen2026}
+\end{exe}
+
+There is no rule for movement, and no rule that changes the order of words. Nor is there a rule for hypothetical reasoning, which is what corresponds to a trace in type-logical grammar. If an expression is to have more than one type, this has to be said in the lexicon.
+
+\subsection{Raising verbs}
+
+Let $s$ be the type of a subject and $t$ that of a clause. A verb phrase then has the type $s\wants t$. It is a clause that lacks a subject. The types are these:
 
 \begin{exe}
 \ex\label{ex:types}
 \begin{xlist}
-\ex \word{she}: $(s\wants t)\wants t$
+\ex \word{she}: $s$
 \ex \word{win}: $s\wants t$
 \ex \word{seem}: $(s\wants t)\wants(s\wants t)$
 \end{xlist}
 \end{exe}
+
+\word{She seems to win} is derived as follows. The proof is best read from the bottom to the top, and \word{to} is left out:
+
+\begin{center}
+\AXC{}\RL{\rn{Fit}}\UIC{$\use{\cdot}{s\wants t}{\cdot}{s\wants t}$}
+\RL{\rn{Hear}}\UIC{$\seq{\cdot}{\mathit{win}}{s\wants t}$}
+\AXC{}\RL{\rn{End}}\UIC{$\seq{s}{\cdot}{s}$}
+\AXC{}\RL{\rn{Fit}}\UIC{$\use{\cdot}{t}{\cdot}{t}$}
+\RL{\rn{Ask}}
+\BIC{$\use{s}{s\wants t}{\cdot}{t}$}
+\RL{\rn{Ask}}
+\BIC{$\use{s}{(s\wants t)\wants(s\wants t)}{\mathit{win}}{t}$}
+\RL{\rn{Hear} seem}
+\UIC{$\seq{s}{\mathit{seem},\mathit{win}}{t}$}
+\RL{\rn{Hear} she, \rn{Keep}}
+\UIC{$\seq{\cdot}{\mathit{she},\mathit{seem},\mathit{win}}{t}$}
+\DP
+\end{center}
+
+\word{She} is heard first, and is kept. \word{Seem} asks for a phrase that lacks a subject, and \word{win} is one. Notice that \word{win} does not get a subject at this point. In the proof on the left, nothing has been kept, and $s\wants t$ is precisely what is wanted. What \word{seem} gives is then another phrase that lacks a subject. This one asks for it, and \word{she} is there. So the subject is used once, when \word{seem to win} is complete. There is no point in the proof where it is in the lower clause.
 
 \word{Seem} takes a clause that lacks a subject, and gives another clause that lacks a subject. In other words, it passes on what is lacking. This is the property that auxiliaries and restructuring verbs have with respect to objects and clitics. The meaning is what one would expect. If $p$ is the meaning of the complement, that of \word{seem} with its complement is $\lambda x.\,\textrm{seem}(p(x))$. A control verb can have the same type, but there the meaning is $\lambda x.\,\textrm{try}(x,p(x))$. The difference between the two is thus that \word{try} makes use of its subject, while \word{seem} only hands it on.
 
@@ -73,6 +133,8 @@ More generally, let $c$ be anything that can be lacking. A raising verb then has
 \begin{exe}
 \ex\label{ex:schema} $(c\wants t)\wants(c\wants t)$
 \end{exe}
+
+It should be mentioned what this says about word order. Of the six orders of \word{she}, \word{seem} and \word{win}, only two can be derived: \word{she seem win} and \word{seem win she}. \word{Win} cannot come before \word{seem}, since it is a functor and cannot be kept until \word{seem} asks for it, and \word{she} cannot come between them, since it would then have to be used by \word{win}. That the subject comes first in English and last in some other languages has to be stated. The system only says what is possible.
 
 This is all that is needed for the first three arguments. It leaves us with the question of what can be lacking. An individual can, and so can \word{there}. As we will see in section~\ref{sec:recon}, there may be no need for quantifiers to be on this list.
 
@@ -95,7 +157,7 @@ If \word{there} has to be licensed by \word{be}, and if \word{the cat} is part o
 
 \subsection{Case (argument 2)}
 
-In \word{She seems angry at me}, \word{she} has nominative case, which goes with the finite verb, and a role that comes from \word{angry}. This is a problem if a role and a case have to be assigned in a position, and if the two positions are not the same. Here, there are no positions, and the problem does not arise. \word{Angry at me} lacks a subject, and so does \word{seems angry at me}. The latter is what \word{she} asks for. I have nothing to say about case as such, but if it is written on what is lacking, a finite verb can say that what it lacks is nominative.
+In \word{She seems angry at me}, \word{she} has nominative case, which goes with the finite verb, and a role that comes from \word{angry}. This is a problem if a role and a case have to be assigned in a position, and if the two positions are not the same. Here, there are no positions, and the problem does not arise. \word{Angry at me} lacks a subject, and so does \word{seems angry at me}. The latter asks for a subject, and finds \word{she}, which has been kept. I have nothing to say about case as such, but if it is written on what is lacking, a finite verb can say that what it lacks is nominative.
 
 \subsection{Floated quantifiers (argument 3)}
 
@@ -113,7 +175,7 @@ This leads to a further consequence. As Johnson notes, the movement account has 
 \ex[*]{\label{ex:praised} The kids were praised all.}
 \end{exe}
 
-In our case, it is excluded. \word{Praised} lacks a subject, so it is a functor, and functors cannot be kept. When \word{all} is finally heard, it is too late for it to take \word{praised}. The only way for \word{all} to follow is for the verb phrase to ask for it. English verb phrases can presumably ask for some adverbs, since these can follow them, so it has to be stated that \word{all} is not one of them. According to Johnson, French \word{tous} can be final in \word{Les enfants ont vu ce film tous}, so languages differ in this respect.
+In our case, it is excluded. \word{Praised} lacks a subject, so it is a functor, and by \eqref{ex:principle}, it cannot be kept. When \word{all} is finally heard, it is too late for it to take \word{praised}. The only way for \word{all} to follow is for the verb phrase to ask for it. English verb phrases can presumably ask for some adverbs, since these can follow them, so it has to be stated that \word{all} is not one of them. According to Johnson, French \word{tous} can be final in \word{Les enfants ont vu ce film tous}, so languages differ in this respect.
 
 What is heard in the lower clause is therefore an adverb, and not something that the subject has left behind.
 
@@ -154,7 +216,7 @@ Reinhart's proposal is that an indefinite can denote an individual, which is pic
 \end{xlist}
 \end{exe}
 
-Reinhart introduced choice functions so that an indefinite could have wide scope without moving up. But they also allow it to have narrow scope without moving down, and this is what we need. If \word{someone from New York} is an individual, it simply has the type $s$. It is passed on by the types in \eqref{ex:types}, like any other subject, and the readings of \eqref{ex:lottery} only differ in where the function is closed, i.e.\ where it is said to exist:
+Reinhart introduced choice functions so that an indefinite could have wide scope without moving up. But they also allow it to have narrow scope without moving down, and this is what we need. If \word{someone from New York} is an individual, it simply has the type $s$, like \word{she}. It can thus be kept, the derivation is the one we have seen for \eqref{ex:types}, and the readings of \eqref{ex:lottery} only differ in where the function is closed, i.e.\ where it is said to exist:
 
 \begin{exe}
 \ex\label{ex:low}
@@ -192,7 +254,9 @@ If raising always leaves a copy, one expects every subject to have a low reading
 
 \citet{lasnik1998,lasnik2019} shows that this is quite general. \word{Every coin is 3\% likely to land heads} cannot mean that it is 3\% likely that every coin will do so, although this would be far more plausible. According to Lasnik, low scope is blocked with basically everything except indefinites. \citet{chomsky1995} draws the conclusion that A-chains do not reconstruct, since \word{Everyone seems not to be there yet} lacks the reading where negation has scope over the subject.
 
-For an account in terms of copies, the question is why the lower copy can only be interpreted in some cases. The same question arises if a quantifier can be passed on. But if low scope comes from choice functions, it is what we expect. \word{Every coin} and \word{nobody} are not individuals. They cannot be paraphrased by choosing a member of a set, and so there is no function to close. They are quantifiers, and as such, they have scope where they apply. A quantifier has the type $(s\wants t)\wants t$, so it asks for a phrase that lacks a subject, and what it gets in \word{Every coin is likely to land heads} is \word{is likely to land heads}. It cannot wait for \word{land heads} to ask for it, since only expressions that want nothing can be kept.
+For an account in terms of copies, the question is why the lower copy can only be interpreted in some cases. The same question arises if a quantifier can be passed on. But if low scope comes from choice functions, it is what we expect. \word{Every coin} and \word{nobody} are not individuals. They cannot be paraphrased by choosing a member of a set, and so there is no function to close. They are quantifiers, and as such, they have scope where they apply. A quantifier has the type $(s\wants t)\wants t$, so it asks for a phrase that lacks a subject, and what it gets in \word{Every coin is likely to land heads} is \word{is likely to land heads}. It cannot be kept until later, because it is a functor.
+
+This is not something that has to be added in order to account for scope. It is \eqref{ex:principle}, which was needed for the order of words. To have low scope, a subject has to wait, and nothing waits that can act. A quantifier can act. An indefinite, being an atom, cannot.
 
 In other words, Lasnik's generalization and the freedom of indefinites with respect to islands are two sides of the same coin. Indefinites can be interpreted lower than where they are heard, and higher as well, because they are not what has scope. So it is not only that the fourth argument has an answer. Movement also leads us to expect more than we find. If there were a lower copy, \word{every coin} should have been able to return to it, and if Lasnik is right, it does not.
 
@@ -217,7 +281,17 @@ Low scope disappears if the predicate is fronted without its subject. The follow
 
 It should be noted, first, that the facts do not follow from movement alone. If the fronted phrase is a copy, there is another copy of it further down, and there, the lower position is c-commanded by the subject. If the lower copies can be interpreted, low scope should be possible after all. Sauerland and Elbourne (2002) therefore propose that low scope arises when the subject moves in the phonology, and that such movement comes too late to precede the fronting of the predicate. For accounts where low scope is a matter of meaning, Ruys points out that there is an even more basic problem. The fronted phrase contains a trace that nothing binds, and it is not clear how it can be interpreted in the first place.
 
-The latter problem does not arise here. \word{Likely to address every rally} is a phrase that lacks a subject, wherever it is. \word{How} asks for such a phrase, and then for a clause that lacks one, which is what \word{is some politician} is. The question is why the function cannot be closed inside the fronted phrase. The types do not exclude it, and neither does \eqref{ex:closure}. But consider what it would mean when words are heard one after the other. Closing a function around a phrase is a part of interpreting the phrase, and when \word{some politician} is heard, the fronted phrase is over. At the time when the function should have been closed, there was no function to close. We can state this as follows:
+The latter problem does not arise here. \word{Likely to address every rally} is a phrase that lacks a subject, wherever it is. \word{How} asks for such a phrase, and then for something that such a phrase can be given to, which is what \word{is some politician} is:
+
+\begin{exe}
+\ex\label{ex:how}
+\begin{xlist}
+\ex \word{how}: $(s\wants t)\wants(((s\wants t)\wants t)\wants t)$
+\ex \word{is}, before its subject: $s\wants((s\wants t)\wants t)$
+\end{xlist}
+\end{exe}
+
+\noindent With these types, (\ref{ex:trapped}a) can be derived in AK without anything being kept. The question is why the function cannot be closed inside the fronted phrase. The types do not say anything about it, and neither does \eqref{ex:closure}. But consider what it would mean when words are heard one after the other. Closing a function around a phrase is a part of interpreting the phrase, and when \word{some politician} is heard, the fronted phrase is over. In terms of the calculus, the proof of the phrase is finished, and nothing in it has been kept. At the time when the function should have been closed, there was no function to close. We can state this as follows:
 
 \begin{exe}
 \ex\label{ex:trap} A function can only be closed around a phrase if the indefinite is heard before the phrase is over.
@@ -309,7 +383,9 @@ Consider first \word{herself}. It takes something that lacks an object and a sub
 \ex\label{ex:self} \word{herself}: $(o\wants(s\wants t))\wants(s\wants t)$, with the meaning $\lambda R.\lambda x.\,R(x)(x)$
 \end{exe}
 
-Reinhart and Reuland mention such an analysis, which goes back to Keenan, as one way of understanding reflexive marking. Condition~A is then a part of the type. \word{Herself} cannot be used unless there is a subject lacking for it to be identified with, and since types do not see roles, it makes no difference that the subject of \word{seem} does not have one. Given that \word{seem} wants its experiencer before its complement, \word{herself} needs a second type in \eqref{ex:herself}, where the complement is lacking as well. The result is $\lambda p.\lambda x.\,\textrm{seem}(x,p(x))$, and it is not necessary for the subject to have been anywhere else.
+\word{Herself} is a functor, so it cannot be kept, and a verb that comes before it cannot be kept either. If the two are to meet, the verb has to ask for the type of \word{herself}. A verb like \word{praise} therefore has a second type, $((o\wants(s\wants t))\wants(s\wants t))\wants(s\wants t)$, which is also the one it needs for quantified objects. As there is no rule for type lifting in AK, this is a fact about the lexicon.
+
+Reinhart and Reuland mention an analysis like \eqref{ex:self}, which goes back to Keenan, as one way of understanding reflexive marking. Condition~A is then a part of the type. \word{Herself} cannot be used unless there is a subject lacking for it to be identified with, and since types do not see roles, it makes no difference that the subject of \word{seem} does not have one. Given that \word{seem} wants its experiencer before its complement, \word{herself} needs a second type in \eqref{ex:herself}, where the complement is lacking as well. The result is $\lambda p.\lambda x.\,\textrm{seem}(x,p(x))$, and it is not necessary for the subject to have been anywhere else.
 
 It also follows that a subject which binds a reflexive in the higher clause has high scope. In \eqref{ex:soldier}, the soldiers cannot vary with the battles \citep{fox1999}:
 
@@ -384,7 +460,9 @@ The question about \eqref{ex:david} is now what the context is when \word{studen
 \ex\label{ex:when} A noun is interpreted at some point from where its phrase is heard until the phrase is used. If the phrase contains a choice function, this point is not below the one where the function is closed, and not after the phrase that it is closed around.
 \end{exe}
 
-What the noun means is determined by the context at this point: who its pronouns can refer to, what world it is about, and whether a name in it is redundant. That the point is not below the closure is what was said about \eqref{ex:integrity} above. In order to choose from a set, one has to know which set it is. The third part gives us \eqref{ex:trap}, since a noun that must be interpreted before a phrase is over must also be heard before that.
+What the noun means is determined by the context at this point: who its pronouns can refer to, what world it is about, and whether a name in it is redundant. That the point is not below the closure is what was said about \eqref{ex:integrity} above. In order to choose from a set, one has to know which set it is.
+
+\eqref{ex:when} is about meaning, and it is not a rule of the calculus. But the points in time that it mentions are given by the derivation. A phrase is heard by \rn{Hear}, it then waits by \rn{Keep}, and it is used when something has asked for it. For the subject of a raising verb, this is the time that it spends in $\Delta$. The third part gives us \eqref{ex:trap}, since a noun that must be interpreted before a phrase is over must also be heard before that. Let us now see what this gives us.
 
 Consider first what this does for binding. A pronoun can be bound by a quantifier only if the quantifier is in the context when the noun is interpreted. This must be no later than when the phrase is used, so the quantifier has to be heard before that. This is \eqref{ex:condition}. And since the noun is not interpreted below the closure of its function, something that comes between the two is not yet in the context. This is \eqref{ex:integrity}. The three conditions that were stated separately in section~\ref{sec:recon} are thus consequences of \eqref{ex:when}.
 
@@ -507,7 +585,7 @@ The following had to be stated:
 \item Two arguments of a verb with a pronoun are different (Condition~B), and a pronoun is different from the subject of what it takes. The latter does the work of the Chain Condition.
 \end{enumerate}
 
-The first is what replaces movement. The second is needed for indefinites in general, and it has nothing to do with raising. The third gives the conditions on trapped subjects and on binding into the subject, and together with the fourth, it gives Condition~C. It is natural in a system where words are heard one after the other, but it has been stated and not derived. The fifth and the sixth are about words. 
+These are assumptions about words and about meaning. The rules that put words together are those of the Ask-or-Keep calculus, as they were. The first is what replaces movement. The second is needed for indefinites in general, and it has nothing to do with raising. The third gives the conditions on trapped subjects and on binding into the subject, and together with the fourth, it gives Condition~C. It is natural in a system where words are heard one after the other, but it has been stated and not derived. The fifth and the sixth are about words. 
 
 If the experiment in \citet{stockwell2021} is right about questions, then names in fronted phrases are not as free as \eqref{ex:when} makes them. This is not about raising, but about the other kind of movement, which has not been discussed here.
 
@@ -531,7 +609,7 @@ A lower position is not on the list above. One can of course still assume that t
 \item \word{David's father seems to him to be a genius} is constructed, and so is \eqref{ex:highobj}. Raising is generally said to make names possible, but a source has to be found.
 \item \emph{For section~\ref{sec:c}:} \citet{schlenker2005} has been read, except for the part on discourse, and \citet{keinepoole2018} and \citet{stockwell2021} in part. Bruening's proposal is from a draft; Bruening (2014) in \emph{Language} has to be read and cited. Known only through Keine and Poole: Sharvit (1998), Lechner (2013), and Sternefeld (2001) and Ruys (2015), who derive Fox's correlation without lower copies. Known only through Stockwell et al.: Adger et al.\ (2017) and Bruening and Al Khalaf (2019). The languages where names are freer (Thai, Vietnamese, St'\'at'imcets) are known only from search results. Barker and Shan (2014) also expect no Condition~C effect in questions.
 \item Example \eqref{ex:her} is constructed, and the way in which the Chain Condition applies to it is my inference (Claude's). Reinhart and Reuland discuss \word{He believes him to be smart}. Whether \eqref{ex:pron} also gives the right result for \word{him} in prepositional phrases has been looked at in findings 66 and 67, but not for all cases.
-\item With the types in \eqref{ex:types}, nothing excludes that the subject follows \word{seem} and its complement.
+\item Since a subject is an atom, a few orders are derived that English does not have, such as \word{seem win she}, and a subject before \word{how}. The first is discussed in section~\ref{sec:system}. For the second, note that \citet{nilsen2026} is limited to base orders and does not cover questions. The types in \eqref{ex:how} are mine (Claude's).
 \item The glosses in \eqref{ex:si} and \eqref{ex:isi} have been adapted.
 \end{itemize}
 
