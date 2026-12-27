@@ -345,6 +345,18 @@ This is the clearest pair so far. In English, the second one is only "better". H
 
 It is what the split leads one to expect: *om* lets in a gap that is supposed, and does not pass on a manner. But it is not the language with *whether* passing on a manner that answer (3) allows for. If no such language is found, this speaks for (2) as something more than what each child happens to learn. Two related languages say little about that.
 
+**Factives in Norwegian** (judgements by Øystein Nilsen, 27 December 2026), with *hvordan* about the behaving:
+
+| | |
+|---|---|
+| *Hvordan angrer du på at Jon fikk lov til å oppføre seg?* | bad |
+| *Hvilket problem angrer du på at Jon fikk lov til å løse?* | fine |
+
+So factives are like *om*, and here too the modal does not help. Abrusán's account of factives leads one to expect that it should, as she says herself, and her English example was unclear. This one is not.
+
+- *At* is the word that is found under *tro* 'think' as well, and there it has to pass on a manner. So either there are two *at*, one of which gives a fact, or it is *angre på* that does not pass on. (2) as it stands is compatible with both: what *angre* asks for is not a statement.
+- *To control for:* *angre på* has a preposition, and this could be what is in the way. *Regne med* 'expect' has one too, and is not factive. If *Hvordan regner du med at Jon får lov til å oppføre seg?* is fine, prepositions are not the problem. It also shows whether *hvordan* can cross *at* and *få lov til* at all.
+
 ## Reading
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
