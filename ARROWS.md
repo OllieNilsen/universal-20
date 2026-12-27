@@ -2707,9 +2707,30 @@ If this held for objects as well, an object could not cross an adverb without th
 
 So "one source" is right for the theorem, but not for a single condition. Finding 46 is a bit too short on this. And that weak pronouns are not complete is an assumption about words, as is the claim that phrases in the noun phrase can be complete.
 
-*Not seen:* Nilsen (2005), which is about Fox and Pesetsky; Müller's and the other comments in the same volume. Works that cite both Cinque (2009) and Holmberg (1999) have not been searched for one by one.
+*Not seen:* Müller's and the other comments on Fox and Pesetsky. Nilsen (2005) has been read since, and does not mention Universal 20 (finding 88). Works that cite both Cinque (2009) and Holmberg (1999) have not been searched for one by one.
 
 *For the papers:* Cinque (2009) should be cited where the noun phrase and the clause are said to be alike. That the 14 orders are found outside the noun phrase is his observation. The step to objects can be claimed as "to my knowledge", with Nilsen (2003) as the source of one half.
+
+**88. Nilsen (2005) on Fox and Pesetsky, and whether the criticism applies to us.** Read in the draft of August 2004 (lingbuzz 000022), which is all of the text but not the printed version.
+
+*The criticism.* Phases keep an order that has been fixed. But what the order is when it is fixed depends on movement within the phase, and this has to be allowed in some cases and excluded in others. An account of when it is allowed would itself be an account of Holmberg's Generalization. So phases are consistent with it, but do not derive it.
+
+*Does the same hold here?* In part. Theorem 4 says that an object that is not complete obeys the generalization. That Norwegian objects are not complete is an assumption, and it does most of the work, as the empirical paper says. If one asks why Norwegian and not Dutch, we have nothing to offer either. There are two differences:
+
+1. We assume one thing about a kind of phrase, and it holds wherever the phrase is used. Fox and Pesetsky need the same object to stop at the edge in one construction (topics) and not in another (object shift). But we have left topics out, so this comparison has not really been made.
+2. The assumption has an effect elsewhere. If no phrase with a verb in it is complete, an adverb cannot follow a phrase with a nonfinite verb either.
+
+*His problems, one by one:*
+
+| Problem for phases | Here |
+|---|---|
+| The subject blocks the object, as the verb does, but the verb can precede the subject | Follows, if the verb wants its arguments in a fixed order. No domain is needed |
+| *Meg vanligvis bare svarte ikke Jens*: verb and subject invert below adverbs | Needs a stipulation about focus particles. The topic is an object, so the sentences are not among the 49 judgements |
+| *det meg* only with an adverb after it | Stipulated. No better than phases |
+| *Lagt på bordet har jeg dem aldri*, and other fronted verb phrases | Left out |
+| Quantifiers obey the generalization in Norwegian, and the reverse in Icelandic | Described, with different types (findings 79 and 81) |
+
+So the first is a point for us, and the third is not. The fourth is where a theory of topics would be tested.
 
 ## Next
 
