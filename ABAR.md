@@ -2,7 +2,7 @@
 
 Research notes, 27 December 2026 (Claude). A proposal to discuss, not a draft of a paper. Everything marked *checked* is in `python/supposing.py`.
 
-**Status of the literature.** Abels (2007) has been read in the main parts (sections 2 and 6, and parts of 3 to 5). Abels (2009, 2012) are known from abstracts only. Cinque (1990), *Types of A′-Dependencies*, has **not been read**. It is not on any site that I could reach. A few points are confirmed by Cinque's later paper on the Complex NP Constraint (read in part). The rest is general knowledge, marked (†), and has to be checked against the book.
+**Status of the literature.** Abels (2007) has been read in the main parts (sections 2 and 6, and parts of 3 to 5). Abels (2009, 2012) are known from abstracts only. Cinque (1990), *Types of A′-Dependencies*, has **not been read**. I could not find the text online. His test for islands is known from Szabolcsi and den Dikken's survey *Islands* (read in part), and a few points are confirmed by Cinque's later paper on the Complex NP Constraint (read in part). The rest is general knowledge, marked (†), and has to be checked against the book.
 
 ## 1. The proposal in short
 
@@ -57,9 +57,12 @@ As I remember them (†), the four cases differ in what they are sensitive to. T
 | Long wh-movement, topicalization | yes | no | supposed, and the verb takes the gap |
 | Successive cyclic wh-movement | yes | yes | passed on, word by word |
 
+- **His test** (from the survey): an island that allows a gap for a prepositional phrase is weak, and one that at best allows a gap for a noun phrase is strong. The latter gap is a silent pronoun, and not a trace. So *This is a topic which John left without talking about* does not count against our domains: it is the first row of the table, with a silent pronoun. Such a pronoun has to be added.
 - *Strong islands* are domains that let no gap in. *Weak islands* are words that do not pass on, like *non* for clitics.
 - *Which book do you wonder whether John fixed?* against \**How do you wonder whether John fixed it?* *Checked,* with clitic left dislocation and an adjunct island as well.
 - **Who can be moved long?** For Cinque (†), it is referential phrases. In the raising paper, *individuals* can wait and quantifiers cannot. The two may be one: a gap has to be an atom, so only what stands for an individual can leave a gap in the store. Manners, amounts and predicates have to be passed on. Prepositional phrases like *al quale* can also be moved long, so "individual" has to include them. **I think this is the most promising idea here,** but that individuals are atoms and manners are not is an assumption.
+  - *Support.* The survey argues that this is the right distinction: what matters for weak islands is not discourse linking or being an argument, but whether the phrase ranges over individuals. Romanian *cîte femei* 'how many women' can leave a factive clause if it is about women, and not if it is about numbers (Dobrovie-Sorin 1994).
+  - *Against.* Weak islands seem to be about scope, and not about single words. *How did every boy behave?* is good if *every boy* has scope over *how*, or is independent of it. "This word does not pass on" says nothing about that. If passing on a manner depends on what the word means, it might, but this has not been worked out.
 - **Parasitic gaps.** The logic is linear, so one filler cannot fill two gaps. Cinque argues independently that some gaps are base-generated silent pronouns, and that only noun phrases can be. That parasitic gaps are among them is (†).
 - This also bears on the question left open in finding 100, why there are different *kinds* of lacking: there are two mechanisms.
 
@@ -122,4 +125,5 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 
 - Abels (2007), *Towards a restrictive theory of (remnant) movement*, [lingbuzz/000353](https://lingbuzz.net/lingbuzz/000353).
 - Cinque, *On a selective "violation" of the Complex NP Constraint*, [manuscript](https://iris.unive.it/retrieve/e4239ddb-56ee-7180-e053-3705fe0a3322/Cinque.Extraction%20from%20CNPs.pdf).
-- To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Szabolcsi and den Dikken, *Islands*.
+- Szabolcsi and den Dikken, *Islands*, [manuscript](https://babel.ucsc.edu/~hank/islands.pdf), sections 1 to 4.2.3 and parts of the rest.
+- To read: Cinque (1990); Abels (2009), *Some implications of improper movement for cartography*; Abels (2012), *The Italian left periphery: a view from locality*; Rizzi (1990); Dobrovie-Sorin (1994); Szabolcsi and Zwarts (1993).
