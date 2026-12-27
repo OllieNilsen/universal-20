@@ -3196,6 +3196,31 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Read:* Svenonius (2000), all of section 2, and *On Object Shift, Scrambling, and the PIC*, sections 1 and 2; Christensen (2005), section 2.3.5; Engels (2011), notes 1 and 12. She has narrow scope for *lovet ingen kager at købe* 'promised no cakes to buy' in Danish, with the negative object inside the infinitive, as for (54b).
 
+**107. Raising out of finite clauses.** Finding 99 says that such raising needs a word like *that* which passes on a missing subject. The literature (hyperraising) shows that there are such words, and that it varies word by word.
+
+| | Across a complementizer | Without one | Source |
+|---|---|---|---|
+| Brazilian Portuguese | yes, *que* | | Martins and Nunes |
+| Lubukusu | *mbo* yes, *-li* no | yes | Carstens and Diercks (2013) |
+| Lusaamia | *koti* no | yes | the same |
+| Shona | *kuti* no | yes | Diercks et al. (2023) |
+| Zulu, Logoori | yes, *ukuthi*, *ndɪ* | | Halpert, in Diercks et al. |
+| Cantonese, Vietnamese | yes, *waa*, *rằng*, with some verbs only | | Lee and Yip (2021) |
+
+*What supports finding 99.* The complementizer decides in Lubukusu, and the verb in Cantonese. These are the two places where our types can differ. Phases need clauses that are not phases, or stop being so. Idioms survive (Portuguese, Zulu, Logoori, Cantonese), so the subject is lacking and not a null pronoun. Only subjects are raised across *waa*, not objects.
+
+*Two facts that are easier here than with case.* In Zulu and Logoori, raising is possible out of finite clauses and impossible out of infinitives. And it is optional, which Fong (2019) leaves unexplained. For us, nothing forces a subject to raise, and the rest is what *seem* takes.
+
+*Low scope.* Logoori *someone* can be raised when the person is unknown, as in English. This goes with section 5 of the paper. Poole (2022, handout) points out that readings of this kind are not direct evidence for reconstruction.
+
+*Learning has to be changed.* Finding 99 only looks at simple clauses. Martins and Nunes suggest that children got raising in Brazilian Portuguese from embedded finite clauses with null subjects. So these can also be evidence that a complementizer passes on a subject. Ura (1994) has proposed a connection between null subjects and hyperraising. Sundaresan and Greeson (Tamil) argue against it in both directions. That Tamil has null subjects without hyperraising is no problem here. The other direction would be: raising across a complementizer in a language without null subjects in embedded clauses.
+
+*For Williams:* the ban cannot be universal for subjects. For us, it is what one gets without special evidence.
+
+*Not covered:* raised subjects that the verb does not agree with (Zulu, Logoori); accusative subjects in Mongolian; null subjects in AK.
+
+*Read:* Lee and Yip (2021) and their handout; Martins and Nunes, sections 1 to 3; Carstens and Diercks (2013), sections 1 to 6 and part of 7; Diercks, Mountjoy-Venning and Hernandez, draft of 2022, parts of 1 to 4; Fong (2019), section 1 and parts of 2 and 3; Poole's handout. Not read: Halpert (2019), since the publisher's site was down, Nunes (2008), Ura (1994), Sundaresan and Greeson, Zeller (2006).
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3204,7 +3229,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
+- **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
 *From before:*
 
