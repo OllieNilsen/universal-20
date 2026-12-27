@@ -1777,7 +1777,7 @@ So this is a tendency in the types of verbs, and not a theorem.
 
 *Ways out for the exceptions.* These languages would have to be looked at one by one, so the paper only mentions this in footnotes.
 
-- *2-3-1.* Verb 3 may cliticize to verb 2, so that the cluster has two parts (mentioned by Salzmann 2012). Or *gaan zwemmen* is a complex adjectival participle, and *is* is a copula (a Dutch analysis, known through a search summary). It could then be complete and stand on either side of *is*. Biberauer's own analysis is in a talk from 2013 that was not found.
+- *2-3-1.* Verb 3 may cliticize to verb 2, so that the cluster has two parts (mentioned by Salzmann 2012). Or *gaan zwemmen* is a complex adjectival participle, and *is* is a copula (Barbiers, Bennis and Dros-Hendriks 2018, see finding 89). It could then be complete and stand on either side of *is*. Biberauer's own analysis is in a talk from 2013 that was not found.
 - *2-1-3.* The participle may ask for a phrase that lacks it, like a finite verb. Corollary 6 already allows this for word 2, and the object still comes first, as in *hollänesch geleiert hues schwätzen*. Or the participle and the auxiliary are a domain, and count as one word that takes verb 3. This is close to Zwart, for whom the periphrastic past is one unit in syntax. It does not help to make verb 3 a domain, since it is still below verb 2. Why verb 2 is a participle is not explained. Extraposition of verb 3 is what Salzmann (2019) argues against (abstract only).
 
 **62. Each other** (`python/reciprocals.py`). A first test of whether binding has the same domains as word order (left open in findings 24 and 25). It builds on Dotlačil and Nilsen (2008, 2009) and Dotlačil (2010, ch. 4).
@@ -2731,6 +2731,24 @@ So "one source" is right for the theorem, but not for a single condition. Findin
 | Quantifiers obey the generalization in Norwegian, and the reverse in Icelandic | Described, with different types (findings 79 and 81) |
 
 So the first is a point for us, and the third is not. The fourth is where a theory of topics would be tested.
+
+**89. The Dutch clusters again: *gaan zwemmen is*, and 2-1-3 in Dutch.** Two gaps in the empirical paper.
+
+*Gaan zwemmen is.* That *gaan zwemmen* as a whole works as a participle used as an adjective is the proposal of Barbiers, Bennis and Dros-Hendriks (2018), as reported by Van Craenenbroeck, van Koppen and van den Bosch (2019, p. 356, n. 26), who follow them, and who also mention Zwart (2015). The first of these has not been read itself.
+
+*2-1-3 was not tested in the atlas.* Van Craenenbroeck et al. say that the two reports of 2-1-3 were errors (p. 341), but also that the order was left out of the interviews, since it had not been found before (p. 342, n. 6). Our first paper said this, but the empirical paper did not. So the atlas is weak evidence against 2-1-3.
+
+*And it exists.* Ackema and Neeleman (2025), *2-1-3 orders in Dutch verb clusters*: *Mooi om dit te kunnen hebben meemaken* 'Great to have been able to experience this', besides *te hebben kunnen meemaken*. That *kunnen* is verb 2 is shown by its form and by the interpretation. About a third of 500 speakers accepted such orders in a study by Cavirani-Pots (2020), which they cite. For them, verb 1 has to be *hebben*, both verbs have to look like infinitives, and neither can be focused. They derive it by inversion after syntax.
+
+*Here:* *kunnen* has the type of a verb that asks for a phrase that lacks it, as in *embrasse souvent Marie*, and *hebben* passes on what is lacking.
+
+- That this depends on verb 1 is as expected, since passing on is a property of single words.
+- That *hebben* must look like an infinitive, and that neither verb can be focused, does not follow.
+- Verb 2 is not a participle here, so finding 61 was wrong to connect 2-1-3 with participles only.
+
+So the ban on 2-1-3 is not a fact about what we find. It is about what we find as long as no word asks for a phrase that lacks it. If this type is available to any verb, the ban says little about clusters, and the interesting question is why it is so rare there.
+
+*Read:* Ackema and Neeleman, sections 1, 2 in part and 6; Van Craenenbroeck et al., sections 2 to 4 in part and the notes cited.
 
 ## Next
 
