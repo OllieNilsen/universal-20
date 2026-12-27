@@ -3222,6 +3222,16 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 - Individuation (18): separate identity from counting in the model, with units (classifiers) in between; events; what groups remember; the same exercise for clauses as in finding 20. Read Ramchand and Svenonius first.
 - Universal 25 (60).
 
+## Citations in the formal paper
+
+Checked on 27 December 2026. *What the paper says was compared with the text itself:* Nilsen (2003), section 1.4, and through it Ackema and Neeleman (2002), Mulders (2002) and Kayne (1994); Medeiros (2018); Moortgat (2010); Stanojević and Steedman (2021); Morrill and Valentín (2026) and Moortgat and Moot (2011), for the notion that is cited; Abels and Neeleman (2026), in the version at UCL Discovery.
+
+*Only with abstracts, catalogues or later papers:* Knuth (1968), Cinque (2009), Steedman (2020), Pollock (1989), Kurtonina and Moortgat (1997), Moortgat (1999), Dryer (2018), Holmberg (1999), Abels and Neeleman (2012, 2023), Grimshaw (2005).
+
+*Not looked up now:* Andreoli (1992), Cardinaletti and Starke (1999), Cinque (2005), Gentzen (1935), Girard (1987, 1993), Greenberg (1963), Hodas and Miller (1994), Lambek (1958), Moortgat (1996), Moot and Retoré (2012), Polakow (2001), Polakow and Pfenning (1999). Only the edition and the authors of Di Cosmo and Miller (2023) were looked at.
+
+*Open:* the page of *il ne possédait déjà plus rien* in Cinque (1999). Both papers say 5. A review in *Revista Memento* (2009) is reported to give 11. The page range of Grimshaw (2005), and the pages of Abels and Neeleman (2026).
+
 ## Reading
 
 | | Status |
