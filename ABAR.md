@@ -374,6 +374,15 @@ With (2) or (3), the bad examples with *om*, *angre på*, and perhaps English *w
 
 The two differ in strong islands. What is supposed cannot leave them, but a question about what was said should not care. So: after someone has said that they left because Jon behaved in some astonishing way, is *Hvordan gikk du fordi Jon oppførte seg?* possible, about the behaving?
 
+*Judgement* (Øystein Nilsen, 27 December 2026, "I think"): it is bad. This speaks for the first candidate, a certain manner that is supposed:
+
+| *hvordan*, with an antecedent | | If supposed | If about what was said |
+|---|---|---|---|
+| across *angre på at*, *regne med at* | sort of okay | okay | okay |
+| across *fordi* | bad | bad | okay |
+
+It would then be the first case where one and the same question word goes with both halves of the split, depending on whether it stands for an individual. But the judgements are not firm, and *fordi* could be bad for some other reason. *Control:* the question word left in place, *Du gikk fordi Jon oppførte seg HVORDAN?* It should be fine. If it is not, the context does not allow for the question at all, and the *fordi* case shows nothing.
+
 In any case, a judgement with *hvordan* only counts if the question is asked out of the blue. This holds for the ones above as well.
 
 *To be asked,* one step at a time and out of the blue, with *hvordan* about the behaving:
