@@ -83,6 +83,7 @@ import embedding
 import object_levels
 import leaving
 import icelandic
+import one_type
 import verb_first
 import try_first
 import ingenting
@@ -281,6 +282,9 @@ class Arrows(unittest.TestCase):
 
     def test_icelandic(self):
         self.assertEqual(icelandic.failures(), [])
+
+    def test_one_type(self):
+        self.assertEqual(one_type.failures(), [])
 
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])
