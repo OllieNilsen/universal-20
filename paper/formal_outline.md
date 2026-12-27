@@ -4,7 +4,7 @@
 
 **The logic is called** the Ask-or-Keep calculus (AK).
 
-**Working title:** *Nothing waits that can act: Base word order in a logic without directions*
+**Working title:** *Ask or Keep: Base word order in a logic without directions*
 
 **The claim in one sentence:** if a word that wants something asks for it as soon as it is heard, Universal 20 and Holmberg's Generalization follow for the same reason, namely that a need cannot be met by something that contains the need below it.
 
