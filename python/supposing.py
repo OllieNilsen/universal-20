@@ -6,7 +6,7 @@ Types:  'a'               an atom
         ('#', k, A)       a finished domain of size k that gives an A
 A gap is the triple ('gap', x, h) in the store. It is supplied to what asks for the atom x. In the lexicons below, such atoms are written with a star (o*), and no word gives them.
 
-Suppose:  D ; W |- x ~> C        if  D, gap x ; W |- C
+Suppose:  D ; W |- x ~> C        if  D, gap x ; W |- C, where x is an atom
 Domain:   D, G ; W, W' |- B      if  G ; W |- #k A  and  D ; [A] W' |- B, where G has only gaps, all of a height greater than k
 
 python3 supposing.py [seconds] [silent | cut | data]"""
@@ -43,7 +43,7 @@ def prove(words, goal, everywhere=False):
         """store ; words[i:j] |- B"""
         if i == j and len(store) == 1 and (store[0] == B or kind(store[0]) == 'gap' and store[0][1] == B):
             return True                                                                                              # End
-        if kind(B) == 'gapped' and seq(order(store + (('gap', B[1], B[2]),)), i, j, B[3]):
+        if kind(B) == 'gapped' and kind(B[1]) == 'atom' and seq(order(store + (('gap', B[1], B[2]),)), i, j, B[3]):
             return True                                                                                              # Suppose
         if everywhere and kind(B) == 'functor' and kind(B[0]) == 'atom' and seq(order(store + (B[0],)), i, j, B[1]):
             return True
@@ -262,7 +262,29 @@ ABELS = {
 ABELS_DATA = [('ich weiss was fritz refused geben', 't', True), ('geben ich weiss was fritz refused', 'top', True), ('was-asked how likely win it aux', 't', True), ('oscar was-asked how likely win it aux', 't', False)]
 
 
-# --- 6. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
+# --- 6. weak islands: who can be supposed, and who gets in the way --------------------------------------------------------
+# A manner is what an adverb is, a functor from verb phrases to verb phrases. Nothing waits that can act, so it cannot be supposed, only passed on.
+# 'every boy' is a quantifier: it asks for a phrase that lacks a subject and nothing else. 'a boy' is an individual (choice functions, as in the raising paper): an atom.
+MANNER = (IV, IV)
+WEAK = {
+    'which': [((GAP, 'o*', 3, 't'), 'q')], 'how': [((MANNER, 't'), 'q')], 'long-how': [((GAP, MANNER, 9, 't'), 'q')],
+    'john': ['s'], 'you': ['s'], 'a-boy': ['s'], 'it': ['o'], 'every-boy': [(IV, 't')], 'no-boy': [(IV, 't')],
+    'fix': [(x, y) for x in ('o', 'o*') for y in (IV, (MANNER, IV), ('s', (MANNER, 't')))], 'badly': [MANNER], 'not': [(IV, IV)],
+    'think': [('cp', IV), ((MANNER, 'cp'), ('s', (MANNER, 't')))], 'that': [('t', (DOMAIN, 1, 'cp')), ((MANNER, 't'), (DOMAIN, 1, (MANNER, 'cp')))],
+    'wonder': [('wh', IV)], 'whether': [('t', (DOMAIN, 2, 'wh'))],
+}
+PASSES = {**WEAK, 'every-boy': [(IV, 't'), (('s', (MANNER, 't')), (MANNER, 't'))]}                # what it would take for a quantifier to let a manner out
+WEAK_DATA = [
+    ('every-boy fix it badly', 't', True), ('a-boy fix it badly', 't', True), ('you think that every-boy fix it badly', 't', True),
+    ('how john fix it', 'q', True), ('how a-boy fix it', 'q', True), ('how every-boy fix it', 'q', False), ('how no-boy fix it', 'q', False), ('how john not fix it', 'q', False),
+    ('which a-boy fix', 'q', True), ('which every-boy fix', 'q', True), ('which no-boy fix', 'q', True), ('which john not fix', 'q', True),
+    ('how you think that a-boy fix it', 'q', True), ('how you think that every-boy fix it', 'q', False), ('how every-boy think that john fix it', 'q', False),
+    ('how a-boy think that john fix it', 'q', True), ('which every-boy think that no-boy fix', 'q', True), ('how you wonder whether john fix it', 'q', False),
+    ('long-how john fix it', 'q', False), ('long-how every-boy fix it', 'q', False), ('how john fix it badly', 'q', False),
+]
+
+
+# --- 7. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
 
 def cross_serial():
     """Three verbs with an argument each. A verb passes on what its complement lacks, and wants its own argument after that (straight) or before it (inverse)."""
@@ -290,7 +312,7 @@ def main():
 def data():
     print('Filler + rest of a hierarchy, orders:', [len(fronting(n)) for n in range(2, 7)], ' the filler is always first:', [filler_first(n) for n in range(2, 6)])
     for name, sentences, lexicon in (('English', ENGLISH_DATA, ENGLISH), ('Norwegian', NORWEGIAN_DATA, NORWEGIAN), ('Norwegian, NAIVE', NORWEGIAN_DATA[4:5], NAIVE),
-                                     ('Two ways to leave something behind', CINQUE_DATA, CINQUE), ('Climbing', CLIMBING_DATA, CLIMBING), ('Abels', ABELS_DATA, ABELS)):
+                                     ('Two ways to leave something behind', CINQUE_DATA, CINQUE), ('Climbing', CLIMBING_DATA, CLIMBING), ('Abels', ABELS_DATA, ABELS), ('Weak islands', WEAK_DATA, WEAK)):
         print(name)
         for s, goal, want in sentences:
             got = derives(s, lexicon, goal)

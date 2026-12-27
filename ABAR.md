@@ -135,8 +135,8 @@ This matters for the empirical paper as well. The proposition on arguments is co
 
 **What this commits us to, in the order I would take it:**
 
-1. *Why only individuals can be supposed.* It is still an assumption, and now the central one.
-2. *Why some words do not pass on a manner.* It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
+1. *Why only individuals can be supposed.* An answer is in section 11: the rest are functors.
+2. *Why some words do not pass on a manner.* Section 11 has an answer for noun phrases, but not for negation. It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
 3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
 4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
 5. *Inverse cross-serial orders.* Done, see section 9.
@@ -201,6 +201,40 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 The empirical paper now cites Haider for this, with a footnote on scope.
 
 **Not read:** Frey (1993), Fanselow, Müller, Abels's chapter on word order, and Rambow (1996), the last two because their sites are blocked here.
+
+## 11. Weak islands: who can be supposed, and who gets in the way
+
+This is about points 1 and 2 of the list in section 8. Both may come from what the raising paper already says: *nothing waits that can act*.
+
+**1. Who can be supposed.** What is supposed is put in the store, and only atoms can be there. So:
+
+| What the filler stands for | Type | Can be supposed |
+|---|---|---|
+| an individual (*which book*, *al quale*) | atom | yes |
+| a manner | that of an adverb, a functor from phrases to phrases | no |
+| a predicate, or a number of things | functor | no |
+| a function (*which book* answered by *her mother's*) | functor from individuals to individuals | no |
+
+In the survey, these are what is sensitive to weak islands, including the last one, which is due to Cresti. Cresti and Rullmann require that what leaves a weak island is of type *e*, without saying why. Here there is a reason, and it is the one that makes functors follow. So we no longer need a silent atom for manners: *how* asks for a clause that lacks an adverb, and the type is the same as that of *badly*. What is left as an assumption is that individuals are atoms, and the raising paper has it already.
+
+**2. Who gets in the way.** *How did every boy behave?* does not have the reading where *how* has scope over *every boy*. *How did a boy behave?* is fine (survey, 26 and 28).
+
+- *Every boy* is a quantifier. It asks for a phrase that lacks a subject. If the phrase also lacks a manner, *every boy* has to pass this on, and raised words do not do so in English.
+- *A boy* is an individual that is picked by a choice function. It is an atom, it is asked for by the verb, and there is nothing that it would have to pass on.
+- *Which book did every boy read?* is fine with *which* over *every*, since the gap is supposed, and the store is not affected by who asks for what.
+
+So the noun phrases that make weak islands should be the ones that lack low scope with raising verbs: the split between *every coin* and *someone from New York* in the raising paper. *As far as I know, this link has not been made, but I have not searched properly.*
+
+*Checked* (`WEAK` in `python/supposing.py`): 21 strings with *which* and *how*, across *every boy*, *no boy*, *a boy*, *not*, *think that* and *wonder whether*. With one more type for *every boy*, where it passes on, *how every-boy fix it* is derived. The types were written with the data in view.
+
+**What does not follow:**
+
+- *Negation, "always" and "whether".* They are not raised words, and *think* and *want* do pass on. It has to be stated that they do not. For Szabolcsi and Zwarts, it follows from what they mean. Our account covers noun phrases only.
+- *One time only.* ??*Which soldiers didn't destroy this house?* is about individuals, and is still bad (survey, 29b). For us it should be fine.
+- *Pair-list readings.* *How did every boy behave?* with *every boy* over *how* is good. It needs a quantifier that takes a question, and is not in the program.
+- *Modified numerals.* The survey has *at most three* and *exactly three* as interveners. *At least one soldier* has low scope in Fox's example, which is already a problem in the raising paper. It should then not make a weak island.
+
+**A conflict with section 10.** German arguments pass on, as this is what scrambling is. Then *wie* should be able to have scope over *jeder Junge*. If it cannot, passing on has to be limited to certain kinds: individuals, and quantifiers over them because of scope, but not manners. *To be asked:* does *Wie hat sich jeder Junge benommen?* have the reading where one manner is shared by all, without taking this for granted?
 
 ## Reading
 

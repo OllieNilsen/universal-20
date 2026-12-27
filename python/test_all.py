@@ -307,12 +307,13 @@ class Arrows(unittest.TestCase):
     def test_supposing(self):
         """A-bar dependencies (ABAR.md): the data, the silent word, cut, and heights."""
         for sentences, lexicon in ((supposing.ENGLISH_DATA, supposing.ENGLISH), (supposing.NORWEGIAN_DATA, supposing.NORWEGIAN),
-                                   (supposing.CINQUE_DATA, supposing.CINQUE), (supposing.CLIMBING_DATA, supposing.CLIMBING), (supposing.ABELS_DATA, supposing.ABELS)):
+                                   (supposing.CINQUE_DATA, supposing.CINQUE), (supposing.CLIMBING_DATA, supposing.CLIMBING), (supposing.ABELS_DATA, supposing.ABELS), (supposing.WEAK_DATA, supposing.WEAK)):
             for s, goal, want in sentences:
                 if want is not None:
                     self.assertEqual(supposing.derives(s, lexicon, goal), want, s)
         self.assertTrue(supposing.derives('lo voglio non vedere', supposing.CLIMBING, 'f', everywhere=True))
         self.assertTrue(supposing.derives("har jeg 'a ikke sett", supposing.NAIVE, supposing.T))
+        self.assertTrue(supposing.derives('how every-boy fix it', supposing.PASSES, 'q'))
         self.assertEqual([len(supposing.fronting(n)) for n in range(2, 6)], [1, 2, 5, 14])
         self.assertTrue(supposing.filler_first(4))
         self.assertGreater(supposing.silent_word(2)[1], 0)
