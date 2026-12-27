@@ -312,8 +312,7 @@ _through = [('cp', IV), ((MANNER, 'cp'), THROUGH)]
 OM = {**PASSES, 'hvordan': WEAK['how'], 'hvilket': WEAK['which'], 'at': WEAK['that'], 'tro': _through, 'glemme': _through, 'hape': _through + [('pp', IV)],
       'angre': [('pp', IV)], 'pa': [('cp', 'pp')], 'vite': _through + [('wh', IV), ((MANNER, 'wh'), THROUGH)], 'om': WEAK['whether']}
 OM_DATA = [('hvordan you tro at john fix it', True), ('hvordan you glemme at john fix it', True), ('hvordan you hape at john fix it', True), ('hvordan you hape pa at john fix it', False),
-           ('hvordan you angre pa at john fix it', False), ('hvordan you vite om john fix it', False), ('hvilket you angre pa at john fix', True), ('hvilket you vite om john fix', True)]
-OM_WRONG = ['hvilket you hape pa at john fix']     # derived, but out: 'hape pa' lets no gap through, 'angre pa' does
+           ('hvordan you angre pa at john fix it', False), ('hvordan you vite om john fix it', False), ('hvilket you angre pa at john fix', True), ('hvilket you vite om john fix', True), ('hvilket you hape pa at john fix', True)]
 
 
 # --- 7. cross-serial dependencies, Abels (2007), sections 3 to 5 --------------------------------------------------------
