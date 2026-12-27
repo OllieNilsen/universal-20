@@ -82,7 +82,7 @@ import long_passives
 import embedding
 import object_levels
 import leaving
-import icelandic
+import icelandic_orders
 import one_type
 import verb_first
 import try_first
@@ -280,8 +280,8 @@ class Arrows(unittest.TestCase):
         self.assertNotIn("Derfor kysset på kinnet jeg 'a ikke", good)                         # judged ungrammatical by Øystein Nilsen
         self.assertNotIn("Kysset tror jeg 'a at Per ikke har", good)
 
-    def test_icelandic(self):
-        self.assertEqual(icelandic.failures(), [])
+    def test_icelandic_orders(self):
+        self.assertEqual(icelandic_orders.failures(), [])
 
     def test_one_type(self):
         self.assertEqual(one_type.failures(), [])

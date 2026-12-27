@@ -2975,7 +2975,7 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 *Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
 
 
-**102. Quantifier movement in Icelandic** (`python/icelandic.py`). Findings 79 to 86 left two things open: why a quantifier cannot follow a main verb that has moved, except as its own object, and how it can be low in its clause and still leave big clauses. Here the examples of Svenonius (2000) and Engels (2011) are derived with real words.
+**103. Quantifier movement in Icelandic, with whole sentences** (`python/icelandic_orders.py`). This was done independently of finding 102, and the condition below is essentially the one there. There are more examples here, and findings 104 and 105 derive most of the condition. Findings 79 to 86 left two things open: why a quantifier cannot follow a main verb that has moved, except as its own object, and how it can be low in its clause and still leave big clauses. Here the examples of Svenonius (2000) and Engels (2011) are derived with real words.
 
 > **Condition.** A quantifier can ask for a phrase that lacks an object, (o ⊸ P) ⊸ Q, where P is a nonfinite verb phrase. It cannot ask for a phrase that lacks a verb as well.
 
@@ -2991,7 +2991,7 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 
 > **Checked** for 46 judgements. Seven other orders of the same words are derived, with the finite verb first, and they are all ordinary sentences without quantifier movement.
 
-*The condition is replaced in finding 103,* where most of it follows from the types.
+*The condition is replaced in finding 104,* where most of it follows from the types.
 
 *Compared with Svenonius.* He proposes that quantifier movement and case compete for one position when there is no auxiliary. That covers the same examples. Engels's pair shows that nothing has to stand in between the verb and the quantifier. The present account does not mention case, and the difference is one that we need anyway, between verbs that ask for a phrase that lacks them and auxiliaries that do not. It should also bear on parasitic gaps, which are bad after a main verb, but these have not been looked at.
 
@@ -3017,7 +3017,7 @@ This also supports the prediction in section 8 of the empirical paper: the objec
 
 *Read:* Svenonius (2000) and Engels (2011), as for finding 83. Section 2 of Svenonius, on scope, only in part.
 
-**103. The condition of finding 102 from types and AK** (`python/one_type.py`). Finding 102 says that a quantifier can ask for a phrase that lacks an object, but not for one that lacks a verb as well. That is too complex, and also too strong. One half of it follows from types that are simpler than the ones used there, and the other half is variation.
+**104. The condition of finding 103 from types and AK** (`python/one_type.py`). Finding 103 says that a quantifier can ask for a phrase that lacks an object, but not for one that lacks a verb as well. That is too complex, and also too strong. One half of it follows from types that are simpler than the ones used there, and the other half is variation.
 
 *The types.* What a verb in front leaves behind is now a phrase that lacks a word of the verb's own type, v, and not an invented atom. All verbs in front are (v ⊸ Y) ⊸ F.
 
@@ -3038,7 +3038,7 @@ Noun phrases are lifted, as *Ola* in *Jeg så ikke Ola*, and quantifiers have th
 - With *við*, the object is the preposition's, and it does come first: O ⊸ (v ⊸ fin). So *talaði engan við* can be derived if X can be v ⊸ fin. The same goes for infinitives, as in *lofaði engan að kyssa*.
 - After an auxiliary, there is no missing verb, and *hefur ekkert sagt Sveini* is good.
 
-> **Result** (made more precise in finding 104). When the main verb is in front, a quantifier can never cross another argument of the verb, whatever X is. It can cross a preposition or an infinitive if X can be a phrase that lacks a verb of that kind, and this can vary.
+> **Result** (made more precise in finding 105). When the main verb is in front, a quantifier can never cross another argument of the verb, whatever X is. It can cross a preposition or an infinitive if X can be a phrase that lacks a verb of that kind, and this can vary.
 
 *This is what Engels (2011) finds* (her table 5, for eight groups of speakers of Scandinavian):
 
@@ -3048,13 +3048,13 @@ Noun phrases are lifted, as *Ola* in *Jeg så ikke Ola*, and quantifiers have th
 | a preposition | West Jutlandic (both groups), Icelandic |
 | an infinitive | West Jutlandic (one group), Faroese |
 
-In finding 102, the preposition was excluded for everybody, but *Ég talaði engan við* is only '?' for Svenonius. So the condition was wrong there, and the types are better.
+In finding 103, the preposition was excluded for everybody, but *Ég talaði engan við* is only '?' for Svenonius. So the condition was wrong there, and the types are better.
 
 > **Checked** for 52 judgements, with X = v ⊸ fin for prepositions only (Icelandic). The four ways of choosing between prepositions and infinitives give the four patterns. If X can be a phrase that lacks any of the seven verb types used, \**sagði ekkert Sveini*, \**setti mörg glös eitur í*, \**talaði ekkert við hann um* and \**skipaði engum henni að kyssa* are still out.
 
 *What it depends on.*
 
-- Noun phrases do not pass on that an object is lacking (finding 104: this is not needed). If *Sveini* could also be O ⊸ (v ⊸ fin), the bad order would be derived. All other words that pass this on take the phrase with the gap as their own argument: verbs, prepositions, *að*. Noun phrases do not.
+- Noun phrases do not pass on that an object is lacking (finding 105: this is not needed). If *Sveini* could also be O ⊸ (v ⊸ fin), the bad order would be derived. All other words that pass this on take the phrase with the gap as their own argument: verbs, prepositions, *að*. Noun phrases do not.
 - A verb asks for its indirect object first. This is just the base order.
 
 *What is still stipulated.* Which X a variety has, here that Icelandic has prepositions and not infinitives; that quantifiers are below adverbs and nonfinite verbs, while definite objects can be above them, and bare nouns above nothing; that a variety with X = v ⊸ fin also has nonfinite X (Engels' other generalisation); and that indicatives let nothing out.
@@ -3063,9 +3063,9 @@ In finding 102, the preposition was excluded for everybody, but *Ég talaði eng
 
 *Read:* Engels (2011), sections 2.2 to 2.4 and table 5.
 
-**104. Noun phrases may pass on** (`python/one_type.py`). Finding 103 assumed that noun phrases do not pass on that an object is lacking. The aim was to derive this, but it turns out that it is not needed.
+**105. Noun phrases may pass on** (`python/one_type.py`). Finding 104 assumed that noun phrases do not pass on that an object is lacking. The aim was to derive this, but it turns out that it is not needed.
 
-*Two ways to make types.* The words here have a basic type, and types that are made from it by lifting, A to (A ⊸ Y) ⊸ Y (also with a rest, as in finding 103), and by passing on, A ⊸ B to (c ⊸ A) ⊸ (c ⊸ B). So let noun phrases have all of these, like other words.
+*Two ways to make types.* The words here have a basic type, and types that are made from it by lifting, A to (A ⊸ Y) ⊸ Y (also with a rest, as in finding 104), and by passing on, A ⊸ B to (c ⊸ A) ⊸ (c ⊸ B). So let noun phrases have all of these, like other words.
 
 > **Observation.** Lifting and passing on always give a type that asks for a functor first. A noun phrase is basically an atom. So it never gets a type that asks for an object first, and never is o ⊸ (v ⊸ fin) by itself.
 
@@ -3082,7 +3082,7 @@ This also covers *talaði engan við* and *lofaði engan að kyssa*, where that 
 | X as in Icelandic, only v = PP ⊸ fin | all 52 judgements right | all 52 judgements right |
 | X with every v | *Sveini*, *eitur í*, *við hann um* and *engum henni að* still out | only \**sagði ekkert Sveini* still out |
 
-So finding 103 claimed too much. That a quantifier does not cross an indirect object with the verb in front is derived for all varieties. That it does not cross other noun phrases or prepositional phrases is derived for Icelandic from its X, and other varieties are possible in principle. Engels does not test these.
+So finding 104 claimed too much. That a quantifier does not cross an indirect object with the verb in front is derived for all varieties. That it does not cross other noun phrases or prepositional phrases is derived for Icelandic from its X, and other varieties are possible in principle. Engels does not test these.
 
 > **Checked** with the 52 judgements, and with every X for the indirect object. No type made by up to three steps of lifting and passing on asks for an atom first.
 
@@ -3095,7 +3095,7 @@ So finding 103 claimed too much. That a quantifier does not cross an indirect ob
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
-- **Quantifier movement in Icelandic.** The word order is in findings 102 to 104. Open: two sentences to check with a speaker (86, 102), indicatives, and scope.
+- **Quantifier movement in Icelandic.** The word order is in findings 103 to 105. Open: two sentences to check with a speaker (86, 103), indicatives, and scope.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 

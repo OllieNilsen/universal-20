@@ -1,4 +1,4 @@
-"""Finding 103. The condition of finding 102 without a condition: what a verb in front leaves behind is its own type.
+"""Finding 104. The condition of finding 103 without a condition: what a verb in front leaves behind is its own type.
 
 fin, part, inf, at    verb phrases. A verb that wants an object is o -o fin. q: with a quantifier on top, r: with an adverb on top
 VERB IN FRONT         v -o ... becomes (v -o Y) -o F, where v is its own type. It asks for a phrase that lacks it. No atoms for missing verbs
@@ -12,7 +12,7 @@ python3 one_type.py"""
 from functools import lru_cache
 from itertools import permutations, product
 
-import icelandic
+import icelandic_orders
 from reciprocals import W, lk
 from strict_waiting import strict
 
@@ -92,7 +92,7 @@ def lexicon(across, long=False):
 
 
 def passing(types):
-    """Finding 104. The types with which these words pass on that an object is lacking. An atom is ('x', name) under 'x', and has nothing to pass on"""
+    """Finding 105. The types with which these words pass on that an object is lacking. An atom is ('x', name) under 'x', and has nothing to pass on"""
     return [W(W(O, t[0]), W(O, t[1])) for t in types if t[0] != 'x']
 
 
@@ -122,7 +122,7 @@ def good(string, across=('pp',), long=False, free=False):
     return any(strict(ws, F) for ws in product(*[lex[w] for w in string.split()]))
 
 
-DATA = icelandic.DATA + [('40b', 1, 'talaði engan við'), ('40a', 1, 'hefur engan talað við'), ('40c', 0, 'talaði við engan'), ('E, talk', 1, 'talaði ennþá við hann'),
+DATA = icelandic_orders.DATA + [('40b', 1, 'talaði engan við'), ('40a', 1, 'hefur engan talað við'), ('40c', 0, 'talaði við engan'), ('E, talk', 1, 'talaði ennþá við hann'),
                          ('44a', 1, 'hefur ekkert talað við hann um'), ('44b', 0, 'talaði ekkert við hann um')]
 # Engels (2011), table 5: crossing an indirect object, a preposition and an infinitive when the main verb is in front
 CROSS = {'io': 'sagði ekkert Sveini', 'pp': 'talaði engan við', 'at': 'lofaði engan að kyssa'}

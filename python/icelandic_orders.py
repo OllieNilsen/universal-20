@@ -1,4 +1,4 @@
-"""Finding 102. Quantifier movement in Icelandic, with the examples of Svenonius (2000) and Engels (2011).
+"""Finding 103. Quantifier movement in Icelandic, with the examples of Svenonius (2000) and Engels (2011).
 
 THE CONDITION   a quantifier asks for a phrase that lacks an object, and never for one that lacks a verb as well.
 Part, Inf, At   nonfinite verb phrases: a participle, an infinitive, an infinitive with að. S: a clause with að
@@ -10,7 +10,7 @@ PASSING ON      verbs, að, prepositions and indefinite nouns in a verb phrase p
 VARIATION       'long': speakers for whom að, the subject and a subjunctive verb pass on as well
                 'third': varieties (Faroese, some Jutlandic) where a quantifier also takes an infinitive that lacks an object, where a verb in front (z) is missing
 
-python3 icelandic.py"""
+python3 icelandic_orders.py"""
 from functools import lru_cache
 from itertools import permutations, product
 
