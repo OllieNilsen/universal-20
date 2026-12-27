@@ -110,6 +110,7 @@ import participles
 import polarity
 import pronouns
 import pieces
+import right_rule
 import romance
 import power
 import me_se
@@ -662,6 +663,28 @@ class Arrows(unittest.TestCase):
             self.assertEqual(p.pictures(n), (changed, changed))
         clause = p.LEXICONS['adverb, verb, [Dem A N]']
         self.assertEqual((len(p.orders(*clause)), len(p.orders(*clause, without=(8,)))), (25, 42))
+
+    def test_right_rule(self):
+        """What is supposed first costs cut or the orders of a hierarchy. What is supposed last costs neither, but then every word passes on."""
+        r = right_rule
+        for n, few, many in ((3, 5, 6), (4, 14, 22), (5, 42, 90)):
+            found = [r.cut_or_not(n, where) for where in (None, 'last', 'first')]
+            self.assertEqual([tuple(map(len, x)) for x in found], [(few, few), (few, few), (few, many)])
+            self.assertEqual(found[2][1], set(filter(williams_cat.separable, permutations(range(1, n + 1)))))
+        self.assertEqual([r.with_functors(n) for n in (3, 4)], [6, 24])
+        self.assertEqual([len(r.lacking(n, where)) for where in ('first', 'last') for n in (3, 4, 5)], [2, 5, 14, 1, 1, 1])
+        new = {where: {(name, o) for name, x in r.LEXICONS.items() for o in r.orders(*x, derives=r.prover(where)) ^ r.orders(*x)} for where in ('first', 'last')}
+        self.assertEqual(new, {'first': {('a verb in front, word 3 of 4', (3, 1, 4, 2)), ('full object, 2 adverbs', ('V', 'X2', 'O', 'X1'))}, 'last': set()})
+        for n, k in ((4, 3), (5, 3)):
+            got, want = r.verbs(n, k, 'last')
+            self.assertEqual(got, want)
+        last, domain = r.prover('last'), (('d', 'l0'), ('a', ('[]', 'd')), ('n', 'a'))
+        self.assertTrue(last((*domain, 'n'), 'l0') and not last(('n', *domain), 'l0') and not last(domain, ('n', 'l0')))
+        self.assertTrue(r.cuts('first', 'plain', 1.5)[2])                                       # cut is lost
+        for kind in ('plain', 'box', 'arrows'):
+            tried, functors, lost = r.cuts('last', kind, 1.5)
+            self.assertTrue(tried > functors > 0 == lost)
+        self.assertEqual([r.clitics(x, 'last') for x in ('it', 'fr')], [([], ['lo voglio non vedere', 'lo me dà', 'lo me ha dato']), ([], ['je le veux voir', 'il le me donne'])])
 
     def test_no_213(self):
         for n in (3, 4):

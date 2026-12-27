@@ -1152,7 +1152,7 @@ These are the orders with the verb before its object, and the generalization sti
 *Open.*
 
 - Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed. (Solved in finding 49.)
-- Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics.
+- Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics. (See finding 109.)
 
 **41. A numeral is a domain of its own** (`python/own_domain.py`). Finding 39 left open why a finite verb can wait and a numeral cannot. If it could, *three Dem N* would be derived. Øystein Nilsen is content to leave this open, but suggests that *twenty-three* may be a complete domain of its own. This narrows the question.
 
@@ -3267,6 +3267,62 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 > **Checked** with random types against the two stores of finding 45: more than 450,000 strings of two to six words, some with words that want functors, and some with up to two domains. There was no difference. The lexicons behind the corollaries of the formal paper also give the same orders. That 4 to 6 only leave trees was checked by trying all sets of things over up to four words.
 
 *Read:* the entry *Mereology* in the Stanford Encyclopedia of Philosophy, in part, for axiom 1. Axiom 2 is only known to me through a summary of the Wikipedia article *Mereotopology*, which follows Casati and Varzi (1999), *Parts and Places*. Not read: that book; Adger (2025), *Mereological Syntax*, only descriptions and excerpts; Pianesi and Varzi (1996), *Events, Topology, and Temporal Relations*, which could not be opened. According to a summary, they get time from the parts of events, and that would bear on 3.
+
+**109. Hypothetical reasoning: first or last** (`python/right_rule.py`). In AK, a word can lack something, but there is no rule that says when a string of words does. ⊸ has a rule on the left, Ask, and none on the right. Finding 40 left open whether it should have one, and A-bar movement will need something of the kind, since a filler asks for a clause with a gap. Such a rule says that a string is an A ⊸ C if it gives a C when an A is supposed. But where does this A go?
+
+| | To prove | it is enough to prove | |
+|---|---|---|---|
+| First | Δ ; Ω ⊢ A ⊸ C | Δ, A ; Ω ⊢ C | The A has already been kept, so it is complete |
+| Last | Δ ; Ω ⊢ A ⊸ C | Δ ; Ω, A ⊢ C | The A is heard after the string |
+
+First is the usual rule of linear logic, and the one in finding 40. But it does not go well with AK. *A Dem* becomes an n ⊸ d, because N A Dem is a d. A word of type n ⊸ d can also be followed by its N, while A Dem N is out. So a string can no longer do what a word of the same type can, and cut (48) is lost.
+
+> **Theorem 1.** Take a hierarchy in which every phrase is complete, and add First. (a) The orders are still those without 2-1-3. (b) If cut is added as well, they are the separable orders. (c) If functors can be supposed too, and wait until they act, all orders are derived.
+
+| Words | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|
+| (a) | 5 | 14 | 42 | 132 |
+| (b) | 6 | 22 | 90 | 394 |
+| (c) | 6 | 24 | 120 | 720 |
+
+*Proof.* (a) Nothing asks for a functor, so the rule is never used.
+
+(b) An order is separable if it is a single word, or can be divided in two separable parts, where all the words in one part are higher than all those in the other.
+
+*These orders are derived.* I show that a separable order of the words i to j is an l_{j+1} ⊸ l_i, or an l_i if j is the lowest word of all. A single word has this type. Otherwise, there are two parts, with the words i to k and k + 1 to j. By induction, they are an l_{k+1} ⊸ l_i and an l_{j+1} ⊸ l_{k+1}. Two *words* of these types give an l_{j+1} ⊸ l_i in both orders: the l_{j+1} that is supposed has been kept, so the lower word can take it at once, and the higher word can take what this gives. So by cut, the two parts do the same.
+
+*No others are.* Only complete phrases are supposed, and each word takes one and gives one. So no string lacks two things, and every type that is proved, and hence every type that is cut, is an l_i or an l_j ⊸ l_i. Let an l_i stand for the words from i and down, and an l_j ⊸ l_i for those from i to j − 1. I show by induction that if Δ ; Ω ⊢ B has a proof, and each type in Δ, Ω is replaced by a separable order of its words, the result is a separable order of the words of B. When a functor F asks, what it takes from Δ is lower than all the rest, and F is higher than what it takes from Ω. So Δ, F, Ω is separable, and it takes the place of what F gives, with the same words. With cut, too, a type is replaced by a separable order of its words. First only leaves out some words, and the other rules change nothing.
+
+(c) Let x₁, …, xₙ be the words in the order in which they are heard, and suppose x₂, …, xₙ. What is supposed has no order, so each of the words can get what it lacks. So x₁ is an x₂ ⊸ (… (xₙ ⊸ l₁)). By cut, it can then take the others as they come. ∎
+
+So here, the 14 orders of Cinque, the 22 of Steedman (2, 29) and all 24 only differ in what can lack something: words, strings of words as well, or strings that can also lack a functor.
+
+*Why it goes wrong.* First belongs to another arrow. Ordered linear logic (51) has both, and each has its own rule on the right (Polakow 2001, p. 57):
+
+| Here | In Polakow | It takes its argument from | What is supposed comes |
+|---|---|---|---|
+| ⊸ | ↠ | what has been kept, and what comes next | last |
+| ⇝ | ⊸ | only what has been kept | first |
+
+A word that lacks an A can get it before or after. If a string gives a C when the A comes first, this says nothing about what happens when it comes last. The other way around, there is no problem: a complete phrase that comes last could as well have been kept from the start.
+
+> **Theorem 2.** With Last, cut holds, and so a hierarchy has the same orders as before. This is also so if ⇝ is added, with its own two rules.
+
+*Proof.* Leave domains aside at first. The proof is by induction on the type that is cut, and then on the two proofs. I show it for a string that can use what has been kept: if Δ ; Ω ⊢ A and Δ′ ; Γ, A, Γ′ ⊢ B, then Δ, Δ′ ; Γ, Ω, Γ′ ⊢ B. As usual, one goes up in the second proof until A is heard, and then in the first until A is made. The case that matters is where A is an E ⊸ C, made with Last and used by Ask. Then there are proofs of Δ ; Ω, E ⊢ C, of Δ₁ ; Γ₁ ⊢ E and of Δ₂ ; [C] Γ₂ ⊢ B. Put Γ₁ in the place of E in the first, and the result in the place of C in the third. This gives Δ, Δ₁, Δ₂ ; Ω, Γ₁, Γ₂ ⊢ B, with two cuts of smaller types. (With First, the E would be in front of Ω, while Γ₁ comes after it.) If A is an E ⇝ C, the E has been kept in both proofs, and one cut is enough. ∎
+
+With domains, the proof still works if what is supposed last is never part of one. This has to be required, since what has been kept cannot get into a domain. If Dem completes one, *V Dem A* must not lack an n, because N V Dem A is out.
+
+*What Last gives.* In a hierarchy, only strings in the order of the hierarchy lack something: *Dem A* does, and *A Dem* does not. The 41 lexicons of finding 108 have the same orders as before. (With First, two of them get 3-1-4-2.) And some types are no longer needed. In the formal paper, the adverbs between a verb and its object have a second type, by which they pass on that the verb is missing. With Last, this type follows from the first one.
+
+*What it costs.* With either rule, a word passes on what its argument lacks, whether or not its type says so. Then it cannot be said that Italian *non* and French *vouloir* do not. With the types of the empirical paper, \**lo voglio non vedere*, \**lo me dà*, \**lo me ha dato*, \**je le veux voir* and \**il le me donne* are derived. With Last, the type in finding 40 that puts the verb before its object does not do so any more, either. So the formal paper could use this rule, but the empirical one could not, and I would leave ⊸ without it. This is no gap in the logic, since the rule could be added at no cost to cut or to the 14 orders. But only without it can words differ in what they pass on.
+
+*A-bar movement.* Last is of no use to fillers. In *Who did you see yesterday?*, the gap is not at the end: V X O is out, so with Last, V X does not lack an object. With First, it does. So what a filler asks for has to be the other arrow. This is what the notes on A-bar movement have (`ABAR.md`, not yet in main): words have ⊸, and a filler asks for an x ⇝ C. The reason given there is Romance clitics. This is a second one, and it comes from the logic: if ⊸ had First, cut would be lost. Polakow has the same division. In his parser for relative clauses (p. 149), words have the ordered arrows, and *whom* asks for an np ⊸ snt, with the arrow that is ⇝ here.
+
+> **Checked:** theorem 1 for three to six words. Cut with random types, also with words that want functors: with First, it was lost 949 times in about 61,000, and with Last, never in about 84,000, some of them with domains and some with ⇝. That the adverbs do not need their second type, for four and five words.
+
+*Is it new?* The two arrows and their rules are Polakow's. I have not found theorem 1 anywhere, but I have only searched briefly.
+
+*Read again:* Polakow (2001), sections 2.6, 4.1 and 10.8.
 
 ## Next
 

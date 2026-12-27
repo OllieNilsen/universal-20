@@ -113,6 +113,7 @@ python3 icelandic_orders.py        # Quantifier movement in Icelandic (finding 1
 python3 one_type.py                # The same from types alone, without the condition (findings 104 and 105)
 python3 icelandic_scope.py         # Its scope, with meanings (finding 106)
 python3 parts_and_time.py          # The Ask-or-Keep calculus as a theory of parts and time, without a stack or a store (finding 108)
+python3 right_rule.py              # Hypothetical reasoning and cut, with what is supposed first or last (finding 109)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)
