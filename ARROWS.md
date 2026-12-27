@@ -2884,6 +2884,16 @@ It also leaves room for a third case: the noun is interpreted early, and f is cl
 - If *his* is bound in *Someone from his class seems to every professor to be a genius*, the noun should be opaque. No judgement, and it may be wrong.
 - Names that disambiguate, epithets and differences between languages are not in the program.
 
+**96. Trapped subjects.** *How likely to win is someone from New York?* has only high scope (Barss 1986; here from Ruys 2011). This is an argument for movement, since the subject no longer c-commands the lower position. It was missing from the raising paper, and is now argument 5.
+
+*Test* (`names.py`, `TRAPPED`). If *f* only has to be closed above the noun, low scope is derived, which is wrong. It is not derived if *f* can only be closed around a phrase when the indefinite has been heard before the phrase is over. The same goes for *See everyone, someone did* (Huang 1993, from Ruys). All earlier results are as before.
+
+So the condition in finding 95 gets a third part: the noun is interpreted no later than the end of the phrase that f is closed around. The fronted phrase simply lacks a subject, so there is no unbound trace, which is a problem for other semantic accounts according to Ruys.
+
+*A prediction that could be wrong:* order matters and not c-command. A subject that follows the whole predicate without fronting, as in languages where subjects come last, should have only high scope. Not checked.
+
+*Not read:* Barss, Huang, Sauerland and Elbourne (2002), and van de Koot (2004, the site breaks the connection).
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

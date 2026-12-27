@@ -1,7 +1,7 @@
 """Finding 95. Condition C from redundancy (Schlenker 2005), with choice functions.
 
 A context is what has been heard, and what is in scope: referents, variables and a world. There is one condition on when a noun is interpreted:
-when    a noun is interpreted at a point from where its phrase is heard until the phrase is used, and not below the point where its f is closed
+when    a noun is interpreted at a point from where its phrase is heard until the phrase is used, and no later than f is closed around a phrase, that is, before this phrase is over. A phrase that has been fronted is over when the subject is heard (trapping, finding 96)
 Its pronouns can be bound by what is in the context at that point, and the world is the one there. Two conditions of choice.py then follow, integrity and the one about time.
 names   a name is bad if its referent is already in the context (a pronoun would do: Minimize Restrictors)
 
@@ -14,7 +14,7 @@ from choice import EXAMPLES as OLD, REPORTED as OLD_REPORTED
 from meanings import Undefined, meanings
 from raising import P, Q, W, lift
 
-USED, WORLD, NOUN, F = '@', 'world', 'noun', 'f'
+USED, WORLD, NOUN, F, END = '@', 'world', 'noun', 'f', 'end'                              # END: the last word of a fronted phrase, inside it
 SEEM_TO = W(lift('e', W(P, P)), W(P, P))
 
 
@@ -23,7 +23,7 @@ def add(g, who, heard, variable=False):
 
 
 def context(g):
-    return frozenset((k, v) for k, v in g.items() if k not in (USED, NOUN, F))
+    return frozenset((k, v) for k, v in g.items() if k not in (USED, NOUN, F, END)), g.get(END, 99)
 
 
 def interpret(p):
@@ -45,14 +45,16 @@ def close(p):
 POINTS = lambda p: p, interpret, close, lambda p: interpret(close(p))
 
 
-def noun(name, heard=0, pronoun=None, names=(), f=True):
+def noun(name, heard=0, pronoun=None, names=(), f=True, in_time=True):
     """pronoun: a variable that binds it. names: the names in it. Gives (f or the, name, world)"""
     def m(g):
         if f != (F in g):
             raise KeyError('no closure')
-        c, used = dict(g[NOUN]), g.get(USED, heard)
+        if in_time and heard > min(g[NOUN][1], g[F][1] if f else 99):
+            raise KeyError('trapped: the phrase around the point is over before the noun is heard')
+        c, used = dict(g[NOUN][0]), g.get(USED, heard)
         there = {k for k, v in c.items() if k != WORLD and v[0] <= max(heard, used)}
-        there |= {k for k, v in g.items() if k not in (USED, WORLD, NOUN, F) and v[0] < heard and not v[1]}      # a referent that was there when the phrase was heard. A variable has to be in scope
+        there |= {k for k, v in g.items() if k not in (USED, WORLD, NOUN, F, END) and v[0] < heard and not v[1]}      # a referent that was there when the phrase was heard. A variable has to be in scope
         if pronoun and pronoun not in there:
             raise KeyError('not bound')
         if set(names) & there:
@@ -92,6 +94,9 @@ to = lambda name, heard: [(lift('e', W(P, P)), lambda R: lambda p: lambda x: lam
 to_self = lambda at: [(lift('e', W(P, P)), lambda R: lambda p: lambda x: R(lambda g: x({**g, USED: at}))(p)(x))]
 # a fronted phrase + 'he hopes', as one word: the phrase is passed on to the complement
 hope = lambda name, heard: [(W(P, P), lambda p, o=o: lambda x: lambda g: ('hope', name, o(p(x))(below(add(g, name, heard), 'hope')))) for o in POINTS]
+# how + a phrase that lacks a subject, or a fronted verb phrase. It asks for a clause that lacks a predicate. end: its last word
+front = lambda end: [(W(P, W(Q, 't')), lambda p: lambda q: q(lambda x: lambda g: p(x)({**g, END: end})))]
+is_ = [(W('s', Q), lambda x: lambda p: p(x))]
 quantifier = lambda q, name, i=None: [(Q, lambda p: lambda g: (q, p(lambda h: i or name)(add(g, i, 0, True) if i else g)))]
 
 
@@ -157,6 +162,13 @@ NAMES = {
 }
 
 
+# Ruys (2015), after Barss (1986) and Huang (1993): only high scope
+TRAPPED = {
+    'How likely to win is someone from New York': lambda t: [front(2), seem, verb('win', 2), is_, noun('from New York', 4, in_time=t)],
+    'See everyone, someone did': lambda t: [front(1), object_every('see', 'y', 1), is_, noun('person', 3, in_time=t)],
+}
+
+
 def failures(strict=False):
     """Differences from what choice.py is compared with, in scope alone. As there, 'seem some every' is not counted"""
     return {s: (r, set(OLD_REPORTED[s])) for s, ws in AGAIN.items() if OLD_REPORTED[s] is not None and (r := {x for x, _ in read(ws, strict)} - {'seem some every'}) != set(OLD_REPORTED[s])}
@@ -169,3 +181,5 @@ if __name__ == '__main__':
         for s, ws in {**AGAIN, **NAMES}.items():
             print(f"  {s:68} {'; '.join(f'{a or chr(45)} ({b})' for a, b in sorted(read(ws, strict))) or '*'}")
         print('  different from the reports:', failures(strict))
+    for s, ws in TRAPPED.items():
+        print(f"{s:45} {sorted({x for x, _ in read(ws(True))})}   if 'below' is only about scope: {sorted({x for x, _ in read(ws(False))})}")

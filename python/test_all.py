@@ -831,6 +831,10 @@ class Arrows(unittest.TestCase):
         self.assertEqual(names.read(names.NAMES[a]), {('some seem', 'here'), ('seem some', 'here')})
         for s, ws in names.NAMES.items():
             self.assertEqual(bool(names.read(ws)), not s.startswith('He '), s)
+        for s, ws in names.TRAPPED.items():
+            high = {'some seem' if 'likely' in s else 'some every'}
+            self.assertEqual({x for x, _ in names.read(ws(True))}, high)
+            self.assertLess(high, {x for x, _ in names.read(ws(False))})
 
     def test_choice(self):
         self.assertEqual(choice.failures(), [])
