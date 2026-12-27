@@ -3200,7 +3200,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`, with a key next to it; indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
