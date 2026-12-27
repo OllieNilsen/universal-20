@@ -334,7 +334,16 @@ This covers all the question words, factives perhaps, and none of the good cases
 **What this predicts.** If it is a matter of types, languages can differ, and there could be one where *How do you know whether John is allowed to behave?* is good. The Scandinavian languages are where to look, as embedded questions are easy to leave.
 
 - Christensen, Kizach and Nyvad (2013) found no clear difference between arguments and adjuncts in Danish. But their adjunct is *hvor* 'where' (*Hvor ved hun godt hvad man kan leje?*). A place is arguably an individual, and then it can be supposed. So this says nothing about manners. (Known from slides by Christensen and Nyvad, 2019, and the abstract. There is also an erratum, which I have not read.)
-- *To be asked,* with *hvordan* about the behaving: *Hvordan vet du ikke om Jon får lov til å oppføre seg?* against *Hvilket problem vet du ikke om Jon får lov til å løse?*
+- **Norwegian** (judgements by Øystein Nilsen, 27 December 2026), with *hvordan* about the behaving:
+
+| | |
+|---|---|
+| *Hvordan vet du ikke om Jon får lov til å oppføre seg?* | bad |
+| *Hvilket problem vet du ikke om Jon får lov til å løse?* | fine |
+
+This is the clearest pair so far. In English, the second one is only "better". Here it is fine, so neither tense nor the embedded question as such is a problem, and only the manner is. The modal does not help, as in English. (*Ikke* is in the main clause in both, so it is not what makes the difference.)
+
+It is what the split leads one to expect: *om* lets in a gap that is supposed, and does not pass on a manner. But it is not the language with *whether* passing on a manner that answer (3) allows for. If no such language is found, this speaks for (2) as something more than what each child happens to learn. Two related languages say little about that.
 
 ## Reading
 
