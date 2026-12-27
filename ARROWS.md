@@ -2845,6 +2845,28 @@ This agrees with the facts in Dobrovie-Sorin (2006), but the types were written 
 
 *Read:* Reinhart (1997), 6.1, 6.2, 6.4 and 6.5; Winter (1997), 3.3.4, 3.4.2, 3.5 and the part of 4.6 on binding; Schwarz (2001, long version), sections 1 to 4; Mirrazi (2025), 1 to 4. Not read: Kratzer (1998), Chierchia (2001), Schwarz (2011).
 
+**94. Condition C in the literature.** Øystein Nilsen suggests that Condition C is something more foundational, and asks for a search. This is about the literature. The proposal at the end is not implemented, and the paper has not been changed.
+
+*Where it comes from.*
+
+- *Reinhart (1983), Grodzinsky and Reinhart (1993):* a name is avoided if binding would give the same meaning. The draft assumes this.
+- *Schlenker (2005):* a description should not contain more than is needed (*Minimize Restrictors!*). A pronoun is a minimal description, so a name is redundant if its referent is already salient. The same principle excludes *the small American President*. It allows *He forced Peter to hire John's girlfriend*, where the name disambiguates. Schlenker argues that Reinhart's principle does not cover this.
+- *Bruening (a draft on left-to-right processing):* Schlenker's principle, with words processed from left to right. A referent is active when it is mentioned, until the phase that contains it is finished. This gives precedence together with command.
+- *Bruening (2019, a draft):* binding conditions also hold for coreference, against Reinhart.
+
+*Reconstruction.*
+
+- The correlation between low scope and Condition C (Romero, Fox) is disputed. Keine and Poole (2018) argue that in Hindi, low scope is possible without Condition C, but an opaque reading of the noun is not. Sharvit and Lechner have proposed the latter correlation (as cited by Keine and Poole).
+- Sternefeld (2001) and Ruys (2015) derive Fox's correlation without lower copies (also as cited there). The draft has to discuss these.
+- Experiments on questions disagree. Adger et al. (2017) and Bruening and Al Khalaf (2019) question the effect (as cited by Stockwell et al.). Stockwell et al. (2021) find it, with 223 speakers. I have found no experiment on raising.
+- Barker and Shan's book, which also has delayed evaluation, expects no Condition C effects under reconstruction, and takes the facts to be unsettled.
+
+*A proposal (mine, Claude's, not tested).* A name is bad if its referent is active when the noun phrase is interpreted. In *A student of David's seems to him to be at the party*, the noun is interpreted late on the low reading, when *him* has been heard. For the high reading, the set has to be known where f is closed (93), which is before *him*. This gives Fox's correlation without comparing derivations. It would mean that the noun is interpreted where f is closed, and not always where the phrase is used, as finding 93 has it.
+
+It also leaves room for a third case: the noun is interpreted early, and f is closed late. This is low scope with a transparent noun, and there should be no Condition C effect. This seems to be what Keine and Poole report for Hindi. For English, Fox does not report it, but he does not separate the two either, and four of his twelve speakers had no contrast.
+
+*Read:* Schlenker (2005), sections 1 and 2 and most of 3; Bruening's first draft, section 2; Bruening (2019), 1 and 2 in part; Keine and Poole (2018), section 3 and 4.2 in part; Stockwell et al. (2021) in part; Barker and Shan, 6.3. Not read: Sharvit, Lechner, Sternefeld, Ruys (2015), Romero, Adger et al., Bruening and Al Khalaf, Davis on Salish, and Lasnik on Thai and Vietnamese, where Condition C is said to be weaker.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
