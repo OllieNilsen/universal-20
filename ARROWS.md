@@ -3021,6 +3021,179 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 
 *Read:* K. R. Christensen (2005), *Quantifiers and Phases* (handout, Lund). Svenonius (2000) and Engels (2011) as in finding 83, not reread. Rögnvaldsson (1987) is only known through Christensen, since the copy could not be opened.
 
+**103. Quantifier movement in Icelandic, with whole sentences** (`python/icelandic_orders.py`). This was done independently of finding 102, and the condition below is essentially the one there. There are more examples here, and findings 104 and 105 derive most of the condition. Findings 79 to 86 left two things open: why a quantifier cannot follow a main verb that has moved, except as its own object, and how it can be low in its clause and still leave big clauses. Here the examples of Svenonius (2000) and Engels (2011) are derived with real words.
+
+> **Condition.** A quantifier can ask for a phrase that lacks an object, (o ⊸ P) ⊸ Q, where P is a nonfinite verb phrase. It cannot ask for a phrase that lacks a verb as well.
+
+*What it gives* (finding 106 changes the part about auxiliaries). A finite auxiliary takes the participle or infinitive, and leaves no missing verb behind. A finite main verb asks for a phrase that lacks it. So a quantifier is good after an auxiliary, and not after a main verb, unless it is the object of that verb:
+
+| After an auxiliary | After a main verb |
+|---|---|
+| *hefur ekkert sagt Sveini* 'has nothing said Svein' | \**sagði ekkert Sveini* |
+| *hefur mörg glös sett eitur í* 'has many glasses put poison in' | \**setti mörg glös eitur í* |
+| *hefur engum skipað henni að giftast* 'has nobody ordered her to marry' | \**skipaði henni engum að giftast* |
+| *hefur engan lofað að kyssa* 'has nobody promised to kiss' (Engels) | \**lofaði engan að kyssa* |
+| *þarft ekkert að segja* 'need nothing to say' | *las ekkert* 'read nothing' |
+
+> **Checked** for 46 judgements. Seven other orders of the same words are derived, with the finite verb first, and they are all ordinary sentences without quantifier movement.
+
+*For finding 102.* Two of its predictions are in the sources, and both come out right. Svenonius' (46c), *Hann hefur engum skipað henni að giftast*, is only '?', while (46d), with the finite verb in front, is out. Engels' (25b), \**Hún lofaði engan að kyssa*, is bad. Negative objects after a participle, which are out here, are out only as sentential negation, as finding 102 says.
+
+*The condition is replaced in finding 104,* where most of it follows from the types.
+
+*Compared with Svenonius.* He proposes that quantifier movement and case compete for one position when there is no auxiliary. That covers the same examples. Engels's pair shows that nothing has to stand in between the verb and the quantifier. The present account does not mention case, and the difference is one that we need anyway, between verbs that ask for a phrase that lacks them and auxiliaries that do not. It should also bear on parasitic gaps, which are bad after a main verb, but these have not been looked at.
+
+*Variation is in single entries.*
+
+- Faroese and some varieties of Jutlandic have *lofaði engan að kyssa* (Engels). There, a quantifier also takes an infinitive that lacks its object where the main verb is missing. This is the third type of finding 81. That no variety has this type without the others still does not follow.
+- Speakers who let quantifiers out of subjunctives have a complementizer, a subject and a subjunctive verb that pass on that an object is lacking.
+
+*The low position is not a problem any more.* Finding 85 had to say that infinitives under 'promise' and irrealis clauses have the same size. With finding 101, the question is only which words pass on. Quantifiers precede nonfinite auxiliaries (*mun mikið hafa viljað lesa*) and *að* (*þarft ekkert að segja*) in simple clauses. So these words pass on, and they are all that there is in *lofað að lesa*. Quantifiers do not precede subjects in simple clauses, or any adverb. So speakers have no evidence that the words of a subjunctive clause pass on, and this is where they differ. Infinitives are good for all speakers who move quantifiers at all.
+
+This also supports the prediction in section 8 of the empirical paper: the objects that leave infinitives are the ones that precede a nonfinite auxiliary without their verb.
+
+*A prediction.* An infinitive with an adverb or a negation of its own should not let a quantifier out, since quantifiers never precede adverbs: 'He has many books promised to read not', meant as 'He has promised not to read many books'. In Icelandic, the infinitive then precedes the negation (*lofaði að lesa ekki*). I have not found this in the literature, and it should be checked with a speaker, together with the sentence in finding 86.
+
+*What is stipulated.*
+
+- The condition. It fits finding 80, where a phrase that lacks something does not itself fill the place of a missing verb, but it is not derived from it.
+- Nonfinite verbs do not ask for a phrase with a moved quantifier, so the quantifier is above all of them (\**mun hafa mikið viljað lesa*).
+- Negative objects are not o. Only definite objects shift over adverbs.
+- Why no speaker lets quantifiers out of indicatives. The entry is the same as for subjunctives, on another verb form. Finding 86 is about this.
+
+*Not covered:* subjects of the lower clause, clauses with an adverb in the infinitive, verb movement inside infinitives, \**tala um engan* and pied-piping, small clauses, noun phrases, and meaning. The examples were known when the types were written, and some words have been replaced by others of the same kind.
+
+*Read:* Svenonius (2000) and Engels (2011), as for finding 83. Section 2 of Svenonius, on scope, only in part.
+
+**104. The condition of finding 103 from types and AK** (`python/one_type.py`). Finding 103 says that a quantifier can ask for a phrase that lacks an object, but not for one that lacks a verb as well. That is too complex, and also too strong. One half of it follows from types that are simpler than the ones used there, and the other half is variation.
+
+*The types.* What a verb in front leaves behind is now a phrase that lacks a word of the verb's own type, v, and not an invented atom. All verbs in front are (v ⊸ Y) ⊸ F.
+
+| Word | Type | v |
+|---|---|---|
+| *sagði* 'said' | (v ⊸ Y) ⊸ F | D ⊸ (O ⊸ fin) |
+| *talaði* 'spoke' | (v ⊸ Y) ⊸ F | PP ⊸ fin |
+| *Sveini*, after a verb in front | (y ⊸ Y) ⊸ ((D ⊸ y) ⊸ Y) | |
+| *við* 'with', after a verb in front | O ⊸ ((PP ⊸ fin) ⊸ fin) | |
+| *ekkert* 'nothing' | (O ⊸ X) ⊸ X′ | |
+
+Noun phrases are lifted, as *Ola* in *Jeg så ikke Ola*, and quantifiers have this type too.
+
+*What follows.* A phrase that lacks two things lacks them in an order.
+
+- *Sveini* takes the place of the missing verb with its argument filled, which leaves v ⊸ (O ⊸ fin). The verb is lacking first, and the object after it, since the object is the verb's.
+- *ekkert* needs O ⊸ (v ⊸ …), with the object first. AK cannot change the order, so \**sagði ekkert Sveini* is out.
+- With *við*, the object is the preposition's, and it does come first: O ⊸ (v ⊸ fin). So *talaði engan við* can be derived if X can be v ⊸ fin. The same goes for infinitives, as in *lofaði engan að kyssa*.
+- After an auxiliary, there is no missing verb, and *hefur ekkert sagt Sveini* is good.
+
+> **Result** (made more precise in finding 105). When the main verb is in front, a quantifier can never cross another argument of the verb, whatever X is. It can cross a preposition or an infinitive if X can be a phrase that lacks a verb of that kind, and this can vary.
+
+*This is what Engels (2011) finds* (her table 5, for eight groups of speakers of Scandinavian):
+
+| Crossing, with the main verb in front | Groups that allow it |
+|---|---|
+| an indirect object | none |
+| a preposition | West Jutlandic (both groups), Icelandic |
+| an infinitive | West Jutlandic (one group), Faroese |
+
+In finding 103, the preposition was excluded for everybody, but *Ég talaði engan við* is only '?' for Svenonius. So the condition was wrong there, and the types are better.
+
+> **Checked** for 52 judgements, with X = v ⊸ fin for prepositions only (Icelandic). The four ways of choosing between prepositions and infinitives give the four patterns. If X can be a phrase that lacks any of the seven verb types used, \**sagði ekkert Sveini*, \**setti mörg glös eitur í*, \**talaði ekkert við hann um* and \**skipaði engum henni að kyssa* are still out.
+
+*What it depends on.*
+
+- Noun phrases do not pass on that an object is lacking (finding 105: this is not needed). If *Sveini* could also be O ⊸ (v ⊸ fin), the bad order would be derived. All other words that pass this on take the phrase with the gap as their own argument: verbs, prepositions, *að*. Noun phrases do not.
+- A verb asks for its indirect object first. This is just the base order.
+
+*What is still stipulated.* Which X a variety has, here that Icelandic has prepositions and not infinitives; that quantifiers are below adverbs and nonfinite verbs, while definite objects can be above them, and bare nouns above nothing; that a variety with X = v ⊸ fin also has nonfinite X (Engels' other generalisation); and that indicatives let nothing out.
+
+*Not sure:* *setti bókina ekkert í* 'put the book nothing in' is derived, with an object that shifts by itself and a quantifier out of the PP. Svenonius' (43e) is bad with a bare noun, *eitur*, which cannot shift for us. He expects the definite one to be bad too, but does not give it.
+
+*Read:* Engels (2011), sections 2.2 to 2.4 and table 5.
+
+**105. Noun phrases may pass on** (`python/one_type.py`). Finding 104 assumed that noun phrases do not pass on that an object is lacking. The aim was to derive this, but it turns out that it is not needed.
+
+*Two ways to make types.* The words here have a basic type, and types that are made from it by lifting, A to (A ⊸ Y) ⊸ Y (also with a rest, as in finding 104), and by passing on, A ⊸ B to (c ⊸ A) ⊸ (c ⊸ B). So let noun phrases have all of these, like other words.
+
+> **Observation.** Lifting and passing on always give a type that asks for a functor first. A noun phrase is basically an atom. So it never gets a type that asks for an object first, and never is o ⊸ (v ⊸ fin) by itself.
+
+*Why this is enough for \**sagði ekkert Sveini*.* If *Sveini* passes on that an object is lacking, it asks for a phrase that lacks the object. But nothing follows *Sveini*. The only word that asks for the object is *sagði*, and it is in front. In AK, nothing can be made from no words. In *hefur ekkert sagt Sveini*, on the other hand, *sagt* follows. In general:
+
+> The phrase that a quantifier asks for has to contain the word that asks for the object.
+
+This also covers *talaði engan við* and *lofaði engan að kyssa*, where that word is *við* or *kyssa*.
+
+*What now depends on the variety.* In \**setti mörg glös eitur í*, \**talaði ekkert við hann um* and \**skipaði henni engum að kyssa*, the word that asks for the object does follow. If noun phrases pass on, the first two are out only if X does not include phrases that lack the verb in question. So:
+
+| | Noun phrases do not pass on | Noun phrases pass on |
+|---|---|---|
+| X as in Icelandic, only v = PP ⊸ fin | all 52 judgements right | all 52 judgements right |
+| X with every v | *Sveini*, *eitur í*, *við hann um* and *engum henni að* still out | only \**sagði ekkert Sveini* still out |
+
+So finding 104 claimed too much. That a quantifier does not cross an indirect object with the verb in front is derived for all varieties. That it does not cross other noun phrases or prepositional phrases is derived for Icelandic from its X, and other varieties are possible in principle. Engels does not test these.
+
+> **Checked** with the 52 judgements, and with every X for the indirect object. No type made by up to three steps of lifting and passing on asks for an atom first.
+
+*AK is needed for this.* In linear logic with hypothetical reasoning, *Sveini*, D, does have the type o ⊸ (v ⊸ fin): assume an object and the verb, and give them all to the verb. So \**sagði ekkert Sveini* would be derived there. This is worth remembering for A-bar movement, which does cross indirect objects with the verb in front, and which gets a separate treatment with hypothetical reasoning.
+
+*Still an assumption:* that lifting and passing on are the only ways to make types. A lexicon could list o ⊸ (v ⊸ fin) for a noun phrase. It would then be the type of a phrase with a gap for something that no word in the phrase asks for.
+
+**106. Scope in Icelandic** (`python/icelandic_scope.py`). Svenonius (2000) says that quantifier movement in Icelandic is quantifier raising that can be heard. So where a quantifier is, and what its type is, should tell us its scope. Here the words have meanings, and the readings are computed from the derivations.
+
+*Two kinds of noun phrases,* from the raising paper (findings 93 and 95):
+
+| | Type | Scope |
+|---|---|---|
+| Individual: *bókina*, and indefinites like *margar bækur* as f(books) | o, or lifted from o | f can be closed anywhere above the place where the phrase is |
+| Quantifier: *ekkert*, *hverju vitni*, and *margar bækur* when it has moved | asks, (o ⊸ X) ⊸ X′ | where it asks, and nowhere else |
+
+A quantifier after a participle is asked for by the participle, and has scope just above that verb. A moved one asks for a phrase that lacks its object and a verb, o ⊸ (v ⊸ fin), as in finding 104.
+
+*Finite auxiliaries are now like other verbs in front,* and leave a missing verb behind. In finding 103, they did not, but scope shows that they do: *getum engum lögreglumönnum boðið* 'can no policemen invite' means that we cannot, although 'can' comes first. This also makes things simpler. A moved quantifier always asks for a phrase that lacks a verb, and a variety chooses which verbs. That it is above all nonfinite verbs (\**mun hafa mikið viljað lesa*) was a separate stipulation in finding 103, and now follows from the type.
+
+*Result* (Svenonius' numbers; glosses in the word order of Icelandic):
+
+| | | Reported and derived |
+|---|---|---|
+| 51b | has wanted read many books | many > want, want > many |
+| 54a | has many books wanted read | many > want |
+| 27a | has wanted that he could bought many | many > want, want > many |
+| 54b | has wanted that he could many bought | want > many |
+| 54c | has many wanted that he could bought (some speakers) | many > want |
+| 53a | has shown every witness some pictures | both |
+| 53b | has some pictures shown every witness | some > every |
+| 53c | has every witness shown some pictures | both |
+| 52a, b | read not three books; read three books not | both; three > not |
+| 56a | has various nothing said | various > no |
+| 37c, 39c | can nobody invited; need nothing to say | no > can; no > need |
+
+> **Checked** for 14 sentences with readings and 12 with word order only. The types were written with the facts known.
+
+*What follows, and what Svenonius has to say about it.*
+
+- Movement fixes scope, because a moved phrase is a quantifier. Unmoved indefinites are free, because they are individuals. So there is no need for two registers, one with silent movement and one without, which is his proposal. He mentions the other way out himself for (53c), with a reference to Reinhart.
+- Only quantified phrases move, and not definites or bare plurals. The type of a moved phrase, (o ⊸ X) ⊸ X′, cannot be made by lifting an o, since what it gives is not what it asks for. A definite object is only an o. This was stated before.
+- *Every witness* in (53b) can only have low scope. Svenonius leaves open how it is interpreted. Here, the participle asks for it.
+
+*Negative objects after a participle* were simply out in finding 103. Now they are in, with low scope only: *hef fengið engin stig* 'I scored zero points', and not 'I have not received any' (Christensen 2005). Svenonius says the same about Norwegian: *Russerne har valgt ingen* only has narrow scope, and *Jeg har kysst ingen* is odd because that meaning is. So Norwegian has the quantifier that the participle asks for, and accepts no missing auxiliary. The bad order follows from the scope that sentential negation needs.
+
+*One more entry for Icelandic.* Before the participle, *engin stig* has both readings, but in Danish only the high one (Christensen). An entry (o ⊸ part) ⊸ ((part ⊸ fin) ⊸ q), with scope below the auxiliary, gives this. The order is the same, and nothing else in the table changes, except that 37c and 39c get a second reading. It may be needed for (54b) too: Svenonius' gloss, 'that the number could be high', suggests can > many, and without this entry, we only get many > can.
+
+*Predictions* (not found in the sources, for a speaker of Icelandic):
+
+1. *Few*, *no* and *every* are not individuals. In *Hann hefur viljað lesa fáar bækur*, only want > few should be possible, unlike with *margar*.
+2. *Many* cannot move out of an indicative clause, but should have high scope from inside it, in *Hún hefur lengi vitað að hann getur keypt margt*.
+
+*Problems.*
+
+- \**höfum hverju vitni nokkrar myndir sýnt* (55b) is derived. Svenonius gives it as bad, but *hef ýmsum ekkert sagt* as good, with two moved phrases in the same order. I see no difference that the types could use.
+- English and Finland Swedish have both readings for negative objects after the participle. The participle's quantifier only gives the low one, so they need another type.
+- Definite objects and *three books* shift over adverbs, but *few books* does not (50b). Individuals do and quantifiers do not, which fits, but the numeral is from another example, and *margar bækur* has not been checked.
+- This does not explain why nothing moves out of indicatives.
+- *Kysst har jeg ingen*, with high scope, has a fronted participle, and is left out with the rest of A-bar movement.
+
+*Read:* Svenonius (2000), all of section 2, and *On Object Shift, Scrambling, and the PIC*, sections 1 and 2; Christensen (2005), section 2.3.5; Engels (2011), notes 1 and 12. She has narrow scope for *lovet ingen kager at købe* 'promised no cakes to buy' in Danish, with the negative object inside the infinitive, as for (54b).
+
 **107. Raising out of finite clauses.** Finding 99 says that such raising needs a word like *that* which passes on a missing subject. The literature (hyperraising) shows that there are such words, and that it varies word by word.
 
 | | Across a complementizer | Without one | Source |
@@ -3052,7 +3225,7 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** Finding 102. Open: three predictions for speakers of Icelandic, and whether objects can wait mainly in languages where they precede the verb.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
