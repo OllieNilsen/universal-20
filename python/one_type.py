@@ -80,7 +80,7 @@ def lexicon(across, long=False):
     put('sagt skilað', [W(D, W(O, part))])
     put('sett', [W(O, t) for t in on(PP, part)])
     put('talað', on(PP, part) + [W(PP, t) for t in on(PP, part)])
-    put('í við um', [W(O, PP), W(O, W(W(PP, fin), fin)), W(O, W(W(PP, W(PP, fin)), W(PP, fin)))])
+    put('í við um', [W(O, PP), W(O, W(W(PP, fin), fin)), W(O, W(W(PP, W(PP, fin)), W(PP, fin))), W(O, W(W(W(PP, fin), fin), W(W(PP, W(PP, fin)), fin)))])
     put('talaði', in_front(PP, PP))
     put('vitað', [W(CP, part)])
     for w, frame in (('las', (O,)), ('sagði', (D, O)), ('setti', (O, PP)), ('lofaði', (at,)), ('skipaði', (D, at)), ('talaði', (PP,))):
@@ -91,11 +91,34 @@ def lexicon(across, long=False):
     return out
 
 
-table = lru_cache(None)(lambda across, long: lexicon(across, long))
+def passing(types):
+    """Finding 104. The types with which these words pass on that an object is lacking. An atom is ('x', name) under 'x', and has nothing to pass on"""
+    return [W(W(O, t[0]), W(O, t[1])) for t in types if t[0] != 'x']
 
 
-def good(string, across=('pp',), long=False):
-    lex = table(across, long)
+@lru_cache(None)
+def table(across, long, free=False):
+    """free: noun phrases and prepositional phrases pass on as well"""
+    out = lexicon(across, long)
+    if free:
+        for w in 'bókina grjótinu hann eitur orð grjóti Jóni Sveini henni'.split():
+            out[w] = out[w] + passing(out[w])
+        for w in 'í við um'.split():
+            out[w] = out[w] + [W(O, t) for t in passing([t[1] for t in out[w] if t[0] == O])]
+    return out
+
+
+def closure(steps):
+    """What lifting and passing on make of an indirect object. Passing on is only for functors"""
+    atoms = [O, D, fin]
+    goals, out = atoms + [W(O, fin), W(D, W(O, fin))], {D}
+    for _ in range(steps):
+        out = out | {W(W(t, y), y) for t in out for y in goals} | {W(W(c, t[0]), W(c, t[1])) for t in out if t != D for c in goals}
+    return out - {D}, atoms
+
+
+def good(string, across=('pp',), long=False, free=False):
+    lex = table(across, long, free)
     return any(strict(ws, F) for ws in product(*[lex[w] for w in string.split()]))
 
 
@@ -116,6 +139,10 @@ def failures():
     wrong = [d for d in DATA if good(d[2]) != d[1]]
     wrong += [('long',) + d for d in DATA if d[0] in ('27a', '27b', '27c', '28b', '28c', '26b', '25b') and good(d[2], long=True) != (d[1] or d[0] == '27c')]
     wrong += [s for s in NEVER if good(s, ('pp', 'at', 'all'))]
+    wrong += [('free',) + d for d in DATA if good(d[2], free=True) != d[1]]
+    wrong += [('free', x) for x in ((), ('pp',), ('at',), ('pp', 'at'), ('all',)) if good(CROSS['io'], x, free=True)]
+    types, atoms = closure(3)
+    wrong += [t for t in types if t[0] in atoms]
     return wrong + [(x, crosses(x)) for x in ((), ('pp',), ('at',), ('pp', 'at')) if crosses(x) != set(x)]
 
 
@@ -129,4 +156,5 @@ if __name__ == '__main__':
     for x in ((), ('pp',), ('at',), ('pp', 'at')):
         print('a missing verb with', x or 'nothing', '-> crosses', crosses(x) or 'nothing')
     print('with every missing verb -> crosses', crosses(('all',)), '; still out:', *[s for s in NEVER if not good(s, ('pp', 'at', 'all'))], sep='  ')
+    print('and if noun phrases pass on as well:', *[s for s in NEVER if not good(s, ('pp', 'at', 'all'), free=True)], sep='  ')
     print('other orders that are derived:', *more(), sep='\n   ')
