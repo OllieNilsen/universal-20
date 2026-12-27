@@ -2078,7 +2078,7 @@ The second only composes the first with what comes later. So passing on adds not
 
 This is also enough if objects can have scope over the subject. Shan and Barker (2006) derive crossover from evaluation from left to right, and this is the same idea. It fits our system, where the listener hears one word at a time: when a pronoun is heard, there has to be something for it to refer to. But it is a condition on meanings here, and it is not derived from the rules.
 
-*A known problem for order.* In *His mother, every man loves*, the pronoun comes first and can still be bound. With the condition as it is, this is excluded. It has not been tried. The same question arises for fronted phrases with *sin*.
+*The condition is corrected in finding 90.* *A known problem for order.* In *His mother, every man loves*, the pronoun comes first and can still be bound. With the condition as it is, this is excluded. It has not been tried. The same question arises for fronted phrases with *sin*.
 
 *Exceptions.* For *Every man believes that no man praised him*, the program leaves each man out of *no man* when it is about him. Jacobson notes this for her own account, and does not know if it is right. It follows from leaving out people for whom the meaning is not defined.
 
@@ -2750,7 +2750,204 @@ So the ban on 2-1-3 is not a fact about what we find. It is about what we find a
 
 *Read:* Ackema and Neeleman, sections 1, 2 in part and 6; Van Craenenbroeck et al., sections 2 to 4 in part and the notes cited.
 
-**100. Level embedding for objects, when verbs pass on** (`python/leaving.py`). (Findings 90 to 99 are on the branch of the raising paper.) Finding 99 improves on finding 73: verbs can pass on, and what matters is which words inside the lower clause do. It was only tested for subjects. Here it is tested for objects, with verbs that take phrases of every size and always pass on.
+**90. Raising without movement, and the arguments that it is movement** (`python/raising.py`). Findings 70 and 72 have the passive and control without movement. Can raising be done in the same way, and what about reconstruction?
+
+*The types.* *Seem* takes a phrase that lacks a subject, and gives one that lacks a subject. In other words, it passes on. What is passed on can be a person (s), or a quantifier, (s ⊸ t) ⊸ t. A subject can ask for a phrase that lacks a person, and an indefinite can also ask for one that lacks a quantifier.
+
+| Lacking | *Someone seems to win* |
+|---|---|
+| a person | some(x, seem(win(x))) |
+| a quantifier | seem(some(x, win(x))) |
+
+This is what is called semantic reconstruction (Cresti 1995, Rullmann 1995), with passing on in place of a trace of a higher type. With two raising verbs, the scope between them needs one more entry, (s ⊸ t) ⊸ (((s ⊸ t) ⊸ t) ⊸ t).
+
+*Binding and scope go together.* In *At least one soldier seems to himself to be likely to die in every battle* (Fox 1999), the subject only has high scope. This follows, as *himself* asks for a phrase that lacks a person.
+
+*Finding 69 has to be corrected.* It says that a quantifier only binds pronouns that come after it. But Fox gives *Someone from his class seems to every professor to be a genius* as good with *his* bound, and ??*Someone from his class shouted to every professor to be careful* as marginal. The new condition is:
+
+> A quantifier only binds a pronoun if it is heard before the phrase with the pronoun is used.
+
+A quantifier that is lacking is used by the lower verb, and this comes after *every professor*. *Shout* uses its subject itself, and it comes before. So the contrast is derived, and the bound reading only has low scope. The program also has *Someone from his class praised everyone* and *Someone from his class seems to have praised everyone*, both without the bound reading. The second is a prediction, and I have no report of it. The condition should also help with *His mother, every man loves* (69), but this has not been tried.
+
+*Condition C.* Fox's argument against semantic reconstruction is that *A student of David's seems to him to be at the party* only has high scope. Our types derive low scope too, and there is no Condition C here. One possible way out is Reinhart's Rule I: a name is out where a bound pronoun would mean the same. With the new condition, *A student of his seems to David …* has *his* bound by *David* with low scope only. So the name would be excluded with low scope only, which is the correlation. Fox (n. 13) mentions this idea, from Chierchia and Sharvit, and doubts that it extends to plain low scope. Here the two are the same mechanism. But Rule I is assumed and not derived, and nothing in the program implements it. The judgement is not solid either: 8 of 12 speakers had the contrast (Fox, n. 36).
+
+*Older claims about reconstruction.*
+
+- May (1977): *Some politician is likely to address John's constituency* is ambiguous, from lowering. Later, this became the choice of a lower copy.
+- But low scope is much less general than this predicts. Partee (1971) notes that *Nobody is certain to pass the test* does not mean that it is certain that nobody will. Lasnik (1998, 2019) adds *every* and *no* with several predicates, and says that lowering is blocked with basically everything but indefinites. Chomsky (1995) notes that *everyone seems not to be there yet* lacks the reading with negation above *everyone*, and concludes that A-chains do not reconstruct.
+- For us, this is good news. If only indefinites have the second type, it is a property of words. If raising is movement that leaves a copy, the restriction is unexpected. But it is stated here, and not derived.
+
+*Other arguments that raising is movement:*
+
+| Argument | Here |
+|---|---|
+| *There* and idioms: *There is certain to be an argument over that* (Partee 1971), *The cat is quite likely to be out of the bag* (Lasnik) | Passing on. *Seem* asks nothing of what is lacking. *There* is in the program, idioms are not |
+| Floated quantifiers: *The girls seem all to like chocolate* (Sportiche 1988, example from Johnson) | *All* can be an adverb that takes a phrase that lacks a subject, a known alternative. Sportiche's account has a problem with \**The kids were praised all*. Not tried |
+| A subject that binds into the matrix clause, such as *seems to himself* | Derived, see above |
+| Case and the subject position: *she* gets nominative from *seems* and its role from the lower predicate | Nothing to explain, if the lower predicate only says that a subject is lacking. Case is not covered |
+| Dative *si*: \**Gianni si è stato affidato*, \**Gianni si sembra non fare il suo dovere*, but *Gianni è stato affidato a se stesso* (Kayne 1975, Burzio 1986, Rizzi 1986) | **Not derived.** See below |
+
+*Dative* si *is the real problem.* It cannot be bound by the subject of a passive or a raising verb. For Rizzi, this is since *si* comes between the subject and its trace. Here, a passive that lacks a dative and a subject has the same type as an active verb that does, so *si* can apply to it. The types do not say where a subject comes from, and *si* seems to care. But Rizzi's account has problems too: Romanian *îsi* is good with passives, though not with raising verbs. Dobrovie-Sorin (2006) proposes that *si* applies in the lexicon, before the passive. This is close to what we want: an operation on verbs that has to come before other operations. With *seem*, the distinction in finding 65, between an argument of the verb's own and something that is passed on, may be enough. None of this has been worked out.
+
+*Not covered:* sentences where the subject comes last. *Seems to win someone* is derived with these types, as nothing says that the subject has to ask.
+
+*Read:* Fox (1999), sections 1, 3, 4 and 7; Lasnik (2019), a handout, from which May, Partee, Chomsky and Lasnik (1998) are cited; Dobrovie-Sorin (2006), *The SE-anaphor and its role in argument realization*, section 2.2, from which Kayne, Burzio and Rizzi are cited; Johnson, *Transformational Grammar*, on quantifier float, from which Sportiche is cited; Ruys (2011), *Semantic reconstruction and the interpretation of chains*, sections 1 to 3 in part. *Not read:* Sauerland and Elbourne (2002), *Total reconstruction, PF movement, and derivational order*; Boeckx (2001), *Scope reconstruction and A-movement*; Jacobson (1990), *Raising as function composition*; Barss (1986); Belletti and Rizzi (1988).
+
+**91. The arguments from derived subjects** (`python/derived_subjects.py`). Finding 90 left idioms, floated quantifiers and dative *si* open.
+
+*Idioms.* If *the cat* as a part of an idiom has a type of its own, *likely* passes it on, and *try* does not, as it needs its subject.
+
+*Floated* all. With the type of an adverb, (s ⊸ t) ⊸ (s ⊸ t), *The girls seem all to like chocolate* is derived. \**The kids were praised all* is not, since *praised* is a functor and cannot be kept until *all* comes. It has to be stated that the verb phrase does not ask for *all*, as it does for some adverbs.
+
+*Dative* si. Let e be the external argument of a verb, and s a subject, wherever it comes from. Passives, raising verbs and adjectives only lack an s.
+
+| | Asks for | Active | Passive | Adjective | Raising |
+|---|---|---|---|---|---|
+| *si* | d ⊸ (e ⊸ t) | yes | no | no | no |
+| Romanian *îşi* | d ⊸ (s ⊸ t) | yes | yes | yes | no |
+| *herself* | the same, and with a complement lacking too | yes | yes | yes | yes |
+
+This agrees with the facts in Dobrovie-Sorin (2006), but the types were written with these known. *Si* is then a voice, like the passive (70). Finding 70 had one type for reflexives and passives with s only, and that is too simple for *si*.
+
+**92. Raising and Reinhart and Reuland (1993)** (`python/derived_subjects.py`). Øystein Nilsen asks for a connection to a proper theory of binding, and prefers this one. It was compared to our types in finding 65, but not for raising.
+
+- *Two kinds of predicates.* For them, the subject of *seem* belongs to the syntactic predicate of *seem* and not to the semantic one. Condition A is about the first, and Condition B about the second. For us, the first is what the type says is lacking, and the second is what the meaning applies to. They differ whenever something is passed on.
+- *Si.* In note 43, they say that \**Gianni si sembra …* is not about chains. *Si* affects the argument structure of the verb, and *sembrare* has no external argument. This is finding 91, so that is not new.
+- *Condition B* is a condition on the meaning of the verb (Jacobson, 67). It allows \**Lucie seems to her to be beyond suspicion* with *her* as Lucie, since Lucie is not an argument of *seem* in the meaning. They have the Chain Condition for such cases (this application of it is my inference). For us, it is the condition in the pronoun from finding 67: it is not the subject of what it takes. This excludes the sentence, as it is about the type. So the two places for the condition in finding 67 match their two conditions. English must then have the second one too, for verbs, where finding 67 only had it in the word.
+- *Condition C* does not exist for them. They refer to Reinhart (1983) and Grodzinsky and Reinhart (1993), which is the way out in finding 90. But it compares derivations, and finding 67 follows Jacobson in avoiding this.
+
+*A problem for finding 90.* Fox also has *His father seems to every boy to be a genius* with *his* bound. The subject is not an indefinite, so it should not be able to be passed on as a quantifier. *Solved in finding 93.*
+
+*Read:* Reinhart and Reuland (1993), section 4, 5.1.2 in part, 6.2 and the start of 6.3, for this. Reinhart and Siloni (2005) not yet.
+
+**93. Choice functions** (`python/choice.py`). Øystein Nilsen asks whether choice functions for indefinites (Reinhart 1997 and others) are relevant. They are, and they replace a part of finding 90.
+
+*The idea.* An indefinite is an individual that is picked out by a function, f(student), so it has the type s, like a name. What has scope is that there is such an f. A raising verb then only passes on s. The second types for quantifiers in finding 90, and the extra one for scope between two raising verbs, are not needed.
+
+*Conditions.*
+
+- The noun is interpreted where the phrase is used, as in finding 90.
+- The f can be closed around a phrase that lacks at most a subject, or by a verb that uses the phrase. This is my formulation. For Reinhart, it is anywhere.
+- Nothing between f and its closure binds into the noun. This is from Schwarz (2001), who needs it for *No candidate submitted a paper he had written*.
+
+*Results.* All the scope and binding facts from Fox (1999) and Lasnik (2019) that we had come out.
+
+- *Every* and *no* only have high scope, as they are not individuals. They are functors and cannot be kept, so no verb can ask for them. In finding 90, this was stated.
+- *His father seems to every boy to be a genius* is no longer a problem. *His father* is an individual, and it is used after *every boy*.
+- *Seems to himself* only has high scope, since f is also in an argument of *seem*.
+- In *A student of his seems to David to be at the party*, *his* can be bound only with low scope. This is what we need for Condition C, and it depends on the condition from Schwarz. Without it, *his* can be bound on both readings (checked).
+
+*Problems.*
+
+- *At least one soldier* has low scope in Fox's example, but does not have scope out of islands, and Reinhart does not count modified numerals.
+- Schwarz notes that with this condition, choice functions do little that a quantifier with free scope does not. For us, the difference is in the type.
+- *A certain* does not obey the condition.
+
+*Read:* Reinhart (1997), 6.1, 6.2, 6.4 and 6.5; Winter (1997), 3.3.4, 3.4.2, 3.5 and the part of 4.6 on binding; Schwarz (2001, long version), sections 1 to 4; Mirrazi (2025), 1 to 4. Not read: Kratzer (1998), Chierchia (2001), Schwarz (2011).
+
+**94. Condition C in the literature.** Øystein Nilsen suggests that Condition C is something more foundational, and asks for a search. This is about the literature. The proposal at the end is not implemented, and the paper has not been changed.
+
+*Where it comes from.*
+
+- *Reinhart (1983), Grodzinsky and Reinhart (1993):* a name is avoided if binding would give the same meaning. The draft assumes this.
+- *Schlenker (2005):* a description should not contain more than is needed (*Minimize Restrictors!*). A pronoun is a minimal description, so a name is redundant if its referent is already salient. The same principle excludes *the small American President*. It allows *He forced Peter to hire John's girlfriend*, where the name disambiguates. Schlenker argues that Reinhart's principle does not cover this.
+- *Bruening (a draft on left-to-right processing):* Schlenker's principle, with words processed from left to right. A referent is active when it is mentioned, until the phase that contains it is finished. This gives precedence together with command.
+- *Bruening (2019, a draft):* binding conditions also hold for coreference, against Reinhart.
+
+*Reconstruction.*
+
+- The correlation between low scope and Condition C (Romero, Fox) is disputed. Keine and Poole (2018) argue that in Hindi, low scope is possible without Condition C, but an opaque reading of the noun is not. Sharvit and Lechner have proposed the latter correlation (as cited by Keine and Poole).
+- Sternefeld (2001) and Ruys (2015) derive Fox's correlation without lower copies (also as cited there). The draft has to discuss these.
+- Experiments on questions disagree. Adger et al. (2017) and Bruening and Al Khalaf (2019) question the effect (as cited by Stockwell et al.). Stockwell et al. (2021) find it, with 223 speakers. I have found no experiment on raising.
+- Barker and Shan's book, which also has delayed evaluation, expects no Condition C effects under reconstruction, and takes the facts to be unsettled.
+
+*A proposal (mine, Claude's, not tested).* A name is bad if its referent is active when the noun phrase is interpreted. In *A student of David's seems to him to be at the party*, the noun is interpreted late on the low reading, when *him* has been heard. For the high reading, the set has to be known where f is closed (93), which is before *him*. This gives Fox's correlation without comparing derivations. It would mean that the noun is interpreted where f is closed, and not always where the phrase is used, as finding 93 has it.
+
+It also leaves room for a third case: the noun is interpreted early, and f is closed late. This is low scope with a transparent noun, and there should be no Condition C effect. This seems to be what Keine and Poole report for Hindi. For English, Fox does not report it, but he does not separate the two either, and four of his twelve speakers had no contrast.
+
+*Read:* Schlenker (2005), sections 1 and 2 and most of 3; Bruening's first draft, section 2; Bruening (2019), 1 and 2 in part; Keine and Poole (2018), section 3 and 4.2 in part; Stockwell et al. (2021) in part; Barker and Shan, 6.3. Not read: Sharvit, Lechner, Sternefeld, Ruys (2015), Romero, Adger et al., Bruening and Al Khalaf, Davis on Salish, and Lasnik on Thai and Vietnamese, where Condition C is said to be weaker.
+
+**95. Condition C and integrity from when a noun is interpreted.** `names.py` tests the proposal in finding 94, and the Condition C section of `paper/raising.tex` has been rewritten around Schlenker (2005).
+
+- *Condition (Claude's formulation):* a noun is interpreted at some point from where its phrase is heard until the phrase is used, and not below the point where its f is closed. Pronouns, names and the world depend on the context at that point.
+- *Names (Schlenker):* a name is bad if its referent is already in the context.
+
+*Results.* Integrity and the time condition of finding 93 no longer have to be stated. The program gives the reported scopes for all the sentences of `choice.py`. This replaces what finding 93 says, that the noun is always interpreted where the phrase is used.
+
+*A student of David's seems to him to be at the party:* low scope is possible only if the noun is interpreted early, that is, if it is transparent. If the noun has to be interpreted exactly where f is closed (*strict*), low scope is excluded, as Fox reports. Without *strict*, we get the pattern that Sharvit, Lechner, and Keine and Poole report, where Condition C goes with opacity. Fox does not separate the two, so this is open.
+
+*He praised a student of David's* is bad with high scope as well, since the noun cannot be interpreted before it is heard. This answers an objection in Fox (n. 13).
+
+*Problems.*
+
+- In questions (*Which picture of Harry did he frame?*), the noun can be interpreted early, so there should be no effect. Stockwell et al. (2021) find one.
+- If *his* is bound in *Someone from his class seems to every professor to be a genius*, the noun should be opaque. No judgement, and it may be wrong.
+- Names that disambiguate, epithets and differences between languages are not in the program.
+
+**96. Trapped subjects.** *How likely to win is someone from New York?* has only high scope (Barss 1986; here from Ruys 2011). This is an argument for movement, since the subject no longer c-commands the lower position. It was missing from the raising paper, and is now argument 5.
+
+*Test* (`names.py`, `TRAPPED`). If *f* only has to be closed above the noun, low scope is derived, which is wrong. It is not derived if *f* can only be closed around a phrase when the indefinite has been heard before the phrase is over. The same goes for *See everyone, someone did* (Huang 1993, from Ruys). All earlier results are as before.
+
+So the condition in finding 95 gets a third part: the noun is interpreted no later than the end of the phrase that f is closed around. The fronted phrase simply lacks a subject, so there is no unbound trace, which is a problem for other semantic accounts according to Ruys.
+
+*A prediction that could be wrong:* order matters and not c-command. A subject that follows the whole predicate without fronting, as in languages where subjects come last, should have only high scope. Not checked.
+
+*Not read:* Barss, Huang, Sauerland and Elbourne (2002), and van de Koot (2004, the site breaks the connection).
+
+**97. Raising in the Ask-or-Keep calculus.** Øystein Nilsen wants the syntax of the raising paper to be cast in AK. The draft had the types, but not the rules. `ak_raising.py` has the rules of the formal paper and nothing else, apart from Domain (noun phrases are single words here). All constructions in the paper are derived, and the bad ones are not.
+
+- *Subjects.* *She* and *someone* are atoms, s, and are kept. *She seems to win* uses the subject once, when *seem to win* is complete.
+- *Quantifiers and scope.* To have low scope, a subject has to wait, and nothing waits that can act. *Every coin* is a functor and has to ask at once. An indefinite with low scope has to be an atom, and this is what choice functions make possible. So Lasnik's generalization follows from the principle behind word order.
+- *Time.* The points mentioned in findings 95 and 96 are those of the derivation: heard (Hear), waiting (Keep), used (Ask).
+- *Words after the verb.* *Herself* and *every battle* are functors, so a verb before them has to ask for their type. This is in the lexicon, as there is no lifting.
+
+*Too much is derived:* with s as an atom, *seem win she* is possible, and so is a subject before *how*. The first is a possible order for some languages, and English has to exclude it. The second is about questions, which the formal paper does not cover. When and where f is closed belongs to the meaning and not to the calculus.
+
+**98. Cases to investigate: subjects that come last.** Now a point in section 5 of the raising paper. In a language where the subject follows the whole predicate, compare *seem win someone* and *seem win every child*.
+
+- *Scope:* the indefinite should only have high scope (finding 96). Low scope would refute the condition on time.
+- *Order:* the indefinite can come last with the usual types. The quantifier needs a predicate that asks for a quantifier. So we expect languages where only the first is possible, and not the opposite.
+
+*Candidates:* Malagasy (quantified subjects occur, Keenan 2007; the article allows indefinite readings, Paul, Giusti and Lebani 2022), Tzotzil and Fijian. Indefinite subjects after the verb are restricted in some Mayan languages. If the order comes from fronting the predicate, only the second point is a test. Known from abstracts and search results only.
+
+**99. Raising and the Level Embedding Conjecture** (`python/raising_levels.py`). Øystein Nilsen asks whether finding 73 fits with the paper on raising. As it was, it did not say. In finding 73, the ban on improper movement needs assumption (b), that verbs do not pass anything on, and raising verbs do. With one type t for all clauses, \**She seems that wins* was not excluded.
+
+*Solution.* Verbs can pass on. What matters is which words inside the complement do. The words up to the level m where a subject is asked for have to pass on a lacking subject, already in simple clauses. The words above m never see one there, so there is no evidence that they pass it on. If they do not, no phrase bigger than m lacks a subject.
+
+| Size of the complement | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| All words pass on | yes | yes | yes | yes |
+| Words up to 2 pass on | yes | yes | yes | no |
+
+This is Williams's table for one m, with verbs that pass on, and for one and two raising verbs. It replaces (b) in finding 73 for subjects. Finding 100 does the same for clitics, quantifiers and topics.
+
+*Not excluded:* \**She seems wins*, with a finite complement of level 2. Williams's generalization does not exclude it either, if the subject is of level 2. *Exceptions* are lexical: a *that* that passes on. The quantifiers in findings 84 and 85 remain a problem.
+
+*In the papers:* The conjecture is not mentioned in the empirical paper or the formal one. It is now in section 3 of the raising paper.
+
+**100. Level embedding when verbs pass everything on** (`python/one_level.py`). Finding 99 replaced assumption (b) of finding 73, that verbs pass nothing on, but was only tested for subjects. Here it is tested for clitics, quantifiers, objects and topics. No verb is special, and all of them pass on whatever is lacking.
+
+> **Rule.** What is lacking is of a kind, and each kind x has one level m, where it is asked for in a simple clause. The words up to m pass on x, and the words above m do not.
+
+*Result.*
+
+| Out of | Clitic (0) | Quantifier (1) | Topic (3) |
+|---|---|---|---|
+| restructuring infinitive (0) | yes | yes | yes |
+| other infinitive (1), irrealis clause (1) | no | yes | yes |
+| indicative clause (2) | no | no | yes |
+
+This is the French table of finding 84, with the sizes and places of finding 85, which were chosen to fit it.
+
+> **Checked** for levels 0 to 3: x leaves a clause of size k if and only if k ≤ m. With a clause inside a clause, the biggest one decides. If x and y leave the same clause, the lower of the two decides. The orders of verb, object and one or two words above it are the same as in finding 75, so the link between word order and infinitives is kept. One order of words was tested for the embedded clauses, that of English.
+
+*What it costs.* One kind can only have one level. If a clitic and a topic leave the same kind of gap, the words up to the topic pass it on, and the clitic then gets out of everything. So there have to be different kinds, and a verb must be able to lack any of them. Finding 84 needed this for *o* and *q*, for other reasons. It is the difference between A- and A-bar-movement, as a difference between types. In finding 73, one kind was enough, but raising verbs were impossible there.
+
+*What this says about learning.* A child who knows where something is heard in simple clauses knows which clauses it can leave, apart from the sizes of the clauses.
+
+*Not solved:* why there should be different kinds. The Greek and Icelandic problems of finding 85 are as before.
+
+**101. Level embedding for objects, when verbs pass on** (`python/leaving.py`). This was done at the same time as finding 100, in the session for the empirical paper, and the two agree: something leaves an infinitive of size k only if the words up to k pass it on. What is new here is that the place of the object and the words that pass on are varied independently, that all orders are tested for clauses with an infinitive, and that objects which the verb asks for are included.
 
 | | O X V in a simple clause | Leaves an infinitive of size k |
 |---|---|---|
@@ -2777,7 +2974,17 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 
 *Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
 
+
 ## Next
+
+*Agreed on 27 December 2026, in this order:*
+
+- **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
+- **Quantifier movement in Icelandic,** starting from Svenonius (2000) and findings 82 to 86.
+- **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
+- **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
+
+*From before:*
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
 

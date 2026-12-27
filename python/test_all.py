@@ -51,6 +51,12 @@ import counting_groups
 import cut
 import demonstratives
 import displacement
+import ak_raising
+import raising_levels
+import one_level
+import choice
+import names
+import derived_subjects
 import domains
 import individuation
 import keeping
@@ -108,6 +114,7 @@ import narrowing
 import no_lowering
 import nominal_order
 import objects
+import raising
 import razor
 import rivals
 import simple
@@ -810,6 +817,60 @@ class Arrows(unittest.TestCase):
 
     def test_long_passives(self):
         self.assertEqual(long_passives.failures(), [])
+
+    def test_raising(self):
+        read = lambda name: [raising.show(m) for m in raising.read(raising.SCOPE[name])]
+        self.assertEqual(sorted(read('Someone seems to win')), ['seem(some(one, win(x)))', 'some(one, seem(win(x)))'])
+        self.assertEqual(read('Someone seems to win, without low'), ['some(one, seem(win(x)))'])
+        self.assertEqual(read('Someone seems to himself to win'), ['some(one, seem(x, win(x)))'])
+        self.assertEqual(len(read('Someone seems to seem to win')), 2)
+        self.assertEqual(len(read('the same, with an entry for the middle scope')), 3)
+        self.assertTrue(read('There seems to be-a-problem'))
+        self.assertFalse(read('There seems to win'))
+        for used in (False, True):
+            got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
+            self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_one_level(self):
+        self.assertEqual(one_level.failures(), [])
+        self.assertEqual(one_level.two_levels(3), [True] * 4)
+
+    def test_raising_levels(self):
+        top = raising_levels.TOP
+        for m in (1, 2, top):
+            self.assertEqual([raising_levels.raises(k, m) for k in range(top + 1)], [k <= m for k in range(top + 1)])
+            self.assertTrue(raising_levels.simple(m) and raising_levels.with_that(m))
+        self.assertTrue(all(raising_levels.twice(a, b, 2) == (max(a, b) <= 2) for a in range(top + 1) for b in range(top + 1)))
+
+    def test_ak_raising(self):
+        for ws in ak_raising.GOOD:
+            self.assertTrue(ak_raising.derivable(ws), ws)
+        for ws in ak_raising.BAD:
+            self.assertFalse(ak_raising.derivable(ws), ws)
+        self.assertEqual(ak_raising.orders(('she', 'seem', 'win')), [('she', 'seem', 'win'), ('seem', 'win', 'she')])
+        self.assertEqual(len(ak_raising.orders(('every coin', 'likely', 'win'))), 1)
+
+    def test_names(self):
+        a = "A student of David's seems to him to be at the party"
+        self.assertEqual((names.failures(), names.failures(strict=True)), ({}, {}))
+        self.assertEqual(names.read(names.NAMES[a], strict=True), {('some seem', 'here')})
+        self.assertEqual(names.read(names.NAMES[a]), {('some seem', 'here'), ('seem some', 'here')})
+        for s, ws in names.NAMES.items():
+            self.assertEqual(bool(names.read(ws)), not s.startswith('He '), s)
+        for s, ws in names.TRAPPED.items():
+            high = {'some seem' if 'likely' in s else 'some every'}
+            self.assertEqual({x for x, _ in names.read(ws(True))}, high)
+            self.assertLess(high, {x for x, _ in names.read(ws(False))})
+
+    def test_choice(self):
+        self.assertEqual(choice.failures(), [])
+        self.assertIn('some seem', choice.without_integrity()['A student of his seems to David to be at the party'])
+
+    def test_derived_subjects(self):
+        self.assertEqual(derived_subjects.failures(), [])
+        her = derived_subjects.pronouns()
+        self.assertEqual(her['raising'], [True, False, False])
+        self.assertEqual(her['active'], [False, False, False])
 
     def test_voice(self):
         self.assertEqual(voice.failures(), [])

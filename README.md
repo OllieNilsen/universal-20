@@ -13,7 +13,7 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 | Folder | Contents |
 |---|---|
 | `web/` | The browser version |
-| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change | The new empirical paper, `empirical.tex`, is written by hand: `latexmk -pdf empirical.tex`. It replaces `new.txt`, which is in the old system. The formal paper is `formal.tex`.
+| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change | The new empirical paper, `empirical.tex`, is written by hand: `latexmk -pdf empirical.tex`. It replaces `new.txt`, which is in the old system. The formal paper is `formal.tex`. `raising.tex` is a first draft of a paper on raising without movement.
 | `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
 | `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
 | `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
@@ -96,11 +96,18 @@ python3 antecedents.py             # When a pronoun can be used instead of a ref
 python3 irreflexive.py             # The same without competition, after Jacobson (finding 67)
 python3 meanings.py                # Meanings from the types, for reflexives and pronouns (finding 68)
 python3 bound.py                   # Pronouns that are bound by quantifiers, and crossover (finding 69)
+python3 raising.py                 # Raising without movement: scope, binding and reconstruction (finding 90)
+python3 derived_subjects.py        # Idioms, floated quantifiers, dative si, and Reinhart and Reuland (findings 91 and 92)
+python3 choice.py                  # Raising with choice functions for indefinites (finding 93)
+python3 names.py                   # Condition C from redundancy, and when a noun is interpreted (findings 95 and 96)
+python3 ak_raising.py              # The types of the paper on raising, proved in the Ask-or-Keep calculus (finding 97)
+python3 raising_levels.py          # Raising and the Level Embedding Conjecture (finding 99)
+python3 one_level.py               # Level embedding with verbs that pass everything on: clitics, quantifiers, objects, topics (finding 100)
 python3 voice.py                   # Passives, reflexives and causatives, and the Mirror Principle (findings 70 and 71)
 python3 long_passives.py           # Long passives, clitic climbing and crossed control (finding 72)
 python3 embedding.py               # Williams's Level Embedding Conjecture from the type of a clause (finding 73)
 python3 object_levels.py           # The level of an object: word order, Holmberg's Generalization and restructuring (finding 75)
-python3 leaving.py                 # What can leave an infinitive when verbs pass on (finding 100)
+python3 leaving.py                 # What can leave an infinitive when verbs pass on (finding 101)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)

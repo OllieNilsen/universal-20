@@ -1,4 +1,4 @@
-"""What can leave an infinitive or a clause, when verbs can pass on what is lacking. Finding 100. Compare embedding.py (finding 73) and object_levels.py (finding 75).
+"""What can leave an infinitive or a clause, when verbs can pass on what is lacking. Finding 101. Compare embedding.py (finding 73) and object_levels.py (finding 75).
 
 a0 ... a3    levels of a clause. A phrase of any level lacks something, so it is not kept
 f_j          takes level j - 1 and gives level j. It passes on a lacking object if j <= m
