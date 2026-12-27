@@ -8,7 +8,7 @@ Research notes, 27 December 2026 (Claude). A proposal to discuss, not a draft of
 
 1. A-bar movement is **supposing**. A filler asks for a clause with a gap, *x* ⇝ *C*, and to make one, the listener puts a silent *x* in the store of what has been kept.
 2. Nothing else in the calculus changes. No structural rule is needed, since the store has no order anyway.
-3. There are then **two ways of leaving something behind**: words can *pass on* what is lacking (⊸), or a gap can be *supposed* (⇝). My suggestion is that this is Cinque's distinction between successive cyclic and long movement. The raising paper and the empirical paper are only about the first.
+3. There are then **two ways of leaving something behind**: words can *pass on* what is lacking (⊸), or a gap can be *supposed* (⇝). This is taken to be Cinque's distinction between successive cyclic and long movement (decided by Øystein Nilsen, 27 December 2026). The raising paper and the empirical paper are only about the first.
 4. Domains get a size, and gaps get a height. One condition on the two gives islands and the order of operators in the left periphery. This is Williams's idea, and close to Abels', but section 5 has data that neither covers as it stands.
 
 ## 2. The rules
@@ -119,7 +119,15 @@ So the first cut in the order, A before A-bar, comes from having two mechanisms.
 4. Weak crossover, and whether noun phrases let gaps in (*who did you see a picture of*).
 5. What to do in the formal paper: it says that there is one arrow and that nothing will be added to its rules. I would leave it as it is, and treat this in a separate paper.
 
-**For Øystein to decide first:** whether the split between passing on and supposing should carry Cinque's distinction. Everything in section 4 depends on it. The alternative is that all A-bar movement is supposed, and that weak islands come from heights alone.
+**Decided (Øystein Nilsen, 27 December 2026):** the split between passing on and supposing carries Cinque's distinction. So weak islands are about passing on, and heights are only for gaps that are supposed. The alternative, where everything is supposed and weak islands come from heights, is dropped.
+
+**What this commits us to, in the order I would take it:**
+
+1. *Why only individuals can be supposed.* It is still an assumption, and now the central one.
+2. *Why some words do not pass on a manner.* It has to give the scope facts (*How did every boy behave?*), and not only a list of words. The place to look is what the word means, as in Szabolcsi and Zwarts (1993).
+3. *How a child learns that* that *passes on a manner,* when simple clauses give no evidence for it.
+4. *Silent pronouns,* for noun phrase gaps in strong islands and for parasitic gaps.
+5. Checking all of this against Cinque (1990) itself.
 
 ## Reading
 
