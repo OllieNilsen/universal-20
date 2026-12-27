@@ -184,7 +184,7 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 | Clause-bound. Orders across infinitives are clause union, where the verbs form a cluster | the verbs have to pass on, and *daß* does not | yes, if *daß* does not |
 | Never across the verb, and only in OV languages | arguments that pass on precede the verbs. If the verb asks for them, their order is fixed (Icelandic) | yes |
 | Dutch does not reorder arguments | they do not pass on | stated |
-| **Scrambled orders have two scopes, and base orders one** (Frey 1993) | only surface scope with Pass alone | **needs an addition** |
+| **Scrambled orders have two scopes, and base orders one** (Frey 1993) | only surface scope with Pass alone, and low scope for indefinites with choice functions | partly: base orders with an indefinite should have two as well |
 
 **Scope.** *daß mindestens einige Fragen fast ALLe Schüler beantworten konnten* (his 25b) also has the scope of the base order. If a raised word can pass on, instead of an *x*, that a *quantifier* over *x* is lacking, *(x ⊸ (a ⊸ t)) ⊸ (((x ⊸ t) ⊸ t) ⊸ t)*, this is derived. The scrambled quantifier is then used below the word that it has crossed. *Checked* (`scopes()` in `python/passing.py`): A B and A B C have one scope, B A has two, and C A B has three (CAB, ACB, ABC). This is also what Frey's principle gives in these cases. The base order has one scope since nothing is passed on by a raised word there. The raising paper passes on quantifiers in the same way (there as an alternative to choice functions), but here the entry is an extra assumption. It must not be extended to reciprocals, or \**daß man aneinander die Bilder anglich* would be derived.
 
@@ -192,7 +192,7 @@ Compared with the properties listed in Haider's survey, *Mittelfeld Phenomena* (
 
 | | Scrambled indefinite over a universal | Scrambled universal or negative over another quantifier | Base order, indefinite over universal |
 |---|---|---|---|
-| Passing on a quantifier (footnote in the empirical paper) | two scopes | two | one |
+| Passing on a quantifier (dropped) | two scopes | two | one |
 | Choice functions (raising paper) | two | **one** | **two**, if the verb can close the function |
 
 In all of Haider's examples of ambiguity, the scrambled phrase is an indefinite, so they do not tell the two apart. Choice functions then cover the scrambled orders without a new type. But they do not derive his contrast with the base order, unless closing by the verb is restricted. Philipp and Zimmermann's result for base orders goes the other way. Some of his indefinites are modified (*mehr als einem Test*, *mindestens ein Bild*), which is the open problem with *at least one soldier* again.
@@ -213,7 +213,7 @@ It is false with surface scope, and true if *genau zwei Lehrer* has scope over *
 
 **An older version of this idea.** In HPSG, verbs attract the arguments of their complement (Hinrichs and Nakazawa), and the order is then free among them. The part that may be new is that it is the *arguments* that pass on. *Not searched properly.*
 
-The empirical paper now cites Haider for this, with a footnote on scope.
+The empirical paper now cites Haider for this. Its footnote on scope presents the ambiguity as his claim, and uses choice functions for low scope, as in the raising paper (decided by Øystein Nilsen, 27 December 2026). The type that passes on a quantifier is not used.
 
 **Not read:** Frey (1993), Fanselow, Müller, Abels's chapter on word order, and Rambow (1996), the last two because their sites are blocked here.
 
@@ -250,7 +250,7 @@ So the noun phrases that make weak islands should be the ones that lack low scop
 - *Pair-list readings.* *How did every boy behave?* with *every boy* over *how* is good. It needs a quantifier that takes a question, and is not in the program.
 - *Modified numerals.* Szabolcsi (2008, slides) lists *wh*-phrases, *only*, *no*, *every*, *each*, and *less* or *more than five* as interveners, and gives \**how two or more girls behaved*. This fits, since modified numerals are quantifiers for Reinhart. But *at least one soldier* has low scope in Fox's example, which is already a problem in the raising paper. It should then not make a weak island.
 
-**A conflict with section 10.** German arguments pass on, as this is what scrambling is. Then *wie* should be able to have scope over *jeder Junge*. If it cannot, passing on has to be limited to certain kinds: individuals, and quantifiers over them because of scope, but not manners. *To be asked:* does *Wie hat sich jeder Junge benommen?* have the reading where one manner is shared by all, without taking this for granted?
+**A conflict with section 10.** German arguments pass on, as this is what scrambling is. Then *wie* should be able to have scope over *jeder Junge*. If it cannot, passing on has to be limited to certain kinds: individuals, but not manners. Now that quantifiers are not passed on, this is a simple statement: German arguments pass on that an *individual* is lacking. *To be asked:* does *Wie hat sich jeder Junge benommen?* have the reading where one manner is shared by all, without taking this for granted?
 
 ## Reading
 
