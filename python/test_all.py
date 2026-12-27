@@ -51,6 +51,7 @@ import counting_groups
 import cut
 import demonstratives
 import displacement
+import choice
 import derived_subjects
 import domains
 import individuation
@@ -821,6 +822,10 @@ class Arrows(unittest.TestCase):
         for used in (False, True):
             got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
             self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_choice(self):
+        self.assertEqual(choice.failures(), [])
+        self.assertIn('some seem', choice.without_integrity()['A student of his seems to David to be at the party'])
 
     def test_derived_subjects(self):
         self.assertEqual(derived_subjects.failures(), [])

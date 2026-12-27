@@ -2816,9 +2816,34 @@ This agrees with the facts in Dobrovie-Sorin (2006), but the types were written 
 - *Condition B* is a condition on the meaning of the verb (Jacobson, 67). It allows \**Lucie seems to her to be beyond suspicion* with *her* as Lucie, since Lucie is not an argument of *seem* in the meaning. They have the Chain Condition for such cases (this application of it is my inference). For us, it is the condition in the pronoun from finding 67: it is not the subject of what it takes. This excludes the sentence, as it is about the type. So the two places for the condition in finding 67 match their two conditions. English must then have the second one too, for verbs, where finding 67 only had it in the word.
 - *Condition C* does not exist for them. They refer to Reinhart (1983) and Grodzinsky and Reinhart (1993), which is the way out in finding 90. But it compares derivations, and finding 67 follows Jacobson in avoiding this.
 
-*A problem for finding 90.* Fox also has *His father seems to every boy to be a genius* with *his* bound. The subject is not an indefinite, so it should not be able to be passed on as a quantifier.
+*A problem for finding 90.* Fox also has *His father seems to every boy to be a genius* with *his* bound. The subject is not an indefinite, so it should not be able to be passed on as a quantifier. *Solved in finding 93.*
 
 *Read:* Reinhart and Reuland (1993), section 4, 5.1.2 in part, 6.2 and the start of 6.3, for this. Reinhart and Siloni (2005) not yet.
+
+**93. Choice functions** (`python/choice.py`). Øystein Nilsen asks whether choice functions for indefinites (Reinhart 1997 and others) are relevant. They are, and they replace a part of finding 90.
+
+*The idea.* An indefinite is an individual that is picked out by a function, f(student), so it has the type s, like a name. What has scope is that there is such an f. A raising verb then only passes on s. The second types for quantifiers in finding 90, and the extra one for scope between two raising verbs, are not needed.
+
+*Conditions.*
+
+- The noun is interpreted where the phrase is used, as in finding 90.
+- The f can be closed around a phrase that lacks at most a subject, or by a verb that uses the phrase. This is my formulation. For Reinhart, it is anywhere.
+- Nothing between f and its closure binds into the noun. This is from Schwarz (2001), who needs it for *No candidate submitted a paper he had written*.
+
+*Results.* All the scope and binding facts from Fox (1999) and Lasnik (2019) that we had come out.
+
+- *Every* and *no* only have high scope, as they are not individuals. They are functors and cannot be kept, so no verb can ask for them. In finding 90, this was stated.
+- *His father seems to every boy to be a genius* is no longer a problem. *His father* is an individual, and it is used after *every boy*.
+- *Seems to himself* only has high scope, since f is also in an argument of *seem*.
+- In *A student of his seems to David to be at the party*, *his* can be bound only with low scope. This is what we need for Condition C, and it depends on the condition from Schwarz. Without it, *his* can be bound on both readings (checked).
+
+*Problems.*
+
+- *At least one soldier* has low scope in Fox's example, but does not have scope out of islands, and Reinhart does not count modified numerals.
+- Schwarz notes that with this condition, choice functions do little that a quantifier with free scope does not. For us, the difference is in the type.
+- *A certain* does not obey the condition.
+
+*Read:* Reinhart (1997), 6.1, 6.2, 6.4 and 6.5; Winter (1997), 3.3.4, 3.4.2, 3.5 and the part of 4.6 on binding; Schwarz (2001, long version), sections 1 to 4; Mirrazi (2025), 1 to 4. Not read: Kratzer (1998), Chierchia (2001), Schwarz (2011).
 
 ## Next
 
