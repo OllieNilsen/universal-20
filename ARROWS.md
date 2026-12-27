@@ -2945,7 +2945,9 @@ This is the French table of finding 84, with the sizes and places of finding 85,
 
 *What this says about learning.* A child who knows where something is heard in simple clauses knows which clauses it can leave, apart from the sizes of the clauses.
 
-*Not solved:* why there should be different kinds. The Greek and Icelandic problems of finding 85 are as before.
+*Later decision (Øystein Nilsen, 27 December 2026):* A-bar movement gets a separate treatment, with hypothetical reasoning. The column for topics then does not belong here. A topic would leave a hypothesis behind and not something that verbs pass on, which may be why it is of another kind. This has not been worked out.
+
+*Not solved:* why there should be different kinds, for clitics and quantifiers. The Greek and Icelandic problems of finding 85 are as before.
 
 **101. Level embedding for objects, when verbs pass on** (`python/leaving.py`). This was done at the same time as finding 100, in the session for the empirical paper, and the two agree: something leaves an infinitive of size k only if the words up to k pass it on. What is new here is that the place of the object and the words that pass on are varied independently, that all orders are tested for clauses with an infinitive, and that objects which the verb asks for are included.
 
@@ -2974,6 +2976,50 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 
 *Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
 
+**102. Quantifier movement in Icelandic** (`python/icelandic.py`), with verbs that pass everything on (finding 100). The facts are those of Svenonius (2000) and Engels (2011) in findings 81 to 84, and one from K. R. Christensen.
+
+*The types.*
+
+| | Type | |
+|---|---|---|
+| *ekkert* 'nothing' | (q ⊸ a) ⊸ a₁, or the place of the object of a missing verb | only asks |
+| *margar bækur* 'many books' | the same, and o | asks, or is asked for |
+| *bókina* 'the book' | o, and can shift over adverbs when the verb is missing | is asked for |
+| *bækur* 'books' | o | is asked for |
+
+What a quantifier leaves behind, q, has level 1. Verbs pass it on, and so do the words at the edge of infinitives and of subjunctives under *want* (size 1). Adverbs and indicative clauses (level 2) do not.
+
+*Result.* English words stand for the Icelandic ones, and capitals for a finite verb in front.
+
+| Derived | Not derived |
+|---|---|
+| has nothing read, has many read, has read many | \*has read nothing, \*has the-book read, \*has books read |
+| has not many read | \*has many not read |
+| has nothing told Svein, TOLD Svein nothing | \*TOLD nothing Svein |
+| has many promised to read | \*ORDERED her nobody to marry |
+| has nothing wanted that he could buy (some speakers) | \*has nothing known that he can buy |
+
+> **Checked:** 17 good and 7 bad strings, all as reported. The subject is left out. The types were written with the facts known, so this is a fit.
+
+*What is new.* Findings 81 and 83 could describe \**sagði ekkert Sveini* 'said nothing Svein' and \**skipaði henni engum að giftast* 'ordered her nobody to marry', but gave no reason. One claim covers both:
+
+> Only a verb that is there can lack q. A phrase that is missing its verb does not lack q as well.
+
+So when the verb is in front, *ekkert* can only stand where the verb wants its object, after the indirect object. When there is a participle, the participle can lack q, and *ekkert* is free to come first. It is the same claim as in finding 80, where only a verb that is there can supply what a weak pronoun lacks. So quantifier movement and Holmberg's Generalization are mirror images in Icelandic: a weak pronoun needs a verb that is there to its left, and a moved quantifier needs one to its right. This also gives the effect that Fox and Pesetsky derive from order preservation (*setti mörg glös eitur í*, finding 82). Varieties like Faroese, where *nothing* also leaves infinitives when the verb is in front, need one more type (finding 81).
+
+*In situ.* According to Christensen (2005, handout from Lund), *Ég hef fengið engin stig* 'I have received no points' is good if it means 'I scored zero points', but it cannot negate the sentence. *Engin stig* before the participle has both readings. So negation goes with the type that asks, and the amount reading goes with o. This corrects findings 79 and 81: \**has read nothing* is out only as sentential negation.
+
+*Predictions* (no source has them):
+
+1. Definite objects and bare plurals do not leave infinitives: \**hefur bókina lofað að lesa*. This is still the missing test from finding 76.
+2. *Hefur engum skipað henni að giftast*, literally 'has nobody ordered her to marry', should be better than the bad sentence with the finite verb in front.
+3. *Hann lofaði engum að giftast*, with *promise* in front, should not mean 'He promised to marry nobody'.
+
+*Objects and subjects.* If *bókina* is complete, it can be kept until the participle comes, and then \**has the-book read* is derived. So objects must lack something (finding 54). In the raising paper, subjects are atoms, and are kept until the lower verb comes. So subjects and objects differ in this. As Øystein Nilsen points out, it is hardly universal, and then it is lexical variation. The raising paper now says so, with a suggestion: a learner has a reason to assume that a phrase can wait only if it is heard before what takes it. Then objects that wait should mainly be found where the object precedes the verb. Not checked.
+
+*Not covered:* subjects cannot leave subjunctives; heavy quantified phrases do not move well; and *say* against *want* is by the size of the clause, which findings 85 and 86 do not settle.
+
+*Read:* K. R. Christensen (2005), *Quantifiers and Phases* (handout, Lund). Svenonius (2000) and Engels (2011) as in finding 83, not reread. Rögnvaldsson (1987) is only known through Christensen, since the copy could not be opened.
 
 **103. Quantifier movement in Icelandic, with whole sentences** (`python/icelandic_orders.py`). This was done independently of finding 102, and the condition below is essentially the one there. There are more examples here, and findings 104 and 105 derive most of the condition. Findings 79 to 86 left two things open: why a quantifier cannot follow a main verb that has moved, except as its own object, and how it can be low in its clause and still leave big clauses. Here the examples of Svenonius (2000) and Engels (2011) are derived with real words.
 
@@ -2990,6 +3036,8 @@ The last one is a real test. If Polish objects cannot precede any adverb or auxi
 | *þarft ekkert að segja* 'need nothing to say' | *las ekkert* 'read nothing' |
 
 > **Checked** for 46 judgements. Seven other orders of the same words are derived, with the finite verb first, and they are all ordinary sentences without quantifier movement.
+
+*For finding 102.* Two of its predictions are in the sources, and both come out right. Svenonius' (46c), *Hann hefur engum skipað henni að giftast*, is only '?', while (46d), with the finite verb in front, is out. Engels' (25b), \**Hún lofaði engan að kyssa*, is bad. Negative objects after a participle, which are out here, are out only as sentential negation, as finding 102 says.
 
 *The condition is replaced in finding 104,* where most of it follows from the types.
 
@@ -3095,7 +3143,8 @@ So finding 104 claimed too much. That a quantifier does not cross an indirect ob
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
-- **Quantifier movement in Icelandic.** The word order is in findings 103 to 105. Open: two sentences to check with a speaker (86, 103), indicatives, and scope.
+- **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105. Open: the sentences to check with a speaker of Icelandic (86, 102, 103), indicatives, scope, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
