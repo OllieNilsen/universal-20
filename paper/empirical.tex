@@ -42,7 +42,7 @@ Two claims should also be kept apart. One is that there can be languages which b
 
 As in \citet{nilsen2026}, I only consider base orders. Topics, questions and other A-bar dependencies are left out, and so are fronted verb phrases. In Norwegian clauses, this means that I take the clause without its topic.
 
-The paper is organized as follows. Section~\ref{sec:system} presents what we need of the system. Section~\ref{sec:np} is about noun phrases, section~\ref{sec:clusters} about verb clusters, and section~\ref{sec:hungarian} about Hungarian. In section~\ref{sec:holmberg}, I turn to object shift, and in section~\ref{sec:clitics} to clitics. Section~\ref{sec:conclusion} concludes. The appendices list the data. All derivations have been checked by programs, which are available on \href{https://github.com/OllieNilsen/universal-20}{GitHub}.
+The paper is organized as follows. Section~\ref{sec:system} presents what we need of the system. Section~\ref{sec:np} is about noun phrases, section~\ref{sec:clusters} about verb clusters, and section~\ref{sec:hungarian} about Hungarian. In section~\ref{sec:holmberg}, I turn to object shift, and in section~\ref{sec:clitics} to clitics. Section~\ref{sec:embedding} is about what can leave an infinitive, where I compare the system with the Level Embedding Conjecture of \citet{williams2003}. Section~\ref{sec:conclusion} concludes. The appendices list the data. All derivations have been checked by programs, which are available on \href{https://github.com/OllieNilsen/universal-20}{GitHub}.
 
 \section{The system}
 \label{sec:system}
@@ -547,6 +547,92 @@ Greenberg's \citeyearpar{greenberg1963} Universal~25 says that if the pronominal
 
 One can derive a weaker version of it, by assuming that a weak pronoun is deficient in the sense of section~\ref{sec:shift}, so that a full noun phrase has all the types that a weak pronoun has. If a verb can ask for a pronoun, it can then also ask for a noun phrase. But this does not say anything about which order is dominant, and it does not extend to clitics, which have a type that full noun phrases lack. Moreover, two languages have been described as counterexamples. In Äiwoo, some verbs have nominal objects before them and pronominal ones after them \citep{naess2010}, although \citet{tk2020} attribute this to focus. In Persian, a bound pronoun can follow the verb, while noun phrases precede it, but \citet{st2010} argue that the bound forms are suffixes. I therefore leave the universal as it is.
 
+\section{Out of infinitives}
+\label{sec:embedding}
+
+\subsection{The size of the infinitive}
+
+We have seen two cases where something that belongs to an infinitive is found among the words of the clause above it: the arguments in Dutch clusters, and clitics that climb. In both, the higher verb passes on what the infinitive lacks. But not all infinitives let something out, and finite clauses with a complementizer generally do not. As before, I leave A-bar dependencies aside, so this is about objects and clitics only. The following examples are from \citet{wurmbrand2015}, who attributes them to M.~Dadan. In Polish, \word{postanowił} `decided' can take an infinitive with or without the complementizer \word{żeby}:
+
+\begin{exe}
+\ex\label{ex:polish}
+\begin{xlist}
+\ex[]{\gll Jan postanowił (żeby) przeczytać książkę.\\ Jan decided so.that read.\textsc{inf} book\\ \trans `Jan decided to read a/the book.'}
+\ex[]{\gll Jan książkę postanowił (*żeby) przeczytać.\\ Jan book decided so.that read.\textsc{inf}\\}
+\end{xlist}
+\end{exe}
+
+The object can precede \word{postanowił}, but only if there is no \word{żeby}. The verb is the same in both cases, so it cannot be what makes the difference.
+
+\citet[ch.~3]{williams2003} has a general proposal about this. A clause is built up in levels, and according to his Level Embedding Conjecture, a clause of a given size is embedded when the clause above it has been built up to the same level. What comes out of a clause can then only go to a position that is at least as high as that clause is big. If it were to go to a lower one, it would be too late, since that position is already in place when the lower clause comes in. Let us see what becomes of this here, where nothing is embedded at a level, and nothing moves.
+
+\subsection{What can leave}
+
+Let $\lk a_0$ be the phrase of a verb, and let there be words $f_1,f_2,\dots$ above it, such as adverbs, auxiliaries and complementizers, where $f_j$ takes an $\lk a_{j-1}$ and gives an $\lk a_j$. I will say that a phrase of type $\lk a_k$ has size $k$. A verb that takes an infinitive takes a phrase of some size, and gives an $\lk a_0$ again. Let $o$ be what is lacking when an object is. A word that passes this on has the second of the following types in addition to the first:
+
+\begin{exe}
+\ex\label{ex:levels}
+\begin{xlist}
+\ex $f_j$: $\lk a_{j-1}\wants\lk a_j$
+\ex $f_j$: $(o\wants\lk a_{j-1})\wants(o\wants\lk a_j)$
+\end{xlist}
+\end{exe}
+
+The question is which words have the type in (\ref{ex:levels}b).
+
+\begin{proposition}\label{prop:embedding}
+Suppose that no argument in the clause can be kept, that all phrases are made in this way, and that $f_j$ has the type in (\ref{ex:levels}b) only if $j\leq m$.
+\begin{enumerate}
+\item[(a)] An object that asks for a phrase that lacks it cannot be separated from an infinitive of size $k$ if $k>m$. This holds whatever the higher verb takes and passes on.
+\item[(b)] An object that its verb asks for cannot be separated from an infinitive of any size.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If the object is outside of the infinitive, the infinitive lacks it, so its type is $o\wants\lk a_k$. Since $k>0$, this has been given by $f_k$, which must then have the type in (\ref{ex:levels}b). But $k>m$. (b) By theorem~\ref{thm:main}, the object follows its verb, and nothing foreign comes in between.
+\end{proof}
+
+If $k\leq m$, on the other hand, the object can leave, provided that the higher verb passes on what is lacking. In \eqref{ex:polish}, \word{żeby} is one of the words that do not have the second type. It is of no use that \word{postanowił} has it, since it never finds a phrase of that size which lacks an object.
+
+Why should it be the higher words that do not pass on, and not the lower ones? Consider a simple clause. If the highest place for an object is above $f_m$, then the words up to $f_m$ have to pass on that the object is lacking, or the object could not be there. The words above $f_m$ never have to do so. Suppose, then, that words only pass on what they pass on in simple clauses. It follows that an object can leave an infinitive only if the highest place that objects can have in a clause is at least as high as the infinitive is big. This is Williams's generalization, for objects. It is not derived from the time at which clauses are embedded, but from which words a phrase consists of. It also requires an assumption, and this assumption is about what speakers can conclude from simple clauses, and not about embedding.\footnote{There is a small difference. For Williams, it is the position that the object actually goes to which has to be high enough. Here, it is the highest one that it could have had in a simple clause. The two only differ if objects have several places in one language. Williams (\citeyear[80]{williams2003}) mentions French \word{tous} `all' as a counterexample, since it can leave a \word{que}-clause for a position below the subject. Here, this would mean that there is a \word{que} that passes on what \word{tous} needs, which is a statement about one word.}
+
+Again, this says what languages can be like. It does not say how high the objects are in a given language, or that a word like \word{żeby} could not have the second type. What it says is that a language with such a word needs an entry for it which simple clauses give no evidence for.
+
+\subsection{Holmberg's Generalization and infinitives}
+
+This gives us a connection between two things that might seem unrelated: where an object can be in a simple clause, and whether it can leave an infinitive. Norwegian weak pronouns are asked for by their verb. By corollary~\ref{cor:hg}, they do not precede an adverb without the verb, and by part (b) of proposition~\ref{prop:embedding}, they do not leave infinitives either. The following is my own judgement:
+
+\begin{exe}
+\ex[*]{\label{ex:try}\gll Jeg prøvde den ikke å lese.\\ I tried it not to read\\
+\trans `I didn't try to read it.'}
+\end{exe}
+
+\noindent Notice that the finite verb precedes the negation here. This does not help, since \word{den} does not belong to \word{prøvde}. In other words, it is the pronoun's own verb that matters.
+
+For an object to leave an infinitive of size 1 or more, on the other hand, $f_1$ has to pass on that it is lacking. If words only pass on what they pass on in simple clauses, there must then be simple clauses where $f_1$ comes between the object and its verb. This leads us to expect the following:
+
+\begin{quote}
+If objects can leave an infinitive that is bigger than a verb phrase, they can precede an adverb or an auxiliary without their verb in a simple clause.
+\end{quote}
+
+In \citet{wurmbrand2015}, languages are divided into three groups. In the first, neither clitics nor scrambled phrases leave infinitives. This includes Norwegian and, with a question mark, the rest of Mainland Scandinavian. In the second, which includes Italian and Spanish, they leave infinitives without a tense of their own, like those under `try', and in the third, which includes German, Dutch and Polish, they also leave infinitives that refer to the future, like those under `decide'. If the latter are bigger, there should be no fourth group, where only infinitives of the second kind can be left, and there is none in her table. German and Dutch also have objects that precede adverbs without the verb, as expected. The same holds of clitics in Italian and Polish.\footnote{For full objects in Polish, I do not know. They can precede the verb, but \citet[107]{wiland2009} places them between a manner adverb and the verb, as in \word{Jan szybko książkę posłał Marii} (Jan quickly book sent Mary). He does not say whether they can also precede an adverb. Given \eqref{ex:polish}, this is what we expect. If they cannot, words do not only pass on what they pass on in simple clauses.} The first example is from \citet[62]{cinque2006}, and the second from \citet{mmz2024}:
+
+\begin{exe}
+\ex\label{ex:simple}
+\begin{xlist}
+\ex \gll L'ho già scoperto.\\ it-have.\textsc{1sg} already found.out\\
+\trans `I already found out.'
+\ex \gll Piotr mu go wczoraj zwrócił.\\ Piotr him.\textsc{dat} it.\textsc{acc} yesterday returned\\
+\trans `Piotr returned it to him yesterday.'
+\end{xlist}
+\end{exe}
+
+\noindent I knew most of these facts when I wrote the types, and a few languages do not prove much.
+
+The expectation only goes in one direction. As we saw in section~\ref{sec:clitics}, French clitics are high in their own clause, but they do not leave the infinitive under \word{vouloir}. This is possible, since a verb does not have to pass on what its complement lacks.
+
+One should also be careful with the notion of size. It is tempting to read it off the higher verb, but \eqref{ex:polish} shows that one and the same verb can take infinitives of different sizes. The size has to be found by looking at which words the infinitive can contain. Otherwise, almost anything could be described in this way.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -559,6 +645,7 @@ The following results are corollaries, given what kinds of phrases there are:
 \item Arguments that ask for a phrase that lacks them precede all of the verbs in a cluster, in the order of the hierarchy.
 \item An object that is asked for by the verb, or asks for it, does not precede an adverb without the verb.
 \item Clitics have the same order before and after the verb, and pronouns that the verb asks for have the opposite one.
+\item An object that is asked for by the verb does not leave an infinitive. Other objects do so only if all the words of the infinitive pass on that the object is lacking.
 \end{enumerate}
 
 The first and the third of these bring us back to the title. Universal~20 and Holmberg's Generalization both follow from theorem~\ref{thm:main}, although they do not use the same part of it. In the noun phrase, a phrase that is complete can be heard long before the word that takes it, and this is where the additional orders come from. What is excluded is that something foreign comes between a word and an argument that follows it. A Norwegian weak pronoun, on the other hand, is not complete, and hence it has to wait for its verb to ask for it. In other words, the noun phrase shows what can be done with phrases that can be kept, and object shift shows what happens when there are none. What has been derived is thus that a language can be like Norwegian, and what it takes. That Norwegian is such a language, while Dutch is not, is a fact about their words. Since both kinds of languages exist, the system should allow for both.
@@ -570,6 +657,7 @@ The rest depends on the types of words. This is what had to be stipulated:
 \item \emph{Hungarian.} Something is in front of the finite verb in neutral clauses and in clauses with a focused infinitive, and in the former, it is the lowest word. The lowest word asks for the verbs above it, but not for the finite one. Prefixes, \word{a szobában} and \word{utálni} have fewer types than other words.
 \item \emph{Norwegian.} The clause without its topic begins with the finite verb. Only a focus particle takes a clause of this kind. Verbs want their object before their particle phrase, and they have a separate type for \word{det meg ikke}. Weak pronouns cannot be a verb phrase without its verb.
 \item \emph{Clitics.} Verbs want their pronouns in one order in every context. It has to be stated which phrases a clitic asks for, that clitics form groups, which words do not pass on, which pronouns are weak, and that \word{se} does not pass on the dative after the verb.
+\item \emph{Infinitives.} Words only pass on what they pass on in simple clauses. How big an infinitive a verb takes has to be stated.
 \end{enumerate}
 
 What these lists show, I think, is that the variation is in the lexicon, and that it takes a limited number of forms. Again and again, the question is whether a word can ask for a phrase that lacks it, and whether it can pass on what is lacking in its argument. This is where the languages differ, not in rules or in directions.
@@ -604,6 +692,7 @@ Program & What it checks\\
 \script{next_word.py}, \script{gaps.py} & The Norwegian judgements\\
 \script{climbing.py}, \script{strict_waiting.py} & The Italian and French strings\\
 \script{gaps.py} & The 27 varieties, Corsican \word{lu} and \word{me se}\\
+\script{leaving.py} & What leaves an infinitive, section~\ref{sec:embedding}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -618,6 +707,7 @@ Program & What it checks\\
 \item The numbers from the Dutch atlas were read off a figure in \citet{vc2019}, and agree with a summary of the atlas for \word{gaan zwemmen is}.
 \item The coding of the 27 varieties was done by Claude, and has not been checked by anyone else. The examples are in \texttt{CODING.md}.
 \item \citet{cs1999} has not been reread for this draft.
+\item Section~\ref{sec:embedding}: the argument from simple clauses is mine (Claude's). The Polish examples are (6c,d) in the manuscript of \citet{wurmbrand2015}, simplified by leaving out the pronoun, and the page numbers of the published version have to be added. In \eqref{ex:simple}, (a) is simplified from *(L')ho già scoperto in note 62, and (b) is (12e) in the manuscript of \citet{mmz2024}. A speaker of Polish has to be asked about full objects before an adverb, as in \word{Jan książkę wczoraj przeczytał}, which is constructed.
 \end{itemize}
 
 \bibliographystyle{plainnat}

@@ -2949,6 +2949,33 @@ This is the French table of finding 84, with the sizes and places of finding 85,
 
 *Not solved:* why there should be different kinds, for clitics and quantifiers. The Greek and Icelandic problems of finding 85 are as before.
 
+**101. Level embedding for objects, when verbs pass on** (`python/leaving.py`). This was done at the same time as finding 100, in the session for the empirical paper, and the two agree: something leaves an infinitive of size k only if the words up to k pass it on. What is new here is that the place of the object and the words that pass on are varied independently, that all orders are tested for clauses with an infinitive, and that objects which the verb asks for are included.
+
+| | O X V in a simple clause | Leaves an infinitive of size k |
+|---|---|---|
+| asked for by its verb | no | never |
+| asks at level p, words pass on up to m | if p is 1 or more | if and only if k is at most m |
+
+> **Checked** for all orders of the words, with sizes and levels up to 2.
+
+If words only pass on what they pass on in simple clauses, m is the highest level where objects are found, and this is Williams's generalization. It differs from his if objects have several places: what counts is the highest one, and not the one that the object goes to.
+
+*A problem with topics.* They leave finite clauses, so *that* passes on what they lack. If that were the same as what scrambled objects lack, these could leave finite clauses too. So the two have to be of different kinds. Finding 73 does not have this problem, since the condition there is about each position.
+
+*In the paper:* section 8 of the empirical paper. The Polish examples with and without *żeby* (Wurmbrand 2015, (6c,d)) show the effect of one word inside the infinitive with the same verb above.
+
+*Simple clauses in Italian and Polish.* If something leaves infinitives of size 1 or more, it should be separable from its verb by an adverb or an auxiliary in a simple clause.
+
+| | Separated in a simple clause | Source |
+|---|---|---|
+| Italian clitics | yes, *L'ho già scoperto* | Cinque (2006, p. 62, n. 62) |
+| Polish clitics | yes, *Piotr mu go wczoraj zwrócił* | Marušič, Mišmaš and Žaucer (2024), (12e) |
+| Polish full objects | not found | Wiland (2009, p. 107) has *Jan szybko książkę posłał Marii*, with the adverb first |
+
+The last one is a real test. If Polish objects cannot precede any adverb or auxiliary without the verb, the assumption about simple clauses is wrong, since they leave the infinitive under *postanowił*. The sentence to ask a speaker about is *Jan książkę wczoraj przeczytał* (constructed). Haider and Szucsich (2021) say that all 24 orders of *Marek dał Ewie kwiaty* are good, so it would be surprising if it were bad.
+
+*Read:* Wiland (2009), section 1.1 and chapter 4 in part; Marušič et al., section 3 in part; Haider and Szucsich (2021), sections 1, 2 and 3.1 in part. Not read: Witkoś (2007), Bondaruk (2004), Kupść (2000).
+
 **102. Quantifier movement in Icelandic** (`python/icelandic.py`), with verbs that pass everything on (finding 100). The facts are those of Svenonius (2000) and Engels (2011) in findings 81 to 84, and one from K. R. Christensen.
 
 *The types.*
@@ -3001,7 +3028,7 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** Finding 102. Open: three predictions for speakers of Icelandic, and whether objects can wait mainly in languages where they precede the verb.
-- **The empirical paper** has no level embedding yet, and should get a section on it (findings 73, 75, 77, 99 and 100). This is done in the session for that paper.
+- **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
 *From before:*
