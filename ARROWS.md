@@ -2750,6 +2750,21 @@ So the ban on 2-1-3 is not a fact about what we find. It is about what we find a
 
 *Read:* Ackema and Neeleman, sections 1, 2 in part and 6; Van Craenenbroeck et al., sections 2 to 4 in part and the notes cited.
 
+**100. Level embedding for objects, when verbs pass on** (`python/leaving.py`). (Findings 90 to 99 are on the branch of the raising paper.) Finding 99 improves on finding 73: verbs can pass on, and what matters is which words inside the lower clause do. It was only tested for subjects. Here it is tested for objects, with verbs that take phrases of every size and always pass on.
+
+| | O X V in a simple clause | Leaves an infinitive of size k |
+|---|---|---|
+| asked for by its verb | no | never |
+| asks at level p, words pass on up to m | if p is 1 or more | if and only if k is at most m |
+
+> **Checked** for all orders of the words, with sizes and levels up to 2.
+
+If words only pass on what they pass on in simple clauses, m is the highest level where objects are found, and this is Williams's generalization. It differs from his if objects have several places: what counts is the highest one, and not the one that the object goes to.
+
+*A problem with topics.* They leave finite clauses, so *that* passes on what they lack. If that were the same as what scrambled objects lack, these could leave finite clauses too. So the two have to be of different kinds. Finding 73 does not have this problem, since the condition there is about each position.
+
+*In the paper:* section 8 of the empirical paper. The Polish examples with and without *żeby* (Wurmbrand 2015, (6c,d)) show the effect of one word inside the infinitive with the same verb above.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.
