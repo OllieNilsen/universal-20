@@ -283,7 +283,7 @@ Letting them all pass on costs little. In the five plain clauses I tried, three 
 | German *was ... für ein Buch* across *nicht* | no: \**Was darf Jan nicht für ein Buch lesen?* (Wagner) | *nicht* does not pass on what the split needs |
 | *How are you wondering whether John behaved?* | no: \**wondering whether John is allowed to behave* (Øystein Nilsen, 27 December 2026) | *whether* does not pass on |
 
-The factive and the split are problems for accounts by meaning, and what passing on is good for. This is a suggestion, and rests on few judgements.
+*(Corrected: a Norwegian factive does get better with a modal, see the end of section 13. That leaves the split and* whether*.)* The factive and the split are problems for accounts by meaning, and what passing on is good for. This is a suggestion, and rests on few judgements.
 
 **What it means for the decision in section 8.** The split between supposing and passing on still stands, and gives long movement to individuals only. But it does less than I said: it does not explain negative and quantifier islands, which were a large part of Cinque's evidence for it. What it rests on is *whether*, factives, the split, and strong islands.
 
@@ -325,7 +325,7 @@ Nothing in the rules forbids it. Nor does the meaning: *whether* applied to a cl
 
 > A word passes on a manner only if it makes statements out of statements.
 
-This covers all the question words, factives perhaps, and none of the good cases. It does not cover *was ... für*. But it is a generalization, and not an explanation.
+This covers all the question words, and none of the good cases. *(Factives should not be here, see the end of this section.)* It does not cover *was ... für*. But it is a generalization, and not an explanation.
 
 **3. It is never learned.** A type that passes something on is an extra type. Not having it is what one starts with, so *whether* needs no explanation, and *that* does. *How do you think that ...* tells the child about *that*. Nothing it hears tells it about *whether*.
 
@@ -407,6 +407,20 @@ In any case, a judgement with *hvordan* only counts if the question is asked out
 - **Factives without a preposition:** *Hvordan glemte du at Jon fikk lov til å oppføre seg?*
 
 **What *a* means.** It suggests that there are many ways in which Jon is not allowed to behave, and asks for a list of those in which he is (Øystein Nilsen). This is what the argument from *allowed* in section 12 needs: manners that otherwise exclude each other can be listed together, and the answer is supposed to be complete.
+
+**Where this ends up** (judgements by Øystein Nilsen, 27 December 2026, about the behaving; the first two are out of the blue):
+
+| | | |
+|---|---|---|
+| *Hvordan vet du om Jon får lov til å oppføre seg?* | weird | no *ikke* and no preposition, so *om* does not pass on a manner |
+| *Hvordan glemte du at Jon fikk lov til å oppføre seg?* | fine | a factive **does** pass on a manner |
+| *Du gikk fordi Jon oppførte seg HVORDAN?* (echo) | fine | the context allows the question, so it is *fordi* that stops the fronted one |
+
+- ***Whether* and *om* support the split,** now with baselines, in both languages (the baseline is Norwegian). For this, one still has to grant that a modal should have helped, as in section 12.
+- **Factives do not.** The type for *forget* has to let a manner through, and what is wrong with *angre på* is more likely the preposition. That a modal makes the factive good is what Abrusán's account leads one to expect, contrary to her own English example. It also leads one to expect that *Hvordan glemte du at Jon oppførte seg?*, without the modal, is bad.
+- So in (2), a fact counts as a statement, and the hold on *om* is lifted, while the one on factives has become a withdrawal.
+- **Prepositions** are the new candidate for not passing on a manner. *Håpe* 'hope' takes a clause with and without *på*, so it gives a minimal pair: *Hvordan håper du at Jon får lov til å oppføre seg?* and *Hvordan håper du på at Jon får lov til å oppføre seg?*
+- **With an antecedent,** *hvordan* leaves *angre på at* but not *fordi*, and the control is fine. So it seems to stand for a certain manner, which is supposed.
 
 ## Reading
 
