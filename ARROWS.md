@@ -2867,6 +2867,23 @@ It also leaves room for a third case: the noun is interpreted early, and f is cl
 
 *Read:* Schlenker (2005), sections 1 and 2 and most of 3; Bruening's first draft, section 2; Bruening (2019), 1 and 2 in part; Keine and Poole (2018), section 3 and 4.2 in part; Stockwell et al. (2021) in part; Barker and Shan, 6.3. Not read: Sharvit, Lechner, Sternefeld, Ruys (2015), Romero, Adger et al., Bruening and Al Khalaf, Davis on Salish, and Lasnik on Thai and Vietnamese, where Condition C is said to be weaker.
 
+**95. Condition C and integrity from when a noun is interpreted.** `names.py` tests the proposal in finding 94, and the Condition C section of `paper/raising.tex` has been rewritten around Schlenker (2005).
+
+- *Condition (Claude's formulation):* a noun is interpreted at some point from where its phrase is heard until the phrase is used, and not below the point where its f is closed. Pronouns, names and the world depend on the context at that point.
+- *Names (Schlenker):* a name is bad if its referent is already in the context.
+
+*Results.* Integrity and the time condition of finding 93 no longer have to be stated. The program gives the reported scopes for all the sentences of `choice.py`. This replaces what finding 93 says, that the noun is always interpreted where the phrase is used.
+
+*A student of David's seems to him to be at the party:* low scope is possible only if the noun is interpreted early, that is, if it is transparent. If the noun has to be interpreted exactly where f is closed (*strict*), low scope is excluded, as Fox reports. Without *strict*, we get the pattern that Sharvit, Lechner, and Keine and Poole report, where Condition C goes with opacity. Fox does not separate the two, so this is open.
+
+*He praised a student of David's* is bad with high scope as well, since the noun cannot be interpreted before it is heard. This answers an objection in Fox (n. 13).
+
+*Problems.*
+
+- In questions (*Which picture of Harry did he frame?*), the noun can be interpreted early, so there should be no effect. Stockwell et al. (2021) find one.
+- If *his* is bound in *Someone from his class seems to every professor to be a genius*, the noun should be opaque. No judgement, and it may be wrong.
+- Names that disambiguate, epithets and differences between languages are not in the program.
+
 ## Next
 
 The aim is the exact formalism behind the orders of Universal 20 and the base order of words, with the domains that this needs.

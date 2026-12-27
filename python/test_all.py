@@ -52,6 +52,7 @@ import cut
 import demonstratives
 import displacement
 import choice
+import names
 import derived_subjects
 import domains
 import individuation
@@ -822,6 +823,14 @@ class Arrows(unittest.TestCase):
         for used in (False, True):
             got = [[raising.low(m) for m in raising.read(ws)] for ws, _ in raising.binding(used).values()]
             self.assertEqual(got, [[True] if used else [], [], [], []])
+
+    def test_names(self):
+        a = "A student of David's seems to him to be at the party"
+        self.assertEqual((names.failures(), names.failures(strict=True)), ({}, {}))
+        self.assertEqual(names.read(names.NAMES[a], strict=True), {('some seem', 'here')})
+        self.assertEqual(names.read(names.NAMES[a]), {('some seem', 'here'), ('seem some', 'here')})
+        for s, ws in names.NAMES.items():
+            self.assertEqual(bool(names.read(ws)), not s.startswith('He '), s)
 
     def test_choice(self):
         self.assertEqual(choice.failures(), [])
