@@ -3221,6 +3221,53 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Read:* Lee and Yip (2021) and their handout; Martins and Nunes, sections 1 to 3; Carstens and Diercks (2013), sections 1 to 6 and part of 7; Diercks, Mountjoy-Venning and Hernandez, draft of 2022, parts of 1 to 4; Fong (2019), section 1 and parts of 2 and 3; Poole's handout. Not read: Halpert (2019), since the publisher's site was down, Nunes (2008), Ura (1994), Sundaresan and Greeson, Zeller (2006).
 
+**108. Parts and time** (`python/parts_and_time.py`). AK looks like linear logic with a stack of open arguments. But the stack does not do all the work. If functors could be kept, all orders would be derived, and the formal paper has to assume that they are not. If they are not kept, but open arguments can be supplied in any order, all orders are derived too (43). Here, the stack and the ban on keeping functors are one and the same axiom. The system is a *mereotopology*, a theory of parts and of what is connected, with time added to it.
+
+*The primitives* are *part of*, *heard before* and *lacks*. What something lacks is given by its type: an A ⊸ B lacks an A. Something has been heard when all its words have been heard. Two things are *connected* if they share a word, or if a word of one comes right after a word of the other. Something is *self-connected* if it does not consist of two things that are not connected. Here, this means that it is an unbroken string.
+
+| | Axiom | In AK |
+|---|---|---|
+| 1 | *Part of* is reflexive, transitive and antisymmetric | |
+| 2 | *Connected* is reflexive and symmetric, and what is connected to a part is connected to the whole | |
+| 3 | Things consist of words, and words are heard one at a time | The words to come have an order |
+| 4 | Everything is part of one whole | Every word is used |
+| 5 | Anything larger than a word consists of something and what it lacks | A functor takes its argument |
+| 6 | Things share parts only if one is part of the other | No word is used twice |
+| 7 | If something has been heard, lacks something, and has not been taken itself, the next word is part of what it lacks | Open arguments form a stack, and functors are not kept |
+| 8 | Domains are self-connected | Domain |
+
+1 and 2 are the usual axioms, known as ground mereotopology, and 2 follows from what *connected* means here. The others are added for word order.
+
+> **Theorem.** A string can be derived as a B in AK if and only if there are things that satisfy the axioms, and the whole is a B.
+
+*Proof.* By 3 to 6, the things form a tree with two branches at each node, where one branch is a functor and the other its argument. This is the tree of the main theorem (52). T_j(w) is the j-th argument of w, and w makes a new thing with each of its arguments in turn. Leave domains aside at first. Then it is enough to show that 7 says the same as the conditions (i) and (ii) there.
+
+*From 7 to (i).* Let x come between w and the last word of T_j(w), and let T_k(w) be the first argument of w that has not been heard when x is the next word. Then k ≤ j. What w has made with its earlier arguments has been heard, and lacks T_k(w). So x is in T_k(w).
+
+*From 7 to (ii).* Let T_j(w) lack something. If its last word came before w, there would be a next word when T_j(w) has been heard and has not been taken. But nothing is what it lacks, so this word cannot be part of it.
+
+*From (i) and (ii) to 7.* Let y have been heard, lack something, and not have been taken, and let x be the next word. Suppose first that y gets what it lacks. Then it consists of a word w and its first k − 1 arguments, and T_k(w) has not been heard. So x comes between w and the last word of T_k(w), or is that word. By (i), x is in one of the first k arguments. The others have been heard, so it is in T_k(w). Suppose instead that y does not get what it lacks. It is not the whole, since there is a next word. So it is itself an argument that cannot wait, T_j(w), and by (ii), its last word comes after w. Since y has not been taken, some earlier argument of w has not been heard. So the last word of y comes between w and the last word of that argument, against (i). Hence, this case does not arise.
+
+*Domains.* By 8, the words of a domain are an unbroken string. So 7 holds for the things in it as if it stood alone, and for the others as if it were a single word. This is what Domain gives, by the corollary on domains in the formal paper. ∎
+
+*Examples.* A Dem N is out by 7, since A lacks an n, and Dem is not part of one. \**Jeg har 'n ikke sett* is out in the same way: *'n* lacks something, nothing has taken it yet, and *ikke* is not part of what it lacks. In N Dem A, N lacks nothing, so 7 does not say what comes after it.
+
+*What is gained.* Finding 43 split the principle that nothing waits that can act into two parts, that a need is there when the word that has it is heard, and that what was needed last is met first. Axiom 7 says both at once. That complete phrases can be kept does not have to be said, since 7 is not about them. And there is no listener, no store and no stack.
+
+*What is not.* 7 is still an assumption. It is the principle of the formal paper in other words, about what comes next instead of what can wait. The types still have to say what lacks what, and which words complete a domain. And this is not a logic. It says which strings there are, but it has no proofs.
+
+*What the axioms do.* Without 7, all orders of a hierarchy are derived. Without 8, the words of an object can be mixed with others: with an adverb, a verb and [Dem A N], this happens in 17 of 42 orders. Without 6, nothing changes for a hierarchy, since each type is wanted in one place only, and nothing can be shared. (4 and 6 together are the linearity of linear logic.)
+
+*Parts are not enough without time.* N Dem A and A Dem N are mirror images of each other. They have the same parts, and the phrase of A and N has the same hole, with Dem in it. So parts and connection cannot tell them apart, but only the first is derived. If nothing may have a hole at all, there are 4, 8 and 16 orders of three to five words, as with a single stack in 43.
+
+*Knots do not fit.* Draw a line from each word's place in the hierarchy to its place in the string. Dem N A and A Dem N then have one crossing each, and one picture is the other turned round. As braids, they are conjugate, so they give the same link when the ends are joined. But only the first is derived. Of the 14 orders of four words, 6 are no longer derived when they are turned round. So it is not the crossings that decide.
+
+*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. As far as I can tell from descriptions, this is what movement is in Adger (2025), who has parts instead of sets. It may be an alternative to supposing a gap. I have not tried it.
+
+> **Checked** with random types against the two stores of finding 45: more than 450,000 strings of two to six words, some with words that want functors, and some with up to two domains. There was no difference. The lexicons behind the corollaries of the formal paper also give the same orders. That 4 to 6 only leave trees was checked by trying all sets of things over up to four words.
+
+*Read:* the entry *Mereology* in the Stanford Encyclopedia of Philosophy, in part, for axiom 1. Axiom 2 is only known to me through a summary of the Wikipedia article *Mereotopology*, which follows Casati and Varzi (1999), *Parts and Places*. Not read: that book; Adger (2025), *Mereological Syntax*, only descriptions and excerpts; Pianesi and Varzi (1996), *Events, Topology, and Temporal Relations*, which could not be opened. According to a summary, they get time from the parts of events, and that would bear on 3.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*

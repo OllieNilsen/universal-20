@@ -71,6 +71,7 @@ import one_rule_web
 import open_lifting
 from open_lifting import avoids_213
 import pairs
+import parts_and_time
 import one_theorem
 import empirical_examples
 import fronted_verbs
@@ -645,6 +646,22 @@ class Arrows(unittest.TestCase):
             self.assertTrue(strings > derived > 0 and light and unordered)
         self.assertTrue(at_once.proves((), equivalence.NESTED, 'a') and two_stacks.derives(equivalence.NESTED, 'a', bag=True, tidy=True))
         self.assertTrue(all(map(equivalence.never_negative, base_orders.projection(4)[0].values())))
+
+    def test_parts_and_time(self):
+        """The axioms derive the same as the calculus, and 7 and 8 are both needed."""
+        p = parts_and_time
+        self.assertTrue(p.usual_axioms(4))
+        self.assertEqual([p.only_trees(n) for n in (2, 3, 4)], [(1, True), (3, True), (15, True)])
+        strings, derived, domains, stuck = p.compare(3, seed=1)                                 # fails if there is a difference
+        self.assertTrue(strings > derived > domains > 0 and stuck)
+        for name, x in p.LEXICONS.items():
+            self.assertEqual(p.orders(*x), p.orders(*x, derives=p.listener), name)
+        for n, no_holes, axioms, without, changed in ((3, 4, 5, 6, 1), (4, 8, 14, 24, 6)):
+            words = p.hierarchy(n)
+            self.assertEqual((len(p.orders(*words, holes=False)), len(p.orders(*words)), len(p.orders(*words, without=(7,)))), (no_holes, axioms, without))
+            self.assertEqual(p.pictures(n), (changed, changed))
+        clause = p.LEXICONS['adverb, verb, [Dem A N]']
+        self.assertEqual((len(p.orders(*clause)), len(p.orders(*clause, without=(8,)))), (25, 42))
 
     def test_no_213(self):
         for n in (3, 4):
