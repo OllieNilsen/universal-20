@@ -3025,7 +3025,7 @@ So when the verb is in front, *ekkert* can only stand where the verb wants its o
 
 > **Condition.** A quantifier can ask for a phrase that lacks an object, (o ⊸ P) ⊸ Q, where P is a nonfinite verb phrase. It cannot ask for a phrase that lacks a verb as well.
 
-*What it gives.* A finite auxiliary takes the participle or infinitive, and leaves no missing verb behind. A finite main verb asks for a phrase that lacks it. So a quantifier is good after an auxiliary, and not after a main verb, unless it is the object of that verb:
+*What it gives* (finding 106 changes the part about auxiliaries). A finite auxiliary takes the participle or infinitive, and leaves no missing verb behind. A finite main verb asks for a phrase that lacks it. So a quantifier is good after an auxiliary, and not after a main verb, unless it is the object of that verb:
 
 | After an auxiliary | After a main verb |
 |---|---|
@@ -3138,13 +3138,69 @@ So finding 104 claimed too much. That a quantifier does not cross an indirect ob
 
 *Still an assumption:* that lifting and passing on are the only ways to make types. A lexicon could list o ⊸ (v ⊸ fin) for a noun phrase. It would then be the type of a phrase with a gap for something that no word in the phrase asks for.
 
+**106. Scope in Icelandic** (`python/icelandic_scope.py`). Svenonius (2000) says that quantifier movement in Icelandic is quantifier raising that can be heard. So where a quantifier is, and what its type is, should tell us its scope. Here the words have meanings, and the readings are computed from the derivations.
+
+*Two kinds of noun phrases,* from the raising paper (findings 93 and 95):
+
+| | Type | Scope |
+|---|---|---|
+| Individual: *bókina*, and indefinites like *margar bækur* as f(books) | o, or lifted from o | f can be closed anywhere above the place where the phrase is |
+| Quantifier: *ekkert*, *hverju vitni*, and *margar bækur* when it has moved | asks, (o ⊸ X) ⊸ X′ | where it asks, and nowhere else |
+
+A quantifier after a participle is asked for by the participle, and has scope just above that verb. A moved one asks for a phrase that lacks its object and a verb, o ⊸ (v ⊸ fin), as in finding 104.
+
+*Finite auxiliaries are now like other verbs in front,* and leave a missing verb behind. In finding 103, they did not, but scope shows that they do: *getum engum lögreglumönnum boðið* 'can no policemen invite' means that we cannot, although 'can' comes first. This also makes things simpler. A moved quantifier always asks for a phrase that lacks a verb, and a variety chooses which verbs. That it is above all nonfinite verbs (\**mun hafa mikið viljað lesa*) was a separate stipulation in finding 103, and now follows from the type.
+
+*Result* (Svenonius' numbers; glosses in the word order of Icelandic):
+
+| | | Reported and derived |
+|---|---|---|
+| 51b | has wanted read many books | many > want, want > many |
+| 54a | has many books wanted read | many > want |
+| 27a | has wanted that he could bought many | many > want, want > many |
+| 54b | has wanted that he could many bought | want > many |
+| 54c | has many wanted that he could bought (some speakers) | many > want |
+| 53a | has shown every witness some pictures | both |
+| 53b | has some pictures shown every witness | some > every |
+| 53c | has every witness shown some pictures | both |
+| 52a, b | read not three books; read three books not | both; three > not |
+| 56a | has various nothing said | various > no |
+| 37c, 39c | can nobody invited; need nothing to say | no > can; no > need |
+
+> **Checked** for 14 sentences with readings and 12 with word order only. The types were written with the facts known.
+
+*What follows, and what Svenonius has to say about it.*
+
+- Movement fixes scope, because a moved phrase is a quantifier. Unmoved indefinites are free, because they are individuals. So there is no need for two registers, one with silent movement and one without, which is his proposal. He mentions the other way out himself for (53c), with a reference to Reinhart.
+- Only quantified phrases move, and not definites or bare plurals. The type of a moved phrase, (o ⊸ X) ⊸ X′, cannot be made by lifting an o, since what it gives is not what it asks for. A definite object is only an o. This was stated before.
+- *Every witness* in (53b) can only have low scope. Svenonius leaves open how it is interpreted. Here, the participle asks for it.
+
+*Negative objects after a participle* were simply out in finding 103. Now they are in, with low scope only: *hef fengið engin stig* 'I scored zero points', and not 'I have not received any' (Christensen 2005). Svenonius says the same about Norwegian: *Russerne har valgt ingen* only has narrow scope, and *Jeg har kysst ingen* is odd because that meaning is. So Norwegian has the quantifier that the participle asks for, and accepts no missing auxiliary. The bad order follows from the scope that sentential negation needs.
+
+*One more entry for Icelandic.* Before the participle, *engin stig* has both readings, but in Danish only the high one (Christensen). An entry (o ⊸ part) ⊸ ((part ⊸ fin) ⊸ q), with scope below the auxiliary, gives this. The order is the same, and nothing else in the table changes, except that 37c and 39c get a second reading. It may be needed for (54b) too: Svenonius' gloss, 'that the number could be high', suggests can > many, and without this entry, we only get many > can.
+
+*Predictions* (not found in the sources, for a speaker of Icelandic):
+
+1. *Few*, *no* and *every* are not individuals. In *Hann hefur viljað lesa fáar bækur*, only want > few should be possible, unlike with *margar*.
+2. *Many* cannot move out of an indicative clause, but should have high scope from inside it, in *Hún hefur lengi vitað að hann getur keypt margt*.
+
+*Problems.*
+
+- \**höfum hverju vitni nokkrar myndir sýnt* (55b) is derived. Svenonius gives it as bad, but *hef ýmsum ekkert sagt* as good, with two moved phrases in the same order. I see no difference that the types could use.
+- English and Finland Swedish have both readings for negative objects after the participle. The participle's quantifier only gives the low one, so they need another type.
+- Definite objects and *three books* shift over adverbs, but *few books* does not (50b). Individuals do and quantifiers do not, which fits, but the numeral is from another example, and *margar bækur* has not been checked.
+- This does not explain why nothing moves out of indicatives.
+- *Kysst har jeg ingen*, with high scope, has a fronted participle, and is left out with the rest of A-bar movement.
+
+*Read:* Svenonius (2000), all of section 2, and *On Object Shift, Scrambling, and the PIC*, sections 1 and 2; Christensen (2005), section 2.3.5; Engels (2011), notes 1 and 12. She has narrow scope for *lovet ingen kager at købe* 'promised no cakes to buy' in Danish, with the negative object inside the infinitive, as for (54b).
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105. Open: the sentences to check with a speaker of Icelandic (86, 102, 103), indicatives, scope, and whether objects can wait mainly in languages where they precede the verb.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 

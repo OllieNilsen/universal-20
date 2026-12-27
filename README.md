@@ -111,6 +111,7 @@ python3 object_levels.py           # The level of an object: word order, Holmber
 python3 leaving.py                 # What can leave an infinitive when verbs pass on (finding 101)
 python3 icelandic_orders.py        # Quantifier movement in Icelandic (finding 103)
 python3 one_type.py                # The same from types alone, without the condition (findings 104 and 105)
+python3 icelandic_scope.py         # Its scope, with meanings (finding 106)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)
