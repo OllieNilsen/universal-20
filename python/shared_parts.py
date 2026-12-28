@@ -49,9 +49,10 @@ def next_word(f, a, stuck):
     return within((1 << top(a) + 1) - (1 << top(f) + 1), a) if top(a) > top(f) else not stuck
 
 
-def chart(words, on=ALL):
+def chart(words, on=ALL, last=False):
     """Everything that can be made from the words if things can share complete parts: {(thing, type): structures}. A structure has a part (f, a, type of f) for each thing that
-    consists of f and of a, and ('[]', s, type) for each domain. ('has', x, s) is the type of an s that has x in it, and in the lexicon, x is the thing that comes with the first argument."""
+    consists of f and of a, and ('[]', s, type) for each domain. ('has', x, s) is the type of an s that has x in it, and in the lexicon, x is the thing that comes with the first argument.
+    last: what is shared can also come last, as in shared_last.py. Then it need not be complete, and nothing can be said about axiom 7 before the whole structure is there."""
     made, todo, done = {}, [], []
 
     def add(s, t, x):
@@ -62,7 +63,7 @@ def chart(words, on=ALL):
                 add(s, t[1], x | {('[]', s, t)})
 
     def taken(x):
-        return {a for f, a, t in x if f != '[]' and complete(t[0])}
+        return {a for f, a, t in x if f != '[]' and (last or complete(t[0]))}
 
     def combine(f, t, x, a, u, y):
         want, gives = t
@@ -71,7 +72,7 @@ def chart(words, on=ALL):
                 return
         elif want != u:
             return
-        if within(f, a) or not next_word(f, a, functor(u)) or within(a, f) and ('ext' in on or a not in taken(x)):
+        if within(f, a) or not (last or next_word(f, a, functor(u))) or within(a, f) and ('ext' in on or a not in taken(x)):
             return
         if f & a and not within(a, f):                                                  # what they share are things that both of them have taken
             both = 0

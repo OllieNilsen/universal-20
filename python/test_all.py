@@ -113,6 +113,7 @@ import pronouns
 import pieces
 import right_rule
 import proofs_and_parts
+import shared_last
 import shared_parts
 import romance
 import power
@@ -729,6 +730,24 @@ class Arrows(unittest.TestCase):
         ours = parts_and_time.orders(*parts_and_time.hierarchy(4))
         self.assertEqual(ours - q.marks(), {(3, 4, 1, 2), (4, 3, 1, 2)})
         self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
+
+    def test_shared_last(self):
+        """What is shared can also come last. The three examples that come out wrong are in finding 112. If nothing is shared, nothing changes."""
+        q = shared_last
+        self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (44, ['B 48', 'K 13a', 'M 29']))
+        variants = (q.ALL, ('last', 'once'), ('last', 'meanwhile'), ())
+        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(3, 16), (9, 16), (4, 16), (29, 18)])
+        orders = parts_and_time.orders
+        self.assertTrue(all(orders(*x) == orders(*x, derives=lambda words, goal: bool(q.structures(words, goal))) for x in parts_and_time.LEXICONS.values()))
+        kissed, inside = ['b', q.T('b'), q.V('x')], lambda o: [q.W(), ('p', 'g'), q.P(o), o]    # an adjunct without a gap, before the object, after it, and with a verb phrase that lacks its verb
+        self.assertFalse(q.derives([*kissed, *inside('m'), 'x']))
+        self.assertTrue(q.derives([*kissed, 'x', *inside('m')]))
+        no_verb = ('v', 'v1')
+        self.assertTrue(q.derives(['b', q.T('b'), (no_verb, 'v1'), ('g', q.closed((no_verb, no_verb))), *inside('m')[1:], no_verb]))
+        self.assertEqual([q.derives([q.C, *kissed, 'x'], on) for on in (q.ALL, ())], [True, False])                             # that Bob rejected papers, as a noun phrase
+        self.assertEqual([q.derives([*kissed, *adverb, q.C, 'x']) for adverb in ([], [('v1', 'v1')])], [True, False])           # with C after the clause
+        strings, structures, right = q.nothing_shared(1.5, seed=1)                              # this one fails if there is a difference
+        self.assertTrue(strings > 0 < right < structures)
 
     def test_no_213(self):
         for n in (3, 4):

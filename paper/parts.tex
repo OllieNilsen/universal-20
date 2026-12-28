@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,array,booktabs,longtable,gb4e}
 \noautomath
+\makeatletter\let\reset@font\normalfont\makeatother                                     % gb4e empties it, and then a page number can be in italics
 \usepackage[margin=2.7cm]{geometry}
 \usepackage[round]{natbib}
 \usepackage{xcolor}
@@ -31,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent In \citet{nilsen2026}, I derived the possible base orders of noun phrases and clauses in a logic, the Ask-or-Keep calculus, which has rules that say how an expression is put together, word by word. This paper presents a system without such rules. It consists of a few axioms about parts, about when they are heard, and about what they lack. Most of them are familiar from mereology and topology, and what has to be added for word order comes down to a single principle: while something is lacking, whatever is heard is part of it. I show that Universal~20, the effects of head movement, and Holmberg's Generalization follow directly from this. I then compare the two systems. The structures that satisfy the axioms are exactly the proofs of the calculus, so no fact about base order can tell the two apart. But they differ in what has to be assumed, in how the results are proved, and in what they lead us to expect about gaps. In a logic, a gap is naturally seen as something that is supposed. In a theory of parts, the missing phrase can also be a part that two things share. I work out this idea, and test it on 136 sentences from the literature, most of them with parasitic or across-the-board gaps. Finally, I compare the system to the mereological syntax of \citet{adger2025}, which is also based on parts, but in which time plays no role.
+\noindent In \citet{nilsen2026}, I derived the possible base orders of noun phrases and clauses in a logic, the Ask-or-Keep calculus, which has rules that say how an expression is put together, word by word. This paper presents a system without such rules. It consists of a few axioms about parts, about when they are heard, and about what they lack. Most of them are familiar from mereology and topology, and what has to be added for word order comes down to a single principle: while something is lacking, whatever is heard is part of it. I show that Universal~20, the effects of head movement, and Holmberg's Generalization follow directly from this. I then compare the two systems. The structures that satisfy the axioms are exactly the proofs of the calculus, so no fact about base order can tell the two apart. But they differ in what has to be assumed, in how the results are proved, and in what they lead us to expect about gaps. In a logic, a gap is naturally seen as something that is supposed. In a theory of parts, the missing phrase can also be a part that two things share. I work out this idea, and test it on 136 sentences from the literature, most of them with parasitic or across-the-board gaps. It also suggests what Right Node Raising might be, namely the case where what is shared is still lacking. Finally, I compare the system to the mereological syntax of \citet{adger2025}, which is also based on parts, but in which time plays no role.
 \end{abstract}
 
 \section{Introduction}
@@ -653,7 +654,7 @@ This is why C licenses gaps. What it makes up with the filler lacks a clause, so
 \end{xlist}
 \end{exe}
 
-In (\ref{ex:german}a), \word{ohne zu umarmen} takes \word{Hans}, which has been heard, and what they make up lacks a verb phrase. In this verb phrase, \word{Hans} can be taken again. In (\ref{ex:german}b), \word{Hans} has not been heard first. And in (\ref{ex:german}c), \word{Hans begrüßt} does not lack anything any more when the adjunct comes, so there is nothing inside which \word{Hans} could be taken a second time. Whether such gaps are parasitic is a matter of debate \citep{fanselow2001,kathol2001}, but on the present view, nothing hinges on it. They are what one expects if a part can be shared by something and what it lacks. It also follows that the filler comes first. With the types above, a filler, C, and a verb that lacks the filler can only come in this order. What this means for relative clauses that precede their noun is a question that I have to leave open.
+In (\ref{ex:german}a), \word{ohne zu umarmen} takes \word{Hans}, which has been heard, and what they make up lacks a verb phrase. In this verb phrase, \word{Hans} can be taken again. In (\ref{ex:german}b), \word{Hans} has not been heard first. And in (\ref{ex:german}c), \word{Hans begrüßt} does not lack anything any more when the adjunct comes, so there is nothing inside which \word{Hans} could be taken a second time. Whether such gaps are parasitic is a matter of debate \citep{fanselow2001,kathol2001}, but on the present view, nothing hinges on it. They are what one expects if a part can be shared by something and what it lacks. It also follows that the filler comes first. With the types above, a filler, C, and a verb that lacks the filler can only come in this order. What this means for relative clauses that precede their noun is a question that I will only touch upon in section~\ref{sec:rnr}.
 
 In summary, axiom 6 is replaced by the weaker axiom 6$'$:
 
@@ -751,19 +752,111 @@ Each of the conditions is needed. Without any of them, 77 sentences come out rig
 
 \subsection{What comes out wrong}
 
-There are 18 sentences where the axioms disagree with the judgments. Four of them are good, but excluded. Two of these have Right Node Raising, as in \word{Peter likes, and Susan hates, this book} \citep[2]{devries2015}. Here, what is shared comes last, so that something foreign intervenes between \word{likes} and what it lacks. If this is a case of sharing, as is often assumed, axiom 7 is wrong. I would rather conclude that it is something else. In another one, a parasitic gap depends on a phrase that has not moved, and on the last one, speakers disagree.
+There are 18 sentences where the axioms disagree with the judgments. Four of them are good, but excluded. Two of these have Right Node Raising, as in \word{Peter likes, and Susan hates, this book} \citep[2]{devries2015}. Here, what is shared comes last, and I will turn to such sentences in the next subsection. In another one, a parasitic gap depends on a phrase that has not moved, and on the last one, speakers disagree.
 
 The other 14 are bad, but allowed. In four of them, the gap is the subject of the clause in the adjunct, as in \word{Who did you slap because ate your lunch?} \citep[3]{davis2023}. This is similar to what is found after \word{that}, about which I have nothing to say. In two, the first of two bare objects is questioned, which is bad even if there is only one gap. In three, a gap in object position goes together with one in subject position across the board, as in \word{Who did you say Peter likes and hates Susan?} \citep[5]{devries2015}. But there are sentences of the same kind that are fine, and it has been suggested that the bad ones are merely hard to parse \citep[6, and references there]{devries2015}. In two others, the gaps are inside two different noun phrases, and in one, there is a gap in the second of two adjuncts, although there is none in the first \citep{nissenbaum2000}. The last two are German. I take most of these to be due to other factors, but this remains to be shown.
 
 There are also facts that such a list does not reveal. \citet{munn2001} observes that \word{the wine we drank that night} can be about an amount of wine, whereas this reading is not available if there is a parasitic gap. He also observes that a question like \word{Which restaurant did Bill review on Monday before Fred reviewed on Tuesday?} cannot be answered by naming a different restaurant for each of them, although this is possible across the board. If both gaps are filled by one and the same phrase, one would expect them to behave alike, and \citet[10--12]{adger2017}, from whom I take these examples, uses them as an argument against sharing. Nor is it obvious why the answers can differ across the board, if there is only one phrase. On the other hand, \citet{hewett2025} argues that a parasitic gap is like an ordinary one with respect to binding and in its category, and concludes that there is only one filler. I do not have an answer to Munn's observations, and I will leave the matter there.
 
+\subsection{Sharing what is still lacking}
+\label{sec:rnr}
+
+What, then, is Right Node Raising? The examples in \eqref{ex:rnr} are from \citet[2]{devries2015} and \citet[33]{belk2023}:
+
+\begin{exe}
+\ex\label{ex:rnr}
+\begin{xlist}
+\ex[]{Peter likes \gap{}, and Susan hates \gap{}, this book.}
+\ex[*]{John likes \gap{}, but opera is the bane of Mary's life.}
+\end{xlist}
+\end{exe}
+
+There are two things that a listener has to keep track of, namely what has been heard, and what is still lacking. In AK, these are the store and the stack. So far, it is the former that has been shared: a filler has been heard, and it can be taken more than once. But then, one would like to know whether something can also be \emph{lacking} more than once. This is what (\ref{ex:rnr}a) looks like. When \word{hates} has been heard, both of the verbs lack an object, and \word{this book} is what both of them have been waiting for. My suggestion is therefore the following. In movement, what is shared has been heard. In Right Node Raising, it is still lacking. As figure~\ref{fig:rnr} shows, the two are mirror images of each other.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.03cm,every path/.style={->,>=stealth}]
+\path[use as bounding box] (0,-.2) rectangle (14.1,1.35);
+\begin{scope}
+\foreach \i/\w in {1/which book,2.35/does,3.25/Peter,4.15/like,4.95/and,5.85/Susan,6.8/hate} \node[font=\small,anchor=base] at (\i,0) {\emph{\w}};
+\draw (4.15,.36) to[out=130,in=50] (1.14,.36);
+\draw (6.8,.36) to[out=130,in=50] (.98,.36);
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\foreach \i/\w in {0/Peter,.9/likes,1.7/and,2.6/Susan,3.6/hates,4.95/this book} \node[font=\small,anchor=base] at (\i,0) {\emph{\w}};
+\draw (.9,.36) to[out=50,in=130] (4.97,.36);
+\draw (3.6,.36) to[out=60,in=120] (4.81,.36);
+\end{scope}
+\end{tikzpicture}
+\caption{What the verbs take in \textup{(\ref{ex:atb}a)} and in \textup{(\ref{ex:rnr}a)}}
+\label{fig:rnr}
+\end{figure}
+
+What does this require? First, what is shared is either heard before everything that takes it, as in \eqref{ex:six}, or it is heard after everything that takes it.\footnote{What comes last need not be complete, as long as it is taken by something in each of the things that share it. What comes first has to be complete, but this follows from axiom 7: if it lacked something that it does not get, it would have to be taken at once. When something comes last, all that takes it has already been heard. This is important for the Norwegian objects in \eqref{ex:kysset}, since they lack something if section~\ref{sec:holmberg} is on the right track.} What comes in between cannot be shared. This is what is wrong with (\ref{ex:rnr}b), where \word{opera} follows \word{likes}, but precedes \word{is}. Second, it is well known that Right Node Raising is not sensitive to islands, as in \word{John knows a man who likes, and Peter knows a woman who hates, the prime minister} \citep[17]{devries2015}. So the condition on closed domains in \eqref{ex:eight} has to be limited to what comes first. Third, and most importantly, we have to reconsider what can be heard while something is lacking. In (\ref{ex:rnr}a), the word that follows \word{likes} is not a part of \word{this book}, as \eqref{ex:principle} would have it. It is the beginning of something else, namely of what \word{and} makes up with the second conjunct. But this lacks \word{this book} as well. So let us state the principle as follows:
+
+\begin{exe}
+\ex\label{ex:meanwhile} While something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too.\footnote{As in section~\ref{sec:one}, this includes the rest of a domain, so the first sentence of \eqref{ex:eight} is no longer needed. More precisely, let $x$ be lacking, and let $y$ be begun in the meantime. Then $y$ lacks $x$, too, if what is still to come of $x$ at this point is part of $y$. What $y$ shares with other things does not count as its beginning if it was heard, or was lacking, before the rest. And what is shared is lacking from the first time that something lacks it. When something else lacks it as well, or lacks a thing that has it as a part, only the rest begins to be lacking.}
+\end{exe}
+
+This seems to be a weaker principle than the one that we started out with. But as long as nothing is shared, there is no difference:
+
+\begin{proposition}\label{prop:meanwhile}
+If axiom 6 holds, \eqref{ex:meanwhile} says the same as \eqref{ex:principle}.
+\end{proposition}
+
+\begin{proof}
+If \eqref{ex:principle} holds, so does \eqref{ex:meanwhile}. For the other direction, let $x$ be lacking, and let $y$ be begun in the meantime and lack $x$, too. It has to be shown that $y$ is part of $x$. If $x$ is the whole, there is nothing to show. Otherwise, let $z$ be what is finished when $x$ has been heard, that is, a domain, or what a functor makes up with $x$. What is still to come of $x$ is part of both $y$ and $z$, so by axiom 6, one of them is part of the other. It cannot be $z$ that is part of $y$, since $z$ was begun before $y$. So $y$ is part of $z$. And everything in $z$ that is not in $x$ had been heard when $y$ was begun, so $y$ is part of $x$.
+\end{proof}
+
+We could thus have stated the principle in this way from the start, and nothing in sections~\ref{sec:axioms} to~\ref{sec:compare} would have been any different.
+
+Some of the differences between movement and Right Node Raising now follow. The examples in \eqref{ex:edge} are from \citet[3, 4, 22]{belk2023}:
+
+\begin{exe}
+\ex\label{ex:edge}
+\begin{xlist}
+\ex[*]{Mary found a solution to \gap{} yesterday, and John will write a book about \gap{} next year, one of the great unsolved problems of syntax.}
+\ex[]{John bought \gap{}, and Bill gave \gap{}, a book about opera to Mary.}
+\ex[]{A man who likes \gap{}, met a woman who dislikes \gap{}, opera.}
+\end{xlist}
+\end{exe}
+
+In (\ref{ex:edge}a), \word{yesterday} is heard while the object of \word{to} is lacking, and it is not part of anything that has been begun since then. This is why the first gap has to be at the right edge of its conjunct. What is shared, on the other hand, need not be at the right edge of the last conjunct, as (\ref{ex:edge}b) shows. And since there is nothing about coordination in \eqref{ex:meanwhile}, sentences like (\ref{ex:edge}c), which go back to \citet{hudson1976}, are expected as well.
+
+The most interesting consequence concerns gaps in adjuncts. If what is shared has been heard, it is no longer lacking when the adjunct comes, so the adjunct may share it, but it does not have to. In \word{It's the apple pie that we should reheat before we serve to the guests}, for example, one can also say \word{before we serve it} \citep[4]{hewett2025}. But if what is shared is still lacking, there is no such choice. The adjunct is then begun while something is lacking, so it has to lack it, too. We thus expect the gap to be obligatory in this case, and in Norwegian, this is what we find:
+
+\begin{exe}
+\ex\label{ex:kysset}
+\begin{xlist}
+\ex[]{\gll Kysset uten å danse med (*henne) først har jeg henne aldri.\\ kissed without to dance with \phantom{(*}her first have I her never\\ \trans `I have never kissed her without dancing with her first.'}
+\ex[]{\gll Han kysset aldri uten å danse med (*henne) først, den jenta han traff i Valdres.\\ he kissed never without to dance with \phantom{(*}her first the girl he met in Valdres\\ \trans `He never kissed the girl he met in Valdres without dancing with her first.'}
+\ex[*]{\gll Jeg kysset henne aldri uten å danse med \gap{} først.\\ I kissed her never without to dance with {} first\\}
+\end{xlist}
+\end{exe}
+
+The first and the last of these are (163) and (161a) in \citet{nilsen2003}, where the obligatory gap was left unexplained. In (\ref{ex:kysset}a), a verb phrase has been fronted without its object, and in (\ref{ex:kysset}b), the object has undergone heavy NP shift. In both cases, the object is still lacking when the adjunct is heard.\footnote{I have nothing to say here about how the verb phrase in (\ref{ex:kysset}a) gets to the front, or about how the finite verb in (\ref{ex:kysset}b) gets in front of \word{aldri}. As in \eqref{ex:types}, I assume that the adjunct takes a finished verb phrase. If it could take one in which the verb is missing, like the adverbs in section~\ref{sec:verbs}, it would not have to have a gap in (\ref{ex:kysset}b).} The adjunct is not part of it, so it has to lack it, too, and there is no place for the pronoun. Note that \word{først} is not part of what \word{med} lacks either. But the object has been lacking since \word{kysset}, and the adjunct, which was begun after that, has \word{først} in it.
+
+In (\ref{ex:kysset}c), finally, the pronoun has been shifted, and it comes in between: it follows \word{kysset}, but it precedes \word{med}. So object shift does not license a gap in Norwegian. In German, by contrast, the object can precede both of the verbs, and then a gap is possible, as we saw in (\ref{ex:german}a). But if the finite verb comes first, the object is in between there too, and the gap is not possible any more, as observed by \citet[326]{kathol2001}:
+
+\begin{exe}
+\ex[*]{\label{ex:kathol}\gll Hans sah Maria ohne \gap{} zu küssen lange an.\\ Hans looked Maria without {} to kiss long at\\ \hfill \citep[101]{szarvas2026}}
+\end{exe}
+
+What matters, then, is not whether the object has moved, but when it is heard.
+
+Gaps of this kind have been reported to be obligatory in English as well \citep{nissenbaum2000}, and it has been debated whether they are parasitic at all. \citet{postal1994} argues that they are not, and that we are dealing with Right Node Raising, while \citet{overfelt2016} defends the opposite view. \citet{kathol2001}, in turn, compares the gaps in German sentences like (\ref{ex:german}a) to \emph{Left} Node Raising. If I am right, one does not have to choose. In all of these cases, several words take the same phrase, and what distinguishes them is only whether this phrase comes first or last.
+
+All of this is no more than a sketch. I have collected 44 relevant examples from \citet{belk2023}, \citet{devries2015}, \citet{kimura2020}, \citet{milward1994}, \citet{msw2020} and \citet{nilsen2003}, and 41 of them come out right (\script{shared_last.py}). The same is true of the two sentences with Right Node Raising in the previous test, where nothing else changes. But I had these examples in view when I looked for the conditions, so they do not constitute an independent test.
+
+What is missing is, above all, an account of contrast, without which too much is allowed. \word{John gave, but Bill didn't give, a present to Mary}, for example, is not acceptable \citep[8]{kimura2020}. Nor does anything prevent C from taking its filler last, so that \word{that Bob rejected papers} would be a noun phrase. In English, this has to be excluded, but relative clauses that precede their noun and begin with a complementizer have been reported for Pharasiot Greek \citep{bagriacik2022}. It also remains to be seen whether an adjunct that has nothing to do with the object is excluded in (\ref{ex:kysset}a), as \eqref{ex:meanwhile} leads one to expect. And there are cases that do seem to be something else. In \word{I usually fail to, but Alice always succeeds in, waking up early} \citep[4]{belk2023}, the two gaps require different forms of the verb, which points to ellipsis. The authors conclude that there are two kinds of Right Node Raising, one with sharing and one with ellipsis, and that only the latter is found outside of coordination. But if the gaps in (\ref{ex:kysset}a) and (\ref{ex:kysset}b) were due to ellipsis, it would be surprising that they are obligatory.
+
 \subsection{Sharing or supposing?}
 
-Let us return to the comparison. What would sharing look like in a logic? In linear logic, on which AK is based, everything has to be used exactly once. To use something twice is to copy it, and this requires a rule which is known as \emph{Contraction}. It is a structural rule, and a rather powerful one. We can now say how much of it would be needed. Leave domains aside, and suppose that in AK, a word that has taken something from what has been kept can let it be used again in what it asks for next. For instance, when C has taken the filler, and asks for a clause, the filler is available in the proof of this clause, any number of times. As far as I can tell, this gives the same structures as axiom 6$'$. A program has compared the two on more than 1.3 million random strings without finding any difference, and the reason is not hard to see, although I have not written out a proof. That something has been kept means that it was heard first, and what a word asks for next is what something that has it still lacks.
+Let us return to the comparison. What would sharing look like in a logic? In linear logic, on which AK is based, everything has to be used exactly once. To use something twice is to copy it, and this requires a rule which is known as \emph{Contraction}. It is a structural rule, and a rather powerful one. We can now say how much of it would be needed. Leave domains aside, and suppose that in AK, a word that has taken something from what has been kept can let it be used again in what it asks for next. For instance, when C has taken the filler, and asks for a clause, the filler is available in the proof of this clause, any number of times. As far as I can tell, this gives the same structures as axiom 6$'$. A program has compared the two on more than 1.3 million random strings without finding any difference, and the reason is not hard to see, although I have not written out a proof. That something has been kept means that it was heard first, and what a word asks for next is what something that has it still lacks. Right Node Raising would require the same for what has been asked for, since one phrase has to be the answer to two requests. This would be Contraction on the other side of the turnstile, which cannot even be stated as long as a sequent has a single conclusion.
 
 So sharing amounts to a limited form of Contraction. Whether this is a problem depends on one's attitude to structural rules. In \citet{nilsen2026}, I avoided them altogether, since a rule that copies, deletes or moves what has been heard is a stipulation of the kind that one would like to derive. An alternative within the logic is to put the copying into the lexicon. \citet{msw2020} propose that a word like \word{without} can have a type that takes two things with a gap in them, and makes something with one gap, so that it is the meaning of this word that uses the filler twice. The same is commonly assumed for \word{and}.
 
-For the axioms, the situation is reversed. That parts can be shared is what one expects in a theory of parts, and what has to be stipulated is that they cannot. We started out with an axiom that prohibits it, but the results of sections~\ref{sec:u20} to~\ref{sec:holmberg} do not change if it is weakened, since there are no two words there that lack the same complete phrase. What we have done is thus to weaken an assumption, and not to add a rule.
+For the axioms, the situation is reversed. That parts can be shared is what one expects in a theory of parts, and what has to be stipulated is that they cannot. We started out with an axiom that prohibits it, but the results of sections~\ref{sec:u20} to~\ref{sec:holmberg} do not change if it is weakened, since there are no two words there that lack the same phrase. What we have done is thus to weaken an assumption, and not to add a rule.
 
 The two views of gaps do not exclude each other, though. Suppose that C lacks a remainder, in the sense of \eqref{ex:remainder}, instead of a clause that has the filler in it. If something shared is taken away, it is taken away once. So what is left of \word{Bob rejected papers without reading papers} is a function where both gaps are bound by the same variable. If the conditions on what is shared within the clause remain the same, so do the strings that are allowed, and we also know what they mean. So the question is not really whether a gap is something that is supposed. It is whether what fills it can be used by more than one word.
 
@@ -860,7 +953,7 @@ The first four concern the form of the system, and the others are about words. T
 
 The axioms and the Ask-or-Keep calculus have the same structures, so they do not differ in what they say about base order. I have argued that the axioms are the better statement of the theory, because they replace a stack, a ban on keeping functors and a rule for domains by one principle, and because the proofs are simpler. The calculus tells us how to find the structures. That proofs correspond to meanings is an advantage only insofar as something can be supposed, and this is possible in both systems, although the logic is better prepared for it.
 
-The two do suggest different views of gaps. If axiom 6 is weakened, so that complete phrases can be shared under certain conditions, one phrase can fill several gaps. This accounts for a large part of what is known about parasitic gaps and across-the-board gaps, which turn out to be subject to one and the same condition on closed domains. But there is a price. Which domains are closed is stipulated, the other conditions on sharing were in part found by trial and error, and 18 of the 136 sentences come out wrong. The observations by \citet{munn2001} also remain unexplained.
+The two do suggest different views of gaps. If axiom 6 is weakened, so that complete phrases can be shared under certain conditions, one phrase can fill several gaps. This accounts for a large part of what is known about parasitic gaps and across-the-board gaps, which turn out to be subject to one and the same condition on closed domains. If what is still lacking can be shared as well, we also get Right Node Raising, and we can explain why some gaps are obligatory. But there is a price. Which domains are closed is stipulated, the other conditions on sharing were in part found by trial and error, and even then, 16 of the 136 sentences come out wrong. The observations by \citet{munn2001} also remain unexplained.
 
 There are other open questions. The axioms do not say why the principle in \eqref{ex:principle} should hold. It amounts to saying that one finishes what one has begun before one turns to anything else, and it is tempting to look for a reason in how we deal with things that unfold in time. But I have not made any claims about processing. As in the calculus, it is not said what a phrase lacks when it lacks something that it does not get. And finally, it remains to be seen whether Adger's account of islands can be combined with an account of order that is based on time.
 
@@ -912,6 +1005,7 @@ Program & What it checks\\
 \script{proofs_and_parts.py} & Theorem~\ref{thm:proofs} on 134,530 structures, theorem~\ref{thm:holes} on 447,515, and proposition~\ref{prop:short} on 734,629\\
 \script{right_rule.py} & What becomes of AK if something can be supposed\\
 \script{shared_parts.py} & The sentences in appendix~\ref{app:sentences}. That sharing without domains is the same as AK where things can be used again, on 1,381,965 random strings, and proposition~\ref{prop:one}, on 3,171,300. The orders in section~\ref{sec:adger}\\
+\script{shared_last.py} & The examples in section~\ref{sec:rnr}, and the 136 sentences once more. Proposition~\ref{prop:meanwhile}, on 2,854,269 structures, and that the orders of sections~\ref{sec:u20} to~\ref{sec:holmberg} stay the same\\
 \bottomrule
 \end{tabular}
 \end{center}

@@ -3414,7 +3414,7 @@ That nothing can take what it already has does not have to be added, since a thi
 
 Of the first 54, 51 are right, and of the 82 that were added later, 67. Without any of the conditions, 77 are right, and accepting everything would give 78. The types were chosen by hand for the reading in question, and in a few cases I corrected them after I had seen the result.
 
-*What comes out wrong.* Good, but not derived (4): Right Node Raising (2), which 7 excludes, a parasitic gap that depends on a phrase that has not moved, and a sentence on which speakers disagree. Bad, but derived (14): the gap is the subject of the clause in the adjunct (4), as after *that*; the first of two bare objects (2); an object in one conjunct and a subject in the other (3); gaps in two different noun phrases (2); a gap in the second of two adjuncts, and none in the first (1); two sentences in German.
+*What comes out wrong.* Good, but not derived (4): Right Node Raising (2), which 7 excludes (but see 112), a parasitic gap that depends on a phrase that has not moved, and a sentence on which speakers disagree. Bad, but derived (14): the gap is the subject of the clause in the adjunct (4), as after *that*; the first of two bare objects (2); an object in one conjunct and a subject in the other (3); gaps in two different noun phrases (2); a gap in the second of two adjuncts, and none in the first (1); two sentences in German.
 
 *Not covered:* what Munn (2001) says about amounts and about different answers (110), binding and crossover, fillers that are not noun phrases, and relative clauses that precede their noun. The filler has to come first.
 
@@ -3430,6 +3430,48 @@ Of the first 54, 51 are right, and of the 82 that were added later, 67. Without 
 
 *Read,* in the parts that the sentences are from: Arregi and Murphy (2025), Hewett (2025), Davis (2023), de Vries (2015), Szarvas (2024, 2026) and Assmann (2012), all on Lingbuzz, and Moortgat, Sadrzadeh and Wijnholds (2020). In part: Adger (2017, 2025), and *Mereology* in the Stanford Encyclopedia. *Only known through these or through summaries:* Casati and Varzi (1999), Pullum and Scholz (2001), Munn (2001), Fanselow (2001), Kathol (2001), Nissenbaum (2000), Engdahl (1983), Citko (2005), Brody (2000), Williams (1978), Ross (1967).
 
+**112. Sharing what is still lacking** (`python/shared_last.py`, section 8.6 of `paper/parts.tex`). In 111, what is shared has to come first, and the paper called Right Node Raising "something else". Øystein Nilsen says that this is the one weak part of the paper, since there is no hint of what that may be. He also asks about other dependencies to the right. Heavy NP shift is reported to give obligatory parasitic gaps, and the same is true of verb phrases that are fronted without their object:
+
+> Han kysset aldri uten å danse med (\*henne) først, den jenta han traff i Valdres. (*he kissed never without to dance with (her) first, the girl he met in Valdres*)
+>
+> Kysset uten å danse med (\*henne) først, har han henne aldri. (*kissed without to dance with (her) first, has he her never*)
+
+*The idea.* A listener keeps track of two things: what has been heard, and what is still lacking. In AK, these are the store and the stack. In 111, the former can be shared. If the latter can be shared too, we get Right Node Raising. In *Peter likes, and Susan hates, this book*, both verbs lack the same phrase when *hates* has been heard. Right Node Raising is to what is lacking what movement is to what has been heard.
+
+| | |
+|---|---|
+| *Last* | What is shared was heard before everything that takes it, or is heard after everything that takes it |
+| *Meanwhile* | While something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too |
+| *Once* | What is lacking already is not lacking anew when something else lacks it |
+
+What comes in between cannot be shared. Closed domains need a neighbour only for what comes first. What comes last need not be complete, which is as it should be, since Norwegian objects lack something.
+
+*Nothing is lost.* If nothing is shared, *Meanwhile* says the same as the one principle in 111. Let x be lacking, and let y be begun in the meantime and lack x too. Let z be what is finished when x has been heard. Then what is still to come of x is part of both y and z, so one of them is inside the other. It must be y, since z was begun first. So y is in z, and since everything in z that is not in x had been heard before y was begun, y is in x. The principle could have been stated like this from the start.
+
+*What follows.* The first gap is at the right edge of its conjunct, since anything after it would be part of neither. The last one need not be, as in *John bought, and Bill gave, a book about opera to Mary*. There need not be any coordination, as in *A man who likes, met a woman who dislikes, opera*. And islands do not matter.
+
+*Obligatory gaps.* If the object has been heard when the adjunct comes, the adjunct can share it, but does not have to. If the object is still lacking, the adjunct is begun in the meantime, so it has to lack it too. This gives the two sentences above, and (163) in Nilsen (2003), where the gap was left unexplained. In (161a), \**Jeg kysset henne aldri uten å danse med først*, the pronoun comes in between: after *kysset*, but before *med*. German is the same. A gap is possible in *dass sie Hans ohne zu umarmen begrüßt hat*, where the object precedes both verbs, but not in \**Hans sah Maria ohne zu küssen lange an*, where it is in between (Kathol 2001). So what matters is not whether the object has moved, but when it is heard. In the first paper, the same facts follow from two types for *uten*, one for a clause with a gap and one for a clause without. Here there is only one.
+
+This rests on an assumption: the adjunct takes a finished verb phrase. If it could take one in which the verb is missing, as adverbs can, there would not have to be a gap after heavy NP shift.
+
+*Two judgements that would decide this.* An adjunct that has nothing to do with the object should be just as bad in the same place: *Kysset uten å nøle har jeg henne aldri* (*without hesitating*), and *Kysset uten å danse med Kari først har jeg henne aldri*. The types in the first paper say the same.
+
+*One does not have to choose.* Postal (1994) takes such gaps to be Right Node Raising and not parasitic, Overfelt (2016) argues against this, and Kathol (2001) compares the German ones to *Left* Node Raising. Here, all of them come from sharing, and they only differ in whether what is shared comes first or last.
+
+*The sentences.* 44 examples from the literature where what is shared comes last or in between, or could do so (33 with coordination, 7 without, 4 Norwegian). 41 are right. Without *Meanwhile* it is 35, without *Once* 40, and if nothing can come last, 15. Of the 136 sentences in 111, 120 are right instead of 118: the two with Right Node Raising are derived now, and nothing else changes. I had seen the 44 examples when I looked for the conditions, so this is not an independent test.
+
+*What comes out wrong.* \**John gave, but Bill didn't give, a present to Mary* (Kimura 2020) is derived, since nothing is said about contrast. So is \**The girl and the or the boy and the adult came* (Milward 1994), where two coordinations overlap. *Mary flattered, and Bill disparaged, John excessively* (Belk, Neeleman and Philip 2023) is not derived, since *excessively* is a functor that would have to be shared.
+
+*The noun of a relative clause can now come last as well.* With the type of C in 111, *that Bob rejected papers* is a noun phrase. English has to exclude this. Bağrıaçık and Danckaert (2022) report such relative clauses for Pharasiot Greek, whereas J. Philip (2010) lists the order as one that is not found. If C comes between the clause and the noun instead, the gap has to be right before it.
+
+*Not covered:* gapping and other cases where a verb would have to be shared, and mismatches, as in *I usually fail to, but Alice always succeeds in, waking up early*, which look like ellipsis. Belk, Neeleman and Philip conclude that there are two kinds of Right Node Raising, one with sharing and one with ellipsis, and that only the latter is found outside of coordination. But then it would be surprising that the Norwegian gaps are obligatory. Also left out: how the verb phrase gets to the front, and how the finite verb gets in front of *aldri*.
+
+*In the logic.* I have only reasoned about this. If two words ask for the same phrase, one would need Contraction for what is asked for, which cannot be stated as long as a sequent has a single conclusion. If the phrase is supposed in each conjunct instead, with ⇝ and a suitable type for *and*, nothing says that the gap is at the right edge. With AK's own arrow, where what is supposed comes last (109), it is. But then *Peter likes* is a functor, and cannot be kept until *and* comes.
+
+> **Checked** with random types, also with domains: 2,424,104 strings, 2,854,269 structures, of which 1,146,789 satisfy axioms 7 and 8. If nothing is shared, *Meanwhile* gives the same answer for all of them. The 41 sets of types of 108 allow the same orders as before.
+
+*Read,* in the parts that the examples and claims are from: Belk, Neeleman and Philip (2023), Kimura (2020), Milward (1994), Szarvas (2026), and a handout by J. Philip on linkers (LAGB, 2010). *Only the abstract:* Postal (1994), Overfelt (2016), Bağrıaçık and Danckaert (2022). *Known through others:* Nissenbaum (2000) and Kathol (2001) through Szarvas and a review on the LINGUIST List, Hudson (1976) through Belk, Neeleman and Philip.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3438,7 +3480,7 @@ Of the first 54, 51 are right, and of the 82 that were added later, 67. Without 
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The paper on the axioms** (finding 111) is a first draft. Open: why some domains are closed, the 18 sentences that come out wrong, and Munn's observations.
+- **The paper on the axioms** (findings 111 and 112) is a first draft. Open: why some domains are closed, the sentences that come out wrong, Munn's observations, and two judgements on adjuncts without a gap (112).
 - **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
 *From before:*
