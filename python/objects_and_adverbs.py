@@ -7,11 +7,13 @@ If the adverb is 1, the verb 2 and the object 3, the order that is excluded is 2
 FOLLOWS    once the verb has been heard, the objects that have not been heard follow at once, in the order in which the verb takes them
 PRECEDES   what precedes the verb: any order if the objects are complete. If they lack the verb phrase, and adverbs do so too, the shuffles of two hierarchies, as in Dutch (Neeleman 2015: 15-18)
 FRONT      a verb that lacks a phrase in which it is missing can have adverbs after it, and then they come in the order of the hierarchy
+MIXED      if arguments lack such a phrase as well, what follows the verb are the same shuffles, as in Norwegian (Nilsen 2003: (189))
 HOLMBERG   an object that lacks something does not precede the verb. One that lacks the verb phrase precedes an adverb before the verb only if the adverb can take the verb without it
 
 python3 objects_and_adverbs.py"""
 from itertools import combinations, permutations, product
 
+import judgements
 import parts_and_time as p
 
 KINDS = {'C': 'complete', 'W': 'lacks something that it does not get', 'R': 'lacks the verb phrase'}
@@ -101,6 +103,30 @@ def front():
     return out
 
 
+def norwegian(arguments=('S', 'IO', 'DO'), adverbs=('ikke', 'lenger'), orders=None, derives=p.derivable):
+    """MIXED. A finite verb that lacks a phrase in which it is missing, and arguments and adverbs that do so too, apart from the lowest, which makes up such a phrase by itself.
+    The types say how many arguments and adverbs the phrase has, as in dutch(). orders: the ones to try. All of them if it is left out."""
+    missing, got = lambda j, k: ('v', f'v{j}{k}'), set()
+    for scope in shuffles(arguments, adverbs):
+        types, j, k = {}, 0, 0
+        for w in reversed(scope):
+            now, (j, k) = missing(j, k), (j + (w in arguments), k + (w in adverbs))
+            types[w] = (now, missing(j, k)) if types else missing(j, k)
+        types['V'] = (missing(j, k), 's')
+        got |= {o for o in orders or permutations(types) if derives(tuple(types[w] for w in o), 's')}
+    return got
+
+
+# (189) in Nilsen (2003), after therefore: gave, Jens, Kari and the chicken, and evidently (a1), not (a4) and any longer (a5). Is it good, and the order
+NILSEN = {name: (bool(good), ('V', *words[2:])) for name, good, words in judgements.D if name.startswith('189')}
+
+
+def nilsen():
+    """Those that are allowed."""
+    got = norwegian(('S', 'I', 'O'), ('a1', 'a4', 'a5'), [o for _, o in NILSEN.values()])
+    return [name for name, (_, o) in NILSEN.items() if o in got]
+
+
 def holmberg():
     """HOLMBERG. For one and two adverbs: how many orders have the object before the verb, and how many have an adverb in between."""
     out = {}
@@ -125,5 +151,8 @@ if __name__ == '__main__':
     print('PRECEDES, Dutch:', len(got), 'of the 720 orders of a verb, three arguments and two adverbs. They are the shuffles, with the verb last:',
           got == {(*s, 'V') for s in shuffles(('S', 'IO', 'DO'), ('toen', 'snel'))}, *(' '.join(o) for o in sorted(got)), sep='\n    ')
     print('FRONT, adverbs between the verb and an object that follows them:', front())
+    got = norwegian()
+    print('MIXED, Norwegian:', len(got), 'of 720 orders. They are the shuffles, with the verb first:', got == {('V', *s) for s in shuffles(('S', 'IO', 'DO'), ('ikke', 'lenger'))})
+    print('    Nilsen (2003): good', *(n for n, (good, _) in NILSEN.items() if good), '| allowed', *nilsen(), '| orders of these words', len(shuffles('SIO', 'abc')))
     print('HOLMBERG, orders with the object before the verb, and with an adverb in between:', *(f'object {KINDS[k]}, {n} adverb(s), {name}: {x}' for (k, name, n), x in holmberg().items()), sep='\n    ')
     print('structures if an object can take a phrase without the verb:', two_structures())

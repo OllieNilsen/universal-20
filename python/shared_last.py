@@ -105,10 +105,11 @@ def derives(words, on=ALL):
 
 # ---------------------------------------------------------------------------- the sentences
 # The types are those of shared_parts.py. A clause that is a conjunct has the type c, and the conjuncts before the last one make up a list, cs. What joins two phrases takes the second one
-# first, but clauses can be taken in either order. In Norwegian, I leave out how a verb phrase gets to the front, and how the finite verb gets in front of aldri. Also left out are
+# first, but clauses can be taken in either order. In Norwegian, I leave out how a verb phrase gets to the front, and how the finite verb gets in front of aldri if there is a gap. Also left out are
 # sentences where a functor would have to be shared because it comes first, and those with ellipsis or where the two gaps need different forms.
 # B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is
-# Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other two have an adjunct without a gap.
+# Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other three have an adjunct without a gap.
+# 163b is bad if the pronouns stand for the same woman. If there are two, it is good, with some context and contrast, and has the types of the sentence with Kari, so it is not counted twice.
 AND, COMMA, LAST_AND, OR = fin('c', 'c', 's'), fin('c', 'cs', closed('cs')), fin('c', 'cs', 's'), lambda k, l, o='o': fin(l, k, o)
 BOTH = OR('k', 'l', closed('o'))                                                         # and, for noun phrases with a clause in them. Like in shared_parts.py, what it gives is closed too
 TT = lambda s, k=1, c='c': (f'v{k}', (s, closed(c)))                                     # tense in a conjunct
@@ -119,6 +120,7 @@ HENNE, HER = ('y', 'x'), ('y', 'm')                                             
 NO_VERB = ('v', 'v1')                                                                   # a verb phrase in which the verb is missing, as in section 5 of the paper
 SHIFT, SHORT = (NO_VERB, 'v1'), (NO_VERB, NO_VERB)                                       # a verb whose object comes later, and an adverb in between
 UTEN = ('g', closed(SHORT))                                                             # without, if the adjunct is like such an adverb. Then it does not need a gap, and cannot have one
+KISSED = (NO_VERB, (b, 's'))                                                            # a finite verb in front of its adverbs, as in section 6.5
 SENTENCES = {
     'coordination': [
         ('Peter likes _, and Susan hates _, this book', [b, TT(b), V(x), AND, m, TT(m, 2), V(x, 2), x], 'V 4, 63, B 2a, 13a, 29, 38, K 1'),
@@ -180,7 +182,8 @@ SENTENCES = {
         ('Kysset _ uten å danse med _ først har jeg henne aldri', [b, T(b), LIGHT(), V(HENNE), W(), ('p', 'g'), P(HENNE), FIRST, HENNE], 'N 163a, ON'),
         ('*Kysset _ uten å danse med henne først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(HER), HER, FIRST, NO_VERB], 'N 163b, ON'),
         ('Kysset _ uten å danse med Kari først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON'),
-        ('Kysset _ uten å nøle har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, 'g', NO_VERB], 'ON')]}
+        ('Kysset _ uten å nøle har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, 'g', NO_VERB], 'ON'),
+        ('Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres', [b, KISSED, SHORT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON')]}
 ROWS = [(kind, *row) for kind, rows in SENTENCES.items() for row in rows]
 
 # NI is Nissenbaum (2000: 59-64), and O is Overfelt (2015: 55-61, 88-92). These are all the examples there, except for those about readings and those without a clear judgment. For heavy NP shift
@@ -280,11 +283,11 @@ def results(on=ALL, rows=ROWS):
 
 
 def same_orders():
-    """The lexicons of finding 108, the grammars of finding 114, and Dutch. How many are there, and does each of them have the same orders if things can be shared?"""
+    """The lexicons of finding 108, the grammars of finding 114, Dutch and Norwegian. How many are there, and does each of them have the same orders if things can be shared?"""
     sharing = lambda words, goal: bool(structures(words, goal))
     lexicons = [*p.LEXICONS.values(), *(objects_and_adverbs.grammar(*k) for k in objects_and_adverbs.grammars())]
-    dutch = objects_and_adverbs.dutch
-    return len(lexicons) + 1, all(p.orders(*k) == p.orders(*k, derives=sharing) for k in lexicons) and dutch() == dutch(derives=sharing)
+    dutch, norwegian = objects_and_adverbs.dutch, lambda **k: objects_and_adverbs.norwegian(('IO', 'DO'), **k)
+    return len(lexicons) + 2, all(p.orders(*k) == p.orders(*k, derives=sharing) for k in lexicons) and dutch() == dutch(derives=sharing) and norwegian() == norwegian(derives=sharing)
 
 
 # ---------------------------------------------------------------------------- if nothing is shared
