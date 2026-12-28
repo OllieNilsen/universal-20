@@ -711,6 +711,8 @@ class Arrows(unittest.TestCase):
         self.assertEqual((len(q.ROWS), sorted(source.strip('+') for *_, source in q.results())), (136, [
             'AM 103b', 'AM 42a', 'AM 52b', 'D (iia)', 'D (iib)', 'D 30, 40', 'D 34b', 'D 41', 'D 7, 28', 'MSW p. 11', 'SD 25d', 'SD 7c', 'SU 9a', 'V 17a', 'V 17b', 'V 18a', 'V 25b, SD 12b', 'V 4']))
         self.assertEqual([len(q.results(tuple(c for c in q.ALL if c != off))) for off in q.ALL], [22, 20, 22, 40])
+        got = Counter((name[0] == '*', by) for _, name, words, _ in q.ROWS for by, yes in (('shared', q.derives(words)), ('supposed', q.supposed(words))) if yes)
+        self.assertEqual(got, {(False, 'shared'): 74, (False, 'supposed'): 14, (True, 'shared'): 14, (True, 'supposed'): 1})
         self.assertTrue(all(q.right(*row) for row in q.OWN) and all(q.derives(words) for _, words in q.OTHER_TYPES))
         clause = {'who': ['x'], 'C': [q.C], 'see': [('x', 's')]}
         self.assertEqual(parts_and_time.orders(clause, 'r', derives=lambda words, _: q.derives(words)), {('who', 'C', 'see')})

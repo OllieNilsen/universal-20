@@ -15,7 +15,8 @@ REUSE      without domains, this is AK where a word lets what it has taken from 
 SUPPOSING  if the filler is taken by C and once more, this is AK where C asks for x ~> s, a clause with a gap, as in finding 109
 MARKS      the orders of the noun phrase that Adger's (2025) marks give without movement
 
-python3 shared_parts.py [seconds] [seed]"""
+python3 shared_parts.py [seconds] [seed]
+python3 shared_parts.py tex > ../paper/parts_sentences.tex     the sentences as a table, for the paper"""
 import random
 import sys
 import time
@@ -144,7 +145,7 @@ SENTENCES = {                                                                   
         ('papers that Bob rejected _', WHO + [V(x)], 'MSW 1a'),
         ('What did he say that Laura hid _', WHO + [SAY(), m, T(m, 2), V(x, 2)], 'H 16a'),
         ('Who did he say _ hid the rutabaga', WHO + [SAY(), T(x, 2), V(m, 2), m], '+H 16b, D 8'),
-        ('papers that Bob rejected _ without reading them', WHO + [V(x), W(), G(m), m], 'AM 4c, SD 10b, SU 1c'),
+        ('Who did you offend _ without even talking to anyone', WHO + [V(x), W(), G(m), m], 'AM 4c, SD 10b, SU 1c'),
         ('*window that Bob left the room without closing _', WHO + [V(m), m, W(), G(x)], 'MSW 1c, AM 4b, SD 8, SU 1a'),
         ('*apple pie that we should reheat the tea before we serve _', WHO + [V(m), m, B(), e, T(e, 2), V(x, 2)], '+H 7'),
         ('*which paper you ate fried chicken for lunch after giving them comments on _', WHO + [V(m), m, W(), fin(e, 'k', 'g'), e, A('k'), N, P(x)], '+D 18a'),
@@ -191,7 +192,7 @@ SENTENCES = {                                                                   
         ('*Who did you slap _ because unfortunately _ ate your lunch', WHO + [V(x), B(), ('s', 's'), T(x, 2), V(m, 2), m], '+D 41'),
         ('*Who did you say _ is a jerk because _ ate your lunch', WHO + [SAY(), T(x, 2), v2, B(), T(x, 3), V(m, 3), m], '+D 30, 40'),
         ('Who did you praise _ to the sky after criticizing _ in order to surprise _', WHO + [V(x), W(), G(x), W(), G(x)], 'SD 25a'),
-        ('Who did you praise _ to the sky after criticizing him in order to surprise him', WHO + [V(x), W(), G(m), m, W(), G(e), e], 'SD 25b'),
+        ('Who did you praise _ to the sky after criticizing him in order to surprise the poor man', WHO + [V(x), W(), G(m), m, W(), G(e), e], 'SD 25b'),
         ('Who did you praise _ to the sky after criticizing _ in order to surprise him', WHO + [V(x), W(), G(x), W(), G(e), e], 'SD 25c'),
         ('*Who did you praise _ to the sky after criticizing him in order to surprise _', WHO + [V(x), W(), G(m), m, W(), G(x)], 'SD 25d'),
         ('note which unless we destroy _ _ will ruin our relationship', [x, C, PRE, b, T(b, 2), V(x, 2), T(x), V(m), m], 'AM 58a, D 38a'),
@@ -199,9 +200,9 @@ SENTENCES = {                                                                   
         ('who, despite nobody liking _ at all, _ is probably gonna get promoted', [x, C, ('h', closed(('s', 's'))), m, fin(x, m, 'h'), T(x), v1], '+D 38b'),
         ('What food, if you eat a lot of _ before bed, _ might prevent you from sleeping well', [x, C, PRE, b, T(b, 2), V('k', 2), A('k'), N, P(x), T(x), V(m), m], '+D 38c'),
         ('Which pictures, once Mary finally approved of _, did John put _ into circulation', [x, C, PRE, m, T(m, 2), V(x, 2), b, T(b), V(x)], 'H 60c'),
-        ('Which linguists do you consider _ smarter than most friends of _', WHO + [('c', v1), (x, 'c'), ('k', closed(('c', 'c'))), A('k'), N, P(x)], '+AM 123, 124'),
+        ('Which famous linguists do you consider _ smarter than most friends of _', WHO + [('c', v1), (x, 'c'), ('k', closed(('c', 'c'))), A('k'), N, P(x)], '+AM 123, 124'),
         ('someone who Sue finds it easier to defend _ than to emulate _', WHO + [('i', v1), ('g', 'i'), G(x), ('i', closed((v1, v1))), ('g', 'i'), G(x)], '+AM 122a'),
-        ('Nancy Reagan, I have seen more pictures of _ than I have read books about _', WHO + [V('k'), A('k'), N, P(x), B(), m, T(m, 2), V('l', 2), A('l'), N, P(x)], '+AM 122b'),
+        ("Nancy Reagan, I've seen more pictures of _ than I've read books about _", WHO + [V('k'), A('k'), N, P(x), B(), m, T(m, 2), V('l', 2), A('l'), N, P(x)], '+AM 122b'),
         ('*Which senator did you persuade _ to borrow which car after putting a bomb in _', WHO + [fin(x, 'i', v1), ('g', 'i'), G('y'), 'y', W(), G('y')], '+AM 103a'),
         ('Which senator did you persuade _ to borrow which car after getting an opponent of _ to put a bomb in _',
          WHO + [fin(x, 'i', v1), ('g', 'i'), G('y'), 'y', W(), fin('k', 'i', 'g'), A('k'), N, P(x), ('g', 'i'), G('y')], '+AM 103b')],
@@ -253,7 +254,7 @@ SENTENCES = {                                                                   
         ('*a man who Bill saw _ and _ likes Mary', [x, C, b, TT(b), V(x), AND, TT(x, 2), V(m, 2), m], '+V 18a'),
         ('the man who John likes _ and we hope _ will win', [x, C, b, TT(b), V(x), AND, m, TT(m, 2), SAY(2), T(x, 3), v3], '+V 18b'),
         ('some parts that I enjoyed _ and _ were very suspenseful', [x, C, b, TT(b), V(x), AND, TT(x, 2), v2], '+V 19'),
-        ('wie jij _ geld geleend en _ kleren gegeven hebt', [x, C, b, m, fin(m, x, closed(v2)), fin(v2, v3, v1), e, fin(e, x, closed(v3)), T(b)], '+V 21a'),
+        ('Wie heb jij _ geld geleend en _ kleren gegeven', [x, C, b, m, fin(m, x, closed(v2)), fin(v2, v3, v1), e, fin(e, x, closed(v3)), T(b)], '+V 21a'),
         ('Which book do you think that Peter said he bought _ and that Susan claimed she actually read _',
          WHO + [SAY(), m, TT(m, 2), SAY(2), 'f', T('f', 3), V(x, 3), AND, e, TT(e, 4), SAY(4), 'h', T('h', 5), V(x, 5)], '+V 23'),
         ('Which book do you think Peter bought _ and Susan claimed she actually read _', WHO + [SAY(), m, TT(m, 2), V(x, 2), AND, e, TT(e, 3), SAY(3), 'h', T('h', 4), V(x, 4)], '+V 24a'),
@@ -310,6 +311,11 @@ def derives(words, on=ALL):
     return bool(structures(tuple(words), 'r' if C in words else 's', on))
 
 
+def supposed(words):
+    """Is it derived without sharing if C asks for x ~> s, a clause with one gap? See finding 109."""
+    return right_rule.prover()(((('~', x, 's'), 'r'), *words[2:]) if C in words else tuple(words), 'r' if C in words else 's')
+
+
 def right(name, words, on=ALL):
     return derives(words, on) != name.startswith('*')
 
@@ -317,6 +323,16 @@ def right(name, words, on=ALL):
 def results(on=ALL, rows=ROWS):
     """The rows that come out wrong."""
     return [row for row in rows if not right(row[1], row[2], on)]
+
+
+def table():
+    """The sentences in LaTeX. + is for derived, and results that are wrong are in brackets."""
+    for kind, rows in SENTENCES.items():
+        print(f'\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{kind[0].upper() + kind[1:]}}}}}\\\\*')
+        for name, words, source in rows:
+            text = name.lstrip('*').replace(' _,', '~\\gap,').replace(' _', '~\\gap')
+            marks = [('$+$' if got else '$-$') if got != name.startswith('*') else ('[$+$]' if got else '[$-$]') for got in (derives(words), supposed(words))]
+            print(f"{'*' if name[0] == '*' else ''}&{text}&{source.replace('+', '$^{+}$')}&{'&'.join(marks)}\\\\")
 
 
 # ---------------------------------------------------------------------------- the same in the logic
@@ -407,6 +423,9 @@ def marks(both_ways=False):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['tex']:
+        table()
+        sys.exit()
     seconds, seed = float(sys.argv[1]) if len(sys.argv) > 1 else 5, int(sys.argv[2]) if len(sys.argv) > 2 else 0
     wrong = results()
     for kind, rows in SENTENCES.items():
@@ -415,6 +434,10 @@ if __name__ == '__main__':
     print(f'all: {len(ROWS)}, right: {len(ROWS) - len(wrong)}. Those used to find the conditions: {len(early)}, right: {len(early) - len(results(rows=early))}')
     for on in [tuple(c for c in ALL if c != off) for off in ALL] + [()]:
         print('right without', *(sorted(set(ALL) - set(on)) if on else ['any condition']), ':', len(ROWS) - len(results(on)))
+    good_ones = [(derives(words), supposed(words)) for _, name, words, _ in ROWS if name[0] != '*']
+    bad_ones = [(derives(words), supposed(words)) for _, name, words, _ in ROWS if name[0] == '*']
+    print(f'{len(good_ones)} good sentences: {sum(a for a, _ in good_ones)} derived with sharing, {sum(b for _, b in good_ones)} with a supposed gap.',
+          f'{len(bad_ones)} bad ones: {sum(a for a, _ in bad_ones)} and {sum(b for _, b in bad_ones)}')
     print('my own sentences are right:', all(right(*row) for row in OWN), '| with other types, these are derived:', [name for name, words in OTHER_TYPES if derives(words)])
     print('orders of who, C and see:', p.orders({'who': [x], 'C': [C], 'see': [(x, 's')]}, 'r', derives=lambda w, _: derives(w)), '| hierarchies of 3 to 5 words:',
           [len(p.orders(*p.hierarchy(k), derives=lambda w, g: bool(structures(w, g)))) for k in (3, 4, 5)])
