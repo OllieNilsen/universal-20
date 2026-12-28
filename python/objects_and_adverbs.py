@@ -8,6 +8,7 @@ FOLLOWS    once the verb has been heard, the objects that have not been heard fo
 PRECEDES   what precedes the verb: any order if the objects are complete. If they lack the verb phrase, and adverbs do so too, the shuffles of two hierarchies, as in Dutch (Neeleman 2015: 15-18)
 FRONT      a verb that lacks a phrase in which it is missing can have adverbs after it, and then they come in the order of the hierarchy
 MIXED      if arguments lack such a phrase as well, what follows the verb are the same shuffles, as in Norwegian (Nilsen 2003: (189))
+HEAVY      if an adjunct clause takes a smaller verb phrase than a sentence adverb, and only a heavy object makes up one that is this small, an ordinary object does not follow the adjunct
 HOLMBERG   an object that lacks something does not precede the verb. One that lacks the verb phrase precedes an adverb before the verb only if the adverb can take the verb without it
 
 python3 objects_and_adverbs.py"""
@@ -127,6 +128,14 @@ def nilsen():
     return [name for name, (_, o) in NILSEN.items() if o in got]
 
 
+def heavy():
+    """HEAVY. A finite verb in front, aldri (never), an adjunct clause with uten (without), and an object. The verb is missing from x, a verb phrase without the object, from g, a small one with
+    the object, and from h, a large one. The orders for an ordinary object, and for a heavy one, which can also be a small verb phrase without its verb."""
+    x, g, h = ('v', 'x'), ('v', 'g'), ('v', 'h')
+    words = {'V': [(h, 's')], 'aldri': [x, (x, x), (g, h), (h, h)], 'uten': [x, (g, h)]}
+    return {name: sorted(' '.join(o) for o in p.orders({**words, 'O': [h, (x, h), *more]}, 's')) for name, more in (('ordinary', []), ('heavy', [g]))}
+
+
 def holmberg():
     """HOLMBERG. For one and two adverbs: how many orders have the object before the verb, and how many have an adverb in between."""
     out = {}
@@ -154,5 +163,6 @@ if __name__ == '__main__':
     got = norwegian()
     print('MIXED, Norwegian:', len(got), 'of 720 orders. They are the shuffles, with the verb first:', got == {('V', *s) for s in shuffles(('S', 'IO', 'DO'), ('ikke', 'lenger'))})
     print('    Nilsen (2003): good', *(n for n, (good, _) in NILSEN.items() if good), '| allowed', *nilsen(), '| orders of these words', len(shuffles('SIO', 'abc')))
+    print('HEAVY, orders of a finite verb, never, an adjunct clause and an object:', heavy())
     print('HOLMBERG, orders with the object before the verb, and with an adverb in between:', *(f'object {KINDS[k]}, {n} adverb(s), {name}: {x}' for (k, name, n), x in holmberg().items()), sep='\n    ')
     print('structures if an object can take a phrase without the verb:', two_structures())

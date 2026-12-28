@@ -757,15 +757,15 @@ class Arrows(unittest.TestCase):
     def test_shared_last(self):
         """What is shared can also come last. The examples that come out wrong are in finding 112. If nothing is shared, nothing changes."""
         q = shared_last
-        self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (47, ['B 48', 'K 13a', 'K 19', 'M 29', 'N 163b, ON']))
+        self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (48, ['B 48', 'K 13a', 'K 19', 'M 29', 'N 163b, ON', 'ON']))
         variants = (q.ALL, ('last', 'once'), ('last', 'meanwhile'), ())
-        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(5, 16), (11, 16), (6, 16), (30, 18)])
+        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(6, 16), (12, 16), (7, 16), (31, 18)])
         self.assertEqual((len(q.LATER), [source for *_, source in q.results(rows=q.LATER)]), (39, ['O 75b', 'O 77, 78, 79', 'O 87b, 89a, 90a']))     # those that were added later
         self.assertEqual([len(q.results(on, q.LATER)) for on in variants], [3, 6, 6, 14])
         self.assertEqual((len(q.LATEST), [source for *_, source in q.results(rows=q.LATEST)]), (15, ['BK 2, 15, 21, 44, 71', 'BK 45a', 'BK 68']))      # Bachrach and Katzir
         self.assertEqual([len(q.results(on, q.LATEST)) for on in variants], [3, 6, 3, 6])
         anew = (*q.ALL, 'anew')                                                                 # if something is lacking anew in each conjunct
-        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [5, 16, 2, 3])
+        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [6, 16, 2, 3])
         self.assertEqual(len(q.results(rows=q.BEFORE)), 4)
         self.assertEqual(q.same_orders(), (196, True))
         kissed, inside = ['b', q.T('b'), q.V('x')], {'gap': [q.P('x')], 'no gap': [q.P('m'), 'm']}      # an adjunct with and without a gap, after the object, and before it
@@ -797,6 +797,7 @@ class Arrows(unittest.TestCase):
             got = q.norwegian(arguments, adverbs)
             self.assertEqual((got, len(got)), ({('V', *s) for s in q.shuffles(arguments, adverbs)}, n))
         self.assertEqual((q.nilsen(), len(q.NILSEN)), ([name for name, (good, _) in q.NILSEN.items() if good], 11))
+        self.assertEqual(q.heavy(), {'ordinary': ['V O aldri uten', 'V aldri O uten'], 'heavy': ['V O aldri uten', 'V aldri O uten', 'V aldri uten O']})
         self.assertEqual(q.front(), {('full', 1): ['V X1 O'], ('full', 2): ['V X1 O X2', 'V X2 X1 O', 'X2 V X1 O'], ('weak', 1): [], ('weak', 2): []})
         lacks, asks = {(0, 0)}, {('finished', 1): (2, 0), ('finished', 2): (6, 0), ('either', 1): (3, 1), ('either', 2): (12, 6)}
         self.assertEqual({x for (kind, *_), x in q.holmberg().items() if kind == 'W'}, lacks)
@@ -818,7 +819,7 @@ class Arrows(unittest.TestCase):
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
         y, last = shared_in_symbols, shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST
-        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103), (1136, 185)))
+        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103), (1138, 186)))
         strings, structures, shared = y.compare(3, seed=1)
         self.assertTrue(strings > shared > 0 and structures > shared)
 
