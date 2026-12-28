@@ -299,7 +299,7 @@ class Arrows(unittest.TestCase):
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])
 
-    def test_verb_first(self):
+    def test_questions_and_topics(self):
         split = lambda s: s.split()
         self.assertTrue(topics.question(split("v9 S Ow a4")) and topics.question(split("v1 S a4 v9 Ow")) and topics.wh_clause(split("S a4 v1 v9")))
         self.assertFalse(topics.question(split("S v9 Ow a4")) or topics.wh_clause(split("v1 S a4 v9")))
