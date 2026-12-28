@@ -23,6 +23,18 @@
 \title{Ask or Keep\\[4pt]\large Base word order in a logic without directions}
 \author{Øystein Nilsen}
 \date{Draft, 27 December 2026. Computation and drafting by Claude (Anthropic).}
+\usepackage{tikz}
+% The listener, one panel for each step. \panel{x}{y}{title}{what is in use}; \plate{height}{type}{who asks}, \gone for a plate that has just been removed; \kept and \used for the tray.
+\newcommand{\panel}[4]{\begin{scope}[shift={(#1,#2)}]
+  \node[anchor=west,font=\small] at (-.1,3.15) {#3};
+  \node[anchor=west,font=\small] at (-.1,2.62) {\textcolor{black!55}{in use:} #4};
+  \draw[thick] (0,0)--(1.75,0); \draw[thick] (2.35,.22)--(2.35,0)--(3.85,0)--(3.85,.22);
+  \node[font=\scriptsize,text=black!55] at (.87,-.24) {open arguments}; \node[font=\scriptsize,text=black!55] at (3.1,-.24) {kept};}
+\newcommand{\closepanel}{\end{scope}}
+\newcommand{\plate}[3]{\draw[fill=black!8,rounded corners=2pt] (.05,.08+.55*#1) rectangle (1.7,.53+.55*#1); \node[font=\small] at (.38,.3+.55*#1) {$#2$}; \node[font=\scriptsize] at (1.13,.3+.55*#1) {#3};}
+\newcommand{\gone}[3]{\draw[dashed,black!45,rounded corners=2pt] (.05,.08+.55*#1) rectangle (1.7,.53+.55*#1); \node[font=\small,text=black!45] at (.38,.3+.55*#1) {$#2$}; \node[font=\scriptsize,text=black!45] at (1.13,.3+.55*#1) {#3};}
+\newcommand{\kept}[1]{\node[draw,circle,fill=black!8,inner sep=2.5pt,font=\small] (k) at (3.1,.34) {$#1$};}
+\newcommand{\used}[1]{\node[draw,dashed,circle,black!45,inner sep=2.5pt,font=\small] (k) at (3.1,.34) {$#1$};}
 \begin{document}
 \maketitle
 
@@ -187,7 +199,31 @@ Proofs are convenient for showing what follows from the rules, but they are not 
 
 At any time, the last open argument can be supplied by something that has been kept. There are two conditions. Only the last open argument can be supplied, so the open arguments form a \emph{stack}, like a pile of plates, where the one that was put there last is the first one to be removed. And when an argument is supplied, nothing that was kept after it was asked for is left. As for domains, the listener can at any time start afresh, with $\dom A$ as the goal and with nothing that has been kept available. When that goal is reached, there is an $A$, and the listener goes back to where they were.
 
-Table~\ref{tab:trace} shows what happens with the two orders from the previous section. In \word{N Dem A}, the noun is kept, and when the adjective asks for it, everything falls into place at once. The adjective gives the $a$ that the demonstrative asked for, and the demonstrative gives the $d$ that we were looking for. In \word{A Dem N}, on the other hand, the listener gets stuck. When the noun is finally heard, the adjective is still asking for it, but the demonstrative has asked for something in the meantime, and only the last open argument can be supplied.
+Let us go through \word{N Dem A} step by step. The steps are drawn in figure~\ref{fig:listener}, where the open arguments are plates in a pile, and what has been kept lies on a tray next to it. Each plate says what is asked for, and which word is asking.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\panel{0}{0}{1. At the outset}{nothing}\plate{0}{d}{goal}\closepanel
+\panel{5}{0}{2. \word{N} is heard}{$n$}\plate{0}{d}{goal}\kept{n}\draw[->,black!70] (1.75,2.5) to[out=-70,in=100] (k);\closepanel
+\panel{10}{0}{3. \word{Dem} is heard}{$a\wants d$}\plate{0}{d}{goal}\plate{1}{a}{\word{Dem}}\kept{n}\draw[->,black!70] (1.35,2.45)--(1.1,1.2);\closepanel
+\panel{0}{-4.3}{4. \word{A} is heard}{$n\wants a$}\plate{0}{d}{goal}\plate{1}{a}{\word{Dem}}\plate{2}{n}{\word{A}}\kept{n}\draw[->,black!70] (1.35,2.45)--(1.1,1.75);\closepanel
+\panel{5}{-4.3}{5. $n$ is supplied}{$a$}\plate{0}{d}{goal}\plate{1}{a}{\word{Dem}}\gone{2}{n}{\word{A}}\used{n}\draw[->,black!70] (k) to[out=90,in=0] (1.75,1.4);\closepanel
+\panel{10}{-4.3}{6. $a$ and $d$ are supplied}{nothing}\gone{0}{d}{goal}\gone{1}{a}{\word{Dem}}\closepanel
+\draw[black!30] (-.1,-5.05)--(13.9,-5.05);
+\panel{0}{-8.9}{1$'$. \word{A} is heard}{$n\wants a$}\plate{0}{d}{goal}\plate{1}{n}{\word{A}}\draw[->,black!70] (1.35,2.45)--(1.1,1.2);\closepanel
+\panel{5}{-8.9}{2$'$. \word{Dem} is heard}{$a\wants d$}\plate{0}{d}{goal}\plate{1}{n}{\word{A}}\plate{2}{a}{\word{Dem}}\draw[->,black!70] (1.35,2.45)--(1.1,1.75);\closepanel
+\panel{10}{-8.9}{3$'$. \word{N} is heard}{$n$}\plate{0}{d}{goal}\plate{1}{n}{\word{A}}\plate{2}{a}{\word{Dem}}\kept{n}\draw[->,black!70] (k) -- node[midway,font=\small,text=black] {$\times$} (1.75,.86);\closepanel
+\end{tikzpicture}
+\caption{The listener with \word{N Dem A} (1 to 6), and with \word{A Dem N} (1$'$ to 3$'$). What has just been used up is drawn with dashed lines.}
+\label{fig:listener}
+\end{figure}
+
+At the outset, there is one plate, which is the $d$ that we want to make. In step 2, the noun is heard. It is not a $d$, and it does not ask for anything, so all that the listener can do is to keep it. In step 3, the demonstrative is heard. It wants an $a$, so a plate with an $a$ is put on top of the pile. The noun is still on the tray, but it is of no use here, since an $n$ is not an $a$. In step 4, the adjective is heard, and adds a plate with an $n$. This is the top plate, and there is an $n$ on the tray. In step 5, the noun is therefore taken from the tray and supplied, and the plate is removed. The adjective now has its argument, so it gives an $a$. But this is precisely what is asked for on the plate which is now on top. In step 6, that plate is removed as well. The demonstrative gives a $d$, and this was the goal. There are no plates left, and nothing is left on the tray, so the order is derived.
+
+In \word{A Dem N}, the listener gets stuck. The adjective is heard first, and asks for an $n$. Then the demonstrative puts its plate on top of that of the adjective. When the noun is finally heard, there is a plate that asks for it, but it is not the top one, and it cannot be reached. The noun is kept, no more words come, and nothing can be done about the $a$ on top.
+
+The difference between the two stores is thus that the order of the plates matters, whereas what is on the tray can be taken in any order. In what follows, I will write the open arguments from left to right, with the last one on the right. Table~\ref{tab:trace} repeats the two examples in this format.
 
 \begin{table}[t]
 \centering
@@ -580,7 +616,7 @@ In multimodal type-logical grammar, where there is more than one way of putting 
 
 \subsection{Words with sides}
 
-In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} proposes that the possible orders are those that can be derived in this way, which are the so-called separable permutations. These are the orders that can be obtained from the hierarchy by letting sisters change places in some binary branching tree. There are 22 of them with four words, and only 2-4-1-3 and 3-1-4-2 are excluded \citep[see also][]{ss2021}. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005} on these.
+In a combinatory categorial grammar, words choose a side, and composition can combine a functor with one that is not saturated. \citet{steedman2020} proposes that the possible orders are those that can be derived in this way, which are the so-called separable permutations. These are the orders that can be obtained from the hierarchy by letting sisters change places in some binary branching tree. There are 22 of them with four words, and only 2-4-1-3 and 3-1-4-2 are excluded \citep[see also][]{ss2021}. The two systems thus make different predictions about eight orders. The present one agrees with \citet{cinque2005}, who does not count them among the possible neutral orders. \citet{ss2021} do find support for each of them, mostly in Nchare's work on Shupamem, a language where the order in the noun phrase is very free. As they note, Cinque leaves out such alternations, because they reflect differences in focus. So the disagreement is in part about which orders a theory of base order should cover. If all of them are base orders, a system where every phrase is complete derives too little.
 
 \subsection{Movement}
 
@@ -599,7 +635,7 @@ It should be stressed that Medeiros's account derives the 14 orders with less. I
 
 The idea that word-order asymmetries have to do with the order in which words are heard is not new. \citet{ackema2002} propose that they follow from limitations on on-line parsing, and more recently, \citet{an2023,an2026} also relate them to parsing. In \citet{nilsen2003}, I discussed the first of these proposals and rejected it. Since the present system may seem to be of the same kind, let us see whether the objections apply to it.
 
-Ackema and Neeleman's account rests on assumptions about the parser. In particular, information that has been stored cannot be altered, incoming material has to be attached to a structure immediately, and a trace can only be postulated after its antecedent has been encountered. I argued that at least the first two of these are likely to be false, on the basis of work on Japanese by \citet{mulders2002}. They play no role here. There are no traces, and nothing is ever altered. As for immediate attachment, the present principle is weaker. A functor asks for its argument at once, but a complete phrase does not have to be attached to anything. It can be kept, for as long as it takes. This is what one needs for languages like Japanese, where the verb is typically encountered as the very last element, and nothing in the system suggests that such sentences should be difficult.
+Ackema and Neeleman's account rests on assumptions about the parser. In particular, information that has been stored cannot be altered, incoming material has to be attached to a structure immediately, which they assume tacitly, and a trace can only be postulated after its antecedent has been encountered. I argued that at least the first two of these are likely to be false, on the basis of work on Japanese by \citet{mulders2002}. They play no role here. There are no traces, and nothing is ever altered. As for immediate attachment, the present principle is weaker. A functor asks for its argument at once, but a complete phrase does not have to be attached to anything. It can be kept, for as long as it takes. This is what one needs for languages like Japanese, where the verb is typically encountered as the very last element, and nothing in the system suggests that such sentences should be difficult.
 
 Another objection was that the account depends on what counts as a head. Rightward movement is excluded for heads, but not for phrases, so one has to assume that nouns move as heads in the relevant cases. But the same asymmetry is found with verb clusters, adverbs and prepositional phrases, and hence the status of the expressions as heads would seem to be irrelevant. In the present system, it is. Theorem~\ref{thm:main} is about words and their arguments, and nothing in it depends on whether they are heads or modifiers. I also noted that the account does not exclude languages where the finite verb is second to last. It is only fair to say that I have nothing to add on this point, since verb second is not a matter of base order in the present sense.
 

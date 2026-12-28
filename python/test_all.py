@@ -3,6 +3,7 @@ import os
 import unittest
 
 import numpy as np
+from collections import Counter
 from itertools import combinations, permutations, product
 from multiprocessing import Pool
 
@@ -71,6 +72,7 @@ import one_rule_web
 import open_lifting
 from open_lifting import avoids_213
 import pairs
+import parts_and_time
 import one_theorem
 import empirical_examples
 import fronted_verbs
@@ -110,6 +112,10 @@ import participles
 import polarity
 import pronouns
 import pieces
+import right_rule
+import proofs_and_parts
+import shared_last
+import shared_parts
 import romance
 import power
 import me_se
@@ -298,7 +304,7 @@ class Arrows(unittest.TestCase):
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])
 
-    def test_verb_first(self):
+    def test_questions_and_topics(self):
         split = lambda s: s.split()
         self.assertTrue(topics.question(split("v9 S Ow a4")) and topics.question(split("v1 S a4 v9 Ow")) and topics.wh_clause(split("S a4 v1 v9")))
         self.assertFalse(topics.question(split("S v9 Ow a4")) or topics.wh_clause(split("v1 S a4 v9")))
@@ -649,6 +655,110 @@ class Arrows(unittest.TestCase):
             self.assertTrue(strings > derived > 0 and light and unordered)
         self.assertTrue(at_once.proves((), equivalence.NESTED, 'a') and two_stacks.derives(equivalence.NESTED, 'a', bag=True, tidy=True))
         self.assertTrue(all(map(equivalence.never_negative, base_orders.projection(4)[0].values())))
+
+    def test_parts_and_time(self):
+        """The axioms derive the same as the calculus, and 7 and 8 are both needed."""
+        p = parts_and_time
+        self.assertTrue(p.usual_axioms(4))
+        self.assertEqual([p.only_trees(n) for n in (2, 3, 4)], [(1, True), (3, True), (15, True)])
+        strings, found = p.letter(1, seed=1)                                                    # the axioms in symbols. This fails if there is a difference
+        self.assertTrue(strings > found > 0)
+        strings, derived, domains, stuck = p.compare(3, seed=1)                                 # fails if there is a difference
+        self.assertTrue(strings > derived > domains > 0 and stuck)
+        for name, x in p.LEXICONS.items():
+            self.assertEqual(p.orders(*x), p.orders(*x, derives=p.listener), name)
+        for n, no_holes, axioms, without, changed in ((3, 4, 5, 6, 1), (4, 8, 14, 24, 6)):
+            words = p.hierarchy(n)
+            self.assertEqual((len(p.orders(*words, holes=False)), len(p.orders(*words)), len(p.orders(*words, without=(7,)))), (no_holes, axioms, without))
+            self.assertEqual(p.pictures(n), (changed, changed))
+        clause = p.LEXICONS['adverb, verb, [Dem A N]']
+        self.assertEqual((len(p.orders(*clause)), len(p.orders(*clause, without=(8,)))), (25, 42))
+
+    def test_right_rule(self):
+        """What is supposed first costs cut or the orders of a hierarchy. What is supposed last costs neither, but then every word passes on."""
+        r = right_rule
+        for n, few, many in ((3, 5, 6), (4, 14, 22), (5, 42, 90)):
+            found = [r.cut_or_not(n, where) for where in (None, 'last', 'first')]
+            self.assertEqual([tuple(map(len, x)) for x in found], [(few, few), (few, few), (few, many)])
+            self.assertEqual(found[2][1], set(filter(williams_cat.separable, permutations(range(1, n + 1)))))
+        self.assertEqual([r.with_functors(n) for n in (3, 4)], [6, 24])
+        self.assertEqual([len(r.lacking(n, where)) for where in ('first', 'last') for n in (3, 4, 5)], [2, 5, 14, 1, 1, 1])
+        new = {where: {(name, o) for name, x in r.LEXICONS.items() for o in r.orders(*x, derives=r.prover(where)) ^ r.orders(*x)} for where in ('first', 'last')}
+        self.assertEqual(new, {'first': {('a verb in front, word 3 of 4', (3, 1, 4, 2)), ('full object, 2 adverbs', ('V', 'X2', 'O', 'X1'))}, 'last': set()})
+        for n, k in ((4, 3), (5, 3)):
+            got, want = r.verbs(n, k, 'last')
+            self.assertEqual(got, want)
+        last, domain = r.prover('last'), (('d', 'l0'), ('a', ('[]', 'd')), ('n', 'a'))
+        self.assertTrue(last((*domain, 'n'), 'l0') and not last(('n', *domain), 'l0') and not last(domain, ('n', 'l0')))
+        self.assertTrue(r.cuts('first', 'plain', 1.5)[2])                                       # cut is lost
+        for kind in ('plain', 'box', 'arrows'):
+            tried, functors, lost = r.cuts('last', kind, 1.5)
+            self.assertTrue(tried > functors > 0 == lost)
+        self.assertEqual([r.clitics(x, 'last') for x in ('it', 'fr')], [([], ['lo voglio non vedere', 'lo me dà', 'lo me ha dato']), ([], ['je le veux voir', 'il le me donne'])])
+
+    def test_proofs_and_parts(self):
+        """The structures that satisfy the axioms are the proofs. Axiom 7 in both directions is that nothing has a hole. The shorter axiom needs currying."""
+        q = proofs_and_parts
+        strings, structures, more = q.one_to_one(2, seed=1)                                     # these three fail if there is a difference
+        self.assertTrue(strings > 0 < structures < more)
+        every, seven, both = q.connection(1.5, seed=1)
+        self.assertTrue(every > seven > both > 0)
+        every, several, wrong = q.with_parts(1.5, seed=1)
+        self.assertTrue(every > several > wrong > 0)
+        self.assertEqual(q.lexicons(), (3246, 253))
+        self.assertEqual([q.directions(n) for n in (3, 4, 5)], [(5, 4), (14, 8), (42, 16)])
+        orders = ['OSV', 'OVS', 'SOV', 'SVO', 'VOS']
+        self.assertEqual((q.two_arguments(True), q.two_arguments(False)), (orders, [*orders, 'VSO']))
+        self.assertEqual(list(q.gaps().values()), [(True, True), (True, True), (True, False), (True, True), (True, False)])
+        self.assertFalse(q.taken_again())
+
+    def test_shared_parts(self):
+        """Things can share complete parts, on four conditions, and each of them is needed. Without domains, this is AK where a word uses again what it has taken from the store."""
+        q = shared_parts
+        self.assertEqual((len(q.ROWS), sorted(source.strip('+') for *_, source in q.results())), (136, [
+            'AM 103b', 'AM 42a', 'AM 52b', 'D (iia)', 'D (iib)', 'D 30, 40', 'D 34b', 'D 41', 'D 7, 28', 'MSW p. 11', 'SD 25d', 'SD 7c', 'SU 9a', 'V 17a', 'V 17b', 'V 18a', 'V 25b, SD 12b', 'V 4']))
+        self.assertEqual([len(q.results(tuple(c for c in q.ALL if c != off))) for off in q.ALL], [22, 20, 22, 40])
+        got = Counter((name[0] == '*', by) for _, name, words, _ in q.ROWS for by, yes in (('shared', q.derives(words)), ('supposed', q.supposed(words))) if yes)
+        self.assertEqual(got, {(False, 'shared'): 74, (False, 'supposed'): 14, (True, 'shared'): 14, (True, 'supposed'): 1})
+        self.assertTrue(all(q.right(*row) for row in q.OWN) and all(q.derives(words) for _, words in q.OTHER_TYPES))
+        clause = {'who': ['x'], 'C': [q.C], 'see': [('x', 's')]}
+        self.assertEqual(parts_and_time.orders(clause, 'r', derives=lambda words, _: q.derives(words)), {('who', 'C', 'see')})
+        strings, derived, found, shared, needed, *_ = q.compare(1.5, seed=1)                    # these two fail if there is a difference
+        self.assertTrue(strings > derived > needed > 0 and found > shared > 0)
+        strings, once, more = q.supposing(1, seed=1)
+        self.assertTrue(strings > once > more > 0)
+        taken, asked = ('b', ('b', ('a', 'b')), ('b', 'a')), (('b', ('a', 'b')), 'b', ('b', 'a'))
+        self.assertEqual([[bool(q.reuse(words, 'b', variant)) for variant in (None, 'never', 'asked')] for words in (taken, asked)], [[True, False, True], [False, False, True]])
+        gaps = {name: all(q.nested(y, 1) for y in q.structures(tuple(words), 'r')) for _, name, words, _ in q.ROWS if words[0] == 'x' and q.C in words and q.derives(words)}
+        self.assertEqual(Counter((name.count('_') == 1, together) for name, together in gaps.items()), {(True, True): 15, (False, True): 3, (False, False): 62})
+        ours = parts_and_time.orders(*parts_and_time.hierarchy(4))
+        self.assertEqual(ours - q.marks(), {(3, 4, 1, 2), (4, 3, 1, 2)})
+        self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
+
+    def test_shared_last(self):
+        """What is shared can also come last. The examples that come out wrong are in finding 112. If nothing is shared, nothing changes."""
+        q = shared_last
+        self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (44, ['B 48', 'K 13a', 'K 19', 'M 29']))
+        variants = (q.ALL, ('last', 'once'), ('last', 'meanwhile'), ())
+        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(4, 16), (10, 16), (5, 16), (29, 18)])
+        self.assertEqual((len(q.LATER), [source for *_, source in q.results(rows=q.LATER)]), (39, ['O 75b', 'O 77, 78, 79', 'O 87b, 89a, 90a']))     # those that were added later
+        self.assertEqual([len(q.results(on, q.LATER)) for on in variants], [3, 6, 6, 14])
+        self.assertEqual((len(q.LATEST), [source for *_, source in q.results(rows=q.LATEST)]), (15, ['BK 2, 15, 21, 44, 71', 'BK 45a', 'BK 68']))      # Bachrach and Katzir
+        self.assertEqual([len(q.results(on, q.LATEST)) for on in variants], [3, 6, 3, 6])
+        anew = (*q.ALL, 'anew')                                                                 # if something is lacking anew in each conjunct
+        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [4, 16, 2, 3])
+        self.assertEqual(len(q.results(rows=q.BEFORE)), 4)
+        orders = parts_and_time.orders
+        self.assertTrue(all(orders(*x) == orders(*x, derives=lambda words, goal: bool(q.structures(words, goal))) for x in parts_and_time.LEXICONS.values()))
+        kissed, inside = ['b', q.T('b'), q.V('x')], lambda o: [q.W(), ('p', 'g'), q.P(o), o]    # an adjunct without a gap, before the object, after it, and with a verb phrase that lacks its verb
+        self.assertFalse(q.derives([*kissed, *inside('m'), 'x']))
+        self.assertTrue(q.derives([*kissed, 'x', *inside('m')]))
+        no_verb = ('v', 'v1')
+        self.assertTrue(q.derives(['b', q.T('b'), (no_verb, 'v1'), ('g', q.closed((no_verb, no_verb))), *inside('m')[1:], no_verb]))
+        self.assertEqual([q.derives([q.C, *kissed, 'x'], on) for on in (q.ALL, ())], [True, False])                             # that Bob rejected papers, as a noun phrase
+        self.assertEqual([q.derives([*kissed, *adverb, q.C, 'x']) for adverb in ([], [('v1', 'v1')])], [True, False])           # with C after the clause
+        strings, structures, right = q.nothing_shared(1.5, seed=1)                              # this one fails if there is a difference
+        self.assertTrue(strings > 0 < right < structures)
 
     def test_no_213(self):
         for n in (3, 4):

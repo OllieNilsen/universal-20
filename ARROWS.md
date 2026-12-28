@@ -1152,7 +1152,7 @@ These are the orders with the verb before its object, and the generalization sti
 *Open.*
 
 - Weak pronouns do not have V X O after a finite verb (\**Jeg så ikke 'n*), and full objects do. If the verb can wait for one, it can wait for the other. The first paper has a mark for this, and something is still needed. (Solved in finding 49.)
-- Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics.
+- Whether the logic should have the rule for ⊸ on the right. Without it, ⊸ is only half of an implication. Finding 12 needs it for topics. (See finding 109.)
 
 **41. A numeral is a domain of its own** (`python/own_domain.py`). Finding 39 left open why a finite verb can wait and a numeral cannot. If it could, *three Dem N* would be derived. Øystein Nilsen is content to leave this open, but suggests that *twenty-three* may be a complete domain of its own. This narrows the question.
 
@@ -2972,7 +2972,7 @@ If words only pass on what they pass on in simple clauses, m is the highest leve
 |---|---|---|
 | Italian clitics | yes, *L'ho già scoperto* | Cinque (2006, p. 62, n. 62) |
 | Polish clitics | yes, *Piotr mu go wczoraj zwrócił* | Marušič, Mišmaš and Žaucer (2024), (12e) |
-| Polish full objects | not found | Wiland (2009, p. 113) has *Jan szybko książkę posłał Marii*, with the adverb first |
+| Polish full objects | not found | Wiland (2009, p. 107) has *Jan szybko książkę posłał Marii*, with the adverb first |
 
 The last one is a real test. If Polish objects cannot precede any adverb or auxiliary without the verb, the assumption about simple clauses is wrong, since they leave the infinitive under *postanowił*. The sentence to ask a speaker about is *Jan książkę wczoraj przeczytał* (constructed). Haider and Szucsich (2021) say that all 24 orders of *Marek dał Ewie kwiaty* are good, so it would be surprising if it were bad.
 
@@ -3196,6 +3196,300 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Read:* Svenonius (2000), all of section 2, and *On Object Shift, Scrambling, and the PIC*, sections 1 and 2; Christensen (2005), section 2.3.5; Engels (2011), notes 1 and 12. She has narrow scope for *lovet ingen kager at købe* 'promised no cakes to buy' in Danish, with the negative object inside the infinitive, as for (54b).
 
+**107. Raising out of finite clauses.** Finding 99 says that such raising needs a word like *that* which passes on a missing subject. The literature (hyperraising) shows that there are such words, and that it varies word by word.
+
+| | Across a complementizer | Without one | Source |
+|---|---|---|---|
+| Brazilian Portuguese | yes, *que* | | Martins and Nunes |
+| Lubukusu | *mbo* yes, *-li* no | yes | Carstens and Diercks (2013) |
+| Lusaamia | *koti* no | yes | the same |
+| Shona | *kuti* no | yes | Diercks et al. (2023) |
+| Zulu, Logoori | yes, *ukuthi*, *ndɪ* | | Halpert, in Diercks et al. |
+| Cantonese, Vietnamese | yes, *waa*, *rằng*, with some verbs only | | Lee and Yip (2021) |
+
+*What supports finding 99.* The complementizer decides in Lubukusu, and the verb in Cantonese. These are the two places where our types can differ. Phases need clauses that are not phases, or stop being so. Idioms survive (Portuguese, Zulu, Logoori, Cantonese), so the subject is lacking and not a null pronoun. Only subjects are raised across *waa*, not objects.
+
+*Two facts that are easier here than with case.* In Zulu and Logoori, raising is possible out of finite clauses and impossible out of infinitives. And it is optional, which Fong (2019) leaves unexplained. For us, nothing forces a subject to raise, and the rest is what *seem* takes.
+
+*Low scope.* Logoori *someone* can be raised when the person is unknown, as in English. This goes with section 5 of the paper. Poole (2022, handout) points out that readings of this kind are not direct evidence for reconstruction.
+
+*Learning has to be changed.* Finding 99 only looks at simple clauses. Martins and Nunes suggest that children got raising in Brazilian Portuguese from embedded finite clauses with null subjects. So these can also be evidence that a complementizer passes on a subject. Ura (1994) has proposed a connection between null subjects and hyperraising. Sundaresan and Greeson (Tamil) argue against it in both directions. That Tamil has null subjects without hyperraising is no problem here. The other direction would be: raising across a complementizer in a language without null subjects in embedded clauses.
+
+*For Williams:* the ban cannot be universal for subjects. For us, it is what one gets without special evidence.
+
+*Not covered:* raised subjects that the verb does not agree with (Zulu, Logoori); accusative subjects in Mongolian; null subjects in AK.
+
+*Read:* Lee and Yip (2021) and their handout; Martins and Nunes, sections 1 to 3; Carstens and Diercks (2013), sections 1 to 6 and part of 7; Diercks, Mountjoy-Venning and Hernandez, draft of 2022, parts of 1 to 4; Fong (2019), section 1 and parts of 2 and 3; Poole's handout. Not read: Halpert (2019), since the publisher's site was down, Nunes (2008), Ura (1994), Sundaresan and Greeson, Zeller (2006).
+
+**108. Parts and time** (`python/parts_and_time.py`). AK looks like linear logic with a stack of open arguments. But the stack does not do all the work. If functors could be kept, all orders would be derived, and the formal paper has to assume that they are not. If they are not kept, but open arguments can be supplied in any order, all orders are derived too (43). Here, the stack and the ban on keeping functors are one and the same axiom. The system is a *mereotopology*, a theory of parts and of what is connected, with time added to it.
+
+*The primitives* are *part of*, *heard before* and *lacks*. What something lacks is given by its type: an A ⊸ B lacks an A. Something has been heard when all its words have been heard. Two things are *connected* if they share a word, or if a word of one comes right after a word of the other. Something is *self-connected* if it does not consist of two things that are not connected. Here, this means that it is an unbroken string.
+
+| | Axiom | In AK |
+|---|---|---|
+| 1 | *Part of* is reflexive, transitive and antisymmetric | |
+| 2 | *Connected* is reflexive and symmetric, and what is connected to a part is connected to the whole | |
+| 3 | Things consist of words, and words are heard one at a time | The words to come have an order |
+| 4 | Everything is part of one whole | Every word is used |
+| 5 | Anything larger than a word consists of something and what it lacks | A functor takes its argument |
+| 6 | Things share parts only if one is part of the other | No word is used twice |
+| 7 | If something has been heard, lacks something, and has not been taken itself, the next word is part of what it lacks | Open arguments form a stack, and functors are not kept |
+| 8 | Domains are self-connected | Domain |
+
+1 and 2 are the usual axioms, known as ground mereotopology, and 2 follows from what *connected* means here. The others are added for word order.
+
+> **Theorem.** A string can be derived as a B in AK if and only if there are things that satisfy the axioms, and the whole is a B.
+
+*Proof.* By 3 to 6, the things form a tree with two branches at each node, where one branch is a functor and the other its argument. This is the tree of the main theorem (52). T_j(w) is the j-th argument of w, and w makes a new thing with each of its arguments in turn. Leave domains aside at first. Then it is enough to show that 7 says the same as the conditions (i) and (ii) there.
+
+*From 7 to (i).* Let x come between w and the last word of T_j(w), and let T_k(w) be the first argument of w that has not been heard when x is the next word. Then k ≤ j. What w has made with its earlier arguments has been heard, and lacks T_k(w). So x is in T_k(w).
+
+*From 7 to (ii).* Let T_j(w) lack something. If its last word came before w, there would be a next word when T_j(w) has been heard and has not been taken. But nothing is what it lacks, so this word cannot be part of it.
+
+*From (i) and (ii) to 7.* Let y have been heard, lack something, and not have been taken, and let x be the next word. Suppose first that y gets what it lacks. Then it consists of a word w and its first k − 1 arguments, and T_k(w) has not been heard. So x comes between w and the last word of T_k(w), or is that word. By (i), x is in one of the first k arguments. The others have been heard, so it is in T_k(w). Suppose instead that y does not get what it lacks. It is not the whole, since there is a next word. So it is itself an argument that cannot wait, T_j(w), and by (ii), its last word comes after w. Since y has not been taken, some earlier argument of w has not been heard. So the last word of y comes between w and the last word of that argument, against (i). Hence, this case does not arise.
+
+*Domains.* By 8, the words of a domain are an unbroken string. So 7 holds for the things in it as if it stood alone, and for the others as if it were a single word. This is what Domain gives, by the corollary on domains in the formal paper. ∎
+
+*Examples.* A Dem N is out by 7, since A lacks an n, and Dem is not part of one. \**Jeg har 'n ikke sett* is out in the same way: *'n* lacks something, nothing has taken it yet, and *ikke* is not part of what it lacks. In N Dem A, N lacks nothing, so 7 does not say what comes after it.
+
+*What is gained.* Finding 43 split the principle that nothing waits that can act into two parts, that a need is there when the word that has it is heard, and that what was needed last is met first. Axiom 7 says both at once. That complete phrases can be kept does not have to be said, since 7 is not about them. And there is no listener, no store and no stack. 4 and 8 are the same idea as 7, see finding 111.
+
+*What is not.* 7 is still an assumption. It is the principle of the formal paper in other words, about what comes next instead of what can wait. The types still have to say what lacks what, and which words complete a domain. (*Correction:* at first, I also wrote here that the axioms have no proofs. But each structure that satisfies them is one proof in AK, see finding 110.)
+
+*What the axioms do.* Without 7, all orders of a hierarchy are derived. Without 8, the words of an object can be mixed with others: with an adverb, a verb and [Dem A N], this happens in 17 of 42 orders. Without 6, nothing changes for a hierarchy, since each type is wanted in one place only, and nothing can be shared. (4 and 6 together are the linearity of linear logic.)
+
+*Parts are not enough without time.* N Dem A and A Dem N are mirror images of each other. They have the same parts, and the phrase of A and N has the same hole, with Dem in it. So parts and connection cannot tell them apart, but only the first is derived. If nothing may have a hole at all, there are 4, 8 and 16 orders of three to five words, as with a single stack in 43.
+
+*Knots do not fit.* Draw a line from each word's place in the hierarchy to its place in the string. Dem N A and A Dem N then have one crossing each, and one picture is the other turned round. As braids, they are conjugate, so they give the same link when the ends are joined. But only the first is derived. Of the 14 orders of four words, 6 are no longer derived when they are turned round. So it is not the crossings that decide.
+
+*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. This is an alternative to supposing a gap. Finding 110 compares the two, and finding 111 says when something can be shared. (*Correction:* at first, I wrote that this is what movement is in Adger (2025), who has parts instead of sets. It is not. There, a phrase that moves becomes part of something higher, which contains the first whole, and this kind of sharing is excluded.)
+
+> **Checked** with random types against the two stores of finding 45: more than 450,000 strings of two to six words, some with words that want functors, and some with up to two domains. There was no difference. The lexicons behind the corollaries of the formal paper also give the same orders. That 4 to 6 only leave trees was checked by trying all sets of things over up to four words.
+
+*Read:* the entry *Mereology* in the Stanford Encyclopedia of Philosophy, in part, for axiom 1. Axiom 2 is only known to me through a summary of the Wikipedia article *Mereotopology*, which follows Casati and Varzi (1999), *Parts and Places*. For Adger (2025), see finding 110. Not read: the book by Casati and Varzi; Pianesi and Varzi (1996), *Events, Topology, and Temporal Relations*, which could not be opened. According to a summary, they get time from the parts of events, and that would bear on 3.
+
+**109. Hypothetical reasoning: first or last** (`python/right_rule.py`). In AK, a word can lack something, but there is no rule that says when a string of words does. ⊸ has a rule on the left, Ask, and none on the right. Finding 40 left open whether it should have one, and A-bar movement will need something of the kind, since a filler asks for a clause with a gap. Such a rule says that a string is an A ⊸ C if it gives a C when an A is supposed. But where does this A go?
+
+| | To prove | it is enough to prove | |
+|---|---|---|---|
+| First | Δ ; Ω ⊢ A ⊸ C | Δ, A ; Ω ⊢ C | The A has already been kept, so it is complete |
+| Last | Δ ; Ω ⊢ A ⊸ C | Δ ; Ω, A ⊢ C | The A is heard after the string |
+
+First is the usual rule of linear logic, and the one in finding 40. But it does not go well with AK. *A Dem* becomes an n ⊸ d, because N A Dem is a d. A word of type n ⊸ d can also be followed by its N, while A Dem N is out. So a string can no longer do what a word of the same type can, and cut (48) is lost.
+
+> **Theorem 1.** Take a hierarchy in which every phrase is complete, and add First. (a) The orders are still those without 2-1-3. (b) If cut is added as well, they are the separable orders. (c) If functors can be supposed too, and wait until they act, all orders are derived.
+
+| Words | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|
+| (a) | 5 | 14 | 42 | 132 |
+| (b) | 6 | 22 | 90 | 394 |
+| (c) | 6 | 24 | 120 | 720 |
+
+*Proof.* (a) Nothing asks for a functor, so the rule is never used.
+
+(b) An order is separable if it is a single word, or can be divided in two separable parts, where all the words in one part are higher than all those in the other.
+
+*These orders are derived.* I show that a separable order of the words i to j is an l_{j+1} ⊸ l_i, or an l_i if j is the lowest word of all. A single word has this type. Otherwise, there are two parts, with the words i to k and k + 1 to j. By induction, they are an l_{k+1} ⊸ l_i and an l_{j+1} ⊸ l_{k+1}. Two *words* of these types give an l_{j+1} ⊸ l_i in both orders: the l_{j+1} that is supposed has been kept, so the lower word can take it at once, and the higher word can take what this gives. So by cut, the two parts do the same.
+
+*No others are.* Only complete phrases are supposed, and each word takes one and gives one. So no string lacks two things, and every type that is proved, and hence every type that is cut, is an l_i or an l_j ⊸ l_i. Let an l_i stand for the words from i and down, and an l_j ⊸ l_i for those from i to j − 1. I show by induction that if Δ ; Ω ⊢ B has a proof, and each type in Δ, Ω is replaced by a separable order of its words, the result is a separable order of the words of B. When a functor F asks, what it takes from Δ is lower than all the rest, and F is higher than what it takes from Ω. So Δ, F, Ω is separable, and it takes the place of what F gives, with the same words. With cut, too, a type is replaced by a separable order of its words. First only leaves out some words, and the other rules change nothing.
+
+(c) Let x₁, …, xₙ be the words in the order in which they are heard, and suppose x₂, …, xₙ. What is supposed has no order, so each of the words can get what it lacks. So x₁ is an x₂ ⊸ (… (xₙ ⊸ l₁)). By cut, it can then take the others as they come. ∎
+
+So here, the 14 orders of Cinque, the 22 of Steedman (2, 29) and all 24 only differ in what can lack something: words, strings of words as well, or strings that can also lack a functor.
+
+*Why it goes wrong.* First belongs to another arrow. Ordered linear logic (51) has both, and each has its own rule on the right (Polakow 2001, p. 57):
+
+| Here | In Polakow | It takes its argument from | What is supposed comes |
+|---|---|---|---|
+| ⊸ | ↠ | what has been kept, and what comes next | last |
+| ⇝ | ⊸ | only what has been kept | first |
+
+A word that lacks an A can get it before or after. If a string gives a C when the A comes first, this says nothing about what happens when it comes last. The other way around, there is no problem: a complete phrase that comes last could as well have been kept from the start.
+
+> **Theorem 2.** With Last, cut holds, and so a hierarchy has the same orders as before. This is also so if ⇝ is added, with its own two rules.
+
+*Proof.* Leave domains aside at first. The proof is by induction on the type that is cut, and then on the two proofs. I show it for a string that can use what has been kept: if Δ ; Ω ⊢ A and Δ′ ; Γ, A, Γ′ ⊢ B, then Δ, Δ′ ; Γ, Ω, Γ′ ⊢ B. As usual, one goes up in the second proof until A is heard, and then in the first until A is made. The case that matters is where A is an E ⊸ C, made with Last and used by Ask. Then there are proofs of Δ ; Ω, E ⊢ C, of Δ₁ ; Γ₁ ⊢ E and of Δ₂ ; [C] Γ₂ ⊢ B. Put Γ₁ in the place of E in the first, and the result in the place of C in the third. This gives Δ, Δ₁, Δ₂ ; Ω, Γ₁, Γ₂ ⊢ B, with two cuts of smaller types. (With First, the E would be in front of Ω, while Γ₁ comes after it.) If A is an E ⇝ C, the E has been kept in both proofs, and one cut is enough. ∎
+
+With domains, the proof still works if what is supposed last is never part of one. This has to be required, since what has been kept cannot get into a domain. If Dem completes one, *V Dem A* must not lack an n, because N V Dem A is out.
+
+*What Last gives.* In a hierarchy, only strings in the order of the hierarchy lack something: *Dem A* does, and *A Dem* does not. The 41 lexicons of finding 108 have the same orders as before. (With First, two of them get 3-1-4-2.) And some types are no longer needed. In the formal paper, the adverbs between a verb and its object have a second type, by which they pass on that the verb is missing. With Last, this type follows from the first one.
+
+*What it costs.* With either rule, a word passes on what its argument lacks, whether or not its type says so. Then it cannot be said that Italian *non* and French *vouloir* do not. With the types of the empirical paper, \**lo voglio non vedere*, \**lo me dà*, \**lo me ha dato*, \**je le veux voir* and \**il le me donne* are derived. With Last, the type in finding 40 that puts the verb before its object does not do so any more, either. So the formal paper could use this rule, but the empirical one could not, and I would leave ⊸ without it. This is no gap in the logic, since the rule could be added at no cost to cut or to the 14 orders. But only without it can words differ in what they pass on.
+
+*A-bar movement.* Last is of no use to fillers. In *Who did you see yesterday?*, the gap is not at the end: V X O is out, so with Last, V X does not lack an object. With First, it does. So what a filler asks for has to be the other arrow. This is what the notes on A-bar movement have (`ABAR.md`, not yet in main): words have ⊸, and a filler asks for an x ⇝ C. The reason given there is Romance clitics. This is a second one, and it comes from the logic: if ⊸ had First, cut would be lost. Polakow has the same division. In his parser for relative clauses (p. 149), words have the ordered arrows, and *whom* asks for an np ⊸ snt, with the arrow that is ⇝ here.
+
+> **Checked:** theorem 1 for three to six words. Cut with random types, also with words that want functors: with First, it was lost 949 times in about 61,000, and with Last, never in about 84,000, some of them with domains and some with ⇝. That the adverbs do not need their second type, for four and five words.
+
+*Is it new?* The two arrows and their rules are Polakow's. I have not found theorem 1 anywhere, but I have only searched briefly.
+
+*Read again:* Polakow (2001), sections 2.6, 4.1 and 10.8.
+
+**110. Proofs and parts** (`python/proofs_and_parts.py`). Finding 108 gets the orders of AK from axioms about parts and time. Øystein Nilsen asks how these compare to the logic, and whether Adger's (2025) syntax, which has parts instead of sets, is the same system as AK. The logic and the axioms turn out to have the same structures. Adger's system is a different one, but his notion of a part suggests a shorter axiom.
+
+*The logic and the axioms.* In a proof in AK, each Ask makes one thing from a functor and its argument. So every proof gives a structure.
+
+> **Theorem 1.** If Fit is only used for functors, every structure that satisfies the axioms comes from exactly one proof in AK, and no other structure comes from any.
+
+*Proof.* By finding 108 and the main theorem, the structures that come from proofs are those that satisfy the axioms. It remains to show that each comes from one proof only. Read a proof from the bottom up, and suppose that the structure is known. If nothing is in use, and no words are left, the rule is End. If the next word starts a domain that has not been opened yet, the rule is Domain, with the outermost of them. Otherwise it is Hear. If something complete is in use, the rule is Keep. If a functor is in use, the rule is Fit if nothing is left, and Ask if something is. For Ask, what has been kept and what is to come has to be divided, and the structure says which of it is part of the argument. So there is never a choice. ∎
+
+Two phrases of the same type that have been kept must be told apart here. And in the formal paper, Fit is for all types. Then there are more proofs, since a complete phrase can either fit, or be kept and come to the end.
+
+So the structures are the proofs. This is familiar from linear logic, where a proof can be given as a graph, a proof net, and a condition on graphs says which of them are proofs (Moot 2016, section 9.4). Here, the axioms are this condition.
+
+*What 7 says about holes.* 7 is about what comes next. If it also held backwards, nothing could have a hole:
+
+> **Theorem 2.** Leave domains aside. A structure satisfies 7 both for the string and for the string read backwards if and only if every thing in it is an unbroken string, and no argument lacks anything.
+
+*Proof.* Suppose first that all things are unbroken strings, and that no argument lacks anything. If an argument comes after its functor, it starts right after it, so the next word is part of it until all of it has been heard. This is 7, and the same holds backwards. Suppose instead that 7 holds in both directions, but that some thing has a hole, or an argument that lacks something. Take the smallest one. It consists of a functor and its argument. These have no holes, so one of them comes before the other. If the argument lacks something, it cannot come first, since the next word would then have to be part of what it lacks, and it never gets this. Read backwards, it cannot come last. So it lacks nothing, and there is a hole. But if the functor comes first, the next word is part of the argument by 7, and if the argument comes first, the same follows backwards. So there is no hole. ∎
+
+So 7 is what is left of "nothing has a hole" when only the future counts. In both directions, every functor is right next to its argument, and a hierarchy of three to six words has 4, 8, 16 and 32 orders. With 7 alone, it has 5, 14, 42 and 132. What 7 lets in is a hole between an argument and a functor that comes later. In N Dem A, Dem is between N and the A that takes it. In A Dem N, which is out, it is between A and the N that it lacks.
+
+*Adger (2025).* When something gets a part, it is for him still "the same object but has a new part" (p. 42). The first part is the complement, the second is the specifier, and there is no third (p. 44).
+
+| | AK | Adger |
+|---|---|---|
+| A head and its arguments | A new thing for each argument, since a functor takes one at a time | One object with two parts. There is no X′ (p. 63) |
+| Movement | None. Nothing is used twice | A phrase also becomes part of something higher, which contains the first whole (p. 57) |
+| Word order | Comes from time | Comes from marks on the categories, which say where words and specifiers are pronounced (p. 67–73) |
+
+His parts are numbered. So with at most two arguments for each word, and without movement, his objects say the same as our trees. But the systems are not equivalent. He writes that the last vestige of "physical events coming together in time" is gone (p. 51), and here, it is time that gives the orders. The restrictions on order in Cinque (2005), which 7 is about, are left open (p. 73). So is improper movement, for which he only has a suggestion (p. 233), while findings 73, 99 and 100 have an account of it. On the other hand, he gets successive cyclic movement and several islands from one condition on movement, together with what a part is (p. 89, 225), where we have domains, and words that pass on.
+
+*A shorter axiom.* If the whole is the word that asked, 5 is not needed, and 7 can be put like this:
+
+> As long as something lacks a part, whatever is heard becomes part of it.
+
+> **Theorem 3.** If every word asks for one phrase at most, and this phrase is complete, the shorter axiom is equivalent to 7.
+
+*Proof.* Let w ask for a phrase. This is the only part that w gets. So a word that is heard after w becomes part of w if and only if it is in this phrase. Both axioms then say that until all of the phrase has been heard, the next word is in it. That something may have been taken itself does not matter, since no argument lacks anything. ∎
+
+This is enough for Universal 20. For words that ask for more, the shorter axiom lets in too much. If V asks for O and then for S, it gives V S O, since S becomes part of V too. By 7, this order needs a verb that asks for S first. To get the same from the shorter axiom, V with its O has to be a thing of its own, which lacks S. This is currying, where a functor takes one argument at a time, and it is what Adger gives up with X′. If an argument lacks something itself, "has not been taken itself" is needed as well.
+
+*Movement and gaps.* In the axioms, a thing is given by its words. So if C has a clause with *who* in it, and then takes *who* again, nothing has changed. Adger's movement needs objects that are more than what they are built from, and he says that they are (p. 235). What one can do here is to drop 6, so that two things can share a phrase when neither contains the other. Adger's system excludes this (p. 91). In the logic, it would correspond to a structural rule, Contraction. According to Adger (2017), Nunes (2001) has something of the kind for parasitic gaps. The alternative is to suppose a gap, with the ⇝ of finding 109. If nothing restricts what is shared, the two give this:
+
+| | Shared | Supposed |
+|---|---|---|
+| *papers that Bob rejected* | yes | yes |
+| *papers that Bob rejected without reading them* | yes | yes |
+| *papers that Bob rejected without reading* | yes | no |
+| \**Bob rejected the papers without reading* | yes | no |
+
+Sharing gives the parasitic gap, but also where there is no other gap, and it needs one (Moortgat, Sadrzadeh and Wijnholds 2020, p. 2). Adger (2017, p. 10–12) argues against sharing here, mostly after Munn (2001): the second gap cannot stand for an amount, and the two gaps cannot have different answers, as they can with *and*. Then the second gap would be something else. It could be a silent pronoun, as in the notes on A-bar movement (`ABAR.md`, not yet in main), or the meaning of *without* could use *papers* twice, as in Moortgat, Sadrzadeh and Wijnholds (2020). I have not worked out either of them. (*Correction:* at first, I concluded from this that the second gap is something else. But the last sentence is only derived because nothing restricts what is shared. With the conditions of finding 111, it is out, and *papers that Bob rejected without reading* is still derived. Munn's observations remain open.)
+
+*For the formal paper.* As they stand, no word order can tell the two apart, and the choice between them is one of elegance. Cut (48) and meanings are no reason to prefer the logic: the same strings are derived, so what can be done with a word can also be done with a phrase of its type, and the structures say what applies to what. (*Correction:* at first, I counted both in favour of the logic.) For word order, 7 is simpler, since it does the work of both the stack and the ban on keeping functors. What speaks for the logic is that it has a place for hypothetical reasoning (109). There, the rule for a gap also says what a clause with a gap means. With parts, the counterpart is what is left when a part is taken away (111). So I would keep it, but the main theorem could be stated as 7, and for Universal 20 as the shorter axiom. Then there are no rules in it, no stack and no store.
+
+> **Checked** with random types, and strings of two to six words. Theorem 1: 134,530 structures in 235,838 strings, some with domains and some with words that want functors, and all orders with the lexicons behind the corollaries of the formal paper. With Fit for all types, these structures have 921,284 proofs. Theorem 2: 447,515 structures. Theorem 3 and currying: 734,629 structures. Without currying, the shorter axiom lets in too much in 106,005 of them, and there is always a word with several parts.
+
+*Read:* Adger (2025), *Mereological Syntax*, on Lingbuzz (009523): chapter 3, and parts of chapters 4, 5, 7 and 8. Adger (2017), *A memory architecture for Merge*, also on Lingbuzz (003440). In part: Moot (2016), *The Grail theorem prover* (arXiv 1602.00812), and Moortgat, Sadrzadeh and Wijnholds (2020), *A Frobenius algebraic analysis for parasitic gaps* (arXiv 2005.05639). I only know Munn (2001) and Nunes (2001) through Adger (2017).
+
+**111. Shared parts, and a paper on the axioms** (`python/shared_parts.py`, `paper/parts.tex`). Øystein Nilsen asks whether parasitic gaps and other kinds of movement could be parts that are shared, and asks for a paper on the axioms of 108, so that they can be compared to AK and to Adger (2025). The paper is called *Parts and Time*. It proves Universal 20, the effects of head movement and Holmberg's Generalization from the axioms, without the main theorem. This finding is about what is new in it.
+
+*One principle.* 4, 7 and 8 all say that something has been begun, and that nothing else comes in until it is finished:
+
+> While something is lacking, whatever is heard is part of it.
+
+The whole is lacking from the start, what a functor takes is lacking from when the functor has been heard, and the rest of a domain is lacking from its first word. That what is lacking behaves like a stack follows from 6 and 7: if two things are lacking, the next word is part of both, so one is inside the other.
+
+*Sharing.* In *papers that Bob rejected*, *papers* is what the verb lacks, and also what the relative clause modifies. C takes it first, and then a clause that has it as a part, x ⊸ (sˣ ⊸ r). A parasitic gap is a third use of the same phrase. For this, two axioms have to be weaker:
+
+| | |
+|---|---|
+| 6′ | Things share parts only if one is part of the other, or if what they share is complete, was heard before everything that takes it, and after the first time is only taken inside what something that has it still lacks |
+| 8′ | What a domain does not share with the rest is self-connected. If the domain is *closed*, whatever it does share is also taken outside of it, but within the smallest complete thing around it |
+
+That nothing can take what it already has does not have to be added, since a thing is given by its words. By 6′, \**Bob rejected the papers without reading* is out: *rejected the papers* lacks nothing any more, so there is nothing inside which *the papers* could be taken again. In German, *Hans ohne zu umarmen begrüßt hat* is fine, since the adjunct with *Hans* still lacks a verb phrase. By 8′, a closed domain has what its neighbour has. So parasitic and across-the-board gaps fall under one condition. Which domains are closed is stipulated: adjuncts, subjects, conjuncts, embedded questions, noun phrases with a clause in them, and the first of two bare objects.
+
+*The sentences.* 136 sentences from the literature, with the judgements given there. The first 54 were used to find the conditions. *Supposed* is for a C that lacks a clause with one gap, as in 109.
+
+| | Sentences | Good | Right if shared | Right if supposed |
+|---|---|---|---|---|
+| One gap | 24 | 13 | 23 | 23 |
+| A gap in an adjunct | 37 | 24 | 31 | 14 |
+| The gap of a subject | 8 | 3 | 8 | 5 |
+| A gap in the subject | 6 | 6 | 6 | 0 |
+| A gap in an object | 15 | 9 | 12 | 6 |
+| Across the board | 23 | 13 | 18 | 10 |
+| Objects before their verbs | 18 | 9 | 16 | 9 |
+| No filler | 5 | 1 | 4 | 4 |
+| All | 136 | 78 | 118 | 71 |
+
+Of the first 54, 51 are right, and of the 82 that were added later, 67. Without any of the conditions, 77 are right, and accepting everything would give 78. The types were chosen by hand for the reading in question, and in a few cases I corrected them after I had seen the result.
+
+*What comes out wrong.* Good, but not derived (4): Right Node Raising (2), which 7 excludes (but see 112), a parasitic gap that depends on a phrase that has not moved, and a sentence on which speakers disagree. Bad, but derived (14): the gap is the subject of the clause in the adjunct (4), as after *that*; the first of two bare objects (2); an object in one conjunct and a subject in the other (3); gaps in two different noun phrases (2); a gap in the second of two adjuncts, and none in the first (1); two sentences in German.
+
+*Not covered:* what Munn (2001) says about amounts and about different answers (110), binding and crossover, fillers that are not noun phrases, and relative clauses that precede their noun. The filler has to come first.
+
+*In the logic.* If there is only one gap, sharing gives the same as supposing it (proposition 12 of the paper). For more gaps, and without domains, it is the same as AK where a word lets what it has taken from the store be used again in what it asks for next. I have only checked this, and not proved it. It is a limited form of Contraction, which is a structural rule. For the axioms, it is the other way round: what has to be stipulated is that parts cannot be shared. So here, the choice between the two may be empirical after all.
+
+*Curry–Howard and hypothetical reasoning.* Øystein Nilsen asks whether these are what is elegant about AK. They are one point, and not two. If nothing can be supposed, a proof only applies functors to arguments, and then it says no more about the meaning than the parts do. It is with a gap that the proof says something new, λx. And AK as it stands has no rule for supposing something. It is where such a rule would be at home (109). The axioms have a counterpart: *if something has a complete part that was heard before the rest of it, then what is left when this part is taken away lacks it.* This is close to a principle of classical mereology, Complementation. As in 109, what is left must not get the type ⊸, or phrases can no longer be put in the place of words.
+
+*Which one.* The paper takes the axioms to be the better statement of the theory as far as base order goes, since one principle does the work of a stack, a ban on keeping functors, and a rule for domains, and since the proofs are shorter. AK is what one computes with. (In 110, I would still have kept the logic.)
+
+*Adger.* If the whole is the object that gets the part, as it is for him, the things that have the filler in them are nested in all 15 sentences with one gap that are derived. But they are nested in only 3 of the 65 with a filler and more gaps. He excludes the others (p. 91). He leaves the restrictions on order open, but mentions that his marks could have a direction (p. 73). If nothing moves, a direction on \* gives 12 of the 14 orders and no others, and with one on @ too, there are 16, and 4 of them have a 2-1-3 pattern. This is my reading of a short remark.
+
+> **Checked** with random types, without domains. Sharing against AK where things can be used again: 1,381,965 strings, 19,257 of them derived, and 2,788 only with sharing. One gap, shared or supposed: 3,171,300 strings, 127,303 of them derived. There was no difference. Appendix A of the paper has the axioms in symbols. They were tried on all sets of things over random strings of up to four words, and gave the same structures as the program of 108.
+
+*Read,* in the parts that the sentences are from: Arregi and Murphy (2025), Hewett (2025), Davis (2023), de Vries (2015), Szarvas (2024, 2026) and Assmann (2012), all on Lingbuzz, and Moortgat, Sadrzadeh and Wijnholds (2020). In part: Adger (2017, 2025), and *Mereology* in the Stanford Encyclopedia. *Only known through these or through summaries:* Casati and Varzi (1999), Pullum and Scholz (2001), Munn (2001), Fanselow (2001), Kathol (2001), Nissenbaum (2000), Engdahl (1983), Citko (2005), Brody (2000), Williams (1978), Ross (1967).
+
+**112. Sharing what is still lacking** (`python/shared_last.py`, section 8.6 of `paper/parts.tex`). In 111, what is shared has to come first, and the paper called Right Node Raising "something else". Øystein Nilsen says that this is the one weak part of the paper, since there is no hint of what that may be. He also asks about other dependencies to the right. Heavy NP shift is reported to give obligatory parasitic gaps, and the same is true of verb phrases that are fronted without their object:
+
+> Han kysset aldri uten å danse med (\*henne) først, den jenta han traff i Valdres. (*he kissed never without to dance with (her) first, the girl he met in Valdres*)
+>
+> Kysset uten å danse med (\*henne) først, har han henne aldri. (*kissed without to dance with (her) first, has he her never*)
+
+*The idea.* A listener keeps track of two things: what has been heard, and what is still lacking. In AK, these are the store and the stack. In 111, the former can be shared. If the latter can be shared too, we get Right Node Raising. In *Peter likes, and Susan hates, this book*, both verbs lack the same phrase when *hates* has been heard. Right Node Raising is to what is lacking what movement is to what has been heard.
+
+| | |
+|---|---|
+| *Last* | What is shared was heard before everything that takes it, or is heard after everything that takes it |
+| *Meanwhile* | While something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too |
+| *Once* | What is lacking already is not lacking anew when something else lacks it |
+
+What comes in between cannot be shared. Closed domains need a neighbour only for what comes first. What comes last need not be complete, which is as it should be, since Norwegian objects lack something.
+
+*Who has said this before.* That Right Node Raising is sharing goes back to McCawley (1982), and Wilder (1999), M. de Vries (2007) and Bachrach and Katzir (2009) defend it, among others. De Vries also has the link to movement, which is sharing as well. The problem is then how to pronounce the structure: a phrase that has moved is heard in the first of its positions, and one that two conjuncts share in the last. This takes a special procedure (2007: 12-13), and the condition on the right edge "must be explained in another way" (18). In Bachrach and Katzir, a phrase is only pronounced when everything that it is part of has been put together (2007: 11), which comes close to *Last*. Here, no structure has to be turned into a string, since a phrase is heard once. As far as I know, the obligatory gaps below have not been derived from this before.
+
+*Nothing is lost.* If nothing is shared, *Meanwhile* says the same as the one principle in 111. Let x be lacking, and let y be begun in the meantime and lack x too. Let z be what is finished when x has been heard. Then what is still to come of x is part of both y and z, so one of them is inside the other. It must be y, since z was begun first. So y is in z, and since everything in z that is not in x had been heard before y was begun, y is in x. The principle could have been stated like this from the start.
+
+*What follows.* The first gap is at the right edge of its conjunct, since anything after it would be part of neither. The last one need not be, as in *John bought, and Bill gave, a book about opera to Mary*. There need not be any coordination, as in *A man who likes, met a woman who dislikes, opera*. And islands do not matter.
+
+*Obligatory gaps.* If the object has been heard when the adjunct comes, the adjunct can share it, but does not have to. If the object is still lacking, the adjunct is begun in the meantime, so it has to lack it too. This gives the two sentences above, and (163) in Nilsen (2003), where the gap was left unexplained. In (161a), \**Jeg kysset henne aldri uten å danse med først*, the pronoun comes in between: after *kysset*, but before *med*. German is the same. A gap is possible in *dass sie Hans ohne zu umarmen begrüßt hat*, where the object precedes both verbs, but not in \**Hans sah Maria ohne zu küssen lange an*, where it is in between (Kathol 2001). So what matters is not whether the object has moved, but when it is heard. In the first paper, the same facts follow from two types for *uten*, one for a clause with a gap and one for a clause without. Here there is only one.
+
+This rests on an assumption: the adjunct takes a finished verb phrase. If it could take one in which the verb is missing, as adverbs can, there would not have to be a gap after heavy NP shift.
+
+*English.* Larson (1989) observed that heavy NP shift across an adjunct clause requires a gap in it, and Nissenbaum (2000: 59-64) and Overfelt (2015: 88-92) have the details. All of them follow. The gap is also required if the adjunct is about something else, as in \*?*John filed without reading your e-mail a recent article about global warming*. If there are two adjuncts, both need a gap. An adjunct that follows the object does not, and with movement to the left, the gap is optional, since the object has then been heard. Shorter phrases can come in between without a gap, as in *I hired with no hesitation a person with fancy shoes*. They can be like the adverbs that take a verb phrase in which the verb is missing. That adjunct clauses cannot be like this is the assumption above, and Overfelt (93-96) has independent evidence that they are higher up. Engdahl (1983) is reported to have found the same pattern in Swedish. Some speakers of English accept the sentences without a gap.
+
+*Two judgements that would decide this for Norwegian.* An adjunct that has nothing to do with the object should be just as bad in the same place: *Kysset uten å nøle har jeg henne aldri* (*without hesitating*), and *Kysset uten å danse med Kari først har jeg henne aldri*. The types in the first paper say the same.
+
+*One does not have to choose.* Postal (1994) takes such gaps to be Right Node Raising and not parasitic, Overfelt (2016) argues against this, and Kathol (2001) compares the German ones to *Left* Node Raising. Here, all of them come from sharing, and they only differ in whether what is shared comes first or last. What is left open is why conjuncts differ from adjuncts. *Sam bought and Kim bought a different book* can be about two books, but with *after* instead of *and*, it cannot (Overfelt 2015: 58). But that is what Munn observed for questions (111), where what is shared comes first. So this is a separate matter.
+
+*The sentences.* 44 examples from the literature where what is shared comes last or in between, or could do so (33 with coordination, 7 without, 4 Norwegian). 40 are right. Without *Meanwhile* it is 34, without *Once* 39, and if nothing can come last, 15. Of the 136 sentences in 111, 120 are right instead of 118: the two with Right Node Raising are derived now, and nothing else changes. I had seen the 44 examples when I looked for the conditions, so this is not an independent test.
+
+*Later sentences.* The examples in Nissenbaum (2000: 59-64) and Overfelt (2015: 55-61, 88-92) are a better test, since I only read them when the conditions were in place. That the gap is obligatory I knew before, from Norwegian. I took all of them, except for those about readings and those without a clear judgment. That makes 39 after putting together those with the same types, and 36 are right. Without *Meanwhile* or without *Once*, it is 33, and if nothing can come last, 25. The three that are wrong are all bad, but derived:
+
+- \**Tim met and gave a present his best friend*, where something follows the gap in the last conjunct. In an adjunct, this is possible (*Tim met in order to give a present his best friend*, and *med _ først* above). If what is lacking begins to be lacking anew in each conjunct, this one is right too, and nothing else changes in any of the three sets. But I know of no reason why it should.
+- \**Who did Sam steal yesterday an autographed picture of*, and \**Who did Kim steal because she couldn't afford an autographed picture of*. Nothing can be extracted from an object that comes late, unless there is coordination.
+
+*A third set.* The 15 examples in Bachrach and Katzir (2009, in the manuscript of 2007), which I read after that. I left out those about readings, those with the same types and judgment as one above, and one about superiority. 12 are right. Without *Meanwhile* it is 9, without *Once* 12, and if nothing can come last, 9. The three that are wrong:
+
+- \**John congratulated and Mary gave the winner the prize* (68) is bad, but derived. Something follows what is shared, but this is also so in *John bought, and Bill gave, a book about opera to Mary*, which is reported to be fine, and I see no difference in structure. For Bachrach and Katzir, the gap has to be at the right edge of the last conjunct too.
+- *Which book did John meet the man who wrote, and Mary meet the man who published?* (15), and *Which book did John say that he met the man who wrote, and the woman who published?* (45a) are good, but not derived. What comes first cannot be shared by a relative clause if nothing next to it has it.
+
+*Islands in both conjuncts.* Bachrach and Katzir's explanation for (15) is that the question is formed on what the conjuncts share already, as in Right Node Raising. Kimura (2020) has such sentences as good as well, and (19) there, which is wrong here, is one of them. But the judgments differ. De Vries (2015: 2) has \**Which book do you know a man that likes and a woman that hates?*, where the coordination is the same as in (45a), and Belk, Neeleman and Philip (2023: 15), who have no account of (15) either, show that Dutch does not allow it. In 111, a coordination of noun phrases with a clause in them is closed, because of de Vries's example, and I do the same here. If it were open, his example would be wrong, and (45a) and Kimura's (19) right. (In the first version of this finding, I had an open one for Kimura's example only, which gave 41 instead of 40.) Allowing (15) as well is not easy. I tried a weaker condition, by which a closed domain can share something with a neighbour further away, if the gap is at the right edge. Then nine bad sentences in 111 are derived too: six with a parasitic gap in an island inside the adjunct, and three with an island in only one of the conjuncts (de Vries 2015: 7).
+
+*It depends on the types.* For heavy NP shift, some words need a second type, so that *to the party* or *with no hesitation* can come before the object. With such types, three of the bad sentences among the 44 are derived too, where a short phrase follows the first gap: \**John bought for Mary and Bill wrapped a book about opera*, and 108b and footnote 3b in Belk, Neeleman and Philip. The same goes for (64a) in Bachrach and Katzir, \**Joss will donate to the library today, and Maria will donate several old novels to the library tomorrow*. The judgments differ here. Overfelt (2015: 60) has *The doctor might have touched accidentally and the nurse certainly did touch deliberately his injured but still functional right arm* as good.
+
+*What comes out wrong* among the 44, apart from Kimura's (19). \**John gave, but Bill didn't give, a present to Mary* (Kimura 2020) is derived, since nothing is said about contrast. So is \**The girl and the or the boy and the adult came* (Milward 1994), where two coordinations overlap. *Mary flattered, and Bill disparaged, John excessively* (Belk, Neeleman and Philip 2023) is not derived, since *excessively* is a functor that would have to be shared.
+
+*The noun of a relative clause can now come last as well.* With the type of C in 111, *that Bob rejected papers* is a noun phrase. English has to exclude this. Bağrıaçık and Danckaert (2022) report such relative clauses for Pharasiot Greek, whereas J. Philip (2010) lists the order as one that is not found. If C comes between the clause and the noun instead, the gap has to be right before it.
+
+*Not covered:* gapping and other cases where a verb would have to be shared, and mismatches, as in *I usually fail to, but Alice always succeeds in, waking up early*, which look like ellipsis. Belk, Neeleman and Philip conclude that there are two kinds of Right Node Raising, one with sharing and one with ellipsis, and that only the latter is found outside of coordination. But then it would be surprising that the Norwegian gaps are obligatory. Also left out: how the verb phrase gets to the front, and how the finite verb gets in front of *aldri*.
+
+*In the logic.* I have only reasoned about this. If two words ask for the same phrase, one would need Contraction for what is asked for, which cannot be stated as long as a sequent has a single conclusion. If the phrase is supposed in each conjunct instead, with ⇝ and a suitable type for *and*, nothing says that the gap is at the right edge. With AK's own arrow, where what is supposed comes last (109), it is. But then *Peter likes* is a functor, and cannot be kept until *and* comes.
+
+> **Checked** with random types, also with domains: 2,424,104 strings, 2,854,269 structures, of which 1,146,789 satisfy axioms 7 and 8. If nothing is shared, *Meanwhile* gives the same answer for all of them. The 41 sets of types of 108 allow the same orders as before.
+
+*Read,* in the parts that the examples and claims are from: Belk, Neeleman and Philip (2023), Kimura (2020), Milward (1994), Szarvas (2026), and a handout by J. Philip on linkers (LAGB, 2010). Also Nissenbaum (2000), section 3.1, and in Overfelt (2015) the passages above and what is said there about Postal (1994). In Bağrıaçık and Danckaert (2022), the introduction. In de Vries (2007) and Bachrach and Katzir (2007), what they say about sharing and about order, and all the examples in the latter. *Only the abstract:* Overfelt (2016), Postal (1994). *Known through others:* McCawley (1982) and Wilder (1999) through de Vries, Larson (1989) and Engdahl on Swedish through Nissenbaum and Overfelt, Kathol (2001) through Szarvas and a review on the LINGUIST List, Hudson (1976) through Belk, Neeleman and Philip.
+
 **113. Indicatives, and one scale for what leaves which clauses** (`python/scope_islands.py`). Finding 103 left open why Icelandic quantifiers never leave indicatives. The question turns out to be the wrong one, and looking for the answer gave a better version of finding 101.
 
 *It is not clear that it is about the indicative.*
@@ -3256,7 +3550,9 @@ He encodes this with numbers on the types, and says that this describes the patt
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`, with a key next to it; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
+- **The paper on the axioms** (findings 111 and 112) is a first draft. Open: why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), and two judgements on adjuncts without a gap (112).
+- **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).
+- **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
 *From before:*
 
@@ -3273,6 +3569,16 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 - The rest of Norwegian: the finite verb first (13), keeping (14, 5), and adverbs as topics (33). Hungarian in the same terms (4). Whether binding has the same domains.
 - Individuation (18): separate identity from counting in the model, with units (classifiers) in between; events; what groups remember; the same exercise for clauses as in finding 20. Read Ramchand and Svenonius first.
 - Universal 25 (60).
+
+## Citations in the formal paper
+
+Checked on 27 December 2026. *What the paper says was compared with the text itself:* Nilsen (2003), section 1.4, and through it Ackema and Neeleman (2002), Mulders (2002) and Kayne (1994); Medeiros (2018); Moortgat (2010); Stanojević and Steedman (2021); Morrill and Valentín (2026) and Moortgat and Moot (2011), for the notion that is cited; Abels and Neeleman (2026), in the version at UCL Discovery.
+
+*Only with abstracts, catalogues or later papers:* Knuth (1968), Cinque (2009), Steedman (2020), Pollock (1989), Kurtonina and Moortgat (1997), Moortgat (1999), Dryer (2018), Holmberg (1999), Abels and Neeleman (2012, 2023), Grimshaw (2005).
+
+*Not looked up now:* Andreoli (1992), Cardinaletti and Starke (1999), Cinque (2005), Gentzen (1935), Girard (1987, 1993), Greenberg (1963), Hodas and Miller (1994), Lambek (1958), Moortgat (1996), Moot and Retoré (2012), Polakow (2001), Polakow and Pfenning (1999). Only the edition and the authors of Di Cosmo and Miller (2023) were looked at.
+
+*Open:* the page of *il ne possédait déjà plus rien* in Cinque (1999). Both papers say 5. A review in *Revista Memento* (2009) is reported to give 11. The page range of Grimshaw (2005), and the pages of Abels and Neeleman (2026).
 
 ## Reading
 
