@@ -656,6 +656,8 @@ class Arrows(unittest.TestCase):
         p = parts_and_time
         self.assertTrue(p.usual_axioms(4))
         self.assertEqual([p.only_trees(n) for n in (2, 3, 4)], [(1, True), (3, True), (15, True)])
+        strings, found = p.letter(1, seed=1)                                                    # the axioms in symbols. This fails if there is a difference
+        self.assertTrue(strings > found > 0)
         strings, derived, domains, stuck = p.compare(3, seed=1)                                 # fails if there is a difference
         self.assertTrue(strings > derived > domains > 0 and stuck)
         for name, x in p.LEXICONS.items():

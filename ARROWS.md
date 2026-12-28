@@ -3252,7 +3252,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Examples.* A Dem N is out by 7, since A lacks an n, and Dem is not part of one. \**Jeg har 'n ikke sett* is out in the same way: *'n* lacks something, nothing has taken it yet, and *ikke* is not part of what it lacks. In N Dem A, N lacks nothing, so 7 does not say what comes after it.
 
-*What is gained.* Finding 43 split the principle that nothing waits that can act into two parts, that a need is there when the word that has it is heard, and that what was needed last is met first. Axiom 7 says both at once. That complete phrases can be kept does not have to be said, since 7 is not about them. And there is no listener, no store and no stack.
+*What is gained.* Finding 43 split the principle that nothing waits that can act into two parts, that a need is there when the word that has it is heard, and that what was needed last is met first. Axiom 7 says both at once. That complete phrases can be kept does not have to be said, since 7 is not about them. And there is no listener, no store and no stack. 4 and 8 are the same idea as 7, see finding 111.
 
 *What is not.* 7 is still an assumption. It is the principle of the formal paper in other words, about what comes next instead of what can wait. The types still have to say what lacks what, and which words complete a domain. (*Correction:* at first, I also wrote here that the axioms have no proofs. But each structure that satisfies them is one proof in AK, see finding 110.)
 
@@ -3262,7 +3262,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Knots do not fit.* Draw a line from each word's place in the hierarchy to its place in the string. Dem N A and A Dem N then have one crossing each, and one picture is the other turned round. As braids, they are conjugate, so they give the same link when the ends are joined. But only the first is derived. Of the 14 orders of four words, 6 are no longer derived when they are turned round. So it is not the crossings that decide.
 
-*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. This may be an alternative to supposing a gap, and finding 110 compares the two. (*Correction:* at first, I wrote that this is what movement is in Adger (2025), who has parts instead of sets. It is not. There, a phrase that moves becomes part of something higher, which contains the first whole, and this kind of sharing is excluded.)
+*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. This is an alternative to supposing a gap. Finding 110 compares the two, and finding 111 says when something can be shared. (*Correction:* at first, I wrote that this is what movement is in Adger (2025), who has parts instead of sets. It is not. There, a phrase that moves becomes part of something higher, which contains the first whole, and this kind of sharing is excluded.)
 
 > **Checked** with random types against the two stores of finding 45: more than 450,000 strings of two to six words, some with words that want functors, and some with up to two domains. There was no difference. The lexicons behind the corollaries of the formal paper also give the same orders. That 4 to 6 only leave trees was checked by trying all sets of things over up to four words.
 
@@ -3364,7 +3364,7 @@ His parts are numbered. So with at most two arguments for each word, and without
 
 This is enough for Universal 20. For words that ask for more, the shorter axiom lets in too much. If V asks for O and then for S, it gives V S O, since S becomes part of V too. By 7, this order needs a verb that asks for S first. To get the same from the shorter axiom, V with its O has to be a thing of its own, which lacks S. This is currying, where a functor takes one argument at a time, and it is what Adger gives up with X′. If an argument lacks something itself, "has not been taken itself" is needed as well.
 
-*Movement and gaps.* In the axioms, a thing is given by its words. So if C has a clause with *who* in it, and then takes *who* again, nothing has changed. Adger's movement needs objects that are more than what they are built from, and he says that they are (p. 235). What one can do here is to drop 6, so that two things can share a phrase when neither contains the other. Adger's system excludes this (p. 91). In the logic, it would correspond to a structural rule, Contraction. According to Adger (2017), Nunes (2001) has something of the kind for parasitic gaps. The alternative is to suppose a gap, with the ⇝ of finding 109:
+*Movement and gaps.* In the axioms, a thing is given by its words. So if C has a clause with *who* in it, and then takes *who* again, nothing has changed. Adger's movement needs objects that are more than what they are built from, and he says that they are (p. 235). What one can do here is to drop 6, so that two things can share a phrase when neither contains the other. Adger's system excludes this (p. 91). In the logic, it would correspond to a structural rule, Contraction. According to Adger (2017), Nunes (2001) has something of the kind for parasitic gaps. The alternative is to suppose a gap, with the ⇝ of finding 109. If nothing restricts what is shared, the two give this:
 
 | | Shared | Supposed |
 |---|---|---|
@@ -3373,13 +3373,62 @@ This is enough for Universal 20. For words that ask for more, the shorter axiom 
 | *papers that Bob rejected without reading* | yes | no |
 | \**Bob rejected the papers without reading* | yes | no |
 
-Sharing gives the parasitic gap, but also where there is no other gap, and it needs one (Moortgat, Sadrzadeh and Wijnholds 2020, p. 2). Adger (2017, p. 10–12) argues against sharing here, mostly after Munn (2001): the second gap cannot stand for an amount, and the two gaps cannot have different answers, as they can with *and*. So the second gap is something else. It could be a silent pronoun, as in the notes on A-bar movement (`ABAR.md`, not yet in main), or the meaning of *without* could use *papers* twice, as in Moortgat, Sadrzadeh and Wijnholds (2020). I have not worked out either of them.
+Sharing gives the parasitic gap, but also where there is no other gap, and it needs one (Moortgat, Sadrzadeh and Wijnholds 2020, p. 2). Adger (2017, p. 10–12) argues against sharing here, mostly after Munn (2001): the second gap cannot stand for an amount, and the two gaps cannot have different answers, as they can with *and*. Then the second gap would be something else. It could be a silent pronoun, as in the notes on A-bar movement (`ABAR.md`, not yet in main), or the meaning of *without* could use *papers* twice, as in Moortgat, Sadrzadeh and Wijnholds (2020). I have not worked out either of them. (*Correction:* at first, I concluded from this that the second gap is something else. But the last sentence is only derived because nothing restricts what is shared. With the conditions of finding 111, it is out, and *papers that Bob rejected without reading* is still derived. Munn's observations remain open.)
 
-*For the formal paper.* As they stand, no word order can tell the two apart, and the choice between them is one of elegance. Cut (48) and meanings are no reason to prefer the logic: the same strings are derived, so what can be done with a word can also be done with a phrase of its type, and the structures say what applies to what. (*Correction:* at first, I counted both in favour of the logic.) For word order, 7 is simpler, since it does the work of both the stack and the ban on keeping functors. What speaks for the logic is that it has a place for hypothetical reasoning (109). So I would keep it, but the main theorem could be stated as 7, and for Universal 20 as the shorter axiom. Then there are no rules in it, no stack and no store.
+*For the formal paper.* As they stand, no word order can tell the two apart, and the choice between them is one of elegance. Cut (48) and meanings are no reason to prefer the logic: the same strings are derived, so what can be done with a word can also be done with a phrase of its type, and the structures say what applies to what. (*Correction:* at first, I counted both in favour of the logic.) For word order, 7 is simpler, since it does the work of both the stack and the ban on keeping functors. What speaks for the logic is that it has a place for hypothetical reasoning (109). There, the rule for a gap also says what a clause with a gap means. With parts, the counterpart is what is left when a part is taken away (111). So I would keep it, but the main theorem could be stated as 7, and for Universal 20 as the shorter axiom. Then there are no rules in it, no stack and no store.
 
 > **Checked** with random types, and strings of two to six words. Theorem 1: 134,530 structures in 235,838 strings, some with domains and some with words that want functors, and all orders with the lexicons behind the corollaries of the formal paper. With Fit for all types, these structures have 921,284 proofs. Theorem 2: 447,515 structures. Theorem 3 and currying: 734,629 structures. Without currying, the shorter axiom lets in too much in 106,005 of them, and there is always a word with several parts.
 
 *Read:* Adger (2025), *Mereological Syntax*, on Lingbuzz (009523): chapter 3, and parts of chapters 4, 5, 7 and 8. Adger (2017), *A memory architecture for Merge*, also on Lingbuzz (003440). In part: Moot (2016), *The Grail theorem prover* (arXiv 1602.00812), and Moortgat, Sadrzadeh and Wijnholds (2020), *A Frobenius algebraic analysis for parasitic gaps* (arXiv 2005.05639). I only know Munn (2001) and Nunes (2001) through Adger (2017).
+
+**111. Shared parts, and a paper on the axioms** (`python/shared_parts.py`, `paper/parts.tex`). Øystein Nilsen asks whether parasitic gaps and other kinds of movement could be parts that are shared, and asks for a paper on the axioms of 108, so that they can be compared to AK and to Adger (2025). The paper is called *Parts and Time*. It proves Universal 20, the effects of head movement and Holmberg's Generalization from the axioms, without the main theorem. This finding is about what is new in it.
+
+*One principle.* 4, 7 and 8 all say that something has been begun, and that nothing else comes in until it is finished:
+
+> While something is lacking, whatever is heard is part of it.
+
+The whole is lacking from the start, what a functor takes is lacking from when the functor has been heard, and the rest of a domain is lacking from its first word. That what is lacking behaves like a stack follows from 6 and 7: if two things are lacking, the next word is part of both, so one is inside the other.
+
+*Sharing.* In *papers that Bob rejected*, *papers* is what the verb lacks, and also what the relative clause modifies. C takes it first, and then a clause that has it as a part, x ⊸ (sˣ ⊸ r). A parasitic gap is a third use of the same phrase. For this, two axioms have to be weaker:
+
+| | |
+|---|---|
+| 6′ | Things share parts only if one is part of the other, or if what they share is complete, was heard before everything that takes it, and after the first time is only taken inside what something that has it still lacks |
+| 8′ | What a domain does not share with the rest is self-connected. If the domain is *closed*, whatever it does share is also taken outside of it, but within the smallest complete thing around it |
+
+That nothing can take what it already has does not have to be added, since a thing is given by its words. By 6′, \**Bob rejected the papers without reading* is out: *rejected the papers* lacks nothing any more, so there is nothing inside which *the papers* could be taken again. In German, *Hans ohne zu umarmen begrüßt hat* is fine, since the adjunct with *Hans* still lacks a verb phrase. By 8′, a closed domain has what its neighbour has. So parasitic and across-the-board gaps fall under one condition. Which domains are closed is stipulated: adjuncts, subjects, conjuncts, embedded questions, noun phrases with a clause in them, and the first of two bare objects.
+
+*The sentences.* 136 sentences from the literature, with the judgements given there. The first 54 were used to find the conditions. *Supposed* is for a C that lacks a clause with one gap, as in 109.
+
+| | Sentences | Good | Right if shared | Right if supposed |
+|---|---|---|---|---|
+| One gap | 24 | 13 | 23 | 23 |
+| A gap in an adjunct | 37 | 24 | 31 | 14 |
+| The gap of a subject | 8 | 3 | 8 | 5 |
+| A gap in the subject | 6 | 6 | 6 | 0 |
+| A gap in an object | 15 | 9 | 12 | 6 |
+| Across the board | 23 | 13 | 18 | 10 |
+| Objects before their verbs | 18 | 9 | 16 | 9 |
+| No filler | 5 | 1 | 4 | 4 |
+| All | 136 | 78 | 118 | 71 |
+
+Of the first 54, 51 are right, and of the 82 that were added later, 67. Without any of the conditions, 77 are right, and accepting everything would give 78. The types were chosen by hand for the reading in question, and in a few cases I corrected them after I had seen the result.
+
+*What comes out wrong.* Good, but not derived (4): Right Node Raising (2), which 7 excludes, a parasitic gap that depends on a phrase that has not moved, and a sentence on which speakers disagree. Bad, but derived (14): the gap is the subject of the clause in the adjunct (4), as after *that*; the first of two bare objects (2); an object in one conjunct and a subject in the other (3); gaps in two different noun phrases (2); a gap in the second of two adjuncts, and none in the first (1); two sentences in German.
+
+*Not covered:* what Munn (2001) says about amounts and about different answers (110), binding and crossover, fillers that are not noun phrases, and relative clauses that precede their noun. The filler has to come first.
+
+*In the logic.* If there is only one gap, sharing gives the same as supposing it (proposition 12 of the paper). For more gaps, and without domains, it is the same as AK where a word lets what it has taken from the store be used again in what it asks for next. I have only checked this, and not proved it. It is a limited form of Contraction, which is a structural rule. For the axioms, it is the other way round: what has to be stipulated is that parts cannot be shared. So here, the choice between the two may be empirical after all.
+
+*Curry–Howard and hypothetical reasoning.* Øystein Nilsen asks whether these are what is elegant about AK. They are one point, and not two. If nothing can be supposed, a proof only applies functors to arguments, and then it says no more about the meaning than the parts do. It is with a gap that the proof says something new, λx. And AK as it stands has no rule for supposing something. It is where such a rule would be at home (109). The axioms have a counterpart: *if something has a complete part that was heard before the rest of it, then what is left when this part is taken away lacks it.* This is close to a principle of classical mereology, Complementation. As in 109, what is left must not get the type ⊸, or phrases can no longer be put in the place of words.
+
+*Which one.* The paper takes the axioms to be the better statement of the theory as far as base order goes, since one principle does the work of a stack, a ban on keeping functors, and a rule for domains, and since the proofs are shorter. AK is what one computes with. (In 110, I would still have kept the logic.)
+
+*Adger.* If the whole is the object that gets the part, as it is for him, the things that have the filler in them are nested in all 15 sentences with one gap that are derived. But they are nested in only 3 of the 65 with a filler and more gaps. He excludes the others (p. 91). He leaves the restrictions on order open, but mentions that his marks could have a direction (p. 73). If nothing moves, a direction on \* gives 12 of the 14 orders and no others, and with one on @ too, there are 16, and 4 of them have a 2-1-3 pattern. This is my reading of a short remark.
+
+> **Checked** with random types, without domains. Sharing against AK where things can be used again: 1,381,965 strings, 19,257 of them derived, and 2,788 only with sharing. One gap, shared or supposed: 3,171,300 strings, 127,303 of them derived. There was no difference. Appendix A of the paper has the axioms in symbols. They were tried on all sets of things over random strings of up to four words, and gave the same structures as the program of 108.
+
+*Read,* in the parts that the sentences are from: Arregi and Murphy (2025), Hewett (2025), Davis (2023), de Vries (2015), Szarvas (2024, 2026) and Assmann (2012), all on Lingbuzz, and Moortgat, Sadrzadeh and Wijnholds (2020). In part: Adger (2017, 2025), and *Mereology* in the Stanford Encyclopedia. *Only known through these or through summaries:* Casati and Varzi (1999), Pullum and Scholz (2001), Munn (2001), Fanselow (2001), Kathol (2001), Nissenbaum (2000), Engdahl (1983), Citko (2005), Brody (2000), Williams (1978), Ross (1967).
 
 ## Next
 
@@ -3389,6 +3438,7 @@ Sharing gives the parasitic gap, but also where there is no other gap, and it ne
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
+- **The paper on the axioms** (finding 111) is a first draft. Open: why some domains are closed, the 18 sentences that come out wrong, and Munn's observations.
 - **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
 *From before:*
