@@ -737,6 +737,11 @@ class Arrows(unittest.TestCase):
         self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (44, ['B 48', 'K 13a', 'M 29']))
         variants = (q.ALL, ('last', 'once'), ('last', 'meanwhile'), ())
         self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(3, 16), (9, 16), (4, 16), (29, 18)])
+        self.assertEqual((len(q.LATER), [source for *_, source in q.results(rows=q.LATER)]), (39, ['O 75b', 'O 77, 78, 79', 'O 87b, 89a, 90a']))     # those that were added later
+        self.assertEqual([len(q.results(on, q.LATER)) for on in variants], [3, 6, 6, 14])
+        anew = (*q.ALL, 'anew')                                                                 # if something is lacking anew in each conjunct
+        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER)], [3, 16, 2])
+        self.assertEqual(len(q.results(rows=q.BEFORE)), 3)
         orders = parts_and_time.orders
         self.assertTrue(all(orders(*x) == orders(*x, derives=lambda words, goal: bool(q.structures(words, goal))) for x in parts_and_time.LEXICONS.values()))
         kissed, inside = ['b', q.T('b'), q.V('x')], lambda o: [q.W(), ('p', 'g'), q.P(o), o]    # an adjunct without a gap, before the object, after it, and with a verb phrase that lacks its verb

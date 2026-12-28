@@ -11,6 +11,11 @@ MEANWHILE is about what a functor lacks, and about the rest of a domain that has
 need a neighbour only for what was heard before them, so islands do not matter for what comes last. What comes last need not be complete. What comes first has to be, but this follows
 from axiom 7: if it lacked something that it does not get, it would have to be taken at once.
 
+There are two sets of sentences: SENTENCES, which I had in view when I looked for the conditions, and LATER, which I only read when they were in place. One more condition can be added, to see
+what it does. It is not part of the proposal:
+
+ANEW       within a closed domain that is complete, such as a conjunct, it is lacking anew
+
 python3 shared_last.py [seconds] [seed]"""
 import random
 import sys
@@ -38,7 +43,8 @@ def good(y, on=ALL):
     for f, a, _ in parts:
         takers.setdefault(a, set()).add(f)
     shared = {z: sorted(fs, key=lambda f: (max(top(f), top(z)), f)) for z, fs in takers.items() if len(fs) > 1}
-    last = {z: min(map(top, fs)) for z, fs in shared.items() if all(top(f) < top(z) for f in fs)} if 'last' in on else {}      # z is lacking from this word on
+    last = {z for z, fs in shared.items() if all(top(f) < top(z) for f in fs)} if 'last' in on else set()
+    fresh = [w[1] for w in y if w[0] == '[]' and complete(w[2][1])] if 'anew' in on else []
     for z, fs in shared.items():                                                         # FIRST and OPEN from shared_parts.py
         if z not in last and (any(top(z) > top(f) for f in fs) or not all(
                 any(within(z, g) and within(f | z, a) and top(g) < max(top(f), top(z)) for g, a, _ in parts) for f in fs[1:])):
@@ -47,7 +53,7 @@ def good(y, on=ALL):
 
     def known(z, i):
         """Has z been heard before word i, or has it been lacking since before?"""
-        return top(z) < i or 'once' in on and z in last and last[z] < i
+        return top(z) < i or 'once' in on and z in last and any(top(f) < i and all(within(f, d) for d in fresh if within(z | 1 << i, d)) for f in shared[z])
 
     def abroad(s):
         """What s shares with something outside of it."""
@@ -173,6 +179,67 @@ SENTENCES = {
         ('*Kysset _ uten å danse med henne først har jeg henne aldri', [b, T(b), LIGHT(), V(HENNE), W(), ('p', 'g'), P(HER), HER, FIRST, HENNE], 'N 163b, ON')]}
 ROWS = [(kind, *row) for kind, rows in SENTENCES.items() for row in rows]
 
+# NI is Nissenbaum (2000: 59-64), and O is Overfelt (2015: 55-61, 88-92). These are all the examples there, except for those about readings and those without a clear judgment. For heavy NP shift
+# across short phrases, a verb can take to the party before its object, and as in section 5 of the paper, a short adverbial can take a verb phrase in which the verb is missing. Adjunct clauses
+# only take a finished verb phrase. In fact, Overfelt (93-97) argues that they are higher up. y and k are objects of their own: it or him, and your e-mail or my aunt.
+NO_VERB = ('v', 'v1')
+SHIFT, SHORT = (NO_VERB, 'v1'), (NO_VERB, NO_VERB)                                       # a verb whose object comes later, and a short adverbial in between
+FILE, INVITE = [b, T(b), V(x)], [b, T(b), fin('q', x, v1), TO(e), e]                     # John filed _, We invited _ to the party
+some = lambda o: [] if o == x else [o]
+without = lambda o: [W(), G(o), *some(o)]
+because = lambda o, *more: [q.B(), m, T(m, 2), V(o, 2), *more, *some(o)]
+LATER = [('later', *row) for row in [
+    ('John filed _ without reading _ a recent article about global warming', [*FILE, *without(x), x], 'NI 56a, 57a, O 10a'),
+    ('*John filed _ without reading it a recent article about global warming', [*FILE, *without('y'), x], 'NI 56b, 57b'),
+    ('*John filed _ without reading your e-mail a recent article about global warming', [*FILE, *without('k'), x], 'NI 56c, 57c, O 10b'),
+    ('I offended _ by not recognizing _ immediately my favorite uncle from Cleveland', [*FILE, W(), G(x), FIRST, x], 'NI 58a, O 7a'),
+    ('*I offended _ by not recognizing him immediately my favorite uncle from Cleveland', [*FILE, W(), G('y'), 'y', FIRST, x], 'NI 58b'),
+    ('*I offended _ by not recognizing my aunt immediately my favorite uncle from Cleveland', [*FILE, W(), G('k'), 'k', FIRST, x], 'NI 58c, O 7b'),
+    ('We invited _ to the party in order to impress _ the guy who criticized us in public', [*INVITE, *without(x), x], 'NI 59a'),
+    ('*We invited _ to the party in order to impress him the guy who criticized us in public', [*INVITE, *without('y'), x], 'NI 59b'),
+    ('*We invited _ to the party in order to impress you the guy who criticized us in public', [*INVITE, *without('k'), x], 'NI 59c'),
+    ('We invited _ to the party the guy who criticized us in public in order to impress him', [*INVITE, x, *without('y')], 'NI 60a, d'),
+    ('I hired _ with no hesitation a person with fancy shoes without even interviewing him', [b, T(b), SHIFT, SHORT, NO_VERB, *without('y')], 'NI 60b, c'),
+    ("I'll hire _ after interviewing _ if you recommend _ strongly the guy with fancy shoes", [*FILE, *without(x), *because(x, LIGHT(2)), x], 'NI 65a, O 12a'),
+    ("*I'll hire _ after interviewing _ if you talk to the Dean the guy with fancy shoes", [*FILE, *without(x), *because('k'), x], 'NI 65b, O 12c'),
+    ("*I'll hire _ after talking to the dean if you recommend _ strongly the guy with fancy shoes", [*FILE, *without('k'), *because(x, LIGHT(2)), x], 'NI 65c, O 12b'),
+    ('*Kim promoted _ without calling management because she wanted to give someone a raise the guy with great references', [*FILE, *without('k'), *because('l'), x], 'O 12d'),
+    ("I'll hire _ after interviewing _ the guy with fancy shoes if you recommend him", [*FILE, *without(x), x, *because('y')], 'NI 66a'),
+    ("*I'll hire _ after talking to the dean the guy with fancy shoes if you recommend him", [*FILE, *without('k'), x, *because('y')], 'NI 66b'),
+    ("I'll praise _ to the sky the guy with fancy shoes after visiting him if you recommend him", [*INVITE, x, *without('y'), *because('l')], 'NI 67'),
+    ('Sam bought _ because he enjoyed _ the documentary about tigers', [*FILE, *because(x), x], 'O 8a'),
+    ('*Sam bought _ because he enjoyed the cinematography the documentary about tigers', [*FILE, *because('k'), x], 'O 8b'),
+    ('Tim brought _ in order to show Pam _ some pictures from his vacation', [*FILE, W(), fin('h', x, 'g'), 'h', x], 'O 9a'),
+    ('*Tim brought _ in order to show Pam the quality of his camera some pictures from his vacation', [*FILE, W(), fin('h', 'k', 'g'), 'h', 'k', x], 'O 9b'),
+    ('Sam thinks that you promoted _ without interviewing _ because he saw you give _ a raise the guy with great references',
+     [b, T(b), SAY(), e, T(e, 3), V(x, 3), W(3), G(x), q.B(), m, T(m, 2), fin(x, 'h', v2), 'h', x], 'O fn. 2a'),
+    ('*Sam thinks that you promoted _ without interviewing Kim because he saw you give _ a raise the guy with great references',
+     [b, T(b), SAY(), e, T(e, 3), V(x, 3), W(3), G('k'), 'k', q.B(), m, T(m, 2), fin(x, 'h', v2), 'h', x], 'O fn. 2b'),
+    ('Which film did Sam buy _ because he enjoyed _', [*WHO, V(x), *because(x)], 'O 13a, 14a, 15a, 16a'),
+    ('Which film did Sam buy _ because he enjoyed the cinematography', [*WHO, V(x), *because('k')], 'O 13b, 14b, 15b, 16b'),
+    ("Who did Kim steal an autographed picture of _ because she couldn't afford an autographed picture of _",
+     [*WHO, V('k'), A('k'), N, P(x), *because('l')[:-1], A('l'), N, P(x)], 'O fn. 25'),
+    ('Who did Sam steal an autographed picture of _ yesterday', [*WHO, V('k'), A('k'), N, P(x), LIGHT()], 'O 75a'),
+    ('*Who did Sam steal _ yesterday an autographed picture of _', [*WHO, SHIFT, SHORT, (n, NO_VERB), N, P(x)], 'O 75b'),
+    ('Who did Kim steal _ and Pam buy _ an autographed picture of _', [x, C, b, TT(b), V('k'), AND, m, TT(m, 2), V('k', 2), A('k'), N, P(x)], 'O 76'),
+    ("*Who did Kim steal _ because she couldn't afford _ an autographed picture of _", [*WHO, V('k'), *because('k')[:-1], A('k'), N, P(x)], 'O 77, 78, 79'),
+    ('Tim met _ and gave a present to _ his best friend', [b, T(b), (x, closed(v2)), OR(v2, v3, v1), fin('h', 'q', closed(v3)), 'h', TO(x), x], 'O 87a'),
+    ('*Tim met _ and gave _ a present his best friend', [b, T(b), (x, closed(v2)), OR(v2, v3, v1), fin(x, 'h', closed(v3)), 'h', x], 'O 87b, 89a, 90a'),
+    ('Tim met _ in order to give a present to _ his best friend', [*FILE, W(), fin('h', 'q', 'g'), 'h', TO(x), x], 'O 88a'),
+    ('Tim met _ in order to give _ a present his best friend', [*FILE, W(), fin(x, 'h', 'g'), 'h', x], 'O 88b, 89b, 90b'),
+    ('*Sam gave _ a present yesterday his best friend', [b, T(b), fin(x, 'h', v1), 'h', LIGHT(), x], 'O 91'),
+    ('The nurse touched _ deliberately his injured but still functional right arm', [b, T(b), SHIFT, SHORT, NO_VERB], 'O fn. 29 iia'),
+    ('*The nurse touched him on _ deliberately his injured but still functional right arm', [b, T(b), fin(m, 'p', v1), m, P(x), LIGHT(), x], 'O fn. 29 iib'),
+    ('The doctor might have touched _ accidentally and the nurse certainly did touch _ deliberately his injured but still functional right arm',
+     [b, TT(b), SHIFT, SHORT, AND, m, TT(m), SHIFT, SHORT, NO_VERB], 'O fn. 29 iii')]]
+
+# Three of the bad examples in SENTENCES, if the short phrase after the first gap can come before what is shared, as for Mary can in a simple sentence with heavy NP shift
+BEFORE = [('before', *row) for row in [
+    ('*John bought for Mary _ and Bill wrapped _, a book about opera', [b, TT(b), fin('q', x, v1), TO(e), e, AND, m, TT(m, 2), V(x, 2), x], 'B 99b'),
+    ('*Mary will this year _, and Sue may publish a book next year', [b, TT(b), LIGHT(), AND, m, TT(m), v1, LIGHT()], 'B fn. 3b'),
+    ('*A man who likes a lot _, married a woman who dislikes _, opera',
+     [A(closed('k')), n, WHOLE, (NO_VERB, 'w'), SHORT, T('k', 3), V('l', 3), A(closed('l')), n, WHOLE, (NO_VERB, 'w'), NO_VERB], 'B 108b')]]
+
 
 def results(on=ALL, rows=ROWS):
     """The rows that come out wrong."""
@@ -216,8 +283,10 @@ if __name__ == '__main__':
     seconds, seed = float(sys.argv[1]) if len(sys.argv) > 1 else 5, int(sys.argv[2]) if len(sys.argv) > 2 else 0
     good_ones = sum(not name.startswith('*') for _, name, *_ in ROWS)
     print(f'{len(ROWS)} sentences where what is shared comes last, {good_ones} of them good')
-    for name, on in (('all conditions', ALL), *((f'without {c}', tuple(d for d in ALL if d != c)) for c in ALL[1:]), ('nothing comes last', ())):
-        wrong, old = results(on), results(on, q.ROWS)
-        print(f'{name}: {len(ROWS) - len(wrong)} of {len(ROWS)} right, and {len(q.ROWS) - len(old)} of the {len(q.ROWS)} of finding 111', *(f'{r[1]} ({r[3]})' for r in wrong if on), sep='\n    ')
+    for name, on in (('all conditions', ALL), *((f'without {c}', tuple(d for d in ALL if d != c)) for c in ALL[1:]), ('with anew', (*ALL, 'anew')), ('nothing comes last', ())):
+        wrong, late, old = results(on), results(on, LATER), results(on, q.ROWS)
+        right = [f'{len(rows) - len(bad)} of {len(rows)}' for rows, bad in ((ROWS, wrong), (LATER, late), (q.ROWS, old))]
+        print('%s: %s right, %s that I read later, and %s of finding 111' % (name, *right), *(f'{r[1]} ({r[3]})' for r in wrong + late if on), sep='\n    ')
+    print('derived if the short phrase after the first gap can come before what is shared:', *(f'{r[1]} ({r[3]})' for r in results(rows=BEFORE)), sep='\n    ')
     print('the lexicons of finding 108: %d, all with the same orders as before: %s' % (len(p.LEXICONS), all(p.orders(*k) == p.orders(*k, derives=lambda w, g: bool(structures(w, g))) for k in p.LEXICONS.values())))
     print('the same as axioms 7 and 8 if nothing is shared: %d random strings, %d structures, %d of them right' % nothing_shared(seconds, seed))
