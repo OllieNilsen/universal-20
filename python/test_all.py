@@ -3,6 +3,7 @@ import os
 import unittest
 
 import numpy as np
+from collections import Counter
 from itertools import combinations, permutations, product
 from multiprocessing import Pool
 
@@ -112,6 +113,7 @@ import pronouns
 import pieces
 import right_rule
 import proofs_and_parts
+import shared_parts
 import romance
 import power
 import me_se
@@ -702,6 +704,27 @@ class Arrows(unittest.TestCase):
         self.assertEqual((q.two_arguments(True), q.two_arguments(False)), (orders, [*orders, 'VSO']))
         self.assertEqual(list(q.gaps().values()), [(True, True), (True, True), (True, False), (True, True), (True, False)])
         self.assertFalse(q.taken_again())
+
+    def test_shared_parts(self):
+        """Things can share complete parts, on four conditions, and each of them is needed. Without domains, this is AK where a word uses again what it has taken from the store."""
+        q = shared_parts
+        self.assertEqual((len(q.ROWS), sorted(source.strip('+') for *_, source in q.results())), (136, [
+            'AM 103b', 'AM 42a', 'AM 52b', 'D (iia)', 'D (iib)', 'D 30, 40', 'D 34b', 'D 41', 'D 7, 28', 'MSW p. 11', 'SD 25d', 'SD 7c', 'SU 9a', 'V 17a', 'V 17b', 'V 18a', 'V 25b, SD 12b', 'V 4']))
+        self.assertEqual([len(q.results(tuple(c for c in q.ALL if c != off))) for off in q.ALL], [22, 20, 22, 40])
+        self.assertTrue(all(q.right(*row) for row in q.OWN) and all(q.derives(words) for _, words in q.OTHER_TYPES))
+        clause = {'who': ['x'], 'C': [q.C], 'see': [('x', 's')]}
+        self.assertEqual(parts_and_time.orders(clause, 'r', derives=lambda words, _: q.derives(words)), {('who', 'C', 'see')})
+        strings, derived, found, shared, needed, *_ = q.compare(1.5, seed=1)                    # these two fail if there is a difference
+        self.assertTrue(strings > derived > needed > 0 and found > shared > 0)
+        strings, once, more = q.supposing(1, seed=1)
+        self.assertTrue(strings > once > more > 0)
+        taken, asked = ('b', ('b', ('a', 'b')), ('b', 'a')), (('b', ('a', 'b')), 'b', ('b', 'a'))
+        self.assertEqual([[bool(q.reuse(words, 'b', variant)) for variant in (None, 'never', 'asked')] for words in (taken, asked)], [[True, False, True], [False, False, True]])
+        gaps = {name: all(q.nested(y, 1) for y in q.structures(tuple(words), 'r')) for _, name, words, _ in q.ROWS if words[0] == 'x' and q.C in words and q.derives(words)}
+        self.assertEqual(Counter((name.count('_') == 1, together) for name, together in gaps.items()), {(True, True): 15, (False, True): 3, (False, False): 62})
+        ours = parts_and_time.orders(*parts_and_time.hierarchy(4))
+        self.assertEqual(ours - q.marks(), {(3, 4, 1, 2), (4, 3, 1, 2)})
+        self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
 
     def test_no_213(self):
         for n in (3, 4):
