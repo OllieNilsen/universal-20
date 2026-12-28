@@ -83,9 +83,17 @@ def random_strings(seconds, seed, higher, box):
             yield tuple(words)
 
 
+def two_boxes(t):
+    """With a second box in front of each box."""
+    return ('[]', ('[]', two_boxes(t[1]))) if is_box(t) else tuple(map(two_boxes, t)) if functor(t) else t
+
+
 def one_to_one(seconds, seed=0):
-    """Strings, structures, and proofs if Fit is for all types."""
-    got = [(same(words, 'a'), len(proofs(words, 'a', fit_all=True))) for words in random_strings(seconds, seed, .8, .5)]
+    """Strings, structures, and proofs if Fit is for all types. Every fifth string has two boxes in the place of one."""
+    got = []
+    for k, words in enumerate(random_strings(seconds, seed, .8, .5)):
+        words = tuple(map(two_boxes, words)) if k % 5 == 0 else words
+        got.append((same(words, 'a'), len(proofs(words, 'a', fit_all=True))))
     return len(got), sum(s for s, _ in got), sum(q for _, q in got)
 
 

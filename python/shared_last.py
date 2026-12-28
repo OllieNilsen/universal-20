@@ -23,11 +23,12 @@ import time
 from functools import lru_cache
 
 import equivalence
+import objects_and_adverbs
 import parts_and_time as p
 import shared_parts as q
 from at_once import functor
 from boxes import is_box
-from shared_parts import A, C, G, N, P, RC, SAY, T, TO, V, W, WHO, b, closed, complete, e, fin, m, n, next_word, top, v1, v2, v3, within, x
+from shared_parts import A, C, G, N, P, RC, SAY, T, TO, V, W, WHO, b, closed, complete, e, fin, m, n, next_word, smallest, top, v1, v2, v3, within, x
 
 ALL = ('last', 'meanwhile', 'once')
 after = lambda i: -1 << i + 1                                                           # all the words after word i
@@ -71,8 +72,8 @@ def good(y, on=ALL):
         between = after(i) & ~after(top(new)) & ~a if new and top(new) > i and not (last and 'meanwhile' not in on) else 0
         for d in things if between else ():
             start = first(own(d))
-            if start > i and within(a & after(start - 1), d):
-                between &= ~d
+            if start > i and within(a & after(start - 1), d):                            # d was begun in the meantime. The words in it that came before that do not count
+                between &= ~(d & after(start - 1))
         return bool(between)
 
     for f, a, t in parts:
@@ -88,11 +89,8 @@ def good(y, on=ALL):
         if foreign(d, own(d), first(own(d))):
             return False
         need = [z for z in abroad(d) if not any(within(z, w) for w in abroad(d) if w in last)]       # ISLAND from shared_parts.py, for what does not come last
-        around = [f | a for f, a, t in parts if within(d, f | a) and d != f | a and complete(t[1])]
-        if need and around:
-            least = min(around, key=int.bit_count)
-            if not all(any(within(f | z, least) and not within(f | z, d) for f in shared[z]) for z in need):
-                return False
+        if not all(any(within(f | z, s) and not within(f | z, d) for f in shared[z]) for z in need for s in smallest(d, parts)):
+            return False
     return True
 
 
@@ -109,8 +107,8 @@ def derives(words, on=ALL):
 # The types are those of shared_parts.py. A clause that is a conjunct has the type c, and the conjuncts before the last one make up a list, cs. What joins two phrases takes the second one
 # first, but clauses can be taken in either order. In Norwegian, I leave out how a verb phrase gets to the front, and how the finite verb gets in front of aldri. Also left out are
 # sentences where a functor would have to be shared because it comes first, and those with ellipsis or where the two gaps need different forms.
-# B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is what
-# Øystein Nilsen added when he asked about this: heavy NP shift, and one more fronted verb phrase. They have the same types and the same judgments as the examples from 2003.
+# B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is
+# Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other two have an adjunct without a gap.
 AND, COMMA, LAST_AND, OR = fin('c', 'c', 's'), fin('c', 'cs', closed('cs')), fin('c', 'cs', 's'), lambda k, l, o='o': fin(l, k, o)
 BOTH = OR('k', 'l', closed('o'))                                                         # and, for noun phrases with a clause in them. Like in shared_parts.py, what it gives is closed too
 TT = lambda s, k=1, c='c': (f'v{k}', (s, closed(c)))                                     # tense in a conjunct
@@ -118,6 +116,9 @@ LIGHT, FIRST, YEAR = lambda k=1: (f'v{k}', f'v{k}'), ('g', 'g'), ('s', closed('c
 NP = lambda k: [A(closed(k)), n, RC]                                                    # a man who _
 WHOLE = ('w', ('n', 'n'))                                                               # who, if the verb phrase has an adverb
 HENNE, HER = ('y', 'x'), ('y', 'm')                                                      # an object that lacks something, and another one
+NO_VERB = ('v', 'v1')                                                                   # a verb phrase in which the verb is missing, as in section 5 of the paper
+SHIFT, SHORT = (NO_VERB, 'v1'), (NO_VERB, NO_VERB)                                       # a verb whose object comes later, and an adverb in between
+UTEN = ('g', closed(SHORT))                                                             # without, if the adjunct is like such an adverb. Then it does not need a gap, and cannot have one
 SENTENCES = {
     'coordination': [
         ('Peter likes _, and Susan hates _, this book', [b, TT(b), V(x), AND, m, TT(m, 2), V(x, 2), x], 'V 4, 63, B 2a, 13a, 29, 38, K 1'),
@@ -173,18 +174,18 @@ SENTENCES = {
         ('Peter, although in his heart against _, actually voted in favor of _, this silly proposal', [b, (x, closed(('s', 's'))), T(b), V('p'), P(x), x], 'V 60c'),
         ('*Jane talked about _ yesterday the achievements of the syntax students', [b, T(b), V('p'), P(x), LIGHT(), x], 'B 5'),
         ('Bob rejected _ without reading _ all papers about linguistics', [b, T(b), V(x), W(), G(x), x], 'MSW p. 11')],
-    'Norwegian': [                                                                       # the objects lack something that they do not get, as in section 6 of the paper
+    'Norwegian': [                                                                       # the objects lack something that they do not get, as in section 6 of the paper. uten is W() or UTEN
         ('*Jeg kysset henne aldri uten å danse med _ først', [b, T(b), LIGHT(), V(HENNE), HENNE, W(), ('p', 'g'), P(HENNE), FIRST], 'N 161a, 162'),
         ('Jeg kysset henne aldri uten å danse med henne først', [b, T(b), LIGHT(), V(HENNE), HENNE, W(), ('p', 'g'), P(HER), HER, FIRST], 'N 161b'),
         ('Kysset _ uten å danse med _ først har jeg henne aldri', [b, T(b), LIGHT(), V(HENNE), W(), ('p', 'g'), P(HENNE), FIRST, HENNE], 'N 163a, ON'),
-        ('*Kysset _ uten å danse med henne først har jeg henne aldri', [b, T(b), LIGHT(), V(HENNE), W(), ('p', 'g'), P(HER), HER, FIRST, HENNE], 'N 163b, ON')]}
+        ('*Kysset _ uten å danse med henne først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(HER), HER, FIRST, NO_VERB], 'N 163b, ON'),
+        ('Kysset _ uten å danse med Kari først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON'),
+        ('Kysset _ uten å nøle har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, 'g', NO_VERB], 'ON')]}
 ROWS = [(kind, *row) for kind, rows in SENTENCES.items() for row in rows]
 
 # NI is Nissenbaum (2000: 59-64), and O is Overfelt (2015: 55-61, 88-92). These are all the examples there, except for those about readings and those without a clear judgment. For heavy NP shift
-# across short phrases, a verb can take to the party before its object, and as in section 5 of the paper, a short adverbial can take a verb phrase in which the verb is missing. Adjunct clauses
-# only take a finished verb phrase. In fact, Overfelt (93-97) argues that they are higher up. y and k are objects of their own: it or him, and your e-mail or my aunt.
-NO_VERB = ('v', 'v1')
-SHIFT, SHORT = (NO_VERB, 'v1'), (NO_VERB, NO_VERB)                                       # a verb whose object comes later, and a short adverbial in between
+# across short phrases, a verb can take to the party before its object, and a short adverbial can take a verb phrase in which the verb is missing. English adjunct clauses only take a finished
+# verb phrase. In fact, Overfelt (93-97) argues that they are higher up. y and k are objects of their own: it or him, and your e-mail or my aunt.
 FILE, INVITE = [b, T(b), V(x)], [b, T(b), fin('q', x, v1), TO(e), e]                     # John filed _, We invited _ to the party
 some = lambda o: [] if o == x else [o]
 without = lambda o: [W(), G(o), *some(o)]
@@ -278,6 +279,14 @@ def results(on=ALL, rows=ROWS):
     return [row for row in rows if derives(row[2], on) == row[1].startswith('*')]
 
 
+def same_orders():
+    """The lexicons of finding 108, the grammars of finding 114, and Dutch. How many are there, and does each of them have the same orders if things can be shared?"""
+    sharing = lambda words, goal: bool(structures(words, goal))
+    lexicons = [*p.LEXICONS.values(), *(objects_and_adverbs.grammar(*k) for k in objects_and_adverbs.grammars())]
+    dutch = objects_and_adverbs.dutch
+    return len(lexicons) + 1, all(p.orders(*k) == p.orders(*k, derives=sharing) for k in lexicons) and dutch() == dutch(derives=sharing)
+
+
 # ---------------------------------------------------------------------------- if nothing is shared
 def trees(words, goal):
     """All structures that satisfy axioms 3 to 6, in the format of chart()."""
@@ -322,5 +331,5 @@ if __name__ == '__main__':
         print('%s: %s right, %s that I read later, %s from Bachrach and Katzir, and %s of finding 111' % (name, *right),
               *(f'{r[1]} ({r[3]})' for r in sum(wrong[:3], []) if on), sep='\n    ')
     print('derived if the short phrase after the first gap can come before what is shared:', *(f'{r[1]} ({r[3]})' for r in results(rows=BEFORE)), sep='\n    ')
-    print('the lexicons of finding 108: %d, all with the same orders as before: %s' % (len(p.LEXICONS), all(p.orders(*k) == p.orders(*k, derives=lambda w, g: bool(structures(w, g))) for k in p.LEXICONS.values())))
+    print('the lexicons of findings 108 and 114: %d, all with the same orders as before: %s' % same_orders())
     print('the same as axioms 7 and 8 if nothing is shared: %d random strings, %d structures, %d of them right' % nothing_shared(seconds, seed))
