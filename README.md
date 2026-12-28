@@ -112,6 +112,7 @@ python3 leaving.py                 # What can leave an infinitive when verbs pas
 python3 icelandic_orders.py        # Quantifier movement in Icelandic (finding 103)
 python3 one_type.py                # The same from types alone, without the condition (findings 104 and 105)
 python3 icelandic_scope.py         # Its scope, with meanings (finding 106)
+python3 formal_checks.py           # The results of the formal paper, paper/formal.tex, one by one, with fixed samples and only the rules of the paper (20 s)
 python3 parts_and_time.py          # The Ask-or-Keep calculus as a theory of parts and time, without a stack or a store (finding 108)
 python3 right_rule.py              # Hypothetical reasoning and cut, with what is supposed first or last (finding 109)
 python3 proofs_and_parts.py        # The calculus, the axioms of finding 108 and Adger's (2025) parts compared (finding 110)

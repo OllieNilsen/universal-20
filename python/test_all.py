@@ -26,6 +26,7 @@ import holmberg
 import hungarian
 import dutch
 import equivalence
+import formal_checks
 import fronted
 import heads
 import holmberg_at_once
@@ -1025,6 +1026,13 @@ class Arrows(unittest.TestCase):
             self.assertEqual(s.verb_corollary(n)[2][0], 0)
         self.assertEqual((s.romance('it'), s.romance('fr')), ((378, []), (678, [])))
         self.assertEqual(s.norwegian(), (37, []))
+
+    def test_formal_checks(self):
+        """The results of the formal paper, on smaller samples than when the program is run by itself."""
+        f = formal_checks
+        f.theorem_1(2000), f.theorem_2(400), f.corollary_7(100), f.theorem_10(300)
+        for check in (f.corollaries_3_to_5, f.corollary_6, f.corollaries_8_and_9, f.keeping_functors, f.displacement):
+            check()
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}
