@@ -2972,7 +2972,7 @@ If words only pass on what they pass on in simple clauses, m is the highest leve
 |---|---|---|
 | Italian clitics | yes, *L'ho già scoperto* | Cinque (2006, p. 62, n. 62) |
 | Polish clitics | yes, *Piotr mu go wczoraj zwrócił* | Marušič, Mišmaš and Žaucer (2024), (12e) |
-| Polish full objects | not found | Wiland (2009, p. 107) has *Jan szybko książkę posłał Marii*, with the adverb first |
+| Polish full objects | not found | Wiland (2009, p. 113) has *Jan szybko książkę posłał Marii*, with the adverb first |
 
 The last one is a real test. If Polish objects cannot precede any adverb or auxiliary without the verb, the assumption about simple clauses is wrong, since they leave the infinitive under *postanowił*. The sentence to ask a speaker about is *Jan książkę wczoraj przeczytał* (constructed). Haider and Szucsich (2021) say that all 24 orders of *Marek dał Ewie kwiaty* are good, so it would be surprising if it were bad.
 
@@ -3196,7 +3196,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Read:* Svenonius (2000), all of section 2, and *On Object Shift, Scrambling, and the PIC*, sections 1 and 2; Christensen (2005), section 2.3.5; Engels (2011), notes 1 and 12. She has narrow scope for *lovet ingen kager at købe* 'promised no cakes to buy' in Danish, with the negative object inside the infinitive, as for (54b).
 
-**107. Indicatives, and one scale for what leaves which clauses** (`python/scope_islands.py`). Finding 103 left open why Icelandic quantifiers never leave indicatives. The question turns out to be the wrong one, and looking for the answer gave a better version of finding 101.
+**113. Indicatives, and one scale for what leaves which clauses** (`python/scope_islands.py`). Finding 103 left open why Icelandic quantifiers never leave indicatives. The question turns out to be the wrong one, and looking for the answer gave a better version of finding 101.
 
 *It is not clear that it is about the indicative.*
 
@@ -3254,8 +3254,8 @@ He encodes this with numbers on the types, and says that this describes the patt
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`, with a key next to it; and 'probably' under 'say' and 'want' (107); and whether objects can wait mainly in languages where they precede the verb.
-- **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (107). Open: whether full objects in Polish can precede an adverb without the verb.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`, with a key next to it; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
+- **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The raising paper:** read the literature on raising out of finite clauses. Test subjects that come last (finding 98).
 
 *From before:*

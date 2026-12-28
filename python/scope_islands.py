@@ -1,4 +1,4 @@
-"""Finding 107. One scale for what traps what: Barker's Scope Island Subset Constraint, from types.
+"""Finding 113. One scale for what traps what: Barker's Scope Island Subset Constraint, from types.
 
 leaving.py assumes that words pass on what is lacking up to one level m, and not above it. Here every word can pass it on or not, in any combination.
 w_1 ... w_k   the words above the verb in a clause of size k. A bigger clause has all the words of a smaller one, and more
