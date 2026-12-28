@@ -330,9 +330,9 @@ def table():
     for kind, rows in SENTENCES.items():
         print(f'\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{kind[0].upper() + kind[1:]}}}}}\\\\*')
         for name, words, source in rows:
-            text = name.lstrip('*').replace(' _,', '~\\gap,').replace(' _', '~\\gap')
+            text = name.lstrip('*').replace(' _', '~\\gap{}')
             marks = [('$+$' if got else '$-$') if got != name.startswith('*') else ('[$+$]' if got else '[$-$]') for got in (derives(words), supposed(words))]
-            print(f"{'*' if name[0] == '*' else ''}&{text}&{source.replace('+', '$^{+}$')}&{'&'.join(marks)}\\\\")
+            print(f"{'{*}' if name[0] == '*' else ''}&{text}&{source.replace('+', '$^{+}$')}&{'&'.join(marks)}\\\\")
 
 
 # ---------------------------------------------------------------------------- the same in the logic
