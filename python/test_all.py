@@ -26,6 +26,7 @@ import holmberg
 import hungarian
 import dutch
 import equivalence
+import formal_checks
 import fronted
 import heads
 import holmberg_at_once
@@ -85,6 +86,7 @@ import long_passives
 import embedding
 import object_levels
 import leaving
+import scope_islands
 import icelandic_orders
 import icelandic_scope
 import one_type
@@ -297,6 +299,9 @@ class Arrows(unittest.TestCase):
 
     def test_one_type(self):
         self.assertEqual(one_type.failures(), [])
+
+    def test_scope_islands(self):
+        self.assertEqual(scope_islands.failures(), [])
 
     def test_leaving(self):
         self.assertEqual(leaving.failures(), [])
@@ -1041,6 +1046,13 @@ class Arrows(unittest.TestCase):
             self.assertEqual(s.verb_corollary(n)[2][0], 0)
         self.assertEqual((s.romance('it'), s.romance('fr')), ((378, []), (678, [])))
         self.assertEqual(s.norwegian(), (37, []))
+
+    def test_formal_checks(self):
+        """The results of the formal paper, on smaller samples than when the program is run by itself."""
+        f = formal_checks
+        f.theorem_1(2000), f.theorem_2(400), f.corollary_7(100), f.theorem_10(300)
+        for check in (f.corollaries_3_to_5, f.corollary_6, f.corollaries_8_and_9, f.keeping_functors, f.displacement):
+            check()
 
     def test_incremental_norwegian(self):
         wrong = {name: [n for n, _ in incremental_norwegian.wrong(data)] for name, data in incremental_norwegian.SETS.items()}

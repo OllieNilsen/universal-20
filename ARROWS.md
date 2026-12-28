@@ -3526,14 +3526,66 @@ Some speakers of English accept the sentences without a gap. They get better if 
 
 *Read,* in the parts that the examples and claims are from: Belk, Neeleman and Philip (2023), Kimura (2020), Milward (1994), Szarvas (2026), and a handout by J. Philip on linkers (LAGB, 2010). Also Nissenbaum (2000), section 3.1, and in Overfelt (2015) the passages above and what is said there about Postal (1994). In Bağrıaçık and Danckaert (2022), the introduction. In de Vries (2007) and Bachrach and Katzir (2007), what they say about sharing and about order, and all the examples in the latter. *Only the abstract:* Overfelt (2016), Postal (1994). *Known through others:* McCawley (1982) and Wilder (1999) through de Vries, Larson (1989) and Engdahl on Swedish through Nissenbaum and Overfelt, Kathol (2001) and what Engdahl says about optional and obligatory gaps through Szarvas and the review on the LINGUIST List, Holmberg (1986) through Vikner (2017), of which I have read the section on parasitic gaps, Hudson (1976) through Belk, Neeleman and Philip.
 
+**113. Indicatives, and one scale for what leaves which clauses** (`python/scope_islands.py`). Finding 103 left open why Icelandic quantifiers never leave indicatives. The question turns out to be the wrong one, and looking for the answer gave a better version of finding 101.
+
+*It is not clear that it is about the indicative.*
+
+- The bad example with 'say' is a subjunctive (finding 84). The bad ones with indicatives have 'know'. So all bad examples are under verbs of saying and knowing, and mood is not needed to tell them from 'want', 'order' and 'promise'.
+- Barker (2021), *Rethinking scope islands*, shows with examples that have been found, and not made up, that finite clauses as such do not trap *every* in English. *Make sure* lets it out, and *claim* and *think* do not. It depends on the verb. He says that verbs of attitude and communication trap it.
+
+This agrees with Svenonius' facts, but not with his explanation, which is about mood. It does not decide between time and content (finding 86), but it fits content better.
+
+*Barker's generalization.* What traps one kind of phrase and what traps another are never in conflict: for any two scope islands, what the one traps is a subset of what the other traps (his *Scope Island Subset Constraint*).
+
+| | *someone* | *anyone* | *everyone* | *no one* |
+|---|---|---|---|---|
+| *make sure* | | | | trapped |
+| *claim* | | | trapped | trapped |
+| *doubt* | | trapped | trapped | trapped |
+| *only* | trapped | trapped | trapped | trapped |
+
+He encodes this with numbers on the types, and says that this describes the pattern and does not explain it.
+
+*It follows from two things that we have.*
+
+1. The clauses that verbs take differ only in size: a bigger one has all the words of a smaller one, and more (Williams, finding 73).
+2. What is lacking is passed on word by word.
+
+> **Result.** What a clause traps is what at least one of its words does not pass on. A bigger clause has more words, so it traps at least as much. So any two clauses are nested in what they trap, and any two kinds of phrases in what traps them, whatever each word passes on.
+
+> **Checked** in AK, with three words above the verb and all eight choices of which of them pass on. In each case, the object leaves the clauses up to some size, and no bigger ones.
+
+*This removes an assumption.* Findings 100 and 101, and an earlier version of proposition 5 in the empirical paper, assume that for each kind of lack, there is a level m such that words up to m pass it on, and words above do not. This is not needed. Any choice of words gives a cut: m is just the level below the first word that does not pass it on. What the words above that one do makes no difference. The other assumption is still needed for the link to simple clauses: that words only pass on what they pass on there.
+
+*So for Icelandic:* that there is a cut is derived, and also that what leaves a clause under 'say' leaves one under 'want'. Where the cut is has to be stated, for each kind of phrase. Nothing excludes a language where quantifiers leave indicatives. It is a possibility, and Icelandic does not use it.
+
+| | 'promise', infinitive | 'want', subjunctive | 'say', subjunctive | 'know', indicative |
+|---|---|---|---|---|
+| moved quantifiers | out | out, for some | trapped | trapped |
+| *sig* | out | out | out | trapped, but some speakers let it out with some factive verbs |
+
+*Sig* is the well-known pattern from Thráinsson (1976), which I have not read. The part about variation is from a search result for Bliss, *On the syntax of verbal mood and LDR in Icelandic*, which could not be opened. If it is right, the cut for *sig* does vary, as expected. But the use of *sig* in subjunctives is often said to be a matter of point of view and not of syntax, and then it does not belong here.
+
+*How to find the size without circularity.* Moved quantifiers are below adverbs like *sennilega* 'probably' (50c). So if size is what matters, they should be trapped by the clauses that can contain such adverbs. 'She said that he had probably bought the book' is fine, and 'She wants him to probably buy the book' is odd, at least in English. This is a test for Icelandic that uses neither time nor content. There are two reasons for care. Such adverbs may be out under 'want' because of the meaning of 'want', and not because of size. And English *suggest* should then be like *want*, but it traps *every* (Farkas and Giannakidou, finding 85).
+
+*Problems.*
+
+- *Doubt* and *only* in Barker's table hardly differ from *claim* in size. For them, the numbers have not been derived. So it is only the part of his generalization that is about the size of clauses that follows.
+- His facts are about scope that is not heard, and ours are about word order. In finding 106, unmoved indefinites have free scope because they are individuals, which fits *someone*. But unmoved *every* has low scope only, and this is wrong for English.
+- *No one* never leaves a finite clause in English, but Icelandic *ekkert* leaves subjunctives. So the cut for negative quantifiers is not the same in the two languages.
+- French *croire* 'believe' lets *tout* out for some speakers (finding 86), although it is a verb of attitude.
+- That the two tables here are nested says little, since each has only two kinds of phrases.
+
+*Read:* Barker (2021), *Rethinking scope islands* (near-final version), sections 2.3 and 4, and 1, 5 and 6 in part. Not read: Antonenko (2008) on Russian subjunctives, where scrambling out of subjunctives and indicatives is said to differ in binding (search result; the link is dead).
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
 
 - **Level embedding.** Finding 100 has it for one version. Open: why there are different kinds of lacking.
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
-- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 106), indicatives, and whether objects can wait mainly in languages where they precede the verb.
-- **The empirical paper** now has a section on level embedding (section 8, finding 101). Open: whether full objects in Polish can precede an adverb without the verb.
+- **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
+- **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
 - **The paper on the axioms** (findings 111 and 112) is a first draft. Open: why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), and why a pronoun cannot take the place of a gap in *Kysset uten å danse med henne først har jeg henne aldri* (112). Three judgements would help: this sentence, if the two pronouns are two different women; *med hennes søster* and *med søsteren hennes* in the place of *med henne*; and heavy NP shift across an adjunct without a gap, as in *Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres*.
 - **The types of *uten* in the first paper** (163) should have room for an adjunct without a gap (112).
 - **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).

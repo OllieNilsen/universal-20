@@ -578,23 +578,25 @@ Let $\lk a_0$ be the phrase of a verb, and let there be words $f_1,f_2,\dots$ ab
 \end{xlist}
 \end{exe}
 
-The question is which words have the type in (\ref{ex:levels}b).
+Which words have the type in (\ref{ex:levels}b) can vary, and nothing will be assumed about it.
 
 \begin{proposition}\label{prop:embedding}
-Suppose that no argument in the clause can be kept, that all phrases are made in this way, and that $f_j$ has the type in (\ref{ex:levels}b) only if $j\leq m$.
+Suppose that no argument in the clause can be kept, and that all phrases are made in this way.
 \begin{enumerate}
-\item[(a)] An object that asks for a phrase that lacks it cannot be separated from an infinitive of size $k$ if $k>m$. This holds whatever the higher verb takes and passes on.
+\item[(a)] An object that asks for a phrase that lacks it can be separated from an infinitive of size $k$ only if all of $f_1,\dots,f_k$ have the type in (\ref{ex:levels}b). This holds whatever the higher verb takes and passes on.
 \item[(b)] An object that its verb asks for cannot be separated from an infinitive of any size.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) If the object is outside of the infinitive, the infinitive lacks it, so its type is $o\wants\lk a_k$. Since $k>0$, this has been given by $f_k$, which must then have the type in (\ref{ex:levels}b). But $k>m$. (b) By theorem~\ref{thm:main}, the object follows its verb, and nothing foreign comes in between.
+(a) If the object is outside of the infinitive, the infinitive lacks it, so its type is $o\wants\lk a_k$. If $k>0$, this has been given by $f_k$, which must then have the type in (\ref{ex:levels}b), and has asked for an $o\wants\lk a_{k-1}$. The same goes for $f_{k-1}$, and so on down to $f_1$. (b) By theorem~\ref{thm:main}, the object follows its verb, and nothing foreign comes in between.
 \end{proof}
 
-If $k\leq m$, on the other hand, the object can leave, provided that the higher verb passes on what is lacking. In \eqref{ex:polish}, \word{żeby} is one of the words that do not have the second type. It is of no use that \word{postanowił} has it, since it never finds a phrase of that size which lacks an object.
+If they all do have this type, the object can leave, provided that the higher verb passes on what is lacking. In \eqref{ex:polish}, \word{żeby} is one of the words that do not have it. It is of no use that \word{postanowił} has it, since it never finds a phrase of that size which lacks an object.
 
-Why should it be the higher words that do not pass on, and not the lower ones? Consider a simple clause. If the highest place for an object is above $f_m$, then the words up to $f_m$ have to pass on that the object is lacking, or the object could not be there. The words above $f_m$ never have to do so. Suppose, then, that words only pass on what they pass on in simple clauses. It follows that an object can leave an infinitive only if the highest place that objects can have in a clause is at least as high as the infinitive is big. This is Williams's generalization, for objects. It is not derived from the time at which clauses are embedded, but from which words a phrase consists of. It also requires an assumption, and this assumption is about what speakers can conclude from simple clauses, and not about embedding.\footnote{There is a small difference. For Williams, it is the position that the object actually goes to which has to be high enough. Here, it is the highest one that it could have had in a simple clause. The two only differ if objects have several places in one language. Williams (\citeyear[80]{williams2003}) mentions French \word{tous} `all' as a counterexample, since it can leave a \word{que}-clause for a position below the subject. Here, this would mean that there is a \word{que} that passes on what \word{tous} needs, which is a statement about one word.}
+It follows that there is at most one line to be drawn. Let $f_{m+1}$ be the lowest word that does not pass on that an object is lacking, if there is one. The object can then leave infinitives up to size $m$, and no bigger ones, since these all contain $f_{m+1}$. Whether the words above $f_{m+1}$ pass it on makes no difference. In other words, languages can differ with respect to where the line is, but there can be no language where the words of a small infinitive trap an object, while those of a bigger one let it out.
+
+Where, then, is the line? Consider a simple clause. If the highest place for an object is above $f_j$, then the words up to $f_j$ have to pass on that the object is lacking, or the object could not be there. The words above $f_j$ never have to do so. Suppose that words only pass on what they pass on in simple clauses. It follows that an object can leave an infinitive only if the highest place that objects can have in a clause is at least as high as the infinitive is big. This is Williams's generalization, for objects. It is not derived from the time at which clauses are embedded, but from which words a phrase consists of. It also requires an assumption, and this assumption is about what speakers can conclude from simple clauses, and not about embedding.\footnote{There is a small difference. For Williams, it is the position that the object actually goes to which has to be high enough. Here, it is the highest one that it could have had in a simple clause. The two only differ if objects have several places in one language. Williams (\citeyear[80]{williams2003}) mentions French \word{tous} `all' as a counterexample, since it can leave a \word{que}-clause for a position below the subject. Here, this would mean that there is a \word{que} that passes on what \word{tous} needs, which is a statement about one word.}
 
 Again, this says what languages can be like. It does not say how high the objects are in a given language, or that a word like \word{żeby} could not have the second type. What it says is that a language with such a word needs an entry for it which simple clauses give no evidence for.
 
@@ -692,7 +694,7 @@ Program & What it checks\\
 \script{next_word.py}, \script{gaps.py} & The Norwegian judgements\\
 \script{climbing.py}, \script{strict_waiting.py} & The Italian and French strings\\
 \script{gaps.py} & The 27 varieties, Corsican \word{lu} and \word{me se}\\
-\script{leaving.py} & What leaves an infinitive, section~\ref{sec:embedding}\\
+\script{leaving.py}, \script{scope_islands.py} & What leaves an infinitive, section~\ref{sec:embedding}\\
 \bottomrule
 \end{tabular}
 \end{center}
