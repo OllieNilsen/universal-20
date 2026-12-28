@@ -5,7 +5,7 @@ Axiom 6 of finding 108 says that things share parts only if one is part of the o
 EXT        what takes it does not have it already. A thing is given by its words, so that would not make anything new
 FIRST      it was heard before everything that takes it
 OPEN       after the first time, it is only taken inside what something that has it is still waiting for
-ISLAND     whatever a closed domain shares with the rest, the smallest complete thing around the domain also has outside of it
+ISLAND     whatever a closed domain shares with the rest, the smallest complete thing around the domain also has outside of it. What it does not share is an unbroken string in any case
 
 C takes the filler, and then a clause that has the filler in it. The types are stipulated, and with them, which domains are closed: adjuncts, subjects, conjuncts, embedded
 questions, noun phrases with a clause in them, and the first of two bare objects.
@@ -96,6 +96,12 @@ def chart(words, on=ALL, last=False):
     return made
 
 
+def smallest(d, parts):
+    """The smallest complete things around d. There is only one, unless d or something that it is part of is shared."""
+    around = {f | a for f, a, t in parts if within(d, f | a) and d != f | a and complete(t[1])}
+    return [s for s in around if not any(within(o, s) and o != s for o in around)]
+
+
 def good(x, on=ALL):
     """The conditions on what is shared, for a whole structure."""
     parts, domains = [y for y in x if y[0] != '[]'], [y[1] for y in x if y[0] == '[]']
@@ -115,13 +121,10 @@ def good(x, on=ALL):
         own = d
         for z in inside:
             own &= ~z
-        if span(own) != own if 'island' in on else not within(span(own), d):
+        if span(own) != own:
             return False
-        around = [f | a for f, a, t in parts if within(d, f | a) and d != f | a and complete(t[1])]
-        if 'island' in on and inside and around:
-            least = min(around, key=int.bit_count)
-            if not all(any(within(f | z, least) and not within(f | z, d) for f in shared[z]) for z in inside):
-                return False
+        if 'island' in on and not all(any(within(f | z, s) and not within(f | z, d) for f in shared[z]) for z in inside for s in smallest(d, parts)):
+            return False
     return True
 
 
@@ -326,6 +329,49 @@ def results(on=ALL, rows=ROWS):
     return [row for row in rows if not right(row[1], row[2], on)]
 
 
+# ---------------------------------------------------------------------------- what depends on the types
+VERB_PHRASES = [f'v{k}' for k in range(1, 6)]
+adjunct = lambda t: functor(t) and is_box(t[1]) and functor(t[1][1]) and t[1][1][0] == t[1][1][1]        # without, because
+
+
+def uncorrected(words):
+    """The types before I corrected them, after I had seen some results. The verb phrases of all clauses had the same type, so that an adjunct could share the one that it modifies, and in V 3b,
+    the noun phrase with both conjuncts was not closed."""
+    return tuple('v' if t in VERB_PHRASES else 'o' if t == closed('o') else uncorrected(t) if isinstance(t, tuple) else t for t in words)
+
+
+def head(s, made):
+    """The word that s is built around. What modifies something is not."""
+    while s in made:
+        f, a, t = made[s]
+        s = a if t[0] == t[1] else f
+    return top(s)
+
+
+def to_clauses(words):
+    """Is it derived if one or more of its adjuncts modify the whole clause, and not its verb phrase?"""
+    adjuncts = {i: t[1][1][0] for i, t in enumerate(words) if adjunct(t) and t[1][1][0] in VERB_PHRASES}
+    for some in (s for k in range(1, len(adjuncts) + 1) for s in combinations(adjuncts, k)):
+        for y in structures(tuple((t[0], closed(('s', 's'))) if i in some else t for i, t in enumerate(words)), 'r' if C in words else 's'):
+            made = {f | a: (f, a, t) for f, a, t in y if f != '[]'}
+            if all(any(t == ('s', 's') and head(f, made) == i and words[head(a, made)][0] == adjuncts[i] for f, a, t in made.values()) for i in some):      # it has to be the same clause
+                return True
+    return False
+
+
+def by_words(words):
+    """Moortgat, Sadrzadeh and Wijnholds (2020) let words like without and and do the copying. Is it derived if the filler can only be in two things when they are put together by C, by a word that
+    heads an adjunct, or by one that joins two conjuncts?"""
+    copies = lambda t: t in (C, AND, fin('v2', 'v3', 'v1'), fin('k', 'l', 'o'), fin('k', 'l', closed('o')), fin(x, x, 'o')) or adjunct(t)
+
+    def fine(y):
+        made = {f | a: (f, a) for f, a, _ in y if f != '[]'}
+        has = lambda s: s == 1 or s in made and any(map(has, made[s]))
+        word = lambda s: word(made[s][0]) if s in made else words[top(s)]
+        return all(copies(word(f)) for f, a in made.values() if has(f) and has(a))
+    return any(map(fine, structures(tuple(words), 'r')))
+
+
 def table():
     """The sentences in LaTeX. + is for derived, and results that are wrong are in brackets."""
     for kind, rows in SENTENCES.items():
@@ -439,6 +485,12 @@ if __name__ == '__main__':
     bad_ones = [(derives(words), supposed(words)) for _, name, words, _ in ROWS if name[0] == '*']
     print(f'{len(good_ones)} good sentences: {sum(a for a, _ in good_ones)} derived with sharing, {sum(b for _, b in good_ones)} with a supposed gap.',
           f'{len(bad_ones)} bad ones: {sum(a for a, _ in bad_ones)} and {sum(b for _, b in bad_ones)}')
+    first = [(kind, name, uncorrected(words), source) for kind, name, words, source in ROWS]
+    print('right with the types before the corrections:', len(ROWS) - len(results(rows=first)), '| those used to find the conditions:', sum(right(*r[1:3]) for r in first if r[3][0] != '+'))
+    more = [(name, source) for _, name, words, source in ROWS if not derives(words) and to_clauses(words)]
+    print('derived as well if adjuncts can modify the whole clause:', *(f'{name} ({source})' for name, source in more), sep='\n    ')
+    fillers = [(kind, derives(words) == by_words(words)) for kind, _, words, _ in ROWS if C in words]
+    print('the same if words like without and and do the copying:', *(f'{kind}: {sum(s for k, s in fillers if k == kind)} of {sum(k == kind for k, _ in fillers)}' for kind in SENTENCES if kind in dict(fillers)), sep='\n    ')
     print('my own sentences are right:', all(right(*row) for row in OWN), '| with other types, these are derived:', [name for name, words in OTHER_TYPES if derives(words)])
     print('orders of who, C and see:', p.orders({'who': [x], 'C': [C], 'see': [(x, 's')]}, 'r', derives=lambda w, _: derives(w)), '| hierarchies of 3 to 5 words:',
           [len(p.orders(*p.hierarchy(k), derives=lambda w, g: bool(structures(w, g)))) for k in (3, 4, 5)])
