@@ -375,11 +375,11 @@ def by_words(words):
 def table():
     """The sentences in LaTeX. + is for derived, and results that are wrong are in brackets."""
     for kind, rows in SENTENCES.items():
-        print(f'\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{kind[0].upper() + kind[1:]}}}}}\\\\*')
+        print(f'\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{kind[0].upper() + kind[1:]}}}}}\\\\*')
         for name, words, source in rows:
-            text = name.lstrip('*').replace(' _', '~\\gap{}')
-            marks = [('$+$' if got else '$-$') if got != name.startswith('*') else ('[$+$]' if got else '[$-$]') for got in (derives(words), supposed(words))]
-            print(f"{'{*}' if name[0] == '*' else ''}&{text}&{source.replace('+', '$^{+}$')}&{'&'.join(marks)}\\\\")
+            text, got = name.lstrip('*').replace(' _', '~\\gap{}'), derives(words)
+            mark = '$+$' if got else '$-$'
+            print(f"{'{*}' if name[0] == '*' else ''}&{text}&{source.replace('+', '$^{+}$')}&{mark if got != name.startswith('*') else f'[{mark}]'}\\\\")
 
 
 # ---------------------------------------------------------------------------- the same in the logic

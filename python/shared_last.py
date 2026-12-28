@@ -23,6 +23,7 @@ import time
 from functools import lru_cache
 
 import equivalence
+import objects_and_adverbs
 import parts_and_time as p
 import shared_parts as q
 from at_once import functor
@@ -278,6 +279,14 @@ def results(on=ALL, rows=ROWS):
     return [row for row in rows if derives(row[2], on) == row[1].startswith('*')]
 
 
+def same_orders():
+    """The lexicons of finding 108, the grammars of finding 114, and Dutch. How many are there, and does each of them have the same orders if things can be shared?"""
+    sharing = lambda words, goal: bool(structures(words, goal))
+    lexicons = [*p.LEXICONS.values(), *(objects_and_adverbs.grammar(*k) for k in objects_and_adverbs.grammars())]
+    dutch = objects_and_adverbs.dutch
+    return len(lexicons) + 1, all(p.orders(*k) == p.orders(*k, derives=sharing) for k in lexicons) and dutch() == dutch(derives=sharing)
+
+
 # ---------------------------------------------------------------------------- if nothing is shared
 def trees(words, goal):
     """All structures that satisfy axioms 3 to 6, in the format of chart()."""
@@ -322,5 +331,5 @@ if __name__ == '__main__':
         print('%s: %s right, %s that I read later, %s from Bachrach and Katzir, and %s of finding 111' % (name, *right),
               *(f'{r[1]} ({r[3]})' for r in sum(wrong[:3], []) if on), sep='\n    ')
     print('derived if the short phrase after the first gap can come before what is shared:', *(f'{r[1]} ({r[3]})' for r in results(rows=BEFORE)), sep='\n    ')
-    print('the lexicons of finding 108: %d, all with the same orders as before: %s' % (len(p.LEXICONS), all(p.orders(*k) == p.orders(*k, derives=lambda w, g: bool(structures(w, g))) for k in p.LEXICONS.values())))
+    print('the lexicons of findings 108 and 114: %d, all with the same orders as before: %s' % same_orders())
     print('the same as axioms 7 and 8 if nothing is shared: %d random strings, %d structures, %d of them right' % nothing_shared(seconds, seed))

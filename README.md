@@ -13,7 +13,7 @@ Open the [web page](https://ollienilsen.github.io/universal-20/web/). It runs on
 | Folder | Contents |
 |---|---|
 | `web/` | The browser version |
-| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change | The new empirical paper, `empirical.tex`, is written by hand: `latexmk -pdf empirical.tex`. It replaces `new.txt`, which is in the old system. The formal paper is `formal.tex`. `raising.tex` is a first draft of a paper on raising without movement. `parts.tex` is a first draft of a paper that states the system of `formal.tex` as axioms about parts and time, and compares the two. Its table of sentences, `parts_sentences.tex`, is generated: `python3 ../python/shared_parts.py tex > parts_sentences.tex`.
+| `paper/` | The paper. Edit `new.txt`, not `main.tex`, which is generated: `python3 build.py && latexmk -pdf main.tex`. The section on Hungarian is in `hungarian.txt`, and is also a note of its own: `latexmk -pdf hungarian.tex`, after `main.tex`. `arrows.tex` is a second paper, work in progress, on deriving the assumptions of the first one. `formal.tex` is the draft of the formal paper. `out/` has the compiled PDFs; copy them there again after a change | The new empirical paper, `empirical.tex`, is written by hand: `latexmk -pdf empirical.tex`. It replaces `new.txt`, which is in the old system. The formal paper is `formal.tex`. `raising.tex` is a first draft of a paper on raising without movement. `parts.tex` is a draft of a paper that derives base word order from axioms about parts and time. It can be read without the others. Its table of sentences, `parts_sentences.tex`, is generated: `python3 ../python/shared_parts.py tex > parts_sentences.tex`.
 | `sim/` | The simulation in Rust, compiled to WebAssembly for the page |
 | `python/` | The grammar, the derivations, the costs, Holmberg's Generalization, and the first version of the simulation |
 | `data/` | Counts for the 24 orders from Dryer (2018), Table 2 |
@@ -120,6 +120,8 @@ python3 shared_parts.py            # Movement as shared parts, tested on sentenc
 python3 shared_last.py             # Right Node Raising and gaps in adjuncts, if what is still lacking can be shared as well (finding 112)
 python3 shared_in_symbols.py       # The conditions on sharing as they are stated in the paper, against the two programs above (findings 111 and 112)
 python3 scope_islands.py           # One scale for what leaves which clauses (finding 113)
+python3 objects_and_adverbs.py     # Adverbs between a verb and its object: the opposite of Universal 20 from the same axiom (finding 114)
+python3 precedence.py              # Brody's precedence syntax compared to the axioms on parts and time (finding 115)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)
@@ -144,7 +146,7 @@ cargo run --release --example one_rule   # the learning simulation with this gra
 
 [CLITICS.md](CLITICS.md) is about strong, weak and clitic pronouns, and the order of two clitics.
 
-[SYSTEM.md](SYSTEM.md) states the formal system on one page. [paper/formal.tex](paper/formal.tex) is a draft of the paper about it, and [paper/formal_outline.md](paper/formal_outline.md) its outline. [paper/parts.tex](paper/parts.tex) derives the same results from axioms about parts and time instead of a logic, and compares it to the logic and to Adger's (2025) mereological syntax. [paper/empirical_outline.md](paper/empirical_outline.md) is the outline of the revised first paper. [ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
+[SYSTEM.md](SYSTEM.md) states the formal system on one page. [paper/formal.tex](paper/formal.tex) is a draft of the paper about it, and [paper/formal_outline.md](paper/formal_outline.md) its outline. [paper/parts.tex](paper/parts.tex) is a paper of its own. It derives Universal 20, and what looks like its opposite with verbs, objects and adverbs, from axioms about parts and time, and compares them to Brody's precedence syntax and to Adger's (2025) mereological syntax. [paper/empirical_outline.md](paper/empirical_outline.md) is the outline of the revised first paper. [ARROWS.md](ARROWS.md) has the research notes for a second paper: the assumptions that are not lexical, and how far they can be derived with two arrows.
 
 [ONE_RULE.md](ONE_RULE.md) has the step before this one, with pregroup types and one lifting rule (`python/open_lifting.py`). It derives the same 14 orders, and has the results for Holmberg's Generalization.
 

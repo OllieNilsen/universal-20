@@ -3334,7 +3334,7 @@ With domains, the proof still works if what is supposed last is never part of on
 
 Two phrases of the same type that have been kept must be told apart here. And in the formal paper, Fit is for all types. Then there are more proofs, since a complete phrase can either fit, or be kept and come to the end.
 
-*Correction:* in the paper on the axioms (111), something was at first only an A if its type was A or □A. But a single word of type □□a is an a in AK, since Domain can be used twice. So any number of boxes has to be allowed for. The program did this already, and now the paper does so too, and its proof covers domains that are domains of domains.
+*Correction:* in the paper on the axioms (111), something was at first only an A if its type was A or □A. But a single word of type □□a is an a in AK, since Domain can be used twice. So any number of boxes has to be allowed for. The program did this already, and the paper did so too, with a proof that covers domains that are domains of domains (until commit `b656a28`, see 115).
 
 So the structures are the proofs. This is familiar from linear logic, where a proof can be given as a graph, a proof net, and a condition on graphs says which of them are proofs (Moot 2016, section 9.4). Here, the axioms are this condition.
 
@@ -3428,7 +3428,7 @@ So 118 of the 136 are right, 51 of the first 54 and 67 of the later 82. The cond
 
 *Not covered:* what Munn (2001) says about amounts and about different answers (110), binding and crossover, fillers that are not noun phrases, and relative clauses that precede their noun. The filler has to come first.
 
-*In the logic.* If there is only one gap, sharing gives the same as supposing it (proposition 12 of the paper). For more gaps, and without domains, it is the same as AK where a word lets what it has taken from the store be used again in what it asks for next. I have only checked this, and not proved it. It is a limited form of Contraction, which is a structural rule. For the axioms, it is the other way round: what has to be stipulated is that parts cannot be shared. So here, the choice between the two may be empirical after all.
+*In the logic.* If there is only one gap, sharing gives the same as supposing it (proposition 12 of the paper, until commit `b656a28`). For more gaps, and without domains, it is the same as AK where a word lets what it has taken from the store be used again in what it asks for next. I have only checked this, and not proved it. It is a limited form of Contraction, which is a structural rule. For the axioms, it is the other way round: what has to be stipulated is that parts cannot be shared. So here, the choice between the two may be empirical after all.
 
 *Curry–Howard and hypothetical reasoning.* Øystein Nilsen asks whether these are what is elegant about AK. They are one point, and not two. If nothing can be supposed, a proof only applies functors to arguments, and then it says no more about the meaning than the parts do. It is with a gap that the proof says something new, λx. And AK as it stands has no rule for supposing something. It is where such a rule would be at home (109). The axioms have a counterpart: *if something has a complete part that was heard before the rest of it, then what is left when this part is taken away lacks it.* This is close to a principle of classical mereology, Complementation. As in 109, what is left must not get the type ⊸, or phrases can no longer be put in the place of words.
 
@@ -3442,7 +3442,7 @@ The paper leaves these numbers out. There are many ways in which he could restat
 
 *Read,* in the parts that the sentences are from: Arregi and Murphy (2025), Hewett (2025), Davis (2023), de Vries (2015), Szarvas (2024, 2026) and Assmann (2012), all on Lingbuzz, and Moortgat, Sadrzadeh and Wijnholds (2020). In part: Adger (2017, 2025), and *Mereology* in the Stanford Encyclopedia. *Only known through these or through summaries:* Casati and Varzi (1999), Pullum and Scholz (2001), Munn (2001), Fanselow (2001), Kathol (2001), Nissenbaum (2000), Engdahl (1983), Citko (2005), Brody (2000), Williams (1978), Ross (1967).
 
-**112. Sharing what is still lacking** (`python/shared_last.py`, section 8.6 of `paper/parts.tex`). In 111, what is shared has to come first, and the paper called Right Node Raising "something else". Øystein Nilsen says that this is the one weak part of the paper, since there is no hint of what that may be. He also asks about other dependencies to the right. Heavy NP shift is reported to give obligatory parasitic gaps, and the same is true of verb phrases that are fronted without their object:
+**112. Sharing what is still lacking** (`python/shared_last.py`, section 7.6 of `paper/parts.tex`). In 111, what is shared has to come first, and the paper called Right Node Raising "something else". Øystein Nilsen says that this is the one weak part of the paper, since there is no hint of what that may be. He also asks about other dependencies to the right. Heavy NP shift is reported to give obligatory parasitic gaps, and the same is true of verb phrases that are fronted without their object:
 
 > Han kysset aldri uten å danse med (\*henne) først, den jenta han traff i Valdres. (*he kissed never without to dance with (her) first, the girl he met in Valdres*)
 >
@@ -3580,6 +3580,74 @@ He encodes this with numbers on the types, and says that this describes the patt
 
 *Read:* Barker (2021), *Rethinking scope islands* (near-final version), sections 2.3 and 4, and 1, 5 and 6 in part. Not read: Antonenko (2008) on Russian subjunctives, where scrambling out of subjunctives and indicatives is said to differ in binding (search result; the link is dead).
 
+**114. The opposite of Universal 20** (`python/objects_and_adverbs.py`, section 6 of `paper/parts.tex`). Neeleman (2015) describes a second asymmetry. If the object precedes the verb, an adverb can come between the two, as in Dutch, and if it follows, it cannot, as in English. So here, what comes before the head is free, and what comes after it is fixed. He argues that what one has to assume for Universal 20 is incompatible with what one has to assume for this. A modifier of the noun must not move across another one, but an object has to move across an adverb. Does it follow from axiom 7 (108)?
+
+*It does, and it is the same asymmetry.* A noun lacks nothing, so it is at the bottom of its hierarchy. But a verb lacks its object, and an adverb lacks the verb. So the object is at the bottom, and the verb is in the middle. The order that is excluded is 2-1-3 in both:
+
+| | Noun phrase | Verb phrase |
+|---|---|---|
+| 1-2-3 | *Dem A N* | *Adv V O* |
+| 1-3-2 | *Dem N A* | *Adv O V* |
+| 2-3-1 | *A N Dem* | *V O Adv* |
+| 3-1-2 | *N Dem A* | *O Adv V* |
+| 3-2-1 | *N A Dem* | *O V Adv* |
+| 2-1-3 | \**A Dem N* | \**V Adv O* |
+
+The two generalizations come from asking about different words. If both of the others precede word 3, there is one order, and if both follow it, there are two. This is Universal 20. If both of the others precede word 2, there are two orders, and if both follow it, there is one. This is the opposite.
+
+> **Theorem.** Let a verb lack its objects one at a time, and let each adverb take the verb with none, some or all of them. An object is complete, lacks something that it does not get, or lacks the verb with its earlier objects. Once the verb has been heard, the objects that have not been heard follow at once, in the order in which the verb takes them.
+
+*Proof.* Suppose that an object is still to come, and let y be the largest thing with the verb in it that has been heard. It is not the whole, and it lacks the next object. If y takes this object, the next word is part of it by 7, and so is every word after that, until all of it has been heard. Then the same can be said of the next object. If y is taken as it is, by an adverb or an object, what it lacks is not in the sentence, so by 7, there is no next word. But there is one. ∎
+
+So this is not only about which orders are found in some language or other. No language where the verb lacks its object can have an adverb between a verb and an object that follows it.
+
+*Before the verb,* complete objects and adverbs can come in any order. In Dutch, arguments and adverbs each keep their own order, but the two are shuffled freely: 10 of the 120 orders of three arguments and two adverbs are possible (Neeleman 2015: 15–18). This is what one gets if arguments lack the verb phrase, just as adverbs do, and no smaller verb phrase is complete.
+
+*Verbs in front.* French has adverbs between the verb and its object, and they come in the order of the hierarchy. This is as expected if the verb lacks a phrase in which it is missing (40, 58).
+
+*What does not follow:*
+
+- That *all* languages where the object precedes the verb allow adverbs in between. If objects lack the verb phrase, and adverbs can only take a finished one, they do not. So adverbs have to be free to take the verb with or without its object. There is independent evidence for this from Dutch: with the adverb first, the two books were read in one go, and with the adverb after the object, each of them was read quickly.
+- Why prepositional phrases are different (*looked pensively at the telegram*). The verb must not lack them. For an account with Case, this is no surprise.
+- Why adjectives after the noun have to be next to it (Giurgea 2009, Belk and Neeleman 2017). A noun does not lack an adjective.
+- Malagasy, where adverbs between the verb and the object come in the reverse order. In provisional data from Dryer, 13 of 54 languages with the verb first have adverbs of manner in between.
+- Why heavy objects are different in English. That they can make up a verb phrase without its verb only restates it.
+
+*Abels and Neeleman (2026)* are close to axiom 7: an adjective leads the listener to expect a noun, and it is costly if something else comes first. They do not relate this to verbs and objects, but their experiments are about verbs and objects.
+
+> **Checked** with 153 choices of types, for up to three objects and two adverbs, with 1,505 orders in all. In Dutch, 10 of 720 orders are left, and they are the shuffles with the verb last. The orders stay the same if things can share parts (111, 112).
+
+*Read:* Neeleman (2015), Lingbuzz 002207. Belk and Neeleman (2017) and Neeleman and Payne (2020), as manuscripts. Neeleman (2025), chapter 28 of *The Cambridge Handbook of Comparative Syntax*. Abels and Neeleman (2026). *Only through these:* Abeillé and Godard (2003), Bobaljik (1999), Creider (1989), Giurgea (2009), Haider (2005, 2013), Larson (1988), Overfelt (2015, in *Lingua*), Phillips (2003), Stowell (1981), Vikner (1994).
+
+**115. Order without parts: Brody's precedence syntax** (`python/precedence.py`, section 8 of `paper/parts.tex`). Øystein Nilsen asks for a full discussion of Brody's work (2013 to 2019) in the paper on the axioms. For Brody, domination is precedence. What syntax builds are paths, strings of categories that end in a word, and a constituent only exists when the paths are put together. So he has order and no parts, and Adger has parts and no order.
+
+*His condition on what can come in between:* if A immediately precedes B in syntax, X can intervene between A and B in spellout only if A precedes X in syntax (Brody 2018: 2).
+
+> **Proposition.** If spellout keeps the precedence relations of syntax, this says that every phrase, that is, a category with everything it precedes, is an unbroken string that begins with its category.
+
+*Proof.* On the path from A to something in its phrase, each category immediately precedes the next. If X comes in between, it is on this path, or it stands between two neighbours, and then the first of them precedes it in syntax. So A does, too. The other direction is immediate. ∎
+
+So from when a category is heard until its phrase is finished, whatever is heard is part of it. This is the principle of 108. The difference is what announces a phrase. For Brody, it is its own category, which is silent, and for the axioms, it is a word that lacks it. Hence, he has 2^(n−1) orders without movement, and needs movement for the rest. With movement to the left, he gets the 14 orders, and with movement to either side, 22.
+
+*Why to the left?* He has two answers.
+
+1. Brody (2018): if something is attached again higher up on its path, that the new category precedes it is nothing new. So if this is to have an effect on interpretation, the new category has to precede it *directly*, and then it comes before its sister. This needs one more premise. That it is attached there is new in any case. If syntax only says what precedes what, one cannot ask for direct precedence either, and if it says what precedes what directly, the second attachment is new even in the weak sense. Meaning sees both attachments, and does not care whether something is adjacent in the string. So the premise would have to be that attachments must be recoverable from the order of the words, and this is about listeners and not about what syntax can see.
+2. Brody (2015: 9): a dependent must be linked at once, so what it depends on has to come first. If this is said of everything that lacks something, and not only of gaps, it is axiom 7, except that what is lacking may also follow at once. In 2018, he gives this up, since it is an additional requirement. For the axioms, it is not: his condition above and this one are the same principle, with a phrase that is announced by its category in the one case, and by what depends on it in the other.
+
+*One path at a time.* For Brody, movement goes up since syntax sees one path at a time. In time, this comes for free. There is one next word, and all that is lacking is on the path from the whole to this word.
+
+*Objects and adverbs* (Brody 2017). He derives that the verb precedes the object if the two have to be adjacent. The axioms give the other direction: if the verb precedes the object, the two are adjacent (114). Neeleman's generalization is the latter.
+
+*Sideward movement* (Brody 2019a). He argues against it, since it would make islands disappear. Sharing a part amounts to it, but closed domains (111) are a condition on the finished structure. Nine of the ten examples that I tried come out right. The one that does not is \**Which book did you finally read leaving the bookstore without finding?* It would, if there were a silent word in the place of *after*.
+
+*What speaks for his theory* is that it does with one relation, where the axioms have *part of*, *heard before* and *lacks*. But it needs silent categories that precede something, and if precedence is time, it is not clear what this means.
+
+*The paper* now also stands by itself, since it and the formal paper have different readers. So the comparison with AK has been taken out. It is in 108 to 111, and the full proofs are in the version of `paper/parts.tex` in commit `b656a28`: theorem 10 (the structures are the proofs, also with domains of domains) and proposition 12 (one gap can be shared or supposed).
+
+> **Checked:** the proposition on 62,652 orders of categories and words, and the number of orders for three to five words.
+
+*Read:* Brody (2013, 2015, 2017, 2018, 2019a, 2019b).
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3588,7 +3656,7 @@ He encodes this with numbers on the types, and says that this describes the patt
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The paper on the axioms** (findings 111 and 112) is a first draft. Open: why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), and why a pronoun cannot take the place of a gap in *Kysset uten å danse med henne først har jeg henne aldri* (112). Three judgements would help: this sentence, if the two pronouns are two different women; *med hennes søster* and *med søsteren hennes* in the place of *med henne*; and heavy NP shift across an adjunct without a gap, as in *Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres*.
+- **The paper on the axioms** (findings 111, 112, 114 and 115) is a draft that stands by itself. Open: why a verb lacks a noun phrase but not a prepositional phrase, and why adjectives after the noun have to be next to it (114), why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), and why a pronoun cannot take the place of a gap in *Kysset uten å danse med henne først har jeg henne aldri* (112). Three judgements would help: this sentence, if the two pronouns are two different women; *med hennes søster* and *med søsteren hennes* in the place of *med henne*; and heavy NP shift across an adjunct without a gap, as in *Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres*.
 - **A better test of the conditions on sharing** (111) would have minimal pairs, with types that are chosen in advance. Most of the mistakes are bad sentences that are derived, so what is needed is above all bad sentences that would be derived if something were attached elsewhere.
 - **The types of *uten* in the first paper** (163) should have room for an adjunct without a gap (112).
 - **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).
@@ -3618,7 +3686,7 @@ Checked on 27 December 2026. *What the paper says was compared with the text its
 
 *Not looked up now:* Andreoli (1992), Cardinaletti and Starke (1999), Cinque (2005), Gentzen (1935), Girard (1987, 1993), Greenberg (1963), Hodas and Miller (1994), Lambek (1958), Moortgat (1996), Moot and Retoré (2012), Polakow (2001), Polakow and Pfenning (1999). Only the edition and the authors of Di Cosmo and Miller (2023) were looked at.
 
-*Open:* the page of *il ne possédait déjà plus rien* in Cinque (1999). Both papers say 5. A review in *Revista Memento* (2009) is reported to give 11. The page range of Grimshaw (2005), and the pages of Abels and Neeleman (2026).
+*Open:* the page of *il ne possédait déjà plus rien* in Cinque (1999). Both papers say 5. A review in *Revista Memento* (2009) is reported to give 11. The page range of Grimshaw (2005). (Abels and Neeleman (2026) is on pages 329–371, according to Crossref.)
 
 ## Reading
 

@@ -1,6 +1,8 @@
 """python3 -m unittest -v    (about a minute, on all processors)"""
+import io
 import os
 import unittest
+from contextlib import redirect_stdout
 
 import numpy as np
 from collections import Counter
@@ -127,6 +129,8 @@ import narrowing
 import no_lowering
 import nominal_order
 import objects
+import objects_and_adverbs
+import precedence
 import raising
 import razor
 import rivals
@@ -746,6 +750,9 @@ class Arrows(unittest.TestCase):
         ours = parts_and_time.orders(*parts_and_time.hierarchy(4))
         self.assertEqual(ours - q.marks(), {(3, 4, 1, 2), (4, 3, 1, 2)})
         self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
+        with redirect_stdout(io.StringIO()) as table:
+            q.table()
+        self.assertEqual(open(os.path.join(os.path.dirname(__file__), '../paper/parts_sentences.tex')).read(), table.getvalue())
 
     def test_shared_last(self):
         """What is shared can also come last. The examples that come out wrong are in finding 112. If nothing is shared, nothing changes."""
@@ -760,8 +767,7 @@ class Arrows(unittest.TestCase):
         anew = (*q.ALL, 'anew')                                                                 # if something is lacking anew in each conjunct
         self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [5, 16, 2, 3])
         self.assertEqual(len(q.results(rows=q.BEFORE)), 4)
-        orders = parts_and_time.orders
-        self.assertTrue(all(orders(*x) == orders(*x, derives=lambda words, goal: bool(q.structures(words, goal))) for x in parts_and_time.LEXICONS.values()))
+        self.assertEqual(q.same_orders(), (195, True))
         kissed, inside = ['b', q.T('b'), q.V('x')], {'gap': [q.P('x')], 'no gap': [q.P('m'), 'm']}      # an adjunct with and without a gap, after the object, and before it
         found = lambda *words: [name for name, rest in inside.items() if q.derives(sum(([*rest] if w == '...' else [w] for w in words), []))]
         self.assertEqual(found(*kissed, 'x', q.W(), ('p', 'g'), '...'), ['no gap'])
@@ -773,6 +779,37 @@ class Arrows(unittest.TestCase):
         self.assertEqual([len(q.structures((('x', 'v'), ('[]', a), ('x', ('[]', modifier)), 'x'), 'v')) for a in (modifier, (modifier, modifier))], [0, 1])
         strings, structures, right = q.nothing_shared(1.5, seed=1)                              # this one fails if there is a difference
         self.assertTrue(strings > 0 < right < structures)
+
+    def test_objects_and_adverbs(self):
+        """Nothing comes between a verb and an object that follows it, unless the verb lacks a phrase in which it is missing. This is the order that Universal 20 excludes."""
+        q = objects_and_adverbs
+        self.assertEqual(q.follows(), (153, 1505))                                              # this one fails if something can come in between
+        orders = lambda text: set(map(' '.join, text.split()))
+        self.assertEqual(q.table(), {('C', 'finished'): orders('AVO AOV VOA OAV OVA'), ('C', 'bare'): orders('AVO OAV'), ('C', 'either'): orders('AVO AOV VOA OAV OVA'),
+                                     ('W', 'finished'): orders('AVO VOA'), ('W', 'bare'): orders('AVO'), ('W', 'either'): orders('AVO VOA'),
+                                     ('R', 'finished'): orders('AOV OVA'), ('R', 'bare'): orders('OAV'), ('R', 'either'): orders('AOV OAV OVA')})
+        hierarchy = parts_and_time.orders(*parts_and_time.hierarchy(3))
+        self.assertEqual({' '.join('AVO'[i - 1] for i in o) for o in hierarchy}, q.table()['C', 'finished'])       # the same orders as Dem, A and N
+        for arguments, adverbs, n in ((('O',), ('A',), 2), (('IO', 'DO'), ('toen', 'snel'), 6), (('S', 'IO', 'DO'), ('toen', 'snel'), 10)):
+            got = q.dutch(arguments, adverbs)
+            self.assertEqual((got, len(got)), ({(*s, 'V') for s in q.shuffles(arguments, adverbs)}, n))
+        self.assertEqual(q.front(), {('full', 1): ['V X1 O'], ('full', 2): ['V X1 O X2', 'V X2 X1 O', 'X2 V X1 O'], ('weak', 1): [], ('weak', 2): []})
+        lacks, asks = {(0, 0)}, {('finished', 1): (2, 0), ('finished', 2): (6, 0), ('either', 1): (3, 1), ('either', 2): (12, 6)}
+        self.assertEqual({x for (kind, *_), x in q.holmberg().items() if kind == 'W'}, lacks)
+        self.assertEqual({k: x for (kind, *k), x in ((k, x) for k, x in q.holmberg().items()) if kind == 'R' for k in [tuple(k)]}, asks)
+        self.assertEqual(q.two_structures(), {'V O A': 2, 'V A O': 0, 'O V A': 1, 'O A V': 2, 'A V O': 2, 'A O V': 1})
+
+    def test_precedence(self):
+        """Brody's precedence syntax: his condition on what can come in between says that phrases are not interrupted, and with movement to the left, his orders are those of the axioms."""
+        q = precedence
+        self.assertEqual(q.the_same(), (62652, 126))                                            # this one fails if there is a difference
+        for n, still, left, both in ((3, 4, 5, 6), (4, 8, 14, 22), (5, 16, 42, 90)):
+            words, ours = tuple(range(1, n + 1)), parts_and_time.orders(*parts_and_time.hierarchy(n))
+            self.assertEqual((len(q.in_place(words)), len(q.moved(words)), len(q.moved(words, True))), (still, left, both))
+            self.assertEqual((q.moved(words), q.in_place(words)), (ours, parts_and_time.orders(*parts_and_time.hierarchy(n), holes=False)))
+        self.assertIn((2, 1, 3), q.moved((1, 2, 3), True))
+        self.assertEqual([source for name, words, source in q.SIDEWARD if q.derives(words) == name.startswith('*')], ['p. 5'])
+        self.assertTrue(len(q.SIDEWARD) == 10 and all(q.derives(words) for _, words in q.GOOD))
 
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
