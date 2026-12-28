@@ -11,8 +11,8 @@ MEANWHILE is about what a functor lacks, and about the rest of a domain that has
 need a neighbour only for what was heard before them, so islands do not matter for what comes last. What comes last need not be complete. What comes first has to be, but this follows
 from axiom 7: if it lacked something that it does not get, it would have to be taken at once.
 
-There are two sets of sentences: SENTENCES, which I had in view when I looked for the conditions, and LATER, which I only read when they were in place. One more condition can be added, to see
-what it does. It is not part of the proposal:
+There are three sets of sentences: SENTENCES, which I had in view when I looked for the conditions, LATER, which I only read when they were in place, and LATEST, from another account with
+sharing, which I read after that. One more condition can be added, to see what it does. It is not part of the proposal:
 
 ANEW       within a closed domain that is complete, such as a conjunct, it is lacking anew
 
@@ -112,6 +112,7 @@ def derives(words, on=ALL):
 # B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is what
 # Øystein Nilsen added when he asked about this: heavy NP shift, and one more fronted verb phrase. They have the same types and the same judgments as the examples from 2003.
 AND, COMMA, LAST_AND, OR = fin('c', 'c', 's'), fin('c', 'cs', closed('cs')), fin('c', 'cs', 's'), lambda k, l, o='o': fin(l, k, o)
+BOTH = OR('k', 'l', closed('o'))                                                         # and, for noun phrases with a clause in them. Like in shared_parts.py, what it gives is closed too
 TT = lambda s, k=1, c='c': (f'v{k}', (s, closed(c)))                                     # tense in a conjunct
 LIGHT, FIRST, YEAR = lambda k=1: (f'v{k}', f'v{k}'), ('g', 'g'), ('s', closed('c'))      # an adverb in the verb phrase; først, which belongs to the adjunct; an adverb of the clause
 NP = lambda k: [A(closed(k)), n, RC]                                                    # a man who _
@@ -145,20 +146,20 @@ SENTENCES = {
         ('Mary is proud that John _, and Sue is glad that Bill _, have traveled to Cameroon', [b, TT(b), SAY(), ('f', 's'), AND, m, TT(m, 2), SAY(2), ('f', 's'), 'f'], 'B 12a, V 65b'),
         ('Mary flattered _, and Bill disparaged _, John excessively', [b, ('w', (b, closed('c'))), V(x), AND, m, ('w', (m, closed('c'))), V(x), x, (v1, 'w')], 'B 48'),
         ("*John likes _, but opera is the bane of Mary's life", [b, TT(b), V(x), AND, x, TT(x, 2), v2], 'B p. 33'),
-        ('I met a man who likes _, and a woman who dislikes _, opera', [b, T(b), V('o'), *NP('k'), OR('k', 'l'), *NP('l'), x], 'B 69a'),
+        ('I met a man who likes _, and a woman who dislikes _, opera', [b, T(b), V('o'), *NP('k'), BOTH, *NP('l'), x], 'B 69a'),
         ('Some nurse gave a flu shot to _, and administered a blood test for _, every patient',
          [b, T(b), fin(e, 'q', closed(v2)), e, TO(x), OR(v2, v3, v1), fin('f', 'q', closed(v3)), 'f', TO(x), x], 'K 6'),
         ('*A man who loves _ danced, and a woman who hates _ went home, a book by Kafka', [A(closed('k')), n, RC, TT('k'), v1, AND, A(closed('l')), n, RC, TT('l', 2), v2, x], 'K 10'),
         ("*John gave _, but Bill didn't give _, a present to Mary", [b, TT(b), V(x), AND, m, TT(m, 2), fin(x, 'q', v2), x, TO(e), e], 'K 13a'),
         ('Which animal did John say that Mary knows a man who wrote _, and a woman who published _, an encyclopedia about _',
-         WHO + [SAY(), m, T(m, 2), V('o', 2), A(closed('k')), n, ('i', ('n', 'n')), OR('k', 'l'), A(closed('l')), n, ('i', ('n', 'n')), A('i'), N, P(x)], 'K 19'),
+         WHO + [SAY(), m, T(m, 2), V('o', 2), A(closed('k')), n, ('i', ('n', 'n')), BOTH, A(closed('l')), n, ('i', ('n', 'n')), A('i'), N, P(x)], 'K 19'),
         ('John gave _ _ and Peter lent _ _ Mary some books', [b, TT(b), fin('y', x, v1), AND, m, TT(m, 2), fin('y', x, v2), 'y', x], 'M 3a'),
         ('John gave Mary _ and Peter lent George _ some books', [b, TT(b), fin(e, x, v1), e, AND, m, TT(m, 2), fin('f', x, v2), 'f', x], 'M 3b'),
         ('John gave Mary some _ and Peter lent George many _ books', [b, TT(b), fin(e, 'k', v1), e, A('k'), AND, m, TT(m, 2), fin('f', 'l', v2), 'f', A('l'), n], 'M 3c'),
         ('John gave Mary some _ and lent Peter many _ books', [b, T(b), fin(e, 'k', closed(v2)), e, A('k'), OR(v2, v3, v1), fin('f', 'l', closed(v3)), 'f', A('l'), n], 'M 4a'),
         ('John gave Mary _ and lent Peter _ many books', [b, T(b), fin(e, x, closed(v2)), e, OR(v2, v3, v1), fin('f', x, closed(v3)), 'f', x], 'M 4b'),
         ('*John will _ and Mary built the _ drive', [b, TT(b), AND, m, TT(m, 2), V('k', 2), A('k'), n], 'M 7'),
-        ('The man who buys _ and the woman who sells _ rattlesnakes met outside', [*NP('k'), OR('k', 'l'), *NP('l'), x, T('o'), v1], 'M 11a'),
+        ('The man who buys _ and the woman who sells _ rattlesnakes met outside', [*NP('k'), BOTH, *NP('l'), x, T('o'), v1], 'M 11a'),
         ('*The girl and the _ or the boy and the _ adult came',
          ['k', OR('k', 'l', closed('i')), A(closed('l')), OR('i', 'j'), 'h', OR('h', 'f', closed('j')), A(closed('f')), n, T('o'), v1], 'M 29'),
         ("I didn't know whether to expect few _ or many _ people to come", [b, T(b), V('o'), A(closed('k')), OR('k', 'l'), A(closed('l')), n], 'M fn. 1')],
@@ -233,12 +234,43 @@ LATER = [('later', *row) for row in [
     ('The doctor might have touched _ accidentally and the nurse certainly did touch _ deliberately his injured but still functional right arm',
      [b, TT(b), SHIFT, SHORT, AND, m, TT(m), SHIFT, SHORT, NO_VERB], 'O fn. 29 iii')]]
 
-# Three of the bad examples in SENTENCES, if the short phrase after the first gap can come before what is shared, as for Mary can in a simple sentence with heavy NP shift
+# BK is Bachrach and Katzir (2009), in the manuscript of 2007. These are all the examples there, except for those about readings, those with the same types and the same judgment as one above, and
+# (20), which is about superiority. i and h are question words, and j is a reporter.
+QUESTION = lambda o: [o, (o, (('has', None, 's'), closed('c')))]                         # who, in a conjunct
+REPORTER = [V('h'), ('j', closed('h')), 'j', ('o', ('j', 'j'))]                          # know a reporter who made famous
+WROTE = ('i', ('n', 'n'))                                                                # who wrote, if what comes next is a noun phrase with a gap in it
+LATEST = [('latest', *row) for row in [
+    ('*Who did a man who loves _ dance, and a woman who hates _ go home', [x, C, *NP('k'), TT('k'), v1, AND, *NP('l'), TT('l', 2), v2], 'BK 1, 5, 17b'),
+    ('Which book did John meet the man who wrote _, and Mary meet the man who published _',
+     [x, C, b, TT(b), V('k'), *NP('k'), AND, m, TT(m, 2), V('l', 2), *NP('l')], 'BK 2, 15, 21, 44, 71'),
+    ('*Which book did John meet the man who wrote _', [*WHO, V('k'), *NP('k')], 'BK 16, 41'),
+    ('Which book did John say that he met the man who wrote _, and the woman who published _', [*WHO, SAY(), e, T(e, 3), V('o', 3), *NP('k'), BOTH, *NP('l')], 'BK 45a'),
+    ('*Which book does John know a reporter who made famous a man who published _, and a woman who published _', [*WHO, *REPORTER, *NP('k'), BOTH, *NP('l')], 'BK 45b'),
+    ('*Which animal does John know a reporter who made famous a man who published _ and a woman who illustrated _ a book about _',
+     [*WHO, *REPORTER, A(closed('k')), n, WROTE, BOTH, A(closed('l')), n, WROTE, A('i'), N, P(x)], 'BK 23'),
+    ('*John claimed that Sam loves _ yesterday the new headmaster', [b, T(b), SAY(), m, T(m, 2), V(x, 2), LIGHT(), x], 'BK 7'),
+    ('John claims that Sam loves _, and Mary claims that Sam hates _, the new headmaster',
+     [b, TT(b), SAY(), 'h', T('h', 3), V(x, 3), AND, m, TT(m, 2), SAY(2), e, T(e, 4), V(x, 4), x], 'BK 8'),
+    ('John borrowed _ _, and Mary stole _ _, large sums of money from the Chase Manhattan Bank',
+     [b, TT(b), fin(x, 'q', v1), AND, m, TT(m, 2), fin(x, 'q', v2), x, TO(e), e], 'BK 9, 13a'),
+    ('Who cooked _ and who ate _ the black beans', [*QUESTION('i'), T('i'), V(x), AND, *QUESTION('h'), T('h', 2), V(x, 2), x], 'BK 19'),
+    ('*A man who loves _ sang a song, and a woman who hates _ read a book, the new headmaster',
+     [*NP('k'), TT('k'), V('h'), 'h', AND, *NP('l'), TT('l', 2), V('i', 2), 'i', x], 'BK 49'),
+    ('*John should give _ the book and congratulate _ that girl', [b, T(b), fin(x, 'h', closed(v2)), 'h', OR(v2, v3, v1), (x, closed(v3)), x], 'BK 63'),
+    ('*Joss will donate _ to the library today, and Maria will donate several old novels to the library tomorrow',
+     [b, TT(b), fin(x, 'q', v1), TO(e), e, LIGHT(), AND, m, TT(m, 2), fin(x, 'q', v2), x, TO('f'), 'f', LIGHT(2)], 'BK 64a'),
+    ('Joss will donate _ to the library today, and Maria will donate _ to the library tomorrow several old novels',
+     [b, TT(b), fin('q', NO_VERB, v1), TO(e), e, SHORT, AND, m, TT(m), fin('q', NO_VERB, v1), TO('f'), 'f', SHORT, NO_VERB], 'BK 64b'),
+    ('*John congratulated _ and Mary gave the winner the prize', [b, TT(b), V(x), AND, m, TT(m, 2), fin(x, 'h', v2), x, 'h'], 'BK 68')]]
+
+# Four of the bad examples, if the short phrase after the first gap can come before what is shared, as for Mary can in a simple sentence with heavy NP shift
 BEFORE = [('before', *row) for row in [
     ('*John bought for Mary _ and Bill wrapped _, a book about opera', [b, TT(b), fin('q', x, v1), TO(e), e, AND, m, TT(m, 2), V(x, 2), x], 'B 99b'),
     ('*Mary will this year _, and Sue may publish a book next year', [b, TT(b), LIGHT(), AND, m, TT(m), v1, LIGHT()], 'B fn. 3b'),
     ('*A man who likes a lot _, married a woman who dislikes _, opera',
-     [A(closed('k')), n, WHOLE, (NO_VERB, 'w'), SHORT, T('k', 3), V('l', 3), A(closed('l')), n, WHOLE, (NO_VERB, 'w'), NO_VERB], 'B 108b')]]
+     [A(closed('k')), n, WHOLE, (NO_VERB, 'w'), SHORT, T('k', 3), V('l', 3), A(closed('l')), n, WHOLE, (NO_VERB, 'w'), NO_VERB], 'B 108b'),
+    ('*Joss will donate to the library today _, and Maria will donate several old novels to the library tomorrow',
+     [b, TT(b), fin('q', NO_VERB, v1), TO(e), e, SHORT, AND, m, TT(m), fin(NO_VERB, 'q', v1), NO_VERB, TO('f'), 'f', LIGHT()], 'BK 64a')]]
 
 
 def results(on=ALL, rows=ROWS):
@@ -284,9 +316,11 @@ if __name__ == '__main__':
     good_ones = sum(not name.startswith('*') for _, name, *_ in ROWS)
     print(f'{len(ROWS)} sentences where what is shared comes last, {good_ones} of them good')
     for name, on in (('all conditions', ALL), *((f'without {c}', tuple(d for d in ALL if d != c)) for c in ALL[1:]), ('with anew', (*ALL, 'anew')), ('nothing comes last', ())):
-        wrong, late, old = results(on), results(on, LATER), results(on, q.ROWS)
-        right = [f'{len(rows) - len(bad)} of {len(rows)}' for rows, bad in ((ROWS, wrong), (LATER, late), (q.ROWS, old))]
-        print('%s: %s right, %s that I read later, and %s of finding 111' % (name, *right), *(f'{r[1]} ({r[3]})' for r in wrong + late if on), sep='\n    ')
+        sets = ROWS, LATER, LATEST, q.ROWS
+        wrong = [results(on, rows) for rows in sets]
+        right = [f'{len(rows) - len(bad)} of {len(rows)}' for rows, bad in zip(sets, wrong)]
+        print('%s: %s right, %s that I read later, %s from Bachrach and Katzir, and %s of finding 111' % (name, *right),
+              *(f'{r[1]} ({r[3]})' for r in sum(wrong[:3], []) if on), sep='\n    ')
     print('derived if the short phrase after the first gap can come before what is shared:', *(f'{r[1]} ({r[3]})' for r in results(rows=BEFORE)), sep='\n    ')
     print('the lexicons of finding 108: %d, all with the same orders as before: %s' % (len(p.LEXICONS), all(p.orders(*k) == p.orders(*k, derives=lambda w, g: bool(structures(w, g))) for k in p.LEXICONS.values())))
     print('the same as axioms 7 and 8 if nothing is shared: %d random strings, %d structures, %d of them right' % nothing_shared(seconds, seed))
