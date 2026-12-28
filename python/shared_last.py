@@ -109,7 +109,8 @@ def derives(words, on=ALL):
 # sentences where a functor would have to be shared because it comes first, and those with ellipsis or where the two gaps need different forms.
 # B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is
 # Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other four have an adjunct without a gap.
-# 163b is bad if the pronouns stand for the same woman. If there are two, it is good, with some context and contrast, and has the types of the sentence with Kari, so it is not counted twice.
+# 163b is bad if the pronouns stand for the same woman. If there are two, it is good, with some context and contrast, and has the types of the sentence with Kari, so it is not counted twice. Nor is the one with
+# med søsteren hennes (with her sister), which is good, too, also if hennes is the woman who was kissed.
 # The one with Marit is bad because the object is not heavy. The types here do not tell the two apart. Those in objects_and_adverbs.heavy() do.
 AND, COMMA, LAST_AND, OR = fin('c', 'c', 's'), fin('c', 'cs', closed('cs')), fin('c', 'cs', 's'), lambda k, l, o='o': fin(l, k, o)
 BOTH = OR('k', 'l', closed('o'))                                                         # and, for noun phrases with a clause in them. Like in shared_parts.py, what it gives is closed too
