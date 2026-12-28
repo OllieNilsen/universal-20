@@ -14,7 +14,7 @@
 \newcommand{\word}[1]{\emph{#1}}
 \newcommand{\dom}{\Box}
 \newcommand{\pos}[1]{$\langle$#1$\rangle$}
-\newcommand{\gap}{\unskip~\underline{\hspace{.6em}}} % never at the beginning of a line
+\newcommand{\gap}{\ifdim\lastskip>0pt\unskip~\fi\underline{\hspace{.6em}}} % never at the beginning of a line
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
 \makeatletter\newcommand{\sentences}{\@@input parts_sentences.tex }\makeatother     % \input does not work in front of \multicolumn
