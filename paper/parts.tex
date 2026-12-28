@@ -16,6 +16,7 @@
 \newcommand{\dom}{\Box}
 \newcommand{\rn}[1]{\textsc{#1}}
 \newcommand{\gap}{\underline{\hspace{.6em}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
 \makeatletter\newcommand{\sentences}{\@@input parts_sentences.tex }\makeatother     % \input does not work in front of \multicolumn
 \usepackage{tikz}
@@ -70,7 +71,7 @@ Finally, two things are \emph{connected} if they share a word, or if a word of o
 
 \subsection{Eight axioms}
 
-The axioms are given in table~\ref{tab:axioms}. They are statements about the things in a sentence, and a string is well-formed if there are things in it that satisfy all of them, and the whole string has the type that we want, for instance that of a sentence.
+The axioms are given in table~\ref{tab:axioms}, and appendix~\ref{app:symbols} states them in symbols. They are statements about the things in a sentence. A string is well-formed if there are things in it that satisfy all of them, where the whole string has the type that we want, for instance that of a sentence.
 
 \begin{table}[t]
 \centering
@@ -135,7 +136,7 @@ Let \word{N} have the type $n$, \word{A} the type $n\wants a$, and \word{Dem} th
 
 In \word{N Dem A}, the noun is heard first, and it does not lack anything. When the demonstrative has been heard, it lacks an $a$, which consists of the noun and the adjective. The next word is the adjective, and this is part of it. The adjective lacks a noun, but the noun has been heard already, so nothing is lacking any more. In \word{A Dem N}, the adjective is heard first, and lacks a noun. The next word is the demonstrative, which is not part of the noun, and so axiom 7 is not satisfied. As the types do not allow for any other structure, the order is excluded. Notice that we can point to the word where things go wrong.
 
-The bars in the figure are nested, and this does not have to be assumed. Suppose that two things are lacking at the same time. By axiom 7, the next word is part of both of them, so by axiom 6, one of them is part of the other. In fact, the one that began to be lacking last is always inside the other one. For the functor that lacks it was finished while the other one was lacking already, so the last word of this functor is part of the other one as well. Hence, the other one shares words both with the functor and with what the functor lacks, and this means that it contains all of both. In other words, what is lacking behaves like a stack, or like the pile of plates by which AK was illustrated in \citet{nilsen2026}. There, the stack was built into the rules. Here, it follows from the fact that two things do not share parts unless one is inside the other.
+The bars in the figure are nested, and this does not have to be assumed. Suppose that $x$ and $y$ are lacking at the same time, and that $x$ has been lacking for longer. By axiom 7, the next word is part of both of them. The last word of the functor that lacks $y$ is also part of $x$, since it was heard when $x$ was lacking already. So $x$ shares words both with this functor and with $y$. Since these two do not share anything with each other, $x$ cannot be inside either of them, and by axiom 6, it contains all of both. Hence, what began to be lacking last is always inside what was lacking already, and it is never finished after it. In other words, what is lacking behaves like a stack, or like the pile of plates by which AK was illustrated in \citet{nilsen2026}. There, the stack was built into the rules. Here, it follows from the fact that two things do not share parts unless one is inside the other.
 
 \subsection{Domains}
 
@@ -146,13 +147,13 @@ Which words complete a domain has to be stated in the lexicon, just as in AK. Bu
 \subsection{One principle}
 \label{sec:one}
 
-Three of the axioms have something in common. According to axiom 4, every word belongs to the whole. According to axiom 7, every word belongs to what a functor lacks, from when the functor has been heard until it has got what it lacks. And according to axiom 8, every word belongs to a domain, from when its first word has been heard until all of it has been heard. We can therefore say that all three of them are about something that is lacking for a while. The whole is lacking from the start, what a functor takes is lacking from when the functor has been heard, and the rest of a domain is lacking from its first word on. They all say that every word that is heard in the meantime is part of it, and this is the principle in \eqref{ex:principle}, repeated here:
+Three of the axioms have something in common. According to axiom 4, every word belongs to the whole. According to axiom 7, every word belongs to what a functor lacks, from when the functor has been heard until it has got what it lacks. And according to axiom 8, every word belongs to a domain, from when its first word has been heard until all of it has been heard. We can therefore say that all three of them are about something that is lacking for a while. The whole is lacking from the start, what a functor takes is lacking from when the functor has been heard, and the rest of a domain is lacking from its first word on. This is a slightly wider notion of lacking than the one that we started out with, where only functors lack things. But the idea is the same: something has been begun, and it is not finished yet. All three axioms then say that every word that is heard in the meantime is part of it, and this is the principle in \eqref{ex:principle}, repeated here:
 
 \begin{exe}
 \exr{ex:principle} While something is lacking, whatever is heard is part of it.
 \end{exe}
 
-If a functor is taken as it is, nothing in the sentence is what it lacks. So nothing can be part of it either, and nothing can be heard as long as it is lacking, that is, until the functor has been taken.
+This also covers functors that are taken as they are. What such a functor lacks is not in the sentence, so no word can be part of it. Hence, nothing can be heard while it is lacking, that is, from when the functor has been heard until it has been taken.
 
 The system can now be summarized as follows. A sentence consists of words that are heard one at a time (axiom 3), and of things that are made by taking (axiom 5). Things do not share parts, unless one is inside the other (axiom 6). And while something is lacking, whatever is heard is part of it. I will continue to refer to axioms 4, 7 and 8 by their numbers, since the proofs need them one at a time, but it should be borne in mind that they express a single idea.
 
@@ -430,9 +431,9 @@ Let no word ask for a $\dom A$, and let \rn{Fit} be used for functors only. Then
 The restriction on \rn{Fit} is harmless. If something complete is all that there is, one can also keep it and use \rn{End}, and the restriction merely keeps us from counting the same structure twice. The other one was mentioned above. If a word did ask for a $\dom A$, the calculus would allow the domain to be interrupted, and the axioms would not.
 
 \begin{proof}
-I say that a structure \emph{fits} the sequent $\seq{\Delta}{\Omega}{B}$ if it consists of things that are made from $\Delta$ and from the words in $\Omega$, satisfies the axioms, and the whole is a $B$. What is in $\Delta$ counts as having been heard before the rest. It has no order, but since all of it is complete, this does not matter for axiom 7. In $\use{\Delta}{A}{\Omega}{B}$, what is in use is what was heard last. I also require that a domain only contains words from $\Omega$, unless it is the whole and $B$ is of the form $\dom A$. At the outset, this is so because there is nothing else. I show that if a structure fits a sequent, there is exactly one rule by which it can be proved, and that the structure is divided into structures that fit the premises. Since something is heard, kept, taken or opened each time, this comes to an end, and we have exactly one proof.
+I say that a structure \emph{fits} the sequent $\seq{\Delta}{\Omega}{B}$ if it consists of things that are made from $\Delta$ and from the words in $\Omega$, satisfies the axioms, and the whole is a $B$. What is in $\Delta$ counts as having been heard before the rest. It has no order, but since all of it is complete, this does not matter for axiom 7. In $\use{\Delta}{A}{\Omega}{B}$, what is in use is what was heard last. I also require that a domain only contains words from $\Omega$, unless it is the goal, that is, the whole in a case where $B$ is of the form $\dom A$. At the outset, this is so because there is nothing else. I show that if a structure fits a sequent, there is exactly one rule by which it can be proved, and that the structure is divided into structures that fit the premises. Since something is heard, kept, taken or opened each time, this comes to an end, and we have exactly one proof.
 
-\emph{Nothing is in use.} If there are no words to come, everything is complete, so nothing takes anything, and the whole is the only thing that has been kept. This is \rn{End}. If the next word is the first word of a domain, other than the whole that has just been mentioned, consider the largest one. By axiom 8, it is a first part of $\Omega$, and by axiom 6, everything else is inside it, contains all of it, or is separate from it. So what is inside it fits the first premise of \rn{Domain}, and the rest fits the second. Otherwise, the word is heard, and is in use. This is \rn{Hear}. The word is not part of any other domain, since it would then be the first word of that domain.
+\emph{Nothing is in use.} If there are no words to come, everything is complete, so nothing takes anything, and the whole is the only thing that has been kept. This is \rn{End}. If the next word is the first word of a domain other than the goal, consider the largest one. By axiom 8, it is a first part of $\Omega$, and by axiom 6, everything else is inside it, contains all of it, or is separate from it. So what is inside it fits the first premise of \rn{Domain}, and the rest fits the second. Otherwise, the word is heard, and is in use. This is \rn{Hear}. The word is not part of any other domain, since it would then be the first word of that domain.
 
 \emph{Something complete is in use.} It is kept, and this is \rn{Keep}.
 
@@ -451,7 +452,7 @@ Table~\ref{tab:said} lists what has to be said in each of the systems. Most of i
 
 \begin{table}[t]
 \centering
-\begin{tabular}{@{}p{4.9cm}p{5.6cm}p{4.1cm}@{}}
+\begin{tabular}{@{}L{4.9cm}L{5.6cm}L{4.1cm}@{}}
 \toprule
  & In the calculus & In the axioms\\
 \midrule
@@ -471,7 +472,7 @@ What lacks what & The types & The types\\
 
 In AK, there are two different reasons why \word{A Dem N} is excluded. One is that open arguments form a stack, so that the argument of the demonstrative would have to be found before that of the adjective. The other is that the adjective cannot simply be kept until its noun arrives. Both of them are needed. As shown in \citet{nilsen2026}, all orders are derived if open arguments can be supplied in any order, and the same is true if functors can be kept, and used when one pleases. The first assumption is built into the format of the calculus, since the argument of a functor is proved inside the proof where the functor is used. The second one consists in a rule that is missing. I noted that ``it does not follow from anything else in the logic'' as far as I could see, and that ideally, it should follow from something. From the present perspective, the two are the same. A functor that has been heard still lacks something, so the next word is part of what it lacks. This says both that the functor cannot be left for later, and that nothing else can come in between.
 
-Moreover, the same principle says that every word is part of the whole, and that the words of a domain are kept together. So where AK has three devices, namely a stack, a rule that is missing, and a rule for domains, the axioms have one. Why was it not possible to see this in AK? The idea behind the calculus was that nothing waits that can act, and this is a principle about functors. The one in \eqref{ex:principle} is about what is lacking, and something can be lacking without there being a functor that lacks it, as is the case with the whole, and with the rest of a domain. This does not mean, of course, that the assumption has been derived from nothing. The principle is itself an assumption. But it is a single one, it does not single out functors, and it can be stated without mentioning any store.
+Moreover, the same principle says that every word is part of the whole, and that the words of a domain are kept together. So where AK has three devices, namely a stack, a rule that is missing, and a rule for domains, the axioms have one. This was harder to see in AK. The idea behind the calculus was that nothing waits that can act, and this is a principle about functors. The one in \eqref{ex:principle} is about what is lacking, and something can be lacking without there being a functor that lacks it, as is the case with the whole, and with the rest of a domain. This does not mean, of course, that the assumption has been derived from nothing. The principle is itself an assumption. But it is a single one, it does not single out functors, and it can be stated without mentioning any store.
 
 What about complete phrases? In AK, there has to be a rule that allows us to keep them. Here, nothing has to be said, since the axioms do not prohibit it. Table~\ref{tab:steps} shows this for \word{N Dem A}. What has been asked for in AK is exactly what is lacking here. But the column for what has been kept has no counterpart.
 
@@ -534,7 +535,7 @@ If a string is an $A$, it can be put in the place of any word of type $A$.
 Give every thing that contained the word the whole string instead, and leave the things inside the string as they are. Axioms 3 to 6 and 8 still hold. Axiom 7 holds for things outside the string, since each word of the string is part of the same things outside as the word was. It also holds for things inside it, because the next word is in the string until all of it has been heard, and by then, all smaller things in it have got what they lack or have been taken.
 \end{proof}
 
-As in AK, the converse does not hold. In \word{N Dem A}, the words \word{N} and \word{A} form a phrase, but no single word can take its place. This is precisely what sets the six orders that are usually derived by movement apart from the other eight.
+As in AK, the converse does not hold. In \word{N Dem A}, the words \word{N} and \word{A} form a phrase, but no single word can take its place. This is precisely what sets the six orders that \citet{an2012} derive by movement apart from the other eight.
 
 \subsection{Supposing something}
 \label{sec:supposing}
@@ -559,7 +560,7 @@ For a mereologist, there is nothing strange about this. Classical mereology has 
 
 In both systems, it is important that lacking something in this way is not the same as lacking it in the way that words do. Suppose that remainders had types with $\wants$. Since \word{N A Dem} is a $d$, \word{A Dem} would lack an $n$, and it would have the type $n\wants d$. But a word of this type could also be followed by its noun, and \word{A Dem N} is not allowed. So phrases could no longer be put in the place of words. For the axioms, we would lose proposition~\ref{prop:cut}, and for the calculus, we would lose cut. This is why there have to be two arrows, one for words and one for remainders. In this respect, too, the two systems are on a par.
 
-I conclude that what the logic has to offer is not something that the axioms lack in principle. But it is fair to say that \eqref{ex:suppose} is where the logic is at home. It belongs to a family of rules that have been studied for a long time, whereas \eqref{ex:remainder} would have to be reconciled with axioms 5 and 6, which are about things that are made by taking. I will not try to do this here, because the axioms suggest a different view of gaps, to which I turn in section~\ref{sec:sharing}.
+I conclude that what the logic has to offer is not something that the axioms lack in principle. But it is fair to say that \eqref{ex:suppose} is where the logic is at home. It belongs to a family of rules that have been studied for a long time, whereas \eqref{ex:remainder} would have to be reconciled with axioms 5 and 6, which are about things that are made by taking. I will not try to do this here, nor will I say more about how gaps are best treated in the logic, which is a topic for a separate paper. Instead, I will turn to a different view of gaps, which is the one that the axioms suggest.
 
 \subsection{Which one?}
 
@@ -574,19 +575,19 @@ As far as base order is concerned, I think that the axioms are the better statem
 
 Consider the noun phrase \word{papers that Bob rejected}. The papers are what Bob rejected, so \word{papers} is what the verb lacks. But it is also what the relative clause modifies. If we take this at face value, one and the same phrase is part of two things, neither of which is part of the other. Axiom 6 does not allow for this. But outside of syntax, this axiom is a rather unusual one, as I have already mentioned. In classical mereology, any two things have a sum, so if there are three words, there is something that consists of the first two, and something that consists of the last two, and these share the second word. Let us therefore see what happens if we give up axiom 6 for things that are complete.
 
-The idea that a phrase can be in two places at once without being copied is not new, of course. It has been proposed for across-the-board questions by \citet{citko2005}, under the name of \emph{parallel merge}, and for parasitic gaps by \citet{hewett2025}, among others. What I would like to show is what becomes of it in a theory of parts and time.
+The idea that a phrase can be in two places at once without being copied is not new, of course. It has been proposed for across-the-board questions by \citet{citko2005}, under the name of \emph{parallel merge}, and for parasitic gaps by \citet{hewett2025}, among others. In a tree, it amounts to letting one node have two mothers. What I would like to show is what becomes of the idea in a theory of parts and time.
 
 Let \word{that} take two things, first the noun, and then a clause that has this noun in it. I will write its type as $x\wants(s^x\wants r)$, where $s^x$ is the type of a clause that has in it the $x$ that was taken first, and $r$ is the type of a noun with its relative clause. This goes beyond the types that we have had so far, since what is lacking now depends on what has already been taken. I will refer to \word{papers} as the \emph{filler}, and to a word like \word{that} as C. In questions and in many relative clauses, C is silent, but I assume that it stands after the filler in these cases too. Figure~\ref{fig:shared} shows which words take the filler, both in this example and in one with a second gap.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=1.45cm,every path/.style={->,>=stealth}]
+\begin{tikzpicture}[x=1.38cm,every path/.style={->,>=stealth}]
 \begin{scope}
 \foreach \i/\w in {1/papers,2/that,3/Bob,4/rejected} \node[font=\small,anchor=base] (a\i) at (\i,0) {\emph{\w}};
 \draw (2,.36) to[out=120,in=60] (1.12,.36);
 \draw (4,.36) to[out=130,in=50] (1,.36);
 \end{scope}
-\begin{scope}[shift={(4.2,0)}]
+\begin{scope}[shift={(4.9,0)}]
 \foreach \i/\w in {1/papers,2/that,3/Bob,4/rejected,5/without,6/reading} \node[font=\small,anchor=base] (b\i) at (\i,0) {\emph{\w}};
 \draw (2,.36) to[out=120,in=60] (1.14,.36);
 \draw (4,.36) to[out=130,in=50] (1.04,.36);
@@ -652,7 +653,7 @@ This is why C licenses gaps. What it makes up with the filler lacks a clause, so
 \end{xlist}
 \end{exe}
 
-In (\ref{ex:german}a), \word{ohne zu umarmen} takes \word{Hans}, which has been heard, and what they make up lacks a verb phrase. In this verb phrase, \word{Hans} can be taken again. In (\ref{ex:german}b), \word{Hans} has not been heard first. And in (\ref{ex:german}c), \word{Hans begrüßt} does not lack anything any more when the adjunct comes, so there is nothing inside which \word{Hans} could be taken a second time. Whether such gaps are parasitic is a matter of debate \citep{fanselow2001,kathol2001}, but on the present view, nothing hinges on it. They are what one expects if a part can be shared by something and what it lacks. It also follows that the filler comes first. With the types above, \word{who C see} is the only order of these words that satisfies the axioms. What this means for relative clauses that precede their noun is a question that I have to leave open.
+In (\ref{ex:german}a), \word{ohne zu umarmen} takes \word{Hans}, which has been heard, and what they make up lacks a verb phrase. In this verb phrase, \word{Hans} can be taken again. In (\ref{ex:german}b), \word{Hans} has not been heard first. And in (\ref{ex:german}c), \word{Hans begrüßt} does not lack anything any more when the adjunct comes, so there is nothing inside which \word{Hans} could be taken a second time. Whether such gaps are parasitic is a matter of debate \citep{fanselow2001,kathol2001}, but on the present view, nothing hinges on it. They are what one expects if a part can be shared by something and what it lacks. It also follows that the filler comes first. With the types above, a filler, C, and a verb that lacks the filler can only come in this order. What this means for relative clauses that precede their noun is a question that I have to leave open.
 
 In summary, axiom 6 is replaced by the weaker axiom 6$'$:
 
@@ -685,10 +686,10 @@ An adjunct can only share something with what is outside of it if the verb phras
 If one conjunct shares something with the rest of the sentence, the other one has to have it as well. This suggests that parasitic gaps and across-the-board gaps are subject to one and the same condition. Let us say that some domains are \emph{closed}, and that axiom 8 is replaced by the following:
 
 \begin{exe}
-\ex\label{ex:eight} \emph{Domains.} What a domain does not share with the rest is self-connected. If the domain is closed, the smallest complete thing around it has whatever it does share also outside of the domain.
+\ex\label{ex:eight} \emph{Domains.} What a domain does not share with the rest is self-connected. If the domain is closed, whatever it does share is also taken outside of it, but within the smallest complete thing around it.
 \end{exe}
 
-In (\ref{ex:island}b), the smallest complete thing around the adjunct is the verb phrase with the adjunct in it, and outside of the adjunct, this has \word{papers} as the object of \word{rejected}. In (\ref{ex:island}a), it does not have \word{window} outside of the adjunct. In \eqref{ex:atb}, the smallest complete thing around each conjunct is the coordination. In other words, what a closed domain has in common with the outside world, it has in common with its neighbours. The condition applies to one domain at a time, and this makes the right distinctions in \eqref{ex:two}:
+In (\ref{ex:island}b), the smallest complete thing around the adjunct is the verb phrase with the adjunct in it, and there, \word{papers} is also taken by \word{rejected}. In (\ref{ex:island}a), there is nothing else in the verb phrase that takes \word{window}. In \eqref{ex:atb}, the smallest complete thing around each conjunct is the coordination, so what is shared has to be taken in the other conjunct as well. In other words, what a closed domain has in common with the outside world, it has in common with its neighbours. The condition applies to one domain at a time, and this makes the right distinctions in \eqref{ex:two}:
 
 \begin{exe}
 \ex\label{ex:two}
@@ -707,7 +708,18 @@ Which domains are closed is stipulated. I have assumed that adjuncts, subjects, 
 
 In order to see how far this takes us, I have collected 136 sentences from the literature, and compared the judgments given there with what the axioms say (\script{shared_parts.py}). They are the examples with gaps for noun phrases in the relevant parts of \citet{arregi2025}, \citet{hewett2025}, \citet{davis2023} and \citet{devries2015}, together with examples from \citet{msw2020}, and German ones from \citet{szarvas2024,szarvas2026} and \citet{assmann2012}. Sentences that have the same types and the same judgment are counted once, and marginal ones are counted as good if they are marked with one question mark or with a percent sign, and as bad otherwise. All of them are listed in appendix~\ref{app:sentences}, where I also say which parts of the texts they are taken from. The first 54 were used in order to find the conditions. The other 82 were added when the conditions had been fixed.
 
-Some caution is called for. The types had to be chosen by hand, and I chose them for the reading that the judgment is about. Tense is treated as a word of its own, which takes the verb phrase and the subject. In a few cases, I had to correct a type after I had seen the result, because it allowed for an irrelevant reading, or because a coordination had not been marked as closed. So this is not a test of a grammar of English. It is a test of the conditions on sharing, given plausible assumptions about what combines with what.
+Some caution is called for. The types had to be chosen by hand, and I chose them for the reading that the judgment is about. Tense is treated as a word of its own, which takes the verb phrase and the subject. In \eqref{ex:pg}, for instance, the types are the following, where $b$ is the type of \word{Bob}, $v$ is that of verb phrases, and $g$ is that of \word{reading} with its object:
+
+\begin{exe}
+\ex\label{ex:types}
+\begin{tabular}[t]{@{}llllll@{}}
+\word{papers} & $x$ & \word{Bob} & $b$ & \word{reject} & $x\wants v$\\
+\word{that} & $x\wants(s^x\wants r)$ & tense & $v\wants(b\wants s)$ & \word{without} & $g\wants\dom(v\wants v)$\\
+& & & & \word{reading} & $x\wants g$\\
+\end{tabular}
+\end{exe}
+
+ \noindent In a few cases, I had to correct a type after I had seen the result, because it allowed for an irrelevant reading, or because a coordination had not been marked as closed. So this is not a test of a grammar of English. It is a test of the conditions on sharing, given plausible assumptions about what combines with what.
 
 The result is shown in table~\ref{tab:results}. In all, 118 of the 136 sentences come out right, 51 of the first 54 and 67 of the other 82. For comparison, the last column shows what happens if nothing is shared, and C lacks a clause with one supposed phrase, $x\leadsto s$. On sentences with a filler and a single gap, the two agree without exception, as proposition~\ref{prop:one} leads us to expect. In the other cases, the comparison is not quite fair, since nobody has proposed that a phrase that is supposed once can fill two gaps. It merely shows how much of the work is done by sharing.
 
@@ -747,7 +759,7 @@ There are also facts that such a list does not reveal. \citet{munn2001} observes
 
 \subsection{Sharing or supposing?}
 
-Let us return to the comparison. What would sharing look like in a logic? As mentioned above, everything has to be used exactly once in linear logic. To use something twice is to copy it, and this requires a rule which is known as \emph{Contraction}. It is a structural rule, and a rather powerful one. We can now say how much of it would be needed. Leave domains aside, and suppose that in AK, a word that has taken something from what has been kept can let it be used again in what it asks for next. For instance, when C has taken the filler, and asks for a clause, the filler is available in the proof of this clause, any number of times. As far as I can tell, this gives the same structures as axiom 6$'$. A program has compared the two on more than 1.3 million random strings without finding any difference, and the reason is not hard to see, although I have not written out a proof. That something has been kept means that it was heard first, and what a word asks for next is what something that has it still lacks.
+Let us return to the comparison. What would sharing look like in a logic? In linear logic, on which AK is based, everything has to be used exactly once. To use something twice is to copy it, and this requires a rule which is known as \emph{Contraction}. It is a structural rule, and a rather powerful one. We can now say how much of it would be needed. Leave domains aside, and suppose that in AK, a word that has taken something from what has been kept can let it be used again in what it asks for next. For instance, when C has taken the filler, and asks for a clause, the filler is available in the proof of this clause, any number of times. As far as I can tell, this gives the same structures as axiom 6$'$. A program has compared the two on more than 1.3 million random strings without finding any difference, and the reason is not hard to see, although I have not written out a proof. That something has been kept means that it was heard first, and what a word asks for next is what something that has it still lacks.
 
 So sharing amounts to a limited form of Contraction. Whether this is a problem depends on one's attitude to structural rules. In \citet{nilsen2026}, I avoided them altogether, since a rule that copies, deletes or moves what has been heard is a stipulation of the kind that one would like to derive. An alternative within the logic is to put the copying into the lexicon. \citet{msw2020} propose that a word like \word{without} can have a type that takes two things with a gap in them, and makes something with one gap, so that it is the meaning of this word that uses the filler twice. The same is commonly assumed for \word{and}.
 
@@ -764,7 +776,7 @@ This also means that the choice between the two systems is not merely a matter o
 
 \begin{table}[t]
 \centering
-\begin{tabular}{@{}p{3.1cm}p{5.4cm}p{6.1cm}@{}}
+\begin{tabular}{@{}L{3.1cm}L{5.4cm}L{6.1cm}@{}}
 \toprule
  & The axioms & \citet{adger2025}\\
 \midrule
@@ -818,7 +830,7 @@ So \eqref{ex:short} gives us Universal~20. In Adger's terms, a category would co
 
 \subsection{Movement and islands}
 
-In Adger's system, a phrase that moves becomes part of something higher, which contains the thing that it was part of in the first place. In section~\ref{sec:sharing}, the filler was also part of two things, the verb phrase and what it makes up with C. If the whole is identified with the word that takes the parts, as Adger does, these are nested as well, since C with its clause contains the verb phrase. So for sentences with one gap, the finished objects are the same, and the difference is only in how they are restricted.
+In Adger's system, a phrase that moves becomes part of something higher, which contains the thing that it was part of in the first place. In section~\ref{sec:sharing}, the filler was also part of two things, the verb phrase and what it makes up with C. If the whole is identified with the object that gets the parts, as in Adger's system, these are nested as well, since C with its clause contains the verb phrase. So for sentences with one gap, the finished objects are the same, and the difference is only in how they are restricted.
 
 This is different when there are more gaps. In \eqref{ex:pg}, \word{papers} is part of a verb phrase and part of an adjunct, and neither of these contains the other. For Adger, this is excluded. He writes that his system ``rules out parallel merge derivations, even though \dots\ it is essentially a multidominance system'' (p.~91), and as we have seen, he has argued that this is as it should be, at least for parasitic gaps \citep{adger2017}. The difference is not a marginal one. Of the 65 sentences in section~\ref{sec:sharing} that have a filler with more than one gap, and that are allowed by the axioms, there are only 3 where the things that have the filler in them are all nested. So this is a clear case where the two theories make different claims.
 
@@ -844,15 +856,32 @@ The following has been assumed:
 \item Which words complete a domain.
 \end{enumerate}
 
-The first four concern the form of the system, and the others are about words. The latter are the same as in \citet{nilsen2026}, except that it does not have to be assumed that no word asks for a finished domain.
+The first four concern the form of the system, and the others are about words. The latter are the same as in \citet{nilsen2026}, except that it does not have to be assumed that no word asks for a finished domain. As for the former, the corresponding list for the calculus is shorter, but this is only because it takes the logic for granted. That every word is used exactly once, that a functor combines with its argument, and that what was asked for last is found first were not listed there, since they are built into the rules. Here, nothing is built in. The first three items would presumably be part of any theory of what sentences consist of, and it is only the fourth that says something about order.
 
 The axioms and the Ask-or-Keep calculus have the same structures, so they do not differ in what they say about base order. I have argued that the axioms are the better statement of the theory, because they replace a stack, a ban on keeping functors and a rule for domains by one principle, and because the proofs are simpler. The calculus tells us how to find the structures. That proofs correspond to meanings is an advantage only insofar as something can be supposed, and this is possible in both systems, although the logic is better prepared for it.
 
-The two do suggest different views of gaps. If axiom 6 is weakened, so that complete phrases can be shared under certain conditions, one phrase can fill several gaps. This accounts for a large part of what is known about parasitic and across-the-board gaps, and it does so by means of a single condition on closed domains. But there is a price. Which domains are closed is stipulated, the other conditions on sharing were in part found by trial and error, and 18 of the 136 sentences come out wrong. The observations by \citet{munn2001} also remain unexplained.
+The two do suggest different views of gaps. If axiom 6 is weakened, so that complete phrases can be shared under certain conditions, one phrase can fill several gaps. This accounts for a large part of what is known about parasitic gaps and across-the-board gaps, which turn out to be subject to one and the same condition on closed domains. But there is a price. Which domains are closed is stipulated, the other conditions on sharing were in part found by trial and error, and 18 of the 136 sentences come out wrong. The observations by \citet{munn2001} also remain unexplained.
 
 There are other open questions. The axioms do not say why the principle in \eqref{ex:principle} should hold. It amounts to saying that one finishes what one has begun before one turns to anything else, and it is tempting to look for a reason in how we deal with things that unfold in time. But I have not made any claims about processing. As in the calculus, it is not said what a phrase lacks when it lacks something that it does not get. And finally, it remains to be seen whether Adger's account of islands can be combined with an account of order that is based on time.
 
 \appendix
+\section{The axioms in symbols}
+\label{app:symbols}
+
+Let the words of a string be the numbers $1,\dots,n$, in the order in which they are heard. Since a thing is given by its words, it can be identified with a set of words, and \emph{part of} is then $\subseteq$. A \emph{structure} is a set $\mathcal{S}$ of non-empty sets of words, each of which has a type. The words have one of the types that the lexicon gives them. I say that $X$ is an $A$ if its type is $A$ or $\dom A$, and that $f$ takes $a$ if $f$ is an $A\wants B$, $a$ is an $A$, and $f$, $a$ and $f\cup a$ are three different things in $\mathcal{S}$, the last of which has the type $B$. The following then holds for all $X$, $Y$ and $f$ in $\mathcal{S}$:
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item $\{i\}\in\mathcal{S}$, for each word $i$.
+\item $\{1,\dots,n\}\in\mathcal{S}$.
+\item If $X$ has more than one word, then $X=f'\cup a$ for some $f'$ that takes $a$.
+\item If $X\cap Y\neq\varnothing$, then $X\subseteq Y$ or $Y\subseteq X$.
+\item Let $f$ be an $A\wants B$, and let $\max f\leq i<n$. If $f$ takes $a$, then $\max a\leq i$, or $i+1\in a$. If $f$ does not take anything, then some $g$ takes $f$, and $\max g\leq i$.
+\item If $X$ has a type of the form $\dom A$, then $X=\{i,i+1,\dots,j\}$ for some $i$ and $j$.
+\end{enumerate}
+
+A string is a $B$ if there is a structure of this kind where $\{1,\dots,n\}$ is a $B$. Axioms 1 and 2 hold by definition, provided that $X$ and $Y$ are connected if $X\cap Y\neq\varnothing$, or if $\lvert i-j\rvert=1$ for some $i\in X$ and $j\in Y$. The weaker axioms of section~\ref{sec:sharing} can be stated in the same way if one adds to the structure what takes what.
+
 \section{The sentences}
 \label{app:sentences}
 
@@ -860,7 +889,7 @@ The table lists the sentences of section~\ref{sec:sharing}. The last two columns
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}r@{\,}>{\raggedright\arraybackslash}p{8.5cm}>{\raggedright\arraybackslash}p{3.7cm}cc@{}}
+\begin{longtable}{@{}r@{\,}L{8.5cm}L{3.7cm}cc@{}}
 \toprule
  & Sentence & Source & Shared & Supposed\\
 \midrule
@@ -879,7 +908,7 @@ The proofs do not depend on any computation, but the results have also been chec
 \toprule
 Program & What it checks\\
 \midrule
-\script{parts_and_time.py} & That the axioms allow the same strings as AK, on more than 450,000 random strings with up to six words, and with the types of sections~\ref{sec:u20} to~\ref{sec:holmberg}. Proposition~\ref{prop:trees} for up to four words. Mirror images\\
+\script{parts_and_time.py} & That the axioms allow the same strings as AK, on more than 450,000 random strings with up to six words, and with the types of sections~\ref{sec:u20} to~\ref{sec:holmberg}. That they are the same as in appendix~\ref{app:symbols}, and proposition~\ref{prop:trees}, for up to four words. Mirror images\\
 \script{proofs_and_parts.py} & Theorem~\ref{thm:proofs} on 134,530 structures, theorem~\ref{thm:holes} on 447,515, and proposition~\ref{prop:short} on 734,629\\
 \script{right_rule.py} & What becomes of AK if something can be supposed\\
 \script{shared_parts.py} & The sentences in appendix~\ref{app:sentences}. That sharing without domains is the same as AK where things can be used again, on 1,381,965 random strings, and proposition~\ref{prop:one}, on 3,171,300. The orders in section~\ref{sec:adger}\\

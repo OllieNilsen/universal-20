@@ -100,6 +100,46 @@ def only_trees(n):
     return len(found), found == trees(whole)
 
 
+def by_the_letter(words, goal):
+    """The axioms as they are stated in symbols in the paper (paper/parts.tex, appendix A). Tries every set of things over the words, and returns how many satisfy them. Up to four words."""
+    n, whole = len(words), frozenset(range(len(words)))
+    ones = [frozenset({i}) for i in range(n)]
+    more = [frozenset(x) for k in range(2, n) for x in combinations(range(n), k)]
+    opened = lambda t: opened(t[1]) if is_box(t) else t
+    is_a = lambda t, a: t == a or is_box(t) and is_a(t[1], a)
+    found = 0
+    for k in range(len(more) + 1):
+        for chosen in combinations(more, k):
+            things = {*ones, *chosen, whole}                                             # axioms 3 and 4
+            if any(x & y and not x <= y and not y <= x for x in things for y in things):  # axiom 6
+                continue
+            kind, takes = dict(zip(ones, words)), set()
+            for x in sorted(things - set(ones), key=len):
+                for f, a in product(things, repeat=2):
+                    if f != x != a and f | a == x and f in kind and a in kind and functor(opened(kind[f])) and is_a(kind[a], opened(kind[f])[0]):
+                        kind[x] = opened(kind[f])[1]
+                        takes.add((f, a))
+            if len(kind) < len(things) or not is_a(kind[whole], goal):                   # axiom 5
+                continue
+            time_ = all(any(g == f and (i >= max(a) or i + 1 in a) for g, a in takes) or not any(g == f for g, _ in takes) and any(a == f and max(g) <= i for g, a in takes)
+                        for f in things if functor(opened(kind[f])) for i in range(max(f), n - 1))                     # axiom 7
+            found += time_ and all(len(x) == max(x) - min(x) + 1 for x in things if is_box(kind[x]))                    # axiom 8
+    return found
+
+
+def letter(seconds, seed=0):
+    """Random strings of up to four words: by_the_letter() finds as many structures as there are here."""
+    random.seed(seed)
+    end, n, found = time.time() + seconds, 0, 0
+    while time.time() < end:
+        words = equivalence.words_for('a', random.randint(2, 4), True, True)
+        random.shuffle(words)
+        here = {repr(x) for x in structures(tuple(words), 'a') if next_word(x, len(words))}
+        assert by_the_letter(tuple(words), 'a') == len(here), words
+        n, found = n + 1, found + len(here)
+    return n, found
+
+
 def usual_axioms(n):
     """Axiom 2 for all things over n words, and that a self-connected thing is an unbroken string."""
     things = [frozenset(c) for k in range(1, n + 1) for c in combinations(range(n), k)]
@@ -144,6 +184,7 @@ if __name__ == '__main__':
     seconds = float(sys.argv[1]) if len(sys.argv) > 1 else 10
     print('the usual axioms for connection hold:', all(usual_axioms(n) for n in (2, 3, 4, 5)))
     print('axioms 4 to 6 for 2, 3 and 4 words: %s sets of things, and these are the trees: %s' % tuple(zip(*(only_trees(n) for n in (2, 3, 4)))))
+    print('the axioms as the paper states them in symbols: %d random strings of up to four words, %d structures, no difference' % letter(seconds / 3))
     print('the same as the calculus: %d random strings, %d derived, %d of them with domains and %d with words that want functors' % compare(seconds))
     print('the lexicons of the corollaries: %d, all with the same orders: %s' % (len(LEXICONS), all(orders(*x) == orders(*x, derives=listener) for x in LEXICONS.values())))
     for n in (3, 4, 5):
