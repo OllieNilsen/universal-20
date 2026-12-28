@@ -108,8 +108,9 @@ def derives(words, on=ALL):
 # first, but clauses can be taken in either order. In Norwegian, I leave out how a verb phrase gets to the front, and how the finite verb gets in front of aldri if there is a gap. Also left out are
 # sentences where a functor would have to be shared because it comes first, and those with ellipsis or where the two gaps need different forms.
 # B is Belk, Neeleman and Philip (2023), K is Kimura (2020), M is Milward (1994), V is de Vries (2015), MSW is Moortgat, Sadrzadeh and Wijnholds (2020), and N is Nilsen (2003). ON is
-# Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other three have an adjunct without a gap.
+# Øystein Nilsen's own judgment. With heavy NP shift, and with one more fronted verb phrase, the types and the judgments are the same as in 2003. The other four have an adjunct without a gap.
 # 163b is bad if the pronouns stand for the same woman. If there are two, it is good, with some context and contrast, and has the types of the sentence with Kari, so it is not counted twice.
+# The one with Marit is bad because the object is not heavy. The types here do not tell the two apart. Those in objects_and_adverbs.heavy() do.
 AND, COMMA, LAST_AND, OR = fin('c', 'c', 's'), fin('c', 'cs', closed('cs')), fin('c', 'cs', 's'), lambda k, l, o='o': fin(l, k, o)
 BOTH = OR('k', 'l', closed('o'))                                                         # and, for noun phrases with a clause in them. Like in shared_parts.py, what it gives is closed too
 TT = lambda s, k=1, c='c': (f'v{k}', (s, closed(c)))                                     # tense in a conjunct
@@ -183,7 +184,8 @@ SENTENCES = {
         ('*Kysset _ uten å danse med henne først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(HER), HER, FIRST, NO_VERB], 'N 163b, ON'),
         ('Kysset _ uten å danse med Kari først har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON'),
         ('Kysset _ uten å nøle har jeg henne aldri', [b, T(b), LIGHT(), SHIFT, UTEN, 'g', NO_VERB], 'ON'),
-        ('Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres', [b, KISSED, SHORT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON')]}
+        ('Han kysset aldri uten å danse med Kari først, den jenta han traff i Valdres', [b, KISSED, SHORT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON'),
+        ('*Han kysset aldri uten å danse med Kari først Marit', [b, KISSED, SHORT, UTEN, ('p', 'g'), P(m), m, FIRST, NO_VERB], 'ON')]}
 ROWS = [(kind, *row) for kind, rows in SENTENCES.items() for row in rows]
 
 # NI is Nissenbaum (2000: 59-64), and O is Overfelt (2015: 55-61, 88-92). These are all the examples there, except for those about readings and those without a clear judgment. For heavy NP shift
