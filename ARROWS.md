@@ -3254,7 +3254,7 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *What is gained.* Finding 43 split the principle that nothing waits that can act into two parts, that a need is there when the word that has it is heard, and that what was needed last is met first. Axiom 7 says both at once. That complete phrases can be kept does not have to be said, since 7 is not about them. And there is no listener, no store and no stack.
 
-*What is not.* 7 is still an assumption. It is the principle of the formal paper in other words, about what comes next instead of what can wait. The types still have to say what lacks what, and which words complete a domain. And this is not a logic. It says which strings there are, but it has no proofs.
+*What is not.* 7 is still an assumption. It is the principle of the formal paper in other words, about what comes next instead of what can wait. The types still have to say what lacks what, and which words complete a domain. (*Correction:* at first, I also wrote here that the axioms have no proofs. But each structure that satisfies them is one proof in AK, see finding 110.)
 
 *What the axioms do.* Without 7, all orders of a hierarchy are derived. Without 8, the words of an object can be mixed with others: with an adverb, a verb and [Dem A N], this happens in 17 of 42 orders. Without 6, nothing changes for a hierarchy, since each type is wanted in one place only, and nothing can be shared. (4 and 6 together are the linearity of linear logic.)
 
@@ -3262,11 +3262,11 @@ A quantifier after a participle is asked for by the participle, and has scope ju
 
 *Knots do not fit.* Draw a line from each word's place in the hierarchy to its place in the string. Dem N A and A Dem N then have one crossing each, and one picture is the other turned round. As braids, they are conjugate, so they give the same link when the ends are joined. But only the first is derived. Of the 14 orders of four words, 6 are no longer derived when they are turned round. So it is not the crossings that decide.
 
-*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. As far as I can tell from descriptions, this is what movement is in Adger (2025), who has parts instead of sets. It may be an alternative to supposing a gap. I have not tried it.
+*A-bar movement.* Without 6, something can be part of two things when neither of these is part of the other. This may be an alternative to supposing a gap, and finding 110 compares the two. (*Correction:* at first, I wrote that this is what movement is in Adger (2025), who has parts instead of sets. It is not. There, a phrase that moves becomes part of something higher, which contains the first whole, and this kind of sharing is excluded.)
 
 > **Checked** with random types against the two stores of finding 45: more than 450,000 strings of two to six words, some with words that want functors, and some with up to two domains. There was no difference. The lexicons behind the corollaries of the formal paper also give the same orders. That 4 to 6 only leave trees was checked by trying all sets of things over up to four words.
 
-*Read:* the entry *Mereology* in the Stanford Encyclopedia of Philosophy, in part, for axiom 1. Axiom 2 is only known to me through a summary of the Wikipedia article *Mereotopology*, which follows Casati and Varzi (1999), *Parts and Places*. Not read: that book; Adger (2025), *Mereological Syntax*, only descriptions and excerpts; Pianesi and Varzi (1996), *Events, Topology, and Temporal Relations*, which could not be opened. According to a summary, they get time from the parts of events, and that would bear on 3.
+*Read:* the entry *Mereology* in the Stanford Encyclopedia of Philosophy, in part, for axiom 1. Axiom 2 is only known to me through a summary of the Wikipedia article *Mereotopology*, which follows Casati and Varzi (1999), *Parts and Places*. For Adger (2025), see finding 110. Not read: the book by Casati and Varzi; Pianesi and Varzi (1996), *Events, Topology, and Temporal Relations*, which could not be opened. According to a summary, they get time from the parts of events, and that would bear on 3.
 
 **109. Hypothetical reasoning: first or last** (`python/right_rule.py`). In AK, a word can lack something, but there is no rule that says when a string of words does. ⊸ has a rule on the left, Ask, and none on the right. Finding 40 left open whether it should have one, and A-bar movement will need something of the kind, since a filler asks for a clause with a gap. Such a rule says that a string is an A ⊸ C if it gives a C when an A is supposed. But where does this A go?
 
@@ -3323,6 +3323,63 @@ With domains, the proof still works if what is supposed last is never part of on
 *Is it new?* The two arrows and their rules are Polakow's. I have not found theorem 1 anywhere, but I have only searched briefly.
 
 *Read again:* Polakow (2001), sections 2.6, 4.1 and 10.8.
+
+**110. Proofs and parts** (`python/proofs_and_parts.py`). Finding 108 gets the orders of AK from axioms about parts and time. Øystein Nilsen asks how these compare to the logic, and whether Adger's (2025) syntax, which has parts instead of sets, is the same system as AK. The logic and the axioms turn out to have the same structures. Adger's system is a different one, but his notion of a part suggests a shorter axiom.
+
+*The logic and the axioms.* In a proof in AK, each Ask makes one thing from a functor and its argument. So every proof gives a structure.
+
+> **Theorem 1.** If Fit is only used for functors, every structure that satisfies the axioms comes from exactly one proof in AK, and no other structure comes from any.
+
+*Proof.* By finding 108 and the main theorem, the structures that come from proofs are those that satisfy the axioms. It remains to show that each comes from one proof only. Read a proof from the bottom up, and suppose that the structure is known. If nothing is in use, and no words are left, the rule is End. If the next word starts a domain that has not been opened yet, the rule is Domain, with the outermost of them. Otherwise it is Hear. If something complete is in use, the rule is Keep. If a functor is in use, the rule is Fit if nothing is left, and Ask if something is. For Ask, what has been kept and what is to come has to be divided, and the structure says which of it is part of the argument. So there is never a choice. ∎
+
+Two phrases of the same type that have been kept must be told apart here. And in the formal paper, Fit is for all types. Then there are more proofs, since a complete phrase can either fit, or be kept and come to the end.
+
+So the structures are the proofs. This is familiar from linear logic, where a proof can be given as a graph, a proof net, and a condition on graphs says which of them are proofs (Moot 2016, section 9.4). Here, the axioms are this condition.
+
+*What 7 says about holes.* 7 is about what comes next. If it also held backwards, nothing could have a hole:
+
+> **Theorem 2.** Leave domains aside. A structure satisfies 7 both for the string and for the string read backwards if and only if every thing in it is an unbroken string, and no argument lacks anything.
+
+*Proof.* Suppose first that all things are unbroken strings, and that no argument lacks anything. If an argument comes after its functor, it starts right after it, so the next word is part of it until all of it has been heard. This is 7, and the same holds backwards. Suppose instead that 7 holds in both directions, but that some thing has a hole, or an argument that lacks something. Take the smallest one. It consists of a functor and its argument. These have no holes, so one of them comes before the other. If the argument lacks something, it cannot come first, since the next word would then have to be part of what it lacks, and it never gets this. Read backwards, it cannot come last. So it lacks nothing, and there is a hole. But if the functor comes first, the next word is part of the argument by 7, and if the argument comes first, the same follows backwards. So there is no hole. ∎
+
+So 7 is what is left of "nothing has a hole" when only the future counts. In both directions, every functor is right next to its argument, and a hierarchy of three to six words has 4, 8, 16 and 32 orders. With 7 alone, it has 5, 14, 42 and 132. What 7 lets in is a hole between an argument and a functor that comes later. In N Dem A, Dem is between N and the A that takes it. In A Dem N, which is out, it is between A and the N that it lacks.
+
+*Adger (2025).* When something gets a part, it is for him still "the same object but has a new part" (p. 42). The first part is the complement, the second is the specifier, and there is no third (p. 44).
+
+| | AK | Adger |
+|---|---|---|
+| A head and its arguments | A new thing for each argument, since a functor takes one at a time | One object with two parts. There is no X′ (p. 63) |
+| Movement | None. Nothing is used twice | A phrase also becomes part of something higher, which contains the first whole (p. 57) |
+| Word order | Comes from time | Comes from marks on the categories, which say where words and specifiers are pronounced (p. 67–73) |
+
+His parts are numbered. So with at most two arguments for each word, and without movement, his objects say the same as our trees. But the systems are not equivalent. He writes that the last vestige of "physical events coming together in time" is gone (p. 51), and here, it is time that gives the orders. The restrictions on order in Cinque (2005), which 7 is about, are left open (p. 73). So is improper movement, for which he only has a suggestion (p. 233), while findings 73, 99 and 100 have an account of it. On the other hand, he gets successive cyclic movement and several islands from one condition on movement, together with what a part is (p. 89, 225), where we have domains, and words that pass on.
+
+*A shorter axiom.* If the whole is the word that asked, 5 is not needed, and 7 can be put like this:
+
+> As long as something lacks a part, whatever is heard becomes part of it.
+
+> **Theorem 3.** If every word asks for one phrase at most, and this phrase is complete, the shorter axiom is equivalent to 7.
+
+*Proof.* Let w ask for a phrase. This is the only part that w gets. So a word that is heard after w becomes part of w if and only if it is in this phrase. Both axioms then say that until all of the phrase has been heard, the next word is in it. That something may have been taken itself does not matter, since no argument lacks anything. ∎
+
+This is enough for Universal 20. For words that ask for more, the shorter axiom lets in too much. If V asks for O and then for S, it gives V S O, since S becomes part of V too. By 7, this order needs a verb that asks for S first. To get the same from the shorter axiom, V with its O has to be a thing of its own, which lacks S. This is currying, where a functor takes one argument at a time, and it is what Adger gives up with X′. If an argument lacks something itself, "has not been taken itself" is needed as well.
+
+*Movement and gaps.* In the axioms, a thing is given by its words. So if C has a clause with *who* in it, and then takes *who* again, nothing has changed. Adger's movement needs objects that are more than what they are built from, and he says that they are (p. 235). What one can do here is to drop 6, so that two things can share a phrase when neither contains the other. Adger's system excludes this (p. 91). In the logic, it would correspond to a structural rule, Contraction. According to Adger (2017), Nunes (2001) has something of the kind for parasitic gaps. The alternative is to suppose a gap, with the ⇝ of finding 109:
+
+| | Shared | Supposed |
+|---|---|---|
+| *papers that Bob rejected* | yes | yes |
+| *papers that Bob rejected without reading them* | yes | yes |
+| *papers that Bob rejected without reading* | yes | no |
+| \**Bob rejected the papers without reading* | yes | no |
+
+Sharing gives the parasitic gap, but also where there is no other gap, and it needs one (Moortgat, Sadrzadeh and Wijnholds 2020, p. 2). Adger (2017, p. 10–12) argues against sharing here, mostly after Munn (2001): the second gap cannot stand for an amount, and the two gaps cannot have different answers, as they can with *and*. So the second gap is something else. It could be a silent pronoun, as in the notes on A-bar movement (`ABAR.md`, not yet in main), or the meaning of *without* could use *papers* twice, as in Moortgat, Sadrzadeh and Wijnholds (2020). I have not worked out either of them.
+
+*For the formal paper.* The axioms do not derive anything that the logic does not. So I would keep the logic, where cut, meanings and hypothetical reasoning have their place. But the main theorem could be stated as 7, and for Universal 20 as the shorter axiom. Then there are no rules in it, no stack and no store.
+
+> **Checked** with random types, and strings of two to six words. Theorem 1: 134,530 structures in 235,838 strings, some with domains and some with words that want functors, and all orders with the lexicons behind the corollaries of the formal paper. With Fit for all types, these structures have 921,284 proofs. Theorem 2: 447,515 structures. Theorem 3 and currying: 734,629 structures. Without currying, the shorter axiom lets in too much in 106,005 of them, and there is always a word with several parts.
+
+*Read:* Adger (2025), *Mereological Syntax*, on Lingbuzz (009523): chapter 3, and parts of chapters 4, 5, 7 and 8. Adger (2017), *A memory architecture for Merge*, also on Lingbuzz (003440). In part: Moot (2016), *The Grail theorem prover* (arXiv 1602.00812), and Moortgat, Sadrzadeh and Wijnholds (2020), *A Frobenius algebraic analysis for parasitic gaps* (arXiv 2005.05639). I only know Munn (2001) and Nunes (2001) through Adger (2017).
 
 ## Next
 

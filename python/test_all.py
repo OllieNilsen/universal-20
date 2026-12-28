@@ -111,6 +111,7 @@ import polarity
 import pronouns
 import pieces
 import right_rule
+import proofs_and_parts
 import romance
 import power
 import me_se
@@ -685,6 +686,22 @@ class Arrows(unittest.TestCase):
             tried, functors, lost = r.cuts('last', kind, 1.5)
             self.assertTrue(tried > functors > 0 == lost)
         self.assertEqual([r.clitics(x, 'last') for x in ('it', 'fr')], [([], ['lo voglio non vedere', 'lo me dà', 'lo me ha dato']), ([], ['je le veux voir', 'il le me donne'])])
+
+    def test_proofs_and_parts(self):
+        """The structures that satisfy the axioms are the proofs. Axiom 7 in both directions is that nothing has a hole. The shorter axiom needs currying."""
+        q = proofs_and_parts
+        strings, structures, more = q.one_to_one(2, seed=1)                                     # these three fail if there is a difference
+        self.assertTrue(strings > 0 < structures < more)
+        every, seven, both = q.connection(1.5, seed=1)
+        self.assertTrue(every > seven > both > 0)
+        every, several, wrong = q.with_parts(1.5, seed=1)
+        self.assertTrue(every > several > wrong > 0)
+        self.assertEqual(q.lexicons(), (3246, 253))
+        self.assertEqual([q.directions(n) for n in (3, 4, 5)], [(5, 4), (14, 8), (42, 16)])
+        orders = ['OSV', 'OVS', 'SOV', 'SVO', 'VOS']
+        self.assertEqual((q.two_arguments(True), q.two_arguments(False)), (orders, [*orders, 'VSO']))
+        self.assertEqual(list(q.gaps().values()), [(True, True), (True, True), (True, False), (True, True), (True, False)])
+        self.assertFalse(q.taken_again())
 
     def test_no_213(self):
         for n in (3, 4):
