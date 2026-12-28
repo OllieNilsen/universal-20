@@ -1,4 +1,4 @@
-"""Makes icelandic.docx, a questionnaire for a speaker of Icelandic. What each sentence is for is in icelandic_key.md, which the speaker should not see before answering.
+"""Makes icelandic.docx, a questionnaire for a speaker of Icelandic.
 
 python3 make_icelandic.py"""
 import os
