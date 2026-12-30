@@ -819,9 +819,9 @@ class Arrows(unittest.TestCase):
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
         y, last = shared_in_symbols, shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST
-        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103), (1138, 186)))
-        strings, structures, shared = y.compare(3, seed=1)
-        self.assertTrue(strings > shared > 0 and structures > shared)
+        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103, 24), (1138, 186, 98)))
+        strings, structures, shared, made, _ = y.compare(3, seed=1)
+        self.assertTrue(strings > shared > 0 and structures > shared and made > 0)
 
     def test_no_213(self):
         for n in (3, 4):

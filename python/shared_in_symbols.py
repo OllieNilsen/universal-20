@@ -58,18 +58,46 @@ def structures(words, goal):
     return found
 
 
+def sharing(takes, last=True):
+    """What takes something, what is shared, what of this comes last, what a thing shares with the rest, and whether something is known at a word."""
+    takers = cache(lambda z: [f for f, a in takes if a == z])
+    shared = {a for _, a in takes if len(takers(a)) > 1}
+    comes_last = {z for z in shared if all(max(f) < max(z) for f in takers(z))} if last else set()
+    shares = cache(lambda x: {z for z in shared if z < x and any(not f | z <= x for f in takers(z))})
+    known = lambda z, i: max(z) < i or z in comes_last and any(max(f) < i for f in takers(z))
+    return takers, shared, comes_last, shares, known
+
+
+def remains(x, shares, known):
+    """What can remain of x when the things that it shares with the rest are taken away one after the other. Every order is tried. Fails if there is nothing left."""
+    found, left = set(), {x}
+    while left:
+        rest = left.pop()
+        less = {rest - z for z in shares(x) if rest & z and known(z, min(rest - z))}
+        left |= less
+        found |= set() if less else {rest}
+    return found
+
+
+def in_any_order(kind, takes):
+    """The proposition in appendix A.2: the same remains in every order. Returns the number of things from which more than one thing is taken away. Fails if the order matters."""
+    several, (*_, shares, known) = 0, sharing(takes)
+    for x in kind:
+        rest, *others = remains(x, shares, known)
+        assert not others, (kind, takes)
+        several += sum(not z & rest for z in shares(x)) > 1
+    return several
+
+
 def holds(kind, takes, last=False):
     """The conditions. last: those where something can also come last."""
     n = len(max(kind, key=len))
     complete = lambda x: not functor(bare(kind[x]))
-    takers = cache(lambda z: [f for f, a in takes if a == z])
-    shared = {a for _, a in takes if len(takers(a)) > 1}
-    comes_last = {z for z in shared if all(max(f) < max(z) for f in takers(z))} if last else set()
+    takers, shared, comes_last, shares, known = sharing(takes, last)
     for z in shared - comes_last:                                                       # 6'
         again = [f for f in takers(z) if any(z <= g and f | z <= a and max(g) < max(f) for g, a in takes)]
         if not complete(z) or any(max(z) > max(f) for f in takers(z)) or len(again) < len(takers(z)) - 1:
             return False
-    shares = cache(lambda x: {z for z in shared if z < x and any(not f | z <= x for f in takers(z))})
     domains = [x for x in kind if is_box(kind[x])]
     if not last:
         for f in (f for f in kind if functor(bare(kind[f]))):                           # 7
@@ -81,14 +109,7 @@ def holds(kind, takes, last=False):
             if max(own) - min(own) + 1 != len(own):
                 return False
     else:                                                                               # in the place of 7 and of the first part of 8'
-        known = lambda z, i: max(z) < i or z in comes_last and any(max(f) < i for f in takers(z))
-
-        @cache
-        def own(x):
-            rest = x
-            while old := next((z for z in shares(x) if rest & z and rest - z and known(z, min(rest - z))), None):
-                rest -= old
-            return rest
+        own = cache(lambda x: min(remains(x, shares, known)))                           # there is only one: see in_any_order()
 
         def awaited(x, i, j):
             begun = [(y, min(own(y))) for y in kind]
@@ -105,10 +126,6 @@ def holds(kind, takes, last=False):
         if not all(any(f | z <= y and not f | z <= x for f in takers(z)) for z in old for y in around if not any(o < y for o in around)):
             return False
     return True
-
-
-def by_the_letter(words, goal, last=False):
-    return {takes for kind, takes in structures(words, goal) if holds(kind, takes, last)}
 
 
 back = lambda s: frozenset(i for i in range(s.bit_length()) if s >> i & 1)              # the programs write a set of words as the digits of a number
@@ -140,34 +157,37 @@ def strings(seed, most):
 
 
 def compare(seconds, seed=0, most=4):
-    """Strings, structures, and those with sharing, with both sets of conditions. Fails if there is a difference."""
+    """Strings, structures that satisfy the conditions, and those of them with sharing, with both sets of conditions. Fails if there is a difference.
+    Then all structures, whether they satisfy the conditions or not, and the things in them from which more than one thing is taken away: see in_any_order()."""
     end, count = time.time() + seconds, Counter()
     for words, goal in strings(seed, most):
         if time.time() > end:
-            return tuple(count[k] for k in ('strings', 'structures', 'shared'))
-        count['strings'] += 1
+            return tuple(count[k] for k in ('strings', 'structures', 'shared', 'all', 'several'))
+        made = structures(words, goal)
+        count.update(strings=1, all=len(made), several=sum(in_any_order(*x) for x in made))
         for last in (False, True):
-            found = by_the_letter(words, goal, last)
+            found = {takes for kind, takes in made if holds(kind, takes, last)}
             assert found == program(words, goal, last), (words, goal, last)
             count.update(structures=len(found), shared=sum(len({a for _, a in x}) < len(x) for x in found))
 
 
 def sentences(rows=shared_parts.ROWS, last=False):
-    """Everything that chart() makes of the sentences in the two programs. The structures, and those that satisfy the conditions. Fails if there is a difference."""
-    good, made, right = shared_last.good if last else shared_parts.good, 0, 0
+    """Everything that chart() makes of the sentences in the two programs. The structures, those that satisfy the conditions, and the things from which more than one thing is taken away.
+    Fails if there is a difference."""
+    good, made, right, several = shared_last.good if last else shared_parts.good, 0, 0, 0
     for _, name, words, _ in rows:
         for y in shared_parts.chart(tuple(words), last=last).get(((1 << len(words)) - 1, 'r' if shared_parts.C in words else 's'), ()):
             kind = {frozenset({i}): t for i, t in enumerate(words)}
             kind.update((back(f | a), (('has', back(a), t[1][0][2]), t[1][1]) if t == shared_parts.C else t[1]) for f, a, t in y if f != '[]')
             takes = frozenset((back(f), back(a)) for f, a, *_ in y if f != '[]')
             assert (used(kind, takes) and holds(kind, takes, last)) == good(y), name
-            made, right = made + 1, right + good(y)
-    return made, right
+            made, right, several = made + 1, right + good(y), several + (used(kind, takes) and in_any_order(kind, takes))
+    return made, right, several
 
 
 if __name__ == '__main__':
     seconds, seed = float(sys.argv[1]) if len(sys.argv) > 1 else 5, int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    print('what is shared comes first: %d structures of the sentences, %d of them right' % sentences())
-    print('or it comes last:           %d structures of the sentences, %d of them right' % sentences(shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST, True))
+    print('what is shared comes first: %d structures of the sentences, %d of them right, %d things from which several are taken away' % sentences())
+    print('or it comes last:           %d structures of the sentences, %d of them right, %d things from which several are taken away' % sentences(shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST, True))
     for most in (4, 5):
-        print(f'random strings of up to {most} words:', '%d strings, %d structures, %d with sharing' % compare(seconds, seed, most))
+        print(f'random strings of up to {most} words:', '%d strings, %d structures, %d with sharing. Before the conditions, %d structures, %d things from which several are taken away' % compare(seconds, seed, most))
