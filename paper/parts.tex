@@ -361,6 +361,48 @@ I show that there is one order for each phrase, and that it is an unbroken strin
 
 With four words, the eight orders of theorem~\ref{thm:eight} are those that \citet{an2012} derive without movement. The other six require that some phrase be complete.
 
+Differences in how a noun phrase can be split are of the same kind. Suppose for a moment that there are scattered domains, so that \eqref{ex:scattered} takes the place of axiom 7. Then there is a further choice for the word that completes the noun phrase: it can complete an unbroken domain, a scattered one, or none at all. With \word{Dem}, \word{A} and \word{N}, this makes $3^2\times 3=27$ grammars. The following holds for all of them, and for noun phrases with more words as well:
+
+\needspace{6\baselineskip}
+\begin{proposition}\label{prop:kinds}
+Let a noun phrase be part of a longer string, and let it be an unbroken domain, a scattered one, or no domain.
+\begin{enumerate}
+\item[(a)] Its words come in an order that the same grammar allows for the noun phrase by itself. So there is no 2-1-3 pattern in it, whether or not it is split.
+\item[(b)] What is allowed if it is an unbroken domain is also allowed if it is no domain, and what is allowed if it is no domain is also allowed if it is a scattered one.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Take a point where something in the noun phrase has been heard, still lacks something, and has not been taken. If there is another word of the noun phrase to come, let $y$ be the first one. We have to show that $y$ is part of what is lacking. If the noun phrase is a scattered domain, this is what \eqref{ex:scattered} says. If not, the next word of the string is part of what is lacking. But whatever something in the noun phrase lacks is in the noun phrase, too, so this word is $y$. The noun phrase by itself therefore satisfies the axioms, and by theorem~\ref{thm:no213}, it does not have a 2-1-3 pattern.
+
+(b) If an unbroken domain is replaced by no domain, all that happens is that axiom 8 no longer applies. If the noun phrase is no domain, the next word is part of what is lacking whenever something in it lacks something. So this word is in the noun phrase, and it is also the next word that counts if the noun phrase is a scattered domain.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\word{Dem} and its phrase & \word{A} and \word{N} & Orders & Split by \word{V}, if no domain\\
+\midrule
+either & either & \word{Dem A N}, \word{Dem N A}, \word{N Dem A}, & \word{N V Dem A}, \word{N V A Dem},\\
+ & & \word{N A Dem}, \word{A N Dem} & \word{N A V Dem}, \word{A N V Dem}\\
+either & word, phrase & \word{Dem A N}, \word{A N Dem} & \word{A N V Dem}\\
+either & phrase, word & \word{Dem N A}, \word{N A Dem} & \word{N A V Dem}\\
+word, phrase & either & \word{Dem A N}, \word{Dem N A}, \word{N Dem A} & \word{N V Dem A}\\
+word, phrase & word, phrase & \word{Dem A N} & ---\\
+word, phrase & phrase, word & \word{Dem N A} & ---\\
+phrase, word & either & \word{N A Dem}, \word{A N Dem} & \word{N V A Dem}\\
+phrase, word & word, phrase & \word{A N Dem} & ---\\
+phrase, word & phrase, word & \word{N A Dem} & ---\\
+\bottomrule
+\end{tabular}
+\caption{The nine choices for the order of \word{Dem}, \word{A} and \word{N}, and where a verb that takes the noun phrase can split it if it is no domain. If it is an unbroken domain, it cannot be split, and if it is a scattered one, the verb can be anywhere in each of the orders.}
+\label{tab:kinds}
+\end{table}
+
+Table~\ref{tab:kinds} shows the details. If none of the phrases inside the noun phrase is complete, its order is fixed, and it can only be split if it is a scattered domain, since the proof of theorem~\ref{thm:eight} shows that each word has to be next to its phrase otherwise. By (a), the parts then keep their order. This is why the German example in (\ref{ex:split}a) cannot be a single noun phrase. By (b), the three kinds are ordered, and this may be of some help to those who have to learn them. They can begin with unbroken domains, and a single noun phrase that is split shows them that the word that completes it has another type. As before, this only says what languages can be like, and not why a given language, or a given word, is one way or the other.
+
 \subsection{Other accounts}
 \label{sec:others}
 
@@ -1366,7 +1408,7 @@ Program & What it checks\\
 \script{parts_and_time.py} & The orders of sections~\ref{sec:u20} and~\ref{sec:verbs}. For strings of up to four words, that the axioms are the same as in appendix~\ref{app:symbols}, and proposition~\ref{prop:trees}. Mirror images\\
 \script{proofs_and_parts.py} & Theorem~\ref{thm:holes} on 447,515 structures, and proposition~\ref{prop:short} on 734,629\\
 \script{discontinuous.py} & Proposition~\ref{prop:begin}, for three to seven words\\
-\script{scattered.py} & Section~\ref{sec:discontinuous}: the orders of scattered noun phrases, also in combination with the choices in section~\ref{sec:order}, and what else is allowed\\
+\script{scattered.py} & Section~\ref{sec:discontinuous}: the orders of scattered noun phrases, and what else is allowed. Proposition~\ref{prop:kinds} and table~\ref{tab:kinds}, for the 27 grammars\\
 \script{objects_and_adverbs.py} & Section~\ref{sec:objects}: theorem~\ref{thm:follows} on 153 choices of types, with up to three objects and two adverbs, table~\ref{tab:choices}, the ten orders in Dutch, those in Norwegian, theorem~\ref{thm:hg}, and adverbs between a verb and its object\\
 \script{shared_parts.py} & The sentences in appendix~\ref{app:sentences}, also with other types, and with copying by words like \word{without}\\
 \script{shared_last.py} & The examples in section~\ref{sec:rnr}, and the 136 sentences once more. Proposition~\ref{prop:meanwhile}, on 2,854,269 structures, and that the orders of sections~\ref{sec:u20} to~\ref{sec:objects} stay the same if things can share parts\\

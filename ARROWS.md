@@ -3802,7 +3802,7 @@ For *Dem*, *A* and *N*, this gives 3² × 3 = 27 grammars. The table has the nin
 
 *What it does not say.* Why a language has the types it has, here as for Holmberg's Generalization: this only says what is possible. Nor why only the top of the noun phrase can be scattered, and clauses with *that* cannot (117). These two would have to be stated once for all languages, and not in the lexicon of each. Finally, there may be more choices than needed. "No domain" only differs from the other two if the order of the noun phrase is free, so one would have to find a language with *N V Dem* and without *Dem V N*, although it has both *N Dem* and *Dem N*. If there are none, two kinds are enough.
 
-*In the paper:* 116 and 117 are now in `paper/parts.tex`, in sections 2.5 and 3.2 and a new section 3.3, and McCawley (1982) is cited for his axioms. The paper says that the lexicon decides, and has the example with *wieviel*. The table above is not in it.
+*In the paper:* 116 and 117 are now in `paper/parts.tex`, in sections 2.5 and 3.2 and a new section 3.3, and McCawley (1982) is cited for his axioms. The paper says that the lexicon decides, and has the example with *wieviel*. Since then, the 27 grammars are in section 4.2, with a proof of the three statements for any number of words, and a shorter version of the table.
 
 > **Checked:** the 27 grammars, and that the three statements hold for all of them.
 
