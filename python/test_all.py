@@ -16,6 +16,7 @@ import arrows_clusters
 import arrows_rules
 import directions
 import discontinuous
+import scattered
 import flip
 import application
 import clauses
@@ -830,6 +831,32 @@ class Arrows(unittest.TestCase):
             self.assertEqual(order in q.allowed(lexicon, goal), good, name)
         self.assertEqual((len(q.splits()[0]), q.splits()[1]), (12, {'A N V Dem', 'N A V Dem', 'N V Dem A', 'N V A Dem'}))
         self.assertEqual(q.splits(True)[1], set())
+
+    def test_scattered(self):
+        """Domains whose words have a time of their own. If all domains are unbroken, nothing changes. If noun phrases are scattered, they still have the same orders."""
+        q = scattered
+        for kind in ('unbroken', 'none'):
+            for lexicon in (q.clause(kind), {'V': ('e', ('d', 's')), 'A': ('n', q.KINDS[kind]('d')), 'N': 'n', 'B': ('m', q.KINDS[kind]('e')), 'M': 'm'}):
+                self.assertEqual(q.orders(lexicon), {' '.join(o) for o in permutations(lexicon) if parts_and_time.derivable(tuple(lexicon[w] for w in o), 's')})
+        self.assertEqual([len(q.orders(q.clause(kind))) for kind in q.KINDS], [25, 42, 70])
+        self.assertEqual(q.last_word_counts(), q.orders(q.clause('scattered')))
+        phrase = {'Dem': ('m', q.S('d')), 'Num': ('a', 'm'), 'A': ('n', 'a'), 'N': 'n'}
+        alone = q.orders(phrase, 'd')
+        self.assertEqual(len(alone), 14)
+        self.assertEqual(q.orders({**phrase, 'V': ('d', 's')}), {' '.join((*o.split()[:i], 'V', *o.split()[i:])) for o in alone for i in range(5)})
+        self.assertEqual([number for number, judgment, order, lexicon in q.SLAVIC if bool(q.readings(lexicon, order)) == (judgment == '*')], ['38', '64'])
+        self.assertTrue(all(q.readings(lexicon, order) for _, order, lexicon in q.OTHERS))
+        self.assertEqual([len(q.inside(kind)) for kind in q.KINDS], [8, 14, 24])
+        self.assertEqual(len(q.orders({w: q.clause('scattered')[w] for w in q.PHRASE}, 'd', True)), 6)
+        verbs = q.orders(q.like_verbs())
+        self.assertTrue({'Dem V A N', 'A V Dem N'} <= verbs and 'A V Dem N' not in q.orders({'V': ('d', 's'), 'Dem': ('a', q.S('d')), 'A': ('n', 'a'), 'N': 'n'}))
+        self.assertEqual([(q.pairs(2, kind), q.pairs(3, kind)) for kind in q.KINDS], [(0, 0), (0, 0), (2, 6)])
+        self.assertEqual([tuple(map(len, q.two_phrases(kind))) for kind in q.KINDS], [(20, 0), (42, 5), (76, 20)])
+        self.assertEqual(['that John thinks Mary left' in q.embedded(kind) for kind in q.KINDS], [False, False, True])
+        self.assertEqual(['har A ikke sett N' in q.half_an_object(kind) for kind in ('unbroken', 'scattered')], [False, True])
+        same = {(i, i, i) for i in range(3)}
+        for kind in q.KINDS:
+            self.assertEqual(q.triples(kind), [{(i,) * 4 for i in range(3 if kind == 'scattered' else 2)}, same])
 
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""

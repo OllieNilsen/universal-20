@@ -3704,7 +3704,7 @@ There is no limit on the number of holes. With *n* words, a phrase can have up t
 
 *The two kinds of split noun phrases* are thus what axiom 7 distinguishes. The inverting kind only requires that the noun phrase is not a domain, and the preserving kind is impossible as a base order. According to Féry and Fanselow (pp. 62–63), it is not uncommon that a language only has the inverting kind, whereas the opposite is less frequent. This goes in the right direction, but there are three reasons to be careful.
 
-- The preserving kind exists, in Slavic and Georgian, for instance, and in Bardi *gooyarra inamboona aarli* 'two he.speared fish' (Louagie and Verstraete 2016). It would have to be like the verbs in section 5, or like movement (111). This remains to be worked out.
+- The preserving kind exists, in Slavic and Georgian, for instance, and in Bardi *gooyarra inamboona aarli* 'two he.speared fish' (Louagie and Verstraete 2016). It would have to be like the verbs in section 5, or like movement (111), or the axioms would have to change (117).
 - In the inverting kind, both parts appear to be complete noun phrases (Féry and Fanselow, p. 63). If so, nothing is discontinuous, and it says nothing about axiom 7. The same holds for Warlpiri, if each part is a noun phrase of its own.
 - Many of these orders have to do with focus or topics, so they may not be base orders at all. Cinque leaves out alternations of this kind for the same reason (section 4.3 of the paper).
 
@@ -3714,6 +3714,59 @@ There is no limit on the number of holes. With *n* words, a phrase can have up t
 
 *Read:* McCawley (1982), and the relevant parts of Louagie and Verstraete (2016, manuscript), Féry and Fanselow (2020), Haug (2017), Austin and Bresnan (1996) and Kuhlmann and Nivre (2006). *Not read:* Wells (1947) and Hale (1983), which are only known through these, Huck and Ojeda (1987), Blevins (1990), and Devine and Stephens (2000) on Greek.
 
+**117. Scattered domains** (`python/scattered.py`). Øystein Nilsen asks how the splits that the axioms exclude (116) could be allowed, what the system would then look like, and what would go wrong.
+
+*The change.* So far, a domain is unbroken. Suppose that some domains need not be, but that their words have a time of their own:
+
+> **7′.** If something in a domain has been heard, still lacks something, and has not been taken itself, the next word *of that domain* is part of what it lacks.
+
+The domain is the smallest one that has both things in it, and without any domain, it is the whole. Axiom 8 now only holds for some domains, and the lexicon says which. I call the others *scattered*. In terms of the one principle in `paper/parts.tex`: while something is lacking, whatever is heard *of the same domain* is part of it.
+
+- **If all domains are unbroken, 7′ is the same as 7.** When something in an unbroken domain is waiting for something else in it, the domain has been begun and is not finished, so the next word is in it anyway. So nothing in the paper changes for such languages.
+- **The words of a scattered domain have the same orders as before.** 7′ only mentions the next word of the domain, so words from outside make no difference. A scattered [Dem Num A N] still has the 14 orders, and with a verb, the 70 orders are these 14 with the verb in any of the five places.
+- **For the clause, only the last word of the noun phrase counts.** The others can be wherever nothing outside is waiting for something that they are not part of. With an adverb and a verb, one gets exactly the orders in which the last word is in a place where the whole noun phrase could be.
+
+There are thus three kinds of noun phrases. With *Adv > V > [Dem > A > N]*, one gets:
+
+| The noun phrase is | Orders | Interrupted | |
+|---|---|---|---|
+| an unbroken domain | 25 | 0 | |
+| no domain | 42 | 17 | Only after a finished phrase, as in *N V Dem* (116) |
+| a scattered domain | 70 | 45 | Also *Dem V A N*, *Dem A V N* |
+
+*What it gets right.* Bošković (2014) has a detailed paradigm from Serbo-Croatian. What can be separated from the noun depends on the order of the noun phrase when it is not split:
+
+- \**Ponosnog sam vidio tog oca* 'proud am seen that father' (20), but *Tog sam vidio ponosnog oca* (21).
+- Adjectives and possessors can be in either order, and either can be separated (22). Of two adjectives with a fixed order, only the first one can (27).
+- *Onu staru prodaje kuću* 'that old sells house', but \**Staru onu prodaje kuću* (68).
+
+This is what the second point above says: \**A V Dem N* is excluded for the same reason as \**A Dem N*. For Bošković, it follows from phases, where only the outermost edge counts. Of 19 of his examples, 17 come out right. This requires that adverbs and prepositional phrases take the adjective or noun that they belong to. For prepositional phrases, he has the same assumption, and the paper needs it for those that belong to verbs (114). I chose the types with his judgments in front of me, so this shows that the paradigm fits, and it is no independent test.
+
+The examples in 116 are derived as well: Czech *Hodně má Marie židlí*, Ukrainian *U jake vin pojide misto* 'in which he will.go town', where the preposition is in the domain, too, German *Wieviel hat Maria spannende Bücher gelesen* 'how.many has Mary fascinating books read', and Vergil's *aurea purpuream subnectit fibula vestem* 'golden purple bound clasp cloak'.
+
+*Two other ways are worse.* If axiom 7 says nothing about the words of a noun phrase, they have all orders, and Universal 20 is gone. And if modifiers have the types of verbs that precede their phrase (section 5 of the paper), *Dem V A N* is derived, but so is \**A V Dem N*.
+
+*What goes wrong:*
+
+1. **Only the top of a hierarchy may be scattered.** If each phrase in [Dem Num A N] is a scattered domain, all 24 orders are derived. (With unbroken domains, it is 8 instead of 14.) So this has to be ruled out. With unbroken domains, nothing much depended on where they are.
+2. **Clauses must not be scattered.** Otherwise, \**that John thinks Mary left* is derived. So noun phrases and clauses have to differ, and nothing says why.
+3. **It is no longer clear what belongs together.** In *A A N N V*, each adjective can belong to either noun, and with *k* noun phrases, there are *k*! ways. With unbroken domains, or none, there is no way at all. So one would expect agreement or case where noun phrases are scattered. In Jiwarli, all nominals have case, whether they are separated or not. In Warlpiri, a noun phrase can have case on its last word only, but its parts can only be far apart if each of them has it (Austin and Bresnan 1996).
+4. **Noun phrases can cross.** With a verb and two noun phrases, 20 of 76 orders are like *A₁ A₂ N₁ N₂* in this respect. Crossing dependencies of this kind are rare: they are in 0.1% of the sentences in the treebanks that Haug (2017) counts. For Latin, it is 0.2% in two treebanks, and 3.8% in a third one, which has a lot of poetry. Nothing here says why.
+5. **There is no limit on the number of pieces.** \**Onu Ivan staru prodaje kuću* 'that Ivan old sells house' (64) is derived. For Bošković, the two have to move to the same place.
+6. **Complements get out of what is lower.** \**Generalu sam vidio tog lojalnog vojnika* 'general.DAT am seen that loyal soldier' (38) is derived, since the dative is complete when it is heard. It is excluded if the dative takes the adjective, like a prepositional phrase.
+7. **Half an object can shift.** In a language where objects lack something, as in Norwegian, *har A ikke sett N* is derived, where only the last word of the object follows the verb. So where Holmberg's Generalization holds for whole objects, noun phrases must not be scattered. The other Germanic languages are like German, which has such splits practically only with *wh*-words (Féry and Fanselow 2020: 62). Pronouns are one word, and nothing changes for them.
+8. **There is no longer one stack.** What is lacking in one domain need not be inside what is lacking in another. The proof in section 2.4 of the paper only holds within a domain, so there is one stack for each domain that has been begun.
+
+*What does not go wrong.* One might expect the grammar to become too strong. But it already is stronger than a context-free grammar. Let *x* and *y* be complete, and let *e* lack an *x*, a *y* and then an *s*, and give an *s*. If *z* is an *s*, the strings of the form *x*\* *y*\* *e*\* *z* that are derived are exactly *x*ⁿ *y*ⁿ *e*ⁿ *z*: every *e* needs one *x* and one *y*, and complete words can wait. The language is then not context-free, because its intersection with a regular language is not. The same goes for any number of kinds of words. This partly answers the question about strength that has been open since findings 7 and 47. Scattered domains add cases such as *a*ⁿ *b*ⁿ *c*ⁿ *e*ⁿ, where *a* is what lacks the others.
+
+*What it does not say.* 7′ does not predict which kinds of splits go together. If the noun is always last in a language, a scattered noun phrase only gives the kind where the modifier comes first, as Féry and Fanselow report for North American languages. If it is no domain, it only gives the kind where the noun does. Nor does it say why German has *Bücher hat sie keine spannenden gelesen*, when *Bücher keine spannenden* is no noun phrase of its own. As they say, the two parts may be complete noun phrases. And if splits are movement (111), all of this has to be compared with an account where the modifier is shared. I have not done so.
+
+*Assessment.* The change is small, and it leaves the results of the paper alone, but it has to be fenced in (1 and 2). For the paper, I would keep axiom 8, and mention 7′ as a possible way of loosening it, with the Serbo-Croatian paradigm as the reason to take it seriously. Predecessors to cite are the *word order domains* of HPSG (Reape 1994, Donohue and Sag 1999 on Warlpiri).
+
+> **Checked:** the numbers above, that 7′ gives the same orders as `parts_and_time.py` if no domain is scattered (for two lexicons, with unbroken domains and with none), that the 70 orders with a verb are as described, and the strings with up to two of each word.
+
+*Read:* Bošković (2014, "More on the edge of the edge"), and the sources in 116. *Not read:* Reape (1994) and Donohue and Sag (1999), which I only know from descriptions, Fanselow and Ćavar (2002), and Bošković's other papers on left branch extraction.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3722,7 +3775,7 @@ There is no limit on the number of holes. With *n* words, a phrase can have up t
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The paper on the axioms** (findings 111, 112, 114 and 115) is a draft that stands by itself. Discontinuous constituents (116) are not in it yet. Open: why a verb lacks a noun phrase but not a prepositional phrase, and why adjectives after the noun have to be next to it (114), why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), why heavy objects are special (112, 114), and how the axioms could say anything about reference. This is what one needs for the pronoun in *Kysset uten å danse med henne først har jeg henne aldri*, which is bad only if both pronouns are the same woman (112).
+- **The paper on the axioms** (findings 111, 112, 114 and 115) is a draft that stands by itself. Discontinuous constituents (116, 117) are not in it yet. Open: why a verb lacks a noun phrase but not a prepositional phrase, and why adjectives after the noun have to be next to it (114), why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), why heavy objects are special (112, 114), and how the axioms could say anything about reference. This is what one needs for the pronoun in *Kysset uten å danse med henne først har jeg henne aldri*, which is bad only if both pronouns are the same woman (112).
 - **A better test of the conditions on sharing** (111) would have minimal pairs, with types that are chosen in advance. Most of the mistakes are bad sentences that are derived, so what is needed is above all bad sentences that would be derived if something were attached elsewhere.
 - **The types of *uten* in the first paper** (163) should have room for an adjunct without a gap (112).
 - **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).
@@ -3734,7 +3787,7 @@ The aim is the exact formalism behind the orders of Universal 20 and the base or
 
 1. Is the store of haves a stack (44, 45, 53)? Clusters do not decide it (54).
 2. What it is that a phrase lacks, when it has to follow its functor (42). If one of the six orders can be the only one in a language, how is a complete phrase required to wait (47)?
-3. How strong the grammar is without a limit on open arguments (7).
+3. How strong the grammar is without a limit on open arguments (7). It is stronger than a context-free grammar (117).
 4. Which words can ask for one that waits (49). It can always be the next one in Romance and Norwegian (55, 56). The mark can then be replaced by a lifted type, and the theorems hold without a case for waiting words (57, 58). The formal paper does this. Hungarian works in the same way (59).
 
 *Parked,* since it goes beyond the base orders:
