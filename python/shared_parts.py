@@ -16,7 +16,7 @@ SUPPOSING  if the filler is taken by C and once more, this is AK where C asks fo
 MARKS      the orders of the noun phrase that Adger's (2025) marks give without movement
 
 python3 shared_parts.py [seconds] [seed]
-python3 shared_parts.py tex > ../paper/parts_sentences.tex     the sentences as a table, for the paper"""
+python3 shared_parts.py tex > ../paper/shared_sentences.tex    the sentences as a table, for paper/shared.tex"""
 import random
 import sys
 import time

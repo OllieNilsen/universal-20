@@ -1,7 +1,7 @@
 """Research for the second paper: the conditions on shared parts in symbols. See ARROWS.md, findings 111 and 112. This tests that they are those of the programs.
 
 shared_parts.py and shared_last.py make things from the words, and look at a structure when it is finished. Here, every set of things over the words is tried, and the conditions are read
-as they are stated in the paper (paper/parts.tex, appendix A). A structure is {thing: type} and {(f, a)}, where f takes a. A thing is a set of words, given by their places in the string.
+as they are stated in the paper (paper/shared.tex, appendix A). A structure is {thing: type} and {(f, a)}, where f takes a. A thing is a set of words, given by their places in the string.
 
 python3 shared_in_symbols.py [seconds] [seed]"""
 import random

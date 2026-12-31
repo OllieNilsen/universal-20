@@ -1,4 +1,4 @@
-"""Brody's precedence syntax (2015, 2017, 2018) compared to the axioms of parts_and_time.py. See ARROWS.md, finding 115, and paper/parts.tex, section 8.
+"""Brody's precedence syntax (2015, 2017, 2018) compared to the axioms of parts_and_time.py. See ARROWS.md, finding 115, and paper/parts.tex, section 8. The sentences with sideward movement are in paper/shared.tex, section 9.
 
 For Brody, domination is precedence. A tree is a partial order of categories and words, and the spellout string puts all of them in one order. In these trees, a phrase is a category together with
 what it dominates, and Dem > Num > A > N have one category each: 1 > Dem, 2 and 2 > Num, 3 and so on.

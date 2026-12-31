@@ -754,7 +754,7 @@ class Arrows(unittest.TestCase):
         self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
         with redirect_stdout(io.StringIO()) as table:
             q.table()
-        self.assertEqual(open(os.path.join(os.path.dirname(__file__), '../paper/parts_sentences.tex')).read(), table.getvalue())
+        self.assertEqual(open(os.path.join(os.path.dirname(__file__), '../paper/shared_sentences.tex')).read(), table.getvalue())
 
     def test_shared_last(self):
         """What is shared can also come last. The examples that come out wrong are in finding 112. If nothing is shared, nothing changes."""
