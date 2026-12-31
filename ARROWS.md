@@ -3665,6 +3665,55 @@ So from when a category is heard until its phrase is finished, whatever is heard
 
 *Read:* Brody (2013, 2015, 2017, 2018, 2019a, 2019b).
 
+**116. Discontinuous constituents** (`python/discontinuous.py`). Øystein Nilsen asks for the claims in the literature that there are discontinuous constituents. In the terms of `paper/parts.tex`, these are phrases that have a hole, that is, phrases that are not self-connected. The paper only mentions McCawley (1982) in connection with Right Node Raising, and says in section 2.5 that languages do not have base orders like *N X V Dem*, as far as we know. This needs to be qualified.
+
+*What has been claimed:*
+
+1. **Wells (1947), in McCawley (1982: 91).** *A better movie than I expected*, *an easy book to read*, *his father, according to John, is the richest man in Scarsdale*, *wake your friend up*. McCawley says that descriptivists often assumed such constituents, and that transformational grammar rejected them for reasons "of little substance".
+2. **McCawley (1982).** Some transformations only change the order, and leave the constituents as they were: the placement of parentheticals, scrambling, extraposition of relative clauses, particle separation and Right Node Raising. His evidence is that everything that is sensitive to the verb phrase behaves as if the parenthetical were not there. In *John talked, of course, about politics, and Mary did too*, what is missing is *talk about politics*, and neither *talk* nor *talk, of course, about politics*. And one cannot extract from an extraposed relative clause (\**What kind of clothing did a man enter who was wearing?*), as if it were still in its noun phrase.
+3. **Hale's analysis of Warlpiri**, where the parts of a noun phrase can be far from each other if each of them has a case ending (Austin and Bresnan 1996). For Austin and Bresnan, they are only one constituent in f-structure.
+4. **Split noun phrases elsewhere.** Féry and Fanselow (2020) distinguish two kinds. In the *inverting* kind, the noun comes first, as in German *Bücher hat sie viele geschrieben* 'books has she many written'. In the *preserving* kind, the modifier does, as in Czech *Hodně má Marie židlí* 'many has Mary chairs'.
+5. **Latin.** Haug (2017) finds that there is no principled bound on discontinuity in Latin treebanks, only that complex patterns are rarer.
+
+*How common are they?* Louagie and Verstraete (2016) look at 100 Australian languages. Discontinuous noun phrases are mentioned or attested in 49, and said to be impossible in 19. In the three languages with figures, they are about 1%, 1.4% and less than 5% of all noun phrases, and descriptions that say something about their function often mention focus and the like. The authors conclude that they are constructions of their own, and no evidence against noun phrases. In dependency treebanks, phrases with more than one hole are rare: 0.2% of the sentences in Danish and 0.4% in Czech have one (Kuhlmann and Nivre 2006).
+
+*McCawley's axioms.* He states axioms for trees with two relations, *directly dominates* and *is to the left of* (p. 93), and chooses them so that phrases can have holes. This is the closest predecessor to the axioms in 108 that I know of, and the paper should cite it for that. Nothing in his axioms says where the holes can be.
+
+*What the axioms say about this.* Axiom 7 does not rule out holes, but it says where they can begin.
+
+> **Proposition.** Let every phrase in a hierarchy be complete. An order satisfies the axioms if and only if, whenever a hole begins in a phrase, what has been heard of the phrase is a finished phrase itself.
+
+*Proof.* Suppose that the order is allowed, and that a higher word comes next. Then what has been heard of the lower words is one phrase (section 4.3 of the paper), and so is the part of it that belongs to a given phrase. Suppose conversely that the order is not allowed. Then there are words *b a c*, in this order, where *a* is higher than *b*, and *b* is higher than *c*. In phrase *b*, there is a hole with *a* in it. When it begins, *b* has been heard, and *c* has not. But every phrase that has *b* in it has *c* in it, too. So this is not a finished phrase. ∎
+
+There is no limit on the number of holes. With *n* words, a phrase can have up to (*n* − 1)/2 of them, rounded down, as in 5-1-4-2-3. So the axioms agree with Haug that there is no principled bound. That more than one hole is rare has to have another reason.
+
+*The examples:*
+
+| | Allowed? |
+|---|---|
+| *A man entered who was wearing a black suit* | Yes, if the noun phrase is not a domain |
+| *talked, of course, about politics* | Yes, if the prepositional phrase takes the verb. No, if the verb lacks it. The former is what 114 needs for other reasons |
+| *sold Mary, of course, a pound of gold* | No. The verb still lacks an object |
+| *his father, according to John, is the richest man* | Yes. The subject is complete |
+| *wake your friend up* | Not if the verb lacks the particle first. Yes, if it lacks a phrase in which it is missing, as in section 5 of the paper |
+| *a better movie than I expected* | Not with the constituent that Wells assumes, if *better* lacks *than I expected* |
+| *N … Dem*, *N A … Dem*, *N … Dem A*, *N … A Dem* (inverting) | Yes, if the noun phrase is not a domain |
+| The other eight orders, where what comes before the verb is not a finished phrase, as in *Dem … N* and *A … N Dem* (this includes the preserving kind) | No, whether or not it is a domain |
+
+(The third one is my example, after McCawley's *John sold Mary, who had offered him $600 an ounce, a pound of gold*.)
+
+*The two kinds of split noun phrases* are thus what axiom 7 distinguishes. The inverting kind only requires that the noun phrase is not a domain, and the preserving kind is impossible as a base order. According to Féry and Fanselow (pp. 62–63), it is not uncommon that a language only has the inverting kind, whereas the opposite is less frequent. This goes in the right direction, but there are three reasons to be careful.
+
+- The preserving kind exists, in Slavic and Georgian, for instance, and in Bardi *gooyarra inamboona aarli* 'two he.speared fish' (Louagie and Verstraete 2016). It would have to be like the verbs in section 5, or like movement (111). This remains to be worked out.
+- In the inverting kind, both parts appear to be complete noun phrases (Féry and Fanselow, p. 63). If so, nothing is discontinuous, and it says nothing about axiom 7. The same holds for Warlpiri, if each part is a noun phrase of its own.
+- Many of these orders have to do with focus or topics, so they may not be base orders at all. Cinque leaves out alternations of this kind for the same reason (section 4.3 of the paper).
+
+*For the paper:* section 2.5 should say that such orders are attested, that they often go with focus or topics, and that whether a noun phrase is a domain may differ between languages. The proposition could go into section 3.2.
+
+> **Checked:** the proposition for three to seven words, the examples, and the twelve orders in which a verb interrupts *Dem*, *A* and *N*. Four of them are allowed.
+
+*Read:* McCawley (1982), and the relevant parts of Louagie and Verstraete (2016, manuscript), Féry and Fanselow (2020), Haug (2017), Austin and Bresnan (1996) and Kuhlmann and Nivre (2006). *Not read:* Wells (1947) and Hale (1983), which are only known through these, Huck and Ojeda (1987), Blevins (1990), and Devine and Stephens (2000) on Greek.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3673,7 +3722,7 @@ So from when a category is heard until its phrase is finished, whatever is heard
 - **A-bar movement** gets a separate treatment, with hypothetical reasoning. It is left out of the raising paper.
 - **Quantifier movement in Icelandic.** The word order is in findings 102 to 105, and scope in 106. Open: the sentences to check with a speaker of Icelandic (86, 102, 103, 104, 106), which are in `questions/icelandic.docx`; and 'probably' under 'say' and 'want' (113); and whether objects can wait mainly in languages where they precede the verb.
 - **The empirical paper** now has a section on level embedding (section 8, finding 101). Proposition 5 now does without the level m (113). Open: whether full objects in Polish can precede an adverb without the verb.
-- **The paper on the axioms** (findings 111, 112, 114 and 115) is a draft that stands by itself. Open: why a verb lacks a noun phrase but not a prepositional phrase, and why adjectives after the noun have to be next to it (114), why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), why heavy objects are special (112, 114), and how the axioms could say anything about reference. This is what one needs for the pronoun in *Kysset uten å danse med henne først har jeg henne aldri*, which is bad only if both pronouns are the same woman (112).
+- **The paper on the axioms** (findings 111, 112, 114 and 115) is a draft that stands by itself. Discontinuous constituents (116) are not in it yet. Open: why a verb lacks a noun phrase but not a prepositional phrase, and why adjectives after the noun have to be next to it (114), why some domains are closed, the sentences that come out wrong, why conjuncts differ from adjuncts (Munn's observations, and 112), whether islands matter in questions with a gap at the end of both conjuncts (112), why heavy objects are special (112, 114), and how the axioms could say anything about reference. This is what one needs for the pronoun in *Kysset uten å danse med henne først har jeg henne aldri*, which is bad only if both pronouns are the same woman (112).
 - **A better test of the conditions on sharing** (111) would have minimal pairs, with types that are chosen in advance. Most of the mistakes are bad sentences that are derived, so what is needed is above all bad sentences that would be derived if something were attached elsewhere.
 - **The types of *uten* in the first paper** (163) should have room for an adjunct without a gap (112).
 - **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).

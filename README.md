@@ -122,6 +122,7 @@ python3 shared_in_symbols.py       # The conditions on sharing as they are state
 python3 scope_islands.py           # One scale for what leaves which clauses (finding 113)
 python3 objects_and_adverbs.py     # Adverbs between a verb and its object: the opposite of Universal 20 from the same axiom (finding 114)
 python3 precedence.py              # Brody's precedence syntax compared to the axioms on parts and time (finding 115)
+python3 discontinuous.py           # Discontinuous constituents from the literature, and where the axioms allow a phrase to be interrupted (finding 116)
 python3 verb_first.py              # Levels of objects and a finite verb in front: Jeg så ikke Ola (finding 77)
 python3 try_first.py               # An infinitive below a finite verb in front, and what can leave it (finding 78)
 python3 ingenting.py               # Ingenting as ikke and an object in one word (finding 79)

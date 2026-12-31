@@ -15,6 +15,7 @@ import arrows
 import arrows_clusters
 import arrows_rules
 import directions
+import discontinuous
 import flip
 import application
 import clauses
@@ -815,6 +816,20 @@ class Arrows(unittest.TestCase):
         self.assertIn((2, 1, 3), q.moved((1, 2, 3), True))
         self.assertEqual([source for name, words, source in q.SIDEWARD if q.derives(words) == name.startswith('*')], ['p. 5'])
         self.assertTrue(len(q.SIDEWARD) == 10 and all(q.derives(words) for _, words in q.GOOD))
+
+    def test_discontinuous(self):
+        """A phrase can only be interrupted after something that is a finished phrase itself. There is no limit on how often."""
+        q = discontinuous
+        for n in range(3, 8):
+            after = {o for o in permutations(range(1, n + 1)) if q.after_finished(o)}
+            self.assertEqual(after, q.without_213(n))                                           # this one fails if there is a difference
+            self.assertEqual(max(map(q.most, after)), (n - 1) // 2)
+            if n < 6:
+                self.assertEqual(after, parts_and_time.orders(*parts_and_time.hierarchy(n)))
+        for name, order, good, lexicon, goal in q.CASES:
+            self.assertEqual(order in q.allowed(lexicon, goal), good, name)
+        self.assertEqual((len(q.splits()[0]), q.splits()[1]), (12, {'A N V Dem', 'N A V Dem', 'N V Dem A', 'N V A Dem'}))
+        self.assertEqual(q.splits(True)[1], set())
 
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
