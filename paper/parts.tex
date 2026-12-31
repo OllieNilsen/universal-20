@@ -152,7 +152,7 @@ The bars in the figure are nested, and this does not have to be assumed. Suppose
 
 \subsection{Domains}
 
-What we have so far is enough for a single hierarchy. But a verb takes noun phrases and clauses, and these have words of their own. If a complete noun phrase were like any other complete phrase, its words could be mixed with those of the clause. For instance, \word{N X V Dem} would be allowed, where \word{X} is an adverb, and the verb takes the noun phrase \word{N Dem}. As far as I know, languages do not have such base orders. Therefore, some phrases have to be \emph{domains}. I write $\dom A$ for the type of a finished domain that makes an $A$. Something of type $\dom A$ also counts as an $A$, and can be taken as one. (By the same token, something of type $\dom\dom A$ counts as a $\dom A$, and hence as an $A$.) If the demonstrative, say, has the type $a\wants\dom d$ rather than $a\wants d$, every noun phrase with a demonstrative is a domain, and by axiom 8, it is an unbroken string.
+What we have so far is enough for a single hierarchy. But a verb takes noun phrases and clauses, and these have words of their own. If a complete noun phrase were like any other complete phrase, its words could be mixed with those of the clause. For instance, \word{N X V Dem} would be allowed, where \word{X} is an adverb, and the verb takes the noun phrase \word{N Dem}. Orders of this kind are attested, and I return to them in section~\ref{sec:discontinuous}. But they are not found everywhere, and many of them have to do with focus or topics. So there has to be a way of excluding them, and for this reason, I assume that some phrases are \emph{domains}. I write $\dom A$ for the type of a finished domain that makes an $A$. Something of type $\dom A$ also counts as an $A$, and can be taken as one. (By the same token, something of type $\dom\dom A$ counts as a $\dom A$, and hence as an $A$.) If the demonstrative, say, has the type $a\wants\dom d$ rather than $a\wants d$, every noun phrase with a demonstrative is a domain, and by axiom 8, it is an unbroken string.
 
 Which words complete a domain has to be stated in the lexicon. But it makes no difference what takes the domain, since axiom 8 is about the domain itself.
 
@@ -230,7 +230,62 @@ Without axiom 7 & 6 & 24 & 120 & 720\\
 \label{tab:holes}
 \end{table}
 
+The axiom does not only say that there can be holes, but also where they can begin:
+
+\begin{proposition}\label{prop:begin}
+Leave domains aside, and let every phrase in a hierarchy be complete. Then an order satisfies axiom 7 if and only if, whenever a hole begins in a phrase, what has been heard of it is itself a phrase of the hierarchy.
+\end{proposition}
+
+\begin{proof}
+Suppose that axiom 7 holds, and that a hole begins in some phrase. Let $w$ be the highest word of this phrase that has been heard. If $w$ still lacked something, the next word would have to be part of what it lacks, and hence of the phrase, but then there would be no hole. So everything that $w$ lacks has been heard, and since the other words of the phrase that have been heard are lower than $w$, they are part of what it lacks. What has been heard of the phrase is therefore $w$ with the phrase that it takes, or just $w$, if this is the lowest word, and this is a phrase. Suppose instead that axiom 7 does not hold. Then some word $w$ has been heard, the phrase that it lacks has not, and the next word is not part of this. So a hole begins in the phrase that $w$ makes up. What has been heard of it contains $w$, but not all of what $w$ lacks, and there is no phrase like that.
+\end{proof}
+
+In \word{N Dem A}, the hole begins after \word{N}, which is a phrase, and in \word{A Dem N}, it begins after \word{A}, which is not. Notice that nothing is said about how many holes there can be. If 1 is the highest word and 5 the lowest, the order 5-1-4-2-3 is allowed, and the phrase that consists of 3, 4 and 5 has two holes in it.
+
 The two examples also show that a theory of parts is not enough by itself. \word{A Dem N} is the mirror image of \word{N Dem A}. The two have the same parts, and the same parts are connected in them. So whatever one may say about parts and connection, it cannot distinguish the one from the other, unless one also says something about order. Of the 14 orders of four words, 6 have a mirror image that is not among the 14. It follows that a theory in which syntactic objects only have parts has to add a statement about left and right somewhere. I return to this in section~\ref{sec:adger}.
+
+\subsection{Discontinuous constituents}
+\label{sec:discontinuous}
+
+It has often been claimed that constituents need not be unbroken strings. \citet{mccawley1982} argues that parentheticals, extraposed relative clauses and particles change the order of the words without changing what the constituents are. He therefore states axioms for trees in which constituents can have holes. In these axioms, some things directly dominate others, and some things are to the left of others. This is the closest predecessor of table~\ref{tab:axioms} that I know of. But the axioms leave it open where a hole can be, and hence they do not distinguish \word{N Dem A} from \word{A Dem N}.
+
+The clearest cases are noun phrases that are split by other words of the clause. In a sample of 100 Australian languages, \citet{lv2016} find such noun phrases in about half, and grammars that say what they are used for often mention focus and the like. \citet[61--63]{ff2020} distinguish two kinds. The noun comes first in the one, and a modifier in the other:
+
+\begin{exe}
+\ex\label{ex:split}
+\begin{xlist}
+\ex\gll Bücher hat sie viele geschrieben.\\ books has she many written\\ \trans `As for books, she has written many.' \hfill (German)
+\ex\gll Hodně má Marie židlí.\\ many has Mary chairs\\ \trans `Mary has many chairs.' \hfill (Czech)
+\end{xlist}
+\end{exe}
+
+The axioms do not treat the two alike. A noun does not lack anything, so if a noun phrase is not a domain, other words can come between the noun and what follows it. But a quantifier lacks a noun. In (\ref{ex:split}b), the next word is the verb, and this is not part of what is lacking. So the order is excluded, no matter whether the noun phrase is a domain.
+
+If (\ref{ex:split}b) is a base order, this is too strict. What would it take to allow for it? We might simply exempt the words of a noun phrase from axiom 7, but then \word{A Dem N} would be allowed as well, and we would lose Universal~20. There is a better way. Suppose that a domain need not be self-connected, but that its words have a time of their own:
+
+\begin{exe}
+\ex\label{ex:scattered} If something in a domain has been heard, still lacks something, and has not been taken itself, the next word \emph{of that domain} is part of what it lacks.
+\end{exe}
+
+By this, I mean the smallest domain that contains both the thing in question and what takes it, or what it takes. Outside of all domains, it is the whole. For a domain that is an unbroken string, \eqref{ex:scattered} says the same as axiom 7, because the next word is in the domain anyway until all of it has been heard. But there can now be \emph{scattered} domains as well, and words from outside make no difference to what is lacking inside of them. If the noun phrase in (\ref{ex:split}b) is such a domain, the next word that counts for the quantifier is the noun.
+
+It follows that the parts of a scattered noun phrase come in an order that the noun phrase can also have when it is not split. This appears to be right for Serbo-Croatian, where \citet[examples 20 and 21]{boskovic2014} reports the following contrast:
+
+\begin{exe}
+\ex\label{ex:sc}
+\begin{xlist}
+\ex[]{\gll Tog sam vidio ponosnog oca.\\ that am seen proud father\\ \trans `I saw that proud father.'}
+\ex[*]{\gll Ponosnog sam vidio tog oca.\\ proud am seen that father\\}
+\end{xlist}
+\end{exe}
+
+The order in (\ref{ex:sc}b) is excluded for the same reason as \word{A Dem N}. Similarly, Bošković observes that if two modifiers can come in either order, either of them can be separated from the noun, and if their order is fixed, only the first one can. For him, this is because only the outermost edge of a phase is accessible to movement. Here, it is the asymmetry behind Universal~20 once more. The German example in (\ref{ex:split}a) is different. As a noun does not precede its quantifier in an ordinary German noun phrase, the two cannot be a single phrase that has been split. \citeauthor{ff2020} suggest that each part is a noun phrase of its own in such cases, and if so, nothing is discontinuous.
+
+Which domains are scattered has to be stated in the lexicon, just like the differences in word order in section~\ref{sec:order}. The word that completes the domain is the natural place for this. In German, for instance, orders like (\ref{ex:split}b) are practically confined to \word{wh}-words, as in \word{Wieviel hat Maria spannende Bücher gelesen?} `How many fascinating books did Mary read?' \citep[62]{ff2020}. So it is not that a language as a whole allows such orders or does not. Rather, \word{wieviel} would complete a scattered domain, and other words an unbroken one.
+
+There is a price to pay, however. Only a whole noun phrase can be a scattered domain. If every phrase inside of it were one, all 24 orders of four words would be allowed. Nor can clauses with \word{that} be scattered, or else we would get *\word{that John thinks Mary left}. The axioms do not tell us why. Furthermore, two scattered noun phrases can cross each other, as in Vergil's \word{aurea purpuream subnectit fibula vestem} `a golden clasp bound her purple cloak', literally `golden purple bound clasp cloak' \citep[from][example 5]{haug2017}. But crossing is rare in treebanks, and this includes two of the three that he has for Latin. When noun phrases cross, their order no longer shows which modifier belongs to which noun, and one would expect that something else does. In Warlpiri, for instance, every word of a split noun phrase must be marked for case, although it is enough to mark the last one if the noun phrase is not split \citep[218]{ab1996}.
+
+As many of the orders in question have to do with focus or topics, it is not clear that any of them is a base order. I will therefore keep axiom 8, and take domains to be unbroken strings in what follows. But it is good to know that not much depends on this. If there are scattered domains, their words still have the orders of section~\ref{sec:u20}, and no others.
 
 \subsection{Phrases in the place of words}
 
@@ -1217,7 +1272,7 @@ If axiom 6 is weakened, so that complete phrases can be shared under certain con
 
 The comparison with Brody and Adger shows that both parts and order are needed. In Brody's precedence syntax, there is only order. But what he has to say about what can come in between amounts to the principle in \eqref{ex:principle}, and it can only be stated because each phrase is announced by a silent category, which stands in for the phrase. His earlier explanation of why movement goes to the left, that a dependent has to be linked at once, is a special case of axiom 7, and I have argued that it is to be preferred to the more recent one. In Adger's mereological syntax, objects only have parts, and order is added when they are spelled out. But a string and its mirror image have the same parts, so if we want to explain asymmetries between left and right, we have to say something about order, and time is the obvious candidate. And once it matters what is lacking at a given point, the stages at which something has got none, one or both of its parts have to be kept apart, whether or not they are different objects.
 
-There are other open questions. I have not explained why noun phrases that follow the verb behave differently from prepositional phrases, nor why adjectives that follow the noun have to be next to it. It is not said what a phrase lacks when it lacks something that it does not get. It remains to be seen whether Adger's account of islands can be combined with an account of order that is based on time. And finally, the axioms do not say why the principle in \eqref{ex:principle} should hold. It amounts to saying that one finishes what one has begun before one turns to anything else, and it is tempting to look for a reason in how we deal with things that unfold in time. But I have not made any claims about processing.
+There are other open questions. I have not explained why noun phrases that follow the verb behave differently from prepositional phrases, nor why adjectives that follow the noun have to be next to it. It is not settled whether all domains are unbroken strings. It is not said what a phrase lacks when it lacks something that it does not get. It remains to be seen whether Adger's account of islands can be combined with an account of order that is based on time. And finally, the axioms do not say why the principle in \eqref{ex:principle} should hold. It amounts to saying that one finishes what one has begun before one turns to anything else, and it is tempting to look for a reason in how we deal with things that unfold in time. But I have not made any claims about processing.
 
 \appendix
 \section{The axioms in symbols}
@@ -1310,6 +1365,8 @@ Program & What it checks\\
 \midrule
 \script{parts_and_time.py} & The orders of sections~\ref{sec:u20} and~\ref{sec:verbs}. For strings of up to four words, that the axioms are the same as in appendix~\ref{app:symbols}, and proposition~\ref{prop:trees}. Mirror images\\
 \script{proofs_and_parts.py} & Theorem~\ref{thm:holes} on 447,515 structures, and proposition~\ref{prop:short} on 734,629\\
+\script{discontinuous.py} & Proposition~\ref{prop:begin}, for three to seven words\\
+\script{scattered.py} & Section~\ref{sec:discontinuous}: the orders of scattered noun phrases, also in combination with the choices in section~\ref{sec:order}, and what else is allowed\\
 \script{objects_and_adverbs.py} & Section~\ref{sec:objects}: theorem~\ref{thm:follows} on 153 choices of types, with up to three objects and two adverbs, table~\ref{tab:choices}, the ten orders in Dutch, those in Norwegian, theorem~\ref{thm:hg}, and adverbs between a verb and its object\\
 \script{shared_parts.py} & The sentences in appendix~\ref{app:sentences}, also with other types, and with copying by words like \word{without}\\
 \script{shared_last.py} & The examples in section~\ref{sec:rnr}, and the 136 sentences once more. Proposition~\ref{prop:meanwhile}, on 2,854,269 structures, and that the orders of sections~\ref{sec:u20} to~\ref{sec:objects} stay the same if things can share parts\\

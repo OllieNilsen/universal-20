@@ -854,6 +854,14 @@ class Arrows(unittest.TestCase):
         self.assertEqual([tuple(map(len, q.two_phrases(kind))) for kind in q.KINDS], [(20, 0), (42, 5), (76, 20)])
         self.assertEqual(['that John thinks Mary left' in q.embedded(kind) for kind in q.KINDS], [False, False, True])
         self.assertEqual(['har A ikke sett N' in q.half_an_object(kind) for kind in ('unbroken', 'scattered')], [False, True])
+        for alone, whole in q.variation().values():                                             # 27 grammars
+            unbroken, none, scattered_ = (whole[kind] for kind in q.KINDS)
+            self.assertTrue(unbroken <= none <= scattered_)
+            self.assertEqual({q.without(o) for o in scattered_}, alone)
+            self.assertNotIn('A Dem N', alone)
+            self.assertFalse(any(q.split(o, q.PHRASE) for o in unbroken))
+            self.assertEqual(any(q.split(o, q.PHRASE) for o in none), len(alone) > 1)
+            self.assertEqual(scattered_, {' '.join((*o.split()[:i], 'V', *o.split()[i:])) for o in alone for i in range(4)})
         same = {(i, i, i) for i in range(3)}
         for kind in q.KINDS:
             self.assertEqual(q.triples(kind), [{(i,) * 4 for i in range(3 if kind == 'scattered' else 2)}, same])

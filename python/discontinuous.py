@@ -30,7 +30,7 @@ def most(order):
 
 
 def without_213(n):
-    """The orders that the axioms allow, by theorem 5 of paper/parts.tex. For up to five words, the test compares them with parts_and_time.py."""
+    """The orders that the axioms allow, by the theorem on Universal 20 in paper/parts.tex. For up to five words, the test compares them with parts_and_time.py."""
     return {o for o in permutations(range(1, n + 1)) if not any(b < a < c for a, b, c in combinations(o, 3))}
 
 

@@ -7,6 +7,8 @@ AXIOM 7'   if something in a domain has been heard, lacks something, and has not
 ORDERS     one noun phrase, Dem > A > N, with a verb and an adverb. What is unbroken, no domain, and scattered
 SLAVIC     Boskovic's examples (2014, More on the edge of the edge), with types. The numbers are his
 COSTS      what else is derived if noun phrases, phrases inside them, or clauses are scattered
+VARIATION  27 grammars. The three ways in which a word and its phrase can go together (paper/parts.tex, section 4.2), for Dem and for A, and the three kinds of noun phrases.
+           See ARROWS.md, finding 118
 
 python3 scattered.py"""
 from functools import lru_cache
@@ -171,6 +173,28 @@ def triples(kind, most=2):
             for lexicon in (first, second)]
 
 
+CHOICES = ('complete', 'word first', 'phrase first')
+
+
+def grammar(choices, kind):
+    """For each word but the noun, how it goes together with the phrase below it, as in the table in section 4.2 of the paper. kind: what the word at the top completes."""
+    lexicon, gives = {}, KINDS[kind]('d')
+    for word, choice in zip(PHRASE, choices):
+        a, x = f'a_{word}', f'x_{word}'
+        lexicon[word] = ((x, a) if choice == 'word first' else a, gives)
+        gives = {'complete': a, 'word first': (x, a), 'phrase first': ((a, gives), gives)}[choice]
+    return {**lexicon, 'N': gives}
+
+
+def variation():
+    """For each pair of choices, the orders of the noun phrase by itself, and for each kind, the orders with a verb that takes it."""
+    return {c: (orders(grammar(c, 'none'), 'd'), {k: orders({**grammar(c, k), 'V': ('d', 's')}) for k in KINDS}) for c in product(CHOICES, repeat=2)}
+
+
+def without(order, word='V'):
+    return ' '.join(w for w in order.split() if w != word)
+
+
 if __name__ == '__main__':
     for kind in KINDS:
         o = orders(clause(kind))
@@ -189,5 +213,8 @@ if __name__ == '__main__':
     print('Two noun phrases, and those that cross:', {kind: tuple(map(len, two_phrases(kind))) for kind in KINDS})
     print('that John thinks Mary left:', {kind: 'that John thinks Mary left' in embedded(kind) for kind in KINDS})
     print('har A ikke sett N:', {kind: 'har A ikke sett N' in half_an_object(kind) for kind in KINDS if kind != 'none'})
+    print('\nDem and its phrase, A and N: orders of the noun phrase | interrupted, if it is no domain | interrupted, if it is scattered')
+    for choices, (alone, whole) in variation().items():
+        print(f"  {', '.join(choices):27}", ', '.join(sorted(alone)), *(', '.join(sorted(o for o in x if split(o, PHRASE))) or '-' for x in (whole['none'], whole['scattered'])), sep=' | ')
     for kind in KINDS:
         print(f'{kind:9} | a* b* c* e* z:', *sorted(triples(kind)[0]), '| x* y* e* z:', *sorted(triples(kind)[1]))
