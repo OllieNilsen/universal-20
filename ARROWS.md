@@ -3852,6 +3852,8 @@ What matters is whether the noun lacks its argument or the argument takes the no
 
 > **Checked:** the 24 sentences of `names.py` get the same readings, both if the noun has to be interpreted where the function is closed and if it does not. A subject that comes last only gets high scope, as predicted in 98.
 
+> **Corrected on 1 January 2027:** `raising_time.py` was wrong in two cases that are not among these sentences. In *Someone shouted to everyone to be careful*, low scope below *everyone* was missing, although *shout* uses the subject, so that the function can be closed there. And an object below *shout to everyone* was treated as if *shout* used it, so that *everyone* could not bind a pronoun in it. None of the readings in the paper change.
+
 *Open.* As in 95, the condition on when a noun is interpreted is stated and not derived. It uses the same notions as axiom 7, but it is not the same condition. Van Urk explains the difference between the two kinds of movement with choice functions, which are used for something else here. This should be discussed. *Read:* van Urk (2016), *Why A-movement does not license parasitic gaps*, an abstract. *Not read:* Engdahl (1983), which is known through later work.
 
 ## Next

@@ -1110,6 +1110,10 @@ class Arrows(unittest.TestCase):
     def test_raising_time(self):
         self.assertEqual(raising_time.failures(), [])
         self.assertEqual(raising_time.readings(raising_time.SENTENCES[raising_time.LAST]), {('some seem', 'here')})
+        t = raising_time                                                                 # a word that uses the subject and has a complement: the function can be closed around it, and an object below it is not used by it
+        self.assertEqual(t.readings([t.noun('person'), t.shout_to, t.every('y', t.EXP), t.verb('careful')]), {('some every', 'here'), ('every some', 'here')})
+        self.assertEqual(names.read([names.noun('person'), names.shout_to(1), names.to_every('y', 2), names.verb('careful', 3)]), {('some every', 'here'), ('every some', 'here')})
+        self.assertEqual(t.readings([t.person('David'), t.shout_to, t.every('y', t.EXP), t.verb_with('praise', t.V), t.noun('student', 'y', t='o')]), {('every some', 'here')})
 
     def test_ak_raising(self):
         for ws in ak_raising.GOOD:

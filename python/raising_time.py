@@ -111,6 +111,8 @@ def path(words, structure):
             return down(f)
         if f in made:                                                                    # seem to takes every professor, which has scope over it, and then the complement
             out.append(('word', min(made[f][1])))
+        if words[head(f)][2].get('uses'):                                                # shout to uses the subject, so the function can be closed around it, below every professor
+            out.append(('around', frozenset({head(f)})))
         out.append(('word', head(f)))
         down(a)
     down(frozenset(range(len(words))))
@@ -128,7 +130,8 @@ def readings(words, strict=False):
             out.add((' '.join(d['over'] for _, d in over() if 'over' in d), '-'))
             continue
         pronoun, has, f = what(z)['noun']
-        first = next(k for k, (kind, i) in enumerate(steps) if kind == 'word' and what(i).get('uses'))
+        object_of = next((min(f) for f, a, _ in structure if a == {z} and words[z][1] == 'o'), None)                         # an object is used by its own verb, and a subject by every word that does not pass it on
+        first = next(k for k, (kind, i) in enumerate(steps) if kind == 'word' and (i == object_of if object_of is not None else what(i).get('uses')))
         used = max(z, steps[first][1])
         points = [k for k, (kind, x) in enumerate(steps) if kind == 'around' and k < first and max(x) >= z]                 # in time
         for seen in points:
