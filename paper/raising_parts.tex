@@ -1,0 +1,803 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,array,booktabs,gb4e}
+\noautomath
+\makeatletter\let\reset@font\normalfont\makeatother                                     % gb4e empties it, and then a page number can be in italics
+\usepackage[margin=2.7cm]{geometry}
+\usepackage[round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=black,urlcolor=blue!60!black]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\wants}{\multimap}
+\newcommand{\word}[1]{\emph{#1}}
+\newcommand{\dom}{\Box}
+\newcommand{\gap}{\ifdim\lastskip>0pt\unskip~\fi\underline{\hspace{.6em}}} % never at the beginning of a line
+\newcommand{\script}[1]{\href{https://github.com/OllieNilsen/universal-20/blob/main/python/\detokenize{#1}}{\texttt{\detokenize{#1}}}}
+\usepackage{tikz}
+\usepackage{needspace}
+\widowpenalty=10000 \clubpenalty=10000
+\renewcommand{\trans}{\par\nopagebreak\vskip.17\baselineskip} % the translation is on the same page as its example
+% What is lacking, as bars above the words. \heard{place}{word}; \lack{level}{first word}{last word}{what is lacking}; \wrong{level}{place} for a word that is not part of it.
+\newcommand{\heard}[2]{\node[font=\small,anchor=base] at (#1,0) {\emph{#2}};}
+\newcommand{\lack}[4]{\draw[fill=black!8,rounded corners=2pt] (#2-.46,.02+.5*#1) rectangle (#3+.46,.42+.5*#1); \node[font=\scriptsize] at ({(#2+#3)/2},.215+.5*#1) {#4};}
+\newcommand{\wrong}[2]{\node[font=\normalsize] at (#2,.215+.5*#1) {$\boldsymbol{\times}$};}
+% a part as a bar over its words, a line where it has a hole, and the name of a row: \piece{row}{from}{to}
+\newcommand{\piece}[3]{\fill[black!35,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
+\newcommand{\hole}[3]{\draw[black!60,line width=.7pt,densely dotted] (#2-.58,.16+.46*#1) -- (#3+.58,.16+.46*#1);}
+% a domain as a shaded band behind its parts, drawn first: \band{highest row}{from}{to}
+\newcommand{\band}[3]{\fill[cyan!18,rounded corners=2pt] (#2-.49,-.2) rectangle (#3+.49,.37+.46*#1);}
+\newcommand{\row}[2]{\node[font=\footnotesize,anchor=east] at (.35,.16+.46*#1) {#2};}
+\newcommand{\under}[3]{\node[font=\footnotesize,anchor=base] at (#1,0) {\emph{#2}\vphantom{g}}; \node[font=\scriptsize,anchor=base] at (#1,-.38) {#3};}
+\newcommand{\stray}[2]{\node[font=\normalsize,inner sep=.5pt] at (#2,.16+.46*#1) {$\boldsymbol{\times}$};}
+% what is shared is dark
+\newcommand{\common}[3]{\fill[blue!45!black,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
+\title{Lacking a Subject\\[4pt]\large Raising and reconstruction in parts and time}
+\author{Øystein Nilsen}
+\date{First draft, 1 January 2027. Computation and drafting by Claude (Anthropic).}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent The subject of a raising verb has never been anywhere else. This goes against half a century of research, and there are good arguments against it. I start from the eight strongest: expletives and idioms, case, floated quantifiers, low scope, trapped subjects, binding into the subject, Condition~C, and Romance dative reflexives. I then go through them one by one, on the assumption that a sentence consists of parts that are heard in time, and that some of these lack something. A raising verb takes a phrase that lacks a subject, and what the two of them make up lacks one as well. The subject is a part of the sentence, but it is not a part of anything in it that leaves out the raising verb. Nor is it shared, as phrases are in questions and relative clauses. The first three arguments only show that \word{seem} does not care about its subject. Low scope follows if indefinites are individuals that are picked out by choice functions \citep{reinhart1997}, and this also explains why other subjects do not have it. Trapped subjects, binding into the subject and Condition~C follow from when a noun is heard, when its phrase is used, and when the phrases around it are over, given that a name is redundant once its referent is in the context \citep{schlenker2005}. The dative reflexives show that types must say whether an argument is external, which is what one expects if binding theory is about predicates \citep{rr1993}. None of the eight arguments requires a lower position. What remains open is Condition~C in questions.
+\end{abstract}
+
+\section{Introduction}
+
+In \word{She seems angry at me}, \word{she} has never been anywhere else. It did not start out next to \word{angry}, it has not left anything behind there, and it is not interpreted there.
+
+This is not what most of us have been taught. \word{She} is an argument of \word{angry}, and not of \word{seem}, and the standard way of accounting for this is to say that it starts out as the subject of \word{angry} and moves from there to the subject position of \word{seem}. The clause then contains two positions for one and the same phrase. A great deal has been built on this assumption. Much of what we say about chains, traces and reconstruction depends on it. If it is wrong, one has to ask what else we have been wrong about.
+
+There are also good reasons to believe in it. Quantifiers can be stranded in the lower position, idioms are put together there, and the subject can be interpreted as if it had never left. It would therefore be natural to expect that the claim above fails sooner or later, when we come to the more difficult cases. In what follows, I go through these cases, and I have tried to leave out none of the arguments that seem strong to me.
+
+In \citet{nilsen2026base}, I derive base word orders from a small set of axioms about parts and time. A sentence consists of things that are heard one word at a time, some of them lack something, and while something is lacking, whatever is heard is part of it. Nothing moves, but this may not say very much, since base orders are by definition what there is before anything has moved. In \citet{nilsen2026parts}, I therefore turn to questions, relative clauses and Right Node Raising, and propose that what is called movement there is sharing. In \word{papers that Bob rejected}, \word{papers} is part of two things, and neither of these is part of the other.
+
+One would expect raising to be a further case of this. \word{She} would then be a part both of something with \word{angry} in it and of something with \word{seem} in it, and the claim that I started out with would be a matter of terminology. I will argue that this is not so. \word{She} is taken once, and the smallest thing that it is a part of, other than itself, is the whole sentence. If this is right, raising has little in common with A-bar-movement, and the arguments for a lower position must show something else. The question is what.
+
+It is important to be clear about what the claim is. There are raising verbs. What is at issue is whether their subject has been somewhere else. Moreover, I do not claim that the facts below are incompatible with movement. The claim is that raising rests on a small number of arguments, that each of these can be answered without it, and that in some cases, the answer explains something that movement does not. I am not the first to suggest this. In particular, \citet{jacobson1990} analyses raising as function composition, and what I say about raising verbs is closely related to this.
+
+The paper is organized as follows. In section~\ref{sec:case}, I list the strongest arguments in favour of raising. Section~\ref{sec:system} presents the axioms and says what raising is in terms of parts. After that, the arguments are taken one at a time, roughly in order of difficulty. The first three are easy to answer (section~\ref{sec:easy}). The next three are not (section~\ref{sec:recon}). For the last two, we need the theory of reflexivity in \citet{rr1993}, which is introduced in section~\ref{sec:refl}. Section~\ref{sec:c} is about Condition~C, and section~\ref{sec:si} about dative reflexives. Section~\ref{sec:conclusion} lists what has been assumed. The structures and the readings have been checked by programs, which are listed in appendix~\ref{app:programs}.
+
+\section{The case for raising}
+\label{sec:case}
+
+In this section, I put the case for raising as strongly as I can. Objections are left for later.
+
+\begin{enumerate}
+\item \emph{Expletives and idioms.} In \word{The cat is likely to be out of the bag}, the cat need not be an animal. An idiom has to be put together somewhere, and \word{the cat} and \word{out of the bag} are only together in the lower clause. The same goes for \word{there}, which needs its \word{be}. Control verbs do not allow either, and this is because their subject has never been below.
+\item \emph{Case.} \word{She} has its role from \word{angry} and its case from the finite verb. These are two positions, and \word{she} has to have been in both.
+\item \emph{Floated quantifiers.} In \word{The girls seem all to like chocolate}, the subject has left something behind. The lower position is thus not only inferred, but can be heard \citep{sportiche1988}.
+\item \emph{Low scope.} \word{Someone from New York is likely to win the lottery} can be true although nobody in particular is likely to win. The subject is then interpreted in the lower clause, and so it must have been there \citep{may1977}.
+\item \emph{Trapped subjects.} There is no low scope in \word{How likely to win the lottery is someone from New York?} The lower position has been moved along with \word{likely}, and the subject no longer c-commands it. If low scope were just something that \word{likely} allows, it should not matter where \word{likely} is. So low scope depends on a relation between two positions, and this is what movement is (Barss 1986).
+\item \emph{Binding into the subject.} In \word{Someone from his class seems to every professor to be a genius}, the professors can bind \word{his}, although \word{his} is higher and comes first. With \word{shout} instead of \word{seem}, they cannot. The difference is that there is a lower position in the one case and not in the other \citep{fox1999}.
+\item \emph{Condition~C.} Someone might suggest that low scope is only a matter of meaning. But in \word{A student of David's seems to him to be at the party}, the subject cannot have low scope if \word{him} is David. This is precisely what Condition~C would do if the name were literally below the pronoun. So it is not just the meaning that is in the lower clause, but the noun phrase itself \citep{fox1999}.
+\item \emph{Dative reflexives.} Italian \word{si} is excluded in raising sentences and in passives. It is thus sensitive to whether the subject is derived, and the explanation is that it separates the trace from its antecedent \citep{rizzi1986}.
+\end{enumerate}
+
+The arguments are independent of one another, they come from different corners of the grammar, and they all point to the same place. Even if one or two of them should be lost, the others would be more than enough.
+
+\section{Raising in terms of parts}
+\label{sec:system}
+
+\subsection{Parts and time}
+
+The axioms are those of \citet{nilsen2026base}, and nothing will be added to them. This section repeats what we need.
+
+A sentence consists of \emph{things}. A word is a thing, and so are phrases and the sentence itself, and a thing is given by its words. Some things lack something. If $A$ and $B$ are types, $A\wants B$ is the type of something that lacks an $A$, and that makes a $B$ together with it. Things that lack something are called \emph{functors}, and all others are \emph{complete}. The type does not say on which side the $A$ is found. If a functor $f$ of type $A\wants B$ and something, $a$, of type $A$ make up a thing of type $B$, $f$ \emph{takes} $a$. Something has been \emph{heard} when all of its words have been heard, and it has been \emph{taken} when what takes it has been heard as well. In addition, some phrases are \emph{domains}, which are unbroken strings. I will take noun phrases to be domains, and in the following, I write them as if they were single words.
+
+A string is a sentence if there are things in it that satisfy the axioms in table~\ref{tab:axioms}, where the whole string has the type of a sentence.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}rlp{10.6cm}@{}}
+\toprule
+1 & Parts & \emph{Part of} is reflexive, transitive and antisymmetric.\\
+2 & Connection & \emph{Connected} is reflexive and symmetric, and what is connected to a part is connected to the whole.\\
+\midrule
+3 & Words & Things consist of words, and words are heard one at a time.\\
+4 & Whole & Everything is part of one whole.\\
+5 & Taking & Anything larger than a word consists of something and what it lacks.\\
+6 & No sharing & Things share parts only if one is part of the other.\\
+7 & Time & If something has been heard, still lacks something, and has not been taken itself, the next word is part of what it lacks.\\
+8 & Domains & Domains are self-connected.\\
+\bottomrule
+\end{tabular}
+\caption{The axioms}
+\label{tab:axioms}
+\end{table}
+
+Axioms 3 to 6 say that a sentence has the structure of a tree, in which everything that is larger than a word consists of a functor and what it takes. Order is the business of the last two. Axioms 4, 7 and 8 are instances of one and the same principle:
+
+\begin{exe}
+\ex\label{ex:principle} While something is lacking, whatever is heard is part of it. \hfill\citep{nilsen2026base}
+\end{exe}
+
+Most of the work below is done by axiom 7, which is about functors that have been heard. There are two cases. If the functor takes something that has not been heard yet, everything that comes next is part of this, until all of it has been heard. But a functor can also be taken itself. Something of type $(x\wants a)\wants b$ takes a thing that lacks an $x$, and takes it as it is. No $x$ is ever supplied. As there is nothing in the sentence that the functor lacks, no word can be part of it, and hence, nothing can be heard between the functor and what takes it. In other words, what takes a functor must have been heard already when the functor is finished.
+
+Of things that are complete, axiom 7 says nothing. They can be taken at once, or at any later point. So a functor cannot wait, and what is complete can. This is what gives us the orders of Universal~20, and it will be just as important for the interpretation of subjects.
+
+\subsection{Raising verbs}
+
+Let $s$ be the type of a subject and $t$ that of a clause. A verb phrase then has the type $s\wants t$. It is something that lacks a subject, and that makes up a clause together with it. The types are these:
+
+\begin{exe}
+\ex\label{ex:types}
+\begin{xlist}
+\ex \word{she}: $s$
+\ex \word{win}: $s\wants t$
+\ex \word{seem}: $(s\wants t)\wants(s\wants t)$
+\end{xlist}
+\end{exe}
+
+What \word{seem} lacks is something that lacks a subject itself. It takes \word{win}, and it takes it as it is. What the two of them make up is another thing that lacks a subject, and this takes \word{she}. Figure~\ref{fig:seem} shows the parts of \word{She seems to win}, where \word{to} is left out. Each thing has a bar over its words. The other two strings in the figure will be discussed below.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.24cm]
+\row{2}{the whole}\row{1}{\word{seem} and \word{win}}
+\begin{scope}
+\heard{1}{she}\heard{2}{seem}\heard{3}{win}
+\piece{2}{1}{3}\piece{1}{2}{3}
+\end{scope}
+\begin{scope}[shift={(3.7,0)}]
+\heard{1}{seem}\heard{2}{she}\heard{3}{win}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\stray{1}{2}\piece{1}{3}{3}
+\end{scope}
+\begin{scope}[shift={(7.4,0)}]
+\heard{1}{win}\heard{2}{she}\heard{3}{seem}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\stray{1}{2}\piece{1}{3}{3}
+\end{scope}
+\end{tikzpicture}
+\caption{The parts of \word{she seem win}, \word{seem she win} and \word{win she seem}. The cross marks a word that is heard while something is lacking, and that is not part of it. In the second string, this is the complement of \word{seem}. In the third one, it is a subject for \word{win}, which \word{win} does not get.}
+\label{fig:seem}
+\end{figure}
+
+Apart from the words themselves, there are only two things in \word{She seems to win}: \word{seem} together with \word{win}, and the whole. \word{She} is part of the second and not of the first. In particular, there is nothing that consists of \word{she} and \word{win}. This is not a peculiarity of the example:
+
+\begin{proposition}\label{prop:one}
+Let $z$ be taken by $f$. Anything that shares a word with $z$, and is not a part of $z$, has both $z$ and all of $f$ as parts.
+\end{proposition}
+
+\begin{proof}
+Let $x$ share a word with $z$ without being a part of it. By axiom 6, $z$ is then part of $x$, and $x$ is larger. Let $y$ be what $f$ and $z$ make up. It shares $z$ with $x$, so one of $x$ and $y$ is part of the other. If $y$ is part of $x$, we are done. Suppose instead that $x$ is part of $y$, and not all of it. Since $x$ is larger than $z$, it shares a word with $f$. So $x$ is part of $f$, or $f$ is part of $x$. In the first case, $z$ is part of $f$, and in the second case, $x$ is all of $y$. Neither is possible, since $f$ and $z$ do not share anything.
+\end{proof}
+
+The subject of \word{seem} is taken by something that \word{seem} is part of. Hence, whatever the subject is a part of, other than itself, has \word{seem} in it, and this is what I mean by saying that it has never been anywhere else. If there is more than one raising verb, the same goes for all of them.
+
+So what connects \word{she} to \word{win}? It is that \word{win} lacks a subject, and that \word{seem} does nothing about it. \word{Seem} takes something that lacks a subject and makes up something that lacks a subject. I will say that it \emph{passes on} what is lacking. What is passed on is a lack, and not a phrase. This is the property that auxiliaries and restructuring verbs have with respect to objects and clitics. The meaning is what one would expect. If $p$ is the meaning of the complement, that of \word{seem} with its complement is $\lambda x.\,\textrm{seem}(p(x))$. A control verb can have the same type, but there the meaning is $\lambda x.\,\textrm{try}(x,p(x))$. The difference between the two is thus that \word{try} makes use of its subject, while \word{seem} only hands it on.
+
+This gives us two relations that are easily confused. The subject is \emph{taken} by \word{seem to win}, and it is \emph{used} by \word{win}. I will say that a word uses a phrase if the phrase is one of the things that its meaning applies to. In \word{She wins}, the two coincide. In \word{She seems to win}, they do not, and it is tempting to conclude that \word{she} must have been taken by \word{win} at some point. But to be used by something is not to be part of it.
+
+More generally, let $c$ be anything that can be lacking. A raising verb then has the type in \eqref{ex:schema}, for every $c$, and since it does nothing to $c$, there is no reason why it should be restricted to one of them:
+
+\begin{exe}
+\ex\label{ex:schema} $(c\wants t)\wants(c\wants t)$
+\end{exe}
+
+It should be mentioned what this says about word order. Of the six orders of \word{she}, \word{seem} and \word{win}, only two are possible: \word{she seem win} and \word{seem win she}. In \word{seem she win}, what \word{seem} lacks has not been heard when \word{she} comes, and \word{she} is not part of it. In \word{win she seem}, \word{win} has been heard, and it still lacks a subject. Since \word{seem} is going to take it as it is, nothing should have come in between. In \word{win seem she}, \word{seem} itself is such a word, and the same goes for \word{she win seem}, where \word{win} is finished before \word{seem} has been heard. That the subject comes first in English and last in some other languages has to be stated. The axioms only say what is possible.
+
+That a subject can wait is also a fact about words. Objects are different in many languages. If an object were complete, it could be separated from a verb that follows it, and Icelandic does not allow a definite object to precede a participle \citep{svenonius2000}. In such a language, an object has to lack something as well, and what lacks something cannot wait. I do not take this to be universal. A language may have objects that are complete, and the types only say which kind of language it is. But it may not be an accident that English and Icelandic are as they are. A subject is heard before its verb, so a learner has to assume that it is complete, or that what follows is what it lacks. An object is heard when the verb lacks it, and there is nothing to suggest that it could have waited. If this is right, we expect to find objects that can wait mainly in languages where they precede the verb. I leave this as a suggestion.
+
+\subsection{Not a shared part}
+\label{sec:notshared}
+
+Proposition~\ref{prop:one} depends on axiom 6, according to which things share parts only if one is part of the other. In \citet{nilsen2026parts}, I argue that this axiom is too strong. In a relative clause like \word{papers that Bob rejected}, the papers are what \word{rejected} lacks, but they are also what the relative clause modifies. \word{Papers} is taken by \word{that}, and \word{that} then lacks a clause which has \word{papers} in it, as a part that is shared. This is what corresponds to movement there. So one has to ask whether raising could be the same. \word{Seem} would first take \word{she}, and then lack a clause with \word{she} in it, and \word{win} would take \word{she} as well. There would then be something that consists of \word{she} and \word{win}, as figure~\ref{fig:shared} shows. It would be the lower clause, and \word{she} would be its subject.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.45cm]
+\row{3}{the whole}\row{2}{\word{seem} and \word{win}}
+\begin{scope}
+\heard{1}{she}\heard{2}{seem}\heard{3}{win}
+\piece{3}{1}{3}\piece{2}{2}{3}
+\end{scope}
+\begin{scope}[shift={(5.9,0)}]
+\row{3}{the whole}\row{2}{\word{seem} and \word{she}}\row{1}{\word{win} and \word{she}}
+\heard{1}{she}\heard{2}{seem}\heard{3}{win}
+\piece{3}{1}{3}\piece{2}{1}{2}\piece{1}{1}{1}\hole{1}{2}{2}\piece{1}{3}{3}
+\foreach \i in {1,2,3} {\common{\i}{1}{1}}
+\end{scope}
+\end{tikzpicture}
+\caption{Raising as it is assumed here, to the left, and as it would be if the subject were shared, to the right. What is shared is dark.}
+\label{fig:shared}
+\end{figure}
+
+This is a possible analysis, and the axioms in \citet{nilsen2026parts} allow for it. It is also as close as one can get to a copy in a lower position. But it makes a prediction. What has been taken by something that still lacks a clause can be taken again inside this clause, and there is no reason why this should only happen once. That is how parasitic gaps arise there. In (\ref{ex:pg}a), \word{papers} is taken three times. If the subject of a passive or a raising verb were shared in the same way, it should be able to fill a second gap too. But passives and raising are reported not to license parasitic gaps \citep[11--14]{engdahl1983}, as in (\ref{ex:pg}b):
+
+\begin{exe}
+\ex\label{ex:pg}
+\begin{xlist}
+\ex[]{papers that Bob rejected \gap{} without reading \gap{} \hfill\citep[2]{msw2020}}
+\ex[*]{The papers were rejected by Bob without reading \gap{}.}
+\end{xlist}
+\end{exe}
+
+If the subject is taken once, there is nothing more to say. \word{Were rejected} lacks a subject, and when it has got it, it does not lack anything in which \word{the papers} could be taken again. The adjunct has a gap of its own, and nothing that fills it.\footnote{Subjects are often said not to license gaps in adjuncts that they c-command, and someone who explains (\ref{ex:pg}b) in this way does not need the difference between being shared and being taken once. But if raising were sharing, this would have to be added here.}
+
+A theory with movement has to distinguish between two kinds of it, and to say why only one of them licenses parasitic gaps. Here, they are two different things to begin with. In the one case, a phrase is part of two things. In the other case, a phrase is part of one, and something else lacks it.
+
+\subsection{The size of the complement}
+\label{sec:size}
+
+If raising verbs simply pass on what is lacking, one may ask why this should stop at an infinitive. A subject cannot be raised out of a finite clause with \word{that}:
+
+\begin{exe}
+\ex[*]{\label{ex:hyper} She seems that wins.}
+\end{exe}
+
+In terms of movement, \eqref{ex:hyper} is improper. \citet{williams2003} proposes that it follows from the way in which clauses are built up. A clause is built in levels, and by the Level Embedding Conjecture, a clause can only be embedded when the clause above it has been built up to the same level. A \word{that}-clause is embedded late, and by then, the subject position of the higher clause is already in place. More generally, what comes out of a clause can only go to a position that is at least as high as that clause is big.
+
+Our types have to say something about this as well. So far, $t$ has stood for clauses of all sizes. Suppose instead that a verb phrase lacks a subject and makes up a $t_0$ with it, and that there are words that take it to $t_1$, $t_2$ and $t_3$: \word{to}, the ending of the finite verb, and \word{that}. In a simple clause, the subject is taken when the clause has size $t_2$ at the latest. The words below this point see a phrase that lacks a subject, and have to pass this on. \word{That} is above it. In a simple clause, it never sees a phrase that lacks a subject, and hence, there is nothing that would lead a learner to assume that it can pass one on:
+
+\begin{exe}
+\ex\label{ex:levels}
+\begin{xlist}
+\ex finite ending: $(s\wants t_1)\wants(s\wants t_2)$
+\ex \word{that}: $t_2\wants t_3$
+\ex \word{seem}: $(s\wants t_1)\wants(s\wants t_0)$
+\end{xlist}
+\end{exe}
+
+It then follows that no phrase of the size $t_3$ lacks a subject. Even if there were a \word{seem} that lacked one, there would be nothing for it to take, and \eqref{ex:hyper} is excluded. This is Williams's generalization for subjects, and nothing has been said about when clauses are embedded, or about what raising verbs can take. The same reasoning applies if something other than a subject is lacking. If it is taken higher up, more words will pass it on, and it can come out of bigger clauses. This is only meant for what is passed on, and not for what is shared, as in questions and topics.
+
+This does not exclude raising out of a finite clause without \word{that}, \word{*She seems wins}. Its size is $t_2$, and the subject position is as high as that. In English, this has to be excluded by what \word{seem} takes.
+
+\subsection{Raising out of finite clauses}
+\label{sec:finite}
+
+\eqref{ex:levels} is about words, and there could be a language with a word like \word{that} which does pass on a subject. There are such languages. (\ref{ex:vaca}) is from Brazilian Portuguese, where the subject belongs to an idiom, and (\ref{ex:mbo}) is from Lubukusu:
+
+\begin{exe}
+\ex\label{ex:vaca}
+\gll A vaca parece que foi pro brejo.\\
+the cow seems that went to.the swamp\\
+\trans `It seems that things went bad.' \hfill\citep{mn2010}
+\ex\label{ex:mbo}
+\begin{xlist}
+\ex[]{\gll Mikaeli a-lolekhana mbo a-si-kona.\\
+Michael \textsc{sa}-seem that \textsc{sa}-still-sleep\\
+\trans `Michael seems to be still sleeping.'}
+\ex[*]{\gll Mikaeli a-lolekhana a-li a-si-kona.\\
+Michael \textsc{sa}-seem \textsc{agr}-that \textsc{sa}-still-sleep\\
+\trans \hfill\citep{cd2013}}
+\end{xlist}
+\end{exe}
+
+If the ban on improper movement is a universal, these sentences are a problem, and they are usually dealt with by saying that some clauses are not phases, or cease to be (see \citealt{leeyip2021} for an overview). Here, what differs is the types of single words, and this seems to be the right place for it. In Lubukusu, \word{mbo} passes on a subject, and \word{-li} does not. In the closely related Lusaamia, as in Shona, the subject can only be raised if there is no complementizer \citep{cd2013,dmh2023}. In Cantonese, the subject can be raised across the complementizer \word{waa}, but only with some of the verbs that take such clauses \citep{leeyip2021}. The complementizer is the same, and so it must be the verbs that differ in what they take.
+
+Two other facts are puzzling if raising is something that a subject has to do, because it does not get case where it is. In Logoori and Zulu, a subject can be raised out of a finite clause, but not out of an infinitive, and it can also stay where it is \citep{dmh2023}. Here, nothing forces a subject to raise. \word{Seem} takes a clause that lacks a subject, or one that does not, and what size it has is a matter of selection.
+
+It remains to be said how a child can learn that \word{que} or \word{mbo} passes on a subject, when simple clauses do not show it. Martins and Nunes suggest that raising out of finite clauses came into Brazilian Portuguese when children no longer took their language to have null subjects of the Romance type, but still heard embedded finite clauses without a subject \citep[see][]{mn2010}. In present terms, such clauses are evidence that something can be lacking below \word{que}. English does not have them. If this is on the right track, raising across a complementizer should be found in languages where embedded finite clauses can lack an overt subject. A connection of this kind has been proposed by Ura (1994). It only goes one way. Tamil has null subjects and is reported not to have raising of this kind, and this is as expected, since evidence that something is possible does not mean that every verb makes use of it.
+
+In what follows, I leave out the levels and write $t$ for all clauses.
+
+\subsection{What can be lacking}
+
+What has been said is all that is needed for the first three arguments. It leaves us with the question of what can be lacking. An individual can, and so can \word{there}. As we will see in section~\ref{sec:recon}, there may be no need for quantifiers to be on this list.
+
+\section{The first three}
+\label{sec:easy}
+
+\subsection{Expletives and idioms (argument 1)}
+
+The oldest argument is that the subject of a raising verb can be something that only makes sense together with the lower predicate:
+
+\begin{exe}
+\ex\label{ex:there}
+\begin{xlist}
+\ex There is certain to be an argument over that. \hfill\citep{partee1971}
+\ex The cat is quite likely to be out of the bag. \hfill\citep{lasnik2019}
+\end{xlist}
+\end{exe}
+
+If \word{there} has to be licensed by \word{be}, and if \word{the cat} is part of an idiom, then they must have been together at some point, or so the argument goes. But all that is needed is that the higher predicate preserves the information about what the lower one lacks. If \word{to be an argument over that} lacks a \word{there}, then so does \word{certain to be an argument over that}, by \eqref{ex:schema}. The same goes for idioms, if a part of an idiom has a type of its own. A control verb does not allow this, since it has a use for its subject, and expletives and idiom parts are not things that can try. Hence, the contrast between raising and control is derived, and it is derived from what the two kinds of verbs mean.
+
+\subsection{Case (argument 2)}
+
+In \word{She seems angry at me}, \word{she} has nominative case, which goes with the finite verb, and a role that comes from \word{angry}. This is a problem if a role and a case have to be assigned in a position, and if the two positions are not the same. Here, there are no positions, and the problem does not arise. \word{Angry at me} lacks a subject, and so does \word{seems angry at me}. The latter takes \word{she}, which has been heard already, and \word{angry at me} uses it. I have nothing to say about case as such, but if it is written on what is lacking, a finite verb can say that what it lacks is nominative.
+
+\subsection{Floated quantifiers (argument 3)}
+
+\citet{sportiche1988} proposes that floated quantifiers are left behind by movement. If so, they show us where the subject has been:
+
+\begin{exe}
+\ex\label{ex:float} The girls seem all to like chocolate. \hfill(from \citealt{johnson})
+\end{exe}
+
+There is a well-known alternative, on which \word{all} is an adverb that distributes what it takes over the subject (see \citealt{johnson} for discussion). In the present terms, \word{all} takes a phrase that lacks a subject and makes up another one, $(s\wants t)\wants(s\wants t)$. Hence, it can stand before any phrase that lacks a subject, and \word{to like chocolate} is one of these. That it appears where the subject is supposed to have been is thus no coincidence. These are simply the places where a subject is still lacking.
+
+This leads to a further consequence. As Johnson notes, the movement account has a problem with \eqref{ex:praised}, since the passive subject should be able to leave its quantifier behind in the object position:
+
+\begin{exe}
+\ex[*]{\label{ex:praised} The kids were praised all.}
+\end{exe}
+
+In our case, it is excluded by axiom 7. When \word{praised} has been heard, it lacks a subject. If \word{all} is going to take it, it will not get one, so nothing can come next, and \word{all} comes next. \word{All} would have had to be heard before. The only way for \word{all} to follow is for the verb phrase to lack it. English verb phrases can presumably lack some adverbs, since these can follow them, so it has to be stated that \word{all} is not one of them. According to Johnson, French \word{tous} can be final in \word{Les enfants ont vu ce film tous}, so languages differ in this respect.
+
+What is heard in the lower clause is therefore an adverb, and not something that the subject has left behind.
+
+One can accept all of this and still believe in raising. The arguments that remain are of another kind. They are about meaning and binding, and they do not merely say that the subject has been in the lower position. Most of them say that it is interpreted there.
+
+\section{Reconstruction}
+\label{sec:recon}
+
+\subsection{Low scope (argument 4)}
+
+\citet{may1977} observes that raised subjects can be ambiguous. The following example is from \citet{fox1999}:
+
+\begin{exe}
+\ex\label{ex:lottery} Someone from New York is very likely to win the lottery.
+\end{exe}
+
+On one reading, there is a particular person who is likely to win, say because they have bought a lot of tickets. On the other, it is merely likely that the winner will be a New Yorker. May derives the second reading by lowering the subject into the lower clause. In more recent work, it is attributed to the interpretation of a lower copy. An alternative, which has been known as semantic reconstruction since \citet{cresti1995} and \citet{rullmann1995}, is that the trace can stand for a quantifier and not just for an individual.
+
+The latter has a counterpart here. By \eqref{ex:schema}, anything can be passed on, and hence also a quantifier. If \word{win} can lack something of type $(s\wants t)\wants t$, and \word{likely} passes it on, the subject takes scope where it is used. But this comes at a cost. The subject has to take a phrase that lacks a quantifier, and has to have a second type for this purpose, namely $(((s\wants t)\wants t)\wants t)\wants t$. The verb needs a second type as well. And if there are two raising verbs, as in \eqref{ex:three}, where Fox reports that the subject can also have scope between them, one of them has to turn a lacking individual into a lacking quantifier, which is not an instance of \eqref{ex:schema}:
+
+\begin{exe}
+\ex\label{ex:three} Someone from New York seems to be very likely to win the lottery. \hfill\citep{fox1999}
+\end{exe}
+
+There is another way of looking at it. All of this follows from the assumption that \word{someone from New York} is a quantifier. \citet{reinhart1997} argues, on quite different grounds, that it does not have to be. Indefinites can have scope outside of islands, as in \eqref{ex:island}, which can mean that there is a particular philosopher whose presence would offend Max. If scope is due to movement, this is unexpected.
+
+\begin{exe}
+\ex\label{ex:island} If we invite some philosopher, Max will be offended. \hfill\citep{reinhart1997}
+\end{exe}
+
+Reinhart's proposal is that an indefinite can denote an individual, which is picked out by a function. A \emph{choice function} takes a set and gives one of its members. \word{Some philosopher} is then $f(\textrm{philosopher})$, and what has scope is not the noun phrase, but the statement that there is such a function. The latter can be made at any point:
+
+\begin{exe}
+\ex\label{ex:cf}
+\begin{xlist}
+\ex $\exists f\,[\,\textrm{invite}(\textrm{we},f(\textrm{philosopher}))\rightarrow\textrm{offended}(\textrm{Max})\,]$
+\ex $[\,\exists f\,\textrm{invite}(\textrm{we},f(\textrm{philosopher}))\,]\rightarrow\textrm{offended}(\textrm{Max})$
+\end{xlist}
+\end{exe}
+
+Reinhart introduced choice functions so that an indefinite could have wide scope without moving up. But they also allow it to have narrow scope without moving down, and this is what we need. If \word{someone from New York} is an individual, it simply has the type $s$, like \word{she}. It is then complete, the parts are those of figure~\ref{fig:seem}, and the readings of \eqref{ex:lottery} only differ in where the function is closed, i.e.\ where it is said to exist:
+
+\begin{exe}
+\ex\label{ex:low}
+\begin{xlist}
+\ex $\exists f\,\textrm{likely}(\textrm{win}(f(\textrm{person from New York})))$
+\ex $\textrm{likely}(\exists f\,\textrm{win}(f(\textrm{person from New York})))$
+\end{xlist}
+\end{exe}
+
+In \eqref{ex:three}, there are three places to close it, and hence three readings. Nothing has to be added.
+
+Closure is a matter of meaning. It does not give us a new thing, nor does it change what something lacks, so the axioms have nothing to say about it. But we have to say where it applies. For Reinhart, it can apply anywhere. I will assume that this comes down to two cases:
+
+\begin{exe}
+\ex\label{ex:closure} The function can be closed
+\begin{xlist}
+\ex around a phrase that lacks at most a subject, or
+\ex by a verb, if the verb uses the indefinite.
+\end{xlist}
+\end{exe}
+
+By (\ref{ex:closure}a), \word{likely} can close what it takes, and so can the sentence as a whole. (\ref{ex:closure}b) is needed for the lowest scope. In \word{At least one soldier seems to Napoleon to be likely to die in every battle}, the soldiers can vary with the battles \citep[adapted from][]{fox1999}, and then the function has to be closed inside the scope of \word{every battle}. Notice that (\ref{ex:closure}b) does not apply to \word{seem} and \word{likely}, since they do not use their subject. This will be important below.
+
+\subsection{What does not reconstruct}
+
+If raising always leaves a copy, one expects every subject to have a low reading. This is not what we find. \citet{partee1971} points out that the sentences in \eqref{ex:partee} are ``sharply nonsynonymous'':
+
+\begin{exe}
+\ex\label{ex:partee}
+\begin{xlist}
+\ex Nobody is certain to pass the test.
+\ex It is certain that nobody will pass the test.
+\end{xlist}
+\end{exe}
+
+\citet{lasnik1998,lasnik2019} shows that this is quite general. \word{Every coin is 3\% likely to land heads} cannot mean that it is 3\% likely that every coin will do so, although this would be far more plausible. According to Lasnik, low scope is blocked with basically everything except indefinites. \citet{chomsky1995} draws the conclusion that A-chains do not reconstruct, since \word{Everyone seems not to be there yet} lacks the reading where negation has scope over the subject.
+
+For an account in terms of copies, the question is why the lower copy can only be interpreted in some cases. The same question arises if a quantifier can be passed on. But if low scope comes from choice functions, it is what we expect. \word{Every coin} and \word{nobody} are not individuals. They cannot be paraphrased by choosing a member of a set, and so there is no function to close. They are quantifiers, and as such, they have scope over what they take. A quantifier has the type $(s\wants t)\wants t$. It lacks something that lacks a subject. Axiom 7 then tells us how much it has scope over:\footnote{This is about quantifiers that take their predicate. A quantified object or experiencer is taken by its verb as it is, see section~\ref{sec:refl}. It has scope over the verb, and over what the two of them go on to take.}
+
+\begin{proposition}\label{prop:scope}
+If a quantifier comes first, every word from there to the last word of what it takes is in its scope.
+\end{proposition}
+
+\begin{proof}
+When the quantifier has been heard, it lacks something, and it has not been taken, since it is going to take something itself. By axiom 7, the next word is part of what it lacks, and this holds after every word, until all of it has been heard.
+\end{proof}
+
+In \word{Every coin is likely to land heads}, \word{land heads} has to be part of what the quantifier takes, and \word{likely} comes before it. So \word{likely} is in the scope of \word{every coin}. It does not help to give \word{likely} another type, such as $t\wants t$. It would then have to take a clause that consists of \word{every coin} and \word{land heads}, but the quantifier still lacks something when \word{likely} is heard, and \word{likely} is not part of it. As long as quantifiers have their simple type, and come first, there is no way for them to have low scope.
+
+This is not something that has to be added in order to account for scope. It is \eqref{ex:principle}, which was needed for the order of words. To have low scope, a subject has to wait, and what lacks something cannot wait. A quantifier lacks something. An indefinite does not.
+
+In other words, Lasnik's generalization and the freedom of indefinites with respect to islands are two sides of the same coin. Indefinites can be interpreted lower than where they are heard, and higher as well, because they are not what has scope. So it is not only that the fourth argument has an answer. Movement also leads us to expect more than we find. If there were a lower copy, \word{every coin} should have been able to return to it, and if Lasnik is right, it does not.
+
+This leaves the possibility that only indefinites move back, for whatever reason. What we need, then, is something that shows the lower position itself, and not just what an indefinite can mean.
+
+This is not entirely without problems. In Reinhart's view, the relevant class consists of indefinites without a modifier, like \word{some}, \word{three} and \word{many}. \word{At least three} is a quantifier, and it does not scope out of islands. But \word{at least one soldier} can have low scope in Fox's example. If both observations are correct, being an individual is one thing, and being able to have scope outside of an island is another. One possibility is that \word{at least one} also gives an individual, but that its function has to be closed within the smallest finite clause. I leave this open.
+
+\subsection{Trapped subjects (argument 5)}
+\label{sec:trapped}
+
+Low scope disappears if the predicate is fronted without its subject. The following examples are discussed by \citet{ruys2011}, who attributes the observation to Barss (1986). (\ref{ex:trapped}b) is from Huang (1993):
+
+\begin{exe}
+\ex\label{ex:trapped}
+\begin{xlist}
+\ex How likely to address every rally is some politician?
+\ex See everyone, (I am sure) someone did.
+\end{xlist}
+\end{exe}
+
+(\ref{ex:trapped}a) can only be about a particular politician, and in (\ref{ex:trapped}b), \word{everyone} cannot have scope over \word{someone}. Barss' generalization is that a subject can only be interpreted in a position that it c-commands. This is an argument against saying that low scope is something that comes with \word{likely}.
+
+It should be noted, first, that the facts do not follow from movement alone. If the fronted phrase is a copy, there is another copy of it further down, and there, the lower position is c-commanded by the subject. If the lower copies can be interpreted, low scope should be possible after all. Sauerland and Elbourne (2002) therefore propose that low scope arises when the subject moves in the phonology, and that such movement comes too late to precede the fronting of the predicate. For accounts where low scope is a matter of meaning, Ruys points out that there is an even more basic problem. The fronted phrase contains a trace that nothing binds, and it is not clear how it can be interpreted in the first place.
+
+The latter problem does not arise here. \word{Likely to address every rally} is a phrase that lacks a subject, wherever it is. \word{How} takes such a phrase, and then something that lacks such a phrase, which is what \word{is some politician} is:
+
+\begin{exe}
+\ex\label{ex:how}
+\begin{xlist}
+\ex \word{how}: $(s\wants t)\wants(((s\wants t)\wants t)\wants t)$
+\ex \word{is}, before its subject: $s\wants((s\wants t)\wants t)$
+\end{xlist}
+\end{exe}
+
+\noindent With these types, (\ref{ex:trapped}a) satisfies the axioms. The type of \word{how} is only a stand-in, since questions are left out, and nothing in what follows depends on it. The question is why the function cannot be closed inside the fronted phrase. The types do not say anything about it, and neither does \eqref{ex:closure}. But consider what it would mean when words are heard one after the other. Closing a function around a phrase is a part of interpreting the phrase, and when \word{some politician} is heard, the fronted phrase is over. All of it has been heard, \word{how} has taken it, and \word{some politician} is not a part of it. At the time when the function should have been closed, there was no function to close. We can state this as follows:
+
+\begin{exe}
+\ex\label{ex:trap} A function can only be closed around a phrase if the indefinite is heard before the phrase is over.
+\end{exe}
+
+In \word{Some politician is likely to address every rally}, the indefinite is heard first, and \eqref{ex:trap} does not exclude anything. In \eqref{ex:trapped}, it leaves only the sentence as a whole, and hence, only high scope. So low scope does depend on a relation between the subject and the predicate, as the argument says. But the relation is one of time.
+
+The two ways of looking at it make different predictions. For Barss, what matters is c-command, and for \eqref{ex:trap}, it is order. They can be told apart in languages where the subject follows the whole predicate although no predicate has been fronted. What we need is a raising verb in such a language, and a minimal pair like the following, given here with English words:
+
+\begin{exe}
+\ex\label{ex:final}
+\begin{xlist}
+\ex seem win someone
+\ex seem win every child
+\end{xlist}
+\end{exe}
+
+There are two things to look for. The first is about scope. In (\ref{ex:final}a), the indefinite is heard when \word{seem win} is over. By \eqref{ex:trap}, it should only have high scope. If it can have low scope, \eqref{ex:trap} has to be given up in its present form.
+
+The second is about order. \word{Someone} is complete, and with the types in \eqref{ex:types}, (\ref{ex:final}a) satisfies the axioms. (\ref{ex:final}b) does not. \word{Every child} would have to take \word{seem win}, but when this has been heard, it still lacks a subject, and by axiom 7, what takes it must have been heard already. The order is only possible if the predicate has a further type, and lacks a quantifier. As we will see with \word{herself}, verbs may well have such types, so this is not excluded. But then it is a fact about the lexicon. We therefore expect languages where indefinites and pronouns can come last, whereas true quantifiers cannot, or where the latter are restricted in some other way. We do not expect the opposite.
+
+The cases to investigate are languages where the subject comes last. In Malagasy, subjects are often said to be definite, which would make it impossible to test (\ref{ex:final}a). But according to Keenan (2007), cardinal and universal noun phrases are found as subjects, and Paul, Giusti and Lebani (2022) argue that the article that subjects require is compatible with an indefinite reading. Tzotzil and Fijian are other candidates. In some related Mayan languages, indefinite subjects are restricted after the verb, so this has to be checked first. In all cases, one must also make sure that the order does not come from fronting the predicate, as has been proposed for several of these languages. If it does, Barss' generalization makes the same prediction as \eqref{ex:trap}, and only the point about quantifiers remains.
+
+\subsection{Binding into the subject (argument 6)}
+\label{sec:binding}
+
+The sixth argument is stronger, since it does not come from scope alone. \citet{fox1999} gives the following contrast:
+
+\begin{exe}
+\ex\label{ex:class}
+\begin{xlist}
+\ex[]{Someone from his$_1$ class seems to every professor$_1$ to be a genius.}
+\ex[??]{Someone from his$_1$ class shouted to every professor$_1$ to be careful.}
+\end{xlist}
+\end{exe}
+
+In both cases, the pronoun precedes the quantifier that binds it. If the subject of \word{seem} is interpreted below \word{every professor}, the contrast is accounted for. How can this be done without a lower position?
+
+\citet{sb2006} derive crossover effects from the order of evaluation. In the simplest version of this idea, a quantifier can only bind pronouns that are heard after it. This is natural in a system where words are heard one at a time, but (\ref{ex:class}a) shows that it cannot be right. Notice, however, that there are two points in time to consider: when a phrase is heard, and when it is used. Suppose that what matters is the latter, where a phrase has been used when both the phrase and the word that uses it have been heard:
+
+\begin{exe}
+\ex\label{ex:condition} A quantifier can only bind a pronoun if it is heard before the phrase with the pronoun is used.
+\end{exe}
+
+In (\ref{ex:class}a), \word{seem} does not use the subject. It only passes on that one is lacking. The subject is used by \word{be a genius}, which comes after \word{every professor}. In (\ref{ex:class}b), the subject is used by \word{shout}, which comes before. So the contrast follows. \word{Someone from his class praised everyone} is excluded for the same reason as (\ref{ex:class}b).
+
+Since the subject is an individual, the same goes for \eqref{ex:father}, where it is not an indefinite:
+
+\begin{exe}
+\ex\label{ex:father} His$_1$ father seems to every boy$_1$ to be a genius. \hfill\citep{fox1999}
+\end{exe}
+
+\word{His father} does not have scope, but it is an individual that depends on who \word{his} refers to. It is used by \word{be a genius}, and at that point, \word{every boy} has been heard. If what is lacking had to be a quantifier, and if this were restricted to indefinites, \eqref{ex:father} would be a problem.
+
+There is one more thing to consider. If a function can be closed anywhere, it can also be closed above something that binds into the noun phrase. \citet{schwarz2001}, who builds on \citet{chierchia2001}, shows that this gives wrong results:
+
+\begin{exe}
+\ex\label{ex:candidate} No candidate$_1$ submitted a paper he$_1$ had written. \hfill\citep{schwarz2001}
+\end{exe}
+
+If the function is closed above \word{no candidate}, \eqref{ex:candidate} says that there is a way of choosing papers such that no candidate submitted the paper that was chosen from their own. This is true if every candidate has a paper that was not submitted, and the sentence cannot mean this. Schwarz concludes that if choice functions are used here, closure has to be constrained, roughly as follows:
+
+\begin{exe}
+\ex\label{ex:integrity} Nothing can bind into an indefinite from between the function and the place where it is closed.
+\end{exe}
+
+This seems natural to me. In order to choose from a set, one has to know which set it is, and as long as \word{he} is open, one does not. But it has to be stated, and as Schwarz points out, it removes much of the difference between choice functions and quantifiers with free scope. What remains of the difference is, for our purposes, the type. An individual is something that a verb can lack, and that other verbs can pass on without knowing anything about scope. It should be added that \word{a certain} is different. \word{No candidate submitted a certain paper he had written} does have the reading in question (see also \citealt{mirrazi2025}).
+
+For raising, \eqref{ex:integrity} has a consequence. In (\ref{ex:class}a), the function has to be closed below \word{every professor}. It cannot be closed by \word{seem}, as \word{seem} does not use the subject. Hence, it must be closed in the complement, and if \word{his} is bound, the subject has low scope. This is as it should be for Fox, but the reason is a different one. There is no low position. What there is, is a noun phrase that is interpreted where it is used, and a function that cannot be closed until it is known what to choose from.
+
+So what looks like an interpretation in a lower position is an interpretation at a later time. The condition in \eqref{ex:condition} makes a prediction that seems worth testing: in \word{Someone from his class seems to have praised everyone}, it should not be possible for \word{everyone} to bind \word{his}, although the subject can have low scope. I have not found any report of such cases.
+
+Scope, the lack of it, and binding can all be accounted for without a lower position. If there is something in the lower clause after all, it should be possible to detect it in another way. It should matter what the subject contains, and not only what it means. This is what Condition~C has been taken to show, and to see whether it does, we first need a theory of binding.
+
+\section{Reflexivity}
+\label{sec:refl}
+
+\subsection{Two kinds of predicates}
+
+The theory that I will adopt is that of \citet{rr1993}, where binding conditions are about predicates and not about noun phrases. They distinguish between two kinds of predicates. The \emph{semantic} predicate formed of a head consists of the head and its arguments at the level of meaning. The \emph{syntactic} predicate consists of the head, everything that it assigns a role or case to, and a subject, whether or not the subject has a role. A predicate is \emph{reflexive} if two of its arguments are coindexed, and it is \emph{reflexive-marked} if it is lexically reflexive or has an argument like \word{himself}, which they call a \textsc{self} anaphor. The conditions are the following:
+
+\begin{exe}
+\ex\label{ex:rr}
+\begin{xlist}
+\ex Condition A: A reflexive-marked syntactic predicate is reflexive.
+\ex Condition B: A reflexive semantic predicate is reflexive-marked.
+\end{xlist}
+\end{exe}
+
+Raising is one of their reasons for keeping the two kinds apart. In \eqref{ex:herself}, \word{Lucie} is not an argument of \word{seem} in the semantic sense, but it is the subject of its syntactic predicate, and hence Condition~A is met:
+
+\begin{exe}
+\ex\label{ex:herself} Lucie seems to herself to be beyond suspicion. \hfill\citep{rr1993}
+\end{exe}
+
+This distinction does not have to be added here, since every word already has both a type and a meaning. The type of \word{seem} says that it lacks an experiencer, a complement and a subject. Its meaning, $\lambda y.\lambda p.\lambda x.\,\textrm{seem}(y,p(x))$, only has two arguments, an experiencer and a proposition. The syntactic predicate is thus what the type says is lacking, and the semantic predicate is what the meaning applies to. They differ whenever something is passed on.
+
+\subsection{Reflexives and pronouns}
+
+Consider first \word{herself}. It takes something that lacks an object and a subject, and makes up something that only lacks a subject, by identifying the two:
+
+\begin{exe}
+\ex\label{ex:self} \word{herself}: $(o\wants(s\wants t))\wants(s\wants t)$, with the meaning $\lambda R.\lambda x.\,R(x)(x)$
+\end{exe}
+
+In \word{She praised herself}, the verb comes first. When it has been heard, it lacks something, so \word{herself} cannot take it. If the two are to meet, it must be \word{herself} that is taken, as it is. A verb like \word{praise} therefore has a second type, $((o\wants(s\wants t))\wants(s\wants t))\wants(s\wants t)$, which is also the one it needs for quantified objects. That a verb has more than one type is a fact about the lexicon.
+
+Reinhart and Reuland mention an analysis like \eqref{ex:self}, which goes back to Keenan, as one way of understanding reflexive marking. Condition~A is then a part of the type. \word{Herself} cannot be used unless there is a subject lacking for it to be identified with, and since types do not see roles, it makes no difference that the subject of \word{seem} does not have one. Given that \word{seem} takes its experiencer before its complement, \word{herself} needs a second type in \eqref{ex:herself}, where the complement is lacking as well. The result is $\lambda p.\lambda x.\,\textrm{seem}(x,p(x))$, and it is not necessary for the subject to have been anywhere else.
+
+It also follows that a subject which binds a reflexive in the higher clause has high scope. In \eqref{ex:soldier}, the soldiers cannot vary with the battles \citep{fox1999}:
+
+\begin{exe}
+\ex\label{ex:soldier} At least one soldier seems to himself to be likely to die in every battle.
+\end{exe}
+
+\word{Himself} identifies the experiencer with the subject, so $f(\textrm{soldier})$ is now an argument of \word{seem} as well as of \word{die}. A function that is closed in the complement leaves the first of these open. Hence, it has to be closed above \word{seem}.
+
+As for Condition~B, it can be stated as a condition on what verbs mean. \citet{jacobson2007} proposes that a verb which takes a pronoun has a meaning that is not defined if two of its arguments are the same. This excludes \word{Max criticized him} with \word{him} as Max. But it does not say anything about \eqref{ex:her}:
+
+\begin{exe}
+\ex[*]{\label{ex:her} Lucie$_1$ seems to her$_1$ to be beyond suspicion.}
+\end{exe}
+
+The two arguments of \word{seem} are Lucie and a proposition, and they are not the same. In other words, the semantic predicate is not reflexive. Reinhart and Reuland need something else for cases like this. As I understand them, it would be their Chain Condition, which says that a chain only has one member that is fully specified for features and case, namely the first one. In \eqref{ex:her}, the chain would contain both \word{Lucie} and \word{her}.
+
+If there are no chains, we cannot say this. But consider what a pronoun has to do in order to be used. Like \word{herself}, it takes something that lacks an object and a subject, and makes up something that lacks a subject. Suppose that it has the opposite meaning, in the sense that the two must be different:
+
+\begin{exe}
+\ex\label{ex:pron} \word{her}, referring to $z$: $(o\wants(s\wants t))\wants(s\wants t)$, with the meaning $\lambda R.\lambda x.\,R(z)(x)$, defined only if $x\neq z$
+\end{exe}
+
+This is a condition on the syntactic predicate, since it mentions the subject that is lacking and not a role. So \eqref{ex:her} is excluded. The two conditions for pronouns thus have a natural place in the system. One is in the verb and concerns its meaning, and the other is in the pronoun and concerns what is lacking. In simple cases like \word{Max criticized him}, they overlap, as Condition~B and the Chain Condition do for Reinhart and Reuland.
+
+This gives us the following picture. Where others have a chain, we have a type that lacks a subject. What a chain does is to make a phrase count as an argument of a predicate that it has no role with, and this is what passing on does.
+
+\section{Condition C (argument 7)}
+\label{sec:c}
+
+The seventh argument has been taken to decide between the two kinds of reconstruction, and it is directed at accounts where low scope is a matter of meaning, like the present one. \citet{fox1999} claims that low scope feeds Condition~C:
+
+\begin{exe}
+\ex\label{ex:david}
+\begin{xlist}
+\ex A student of David's$_1$ seems to him$_1$ to be at the party.
+\ex A student of his$_1$ seems to David$_1$ to be at the party.
+\end{xlist}
+\end{exe}
+
+(\ref{ex:david}b) is ambiguous, but in (\ref{ex:david}a), the student has to be a particular one. If the subject is literally in the lower clause on the low reading, \word{David} is then c-commanded by \word{him}, and the reading is excluded. If low scope is a matter of meaning, on the other hand, the name is never below the pronoun, and nothing excludes it. Fox concludes that semantic reconstruction has to be banned. This applies to the present account as well. In \eqref{ex:low}, low scope is also a matter of meaning.
+
+One might question the data. Fox reports that eight out of twelve speakers had the contrast (n.~36), which leaves four who did not. But I do not want to rest the case on this. Let us instead ask what Condition~C is. In \citet{rr1993}, there is no such condition. When a name and a pronoun are arguments of the same predicate, Condition~B is sufficient. For the remaining cases, they refer to the work of \citet{reinhart1983} and \citet{gr1993}, where the idea is that a name is avoided if a bound pronoun would give the same meaning.
+
+\subsection{Names and redundancy}
+
+\citet{schlenker2005} proposes that Condition~C is not about names in particular. If there is only one president, it is odd to say \word{the small American President}, since \word{small} does not help to identify anyone. Schlenker's principle, \emph{Minimize Restrictors!}, says that a description is deviant if a part of it could have been left out without changing what it refers to or what it conveys. A pronoun is a description with next to nothing in it. So if someone is already salient enough for a pronoun, a name is redundant in the same way as \word{small} is. This also tells us when a name should be possible after all, namely when it does some work:
+
+\begin{exe}
+\ex\label{ex:linguist}
+\begin{xlist}
+\ex[]{A linguist working on Binding Theory was so devoid of any moral sense that he forced a physicist working on particles to hire the linguist's girlfriend in his lab.}
+\ex[??]{A linguist working on Binding Theory was so devoid of any moral sense that he forced me to hire the linguist's girlfriend in his lab. \hfill\citep{schlenker2005}}
+\end{xlist}
+\end{exe}
+
+In (\ref{ex:linguist}a), \word{his girlfriend} could be the physicist's, and in (\ref{ex:linguist}b), it could not be mine. Schlenker argues that a preference for bound pronouns does not make this distinction.
+
+What makes this attractive here is how salience is determined. For Schlenker, a sentence is interpreted relative to a \emph{context}, a list of individuals and a world. The context grows as the sentence is processed. When an argument has been interpreted, its referent is added, and what comes next is interpreted relative to the longer list. As a result, the context contains what c-commands the current phrase, although c-command is not mentioned. Schlenker goes through the sentence from the top. In unpublished work, Bruening does it from left to right, and argues that this is a better fit. Here, words are heard one after the other in any case. Hence, all we need is the following:
+
+\begin{exe}
+\ex\label{ex:names} A name cannot be used if its referent is already in the context, unless the name serves some other purpose.
+\end{exe}
+
+This does not involve a comparison between derivations, which \citet{jacobson2007} argues against, and it is not a condition on binding. One only has to know what is in the context when the name is interpreted. In \word{He praised David}, with \word{he} as David, David is in the context when \word{David} is heard. In \word{His father praised David}, it is the father who has been added, and not David.
+
+\subsection{When a noun is interpreted}
+
+The question about \eqref{ex:david} is now what the context is when \word{student of David's} is interpreted. Since the subject is not used by \word{seem}, there are several points to choose from. I suggest the following condition:
+
+\begin{exe}
+\ex\label{ex:when} A noun is interpreted at some point from where its phrase is heard until the phrase is used. If the phrase contains a choice function, this point is not below the one where the function is closed, and not after the phrase that it is closed around.
+\end{exe}
+
+What the noun means is determined by the context at this point: who its pronouns can refer to, what world it is about, and whether a name in it is redundant. That the point is not below the closure is what was said about \eqref{ex:integrity} above. In order to choose from a set, one has to know which set it is.
+
+\eqref{ex:when} is about meaning, and it is not an axiom. But everything that it mentions is there already. Axiom 7 speaks about what has been heard, what has been taken, and what is still lacking, and \eqref{ex:when} adds when something is used. A complete phrase can be heard long before it is taken, and it can be used by something deep inside what takes it. The time in between is what is special about the subject of a raising verb. The third part gives us \eqref{ex:trap}, since a noun that must be interpreted before a phrase is over must also be heard before that. Let us now see what this gives us.
+
+Consider first what this does for binding. A pronoun can be bound by a quantifier only if the quantifier is in the context when the noun is interpreted. This must be no later than when the phrase is used, so the quantifier has to be heard before that. This is \eqref{ex:condition}. And since the noun is not interpreted below the closure of its function, something that comes between the two is not yet in the context. This is \eqref{ex:integrity}. The three conditions that were stated separately in section~\ref{sec:recon} are thus consequences of \eqref{ex:when}.
+
+Let us then turn to names. In (\ref{ex:david}a), the function can be closed around the sentence as a whole. The noun is then interpreted at once, before \word{him} is heard. David is not in the context, and the name is fine. If the noun is interpreted in the complement of \word{seem}, on the other hand, \word{him} has been heard, David is in the context, and the name is redundant. In (\ref{ex:david}b), the name is heard first and the noun can be interpreted in both places. So a name in the subject is excluded precisely when the noun is interpreted late, and this is also what allows a pronoun in it to be bound. Condition~C and binding into the subject are two sides of the same thing.
+
+Whether this gives Fox's correlation depends on one more choice. If the noun has to be interpreted exactly where the function is closed, it does. Low scope then means late interpretation, and (\ref{ex:david}a) only has high scope. But \eqref{ex:when} as it stands is weaker. It also allows the noun to be interpreted early while the function is closed late. The subject then has low scope, but the noun describes the students as the speaker sees them, and not as they are according to what seems to be the case:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scope of the subject & Noun & (\ref{ex:david}a), \word{David's} & (\ref{ex:david}b), \word{his}\\
+\midrule
+high & early & yes & yes\\
+low & early & only by \eqref{ex:when} as it stands & yes\\
+low & late & no & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In other words, Condition~C should correlate with how the noun is understood, and only indirectly with scope. This is what others have claimed against Fox. \citet{keinepoole2018} cite Sharvit and Lechner for this view, and the following example from Sharvit:
+
+\begin{exe}
+\ex\label{ex:anton} How many students who hate Anton$_1$ does he$_1$ hope will buy him$_1$ a beer?
+\end{exe}
+
+This can be a question about a number and not about particular students, but the students must be ones who actually hate Anton. It cannot be part of his hope that they do. Keine and Poole argue that scrambling in Hindi shows the same pattern. Fox does not distinguish the two kinds of low reading, so \eqref{ex:david} does not decide the matter. If the weaker version is right, (\ref{ex:david}a) has a low reading as well, provided that the student is one of David's in the speaker's eyes. In that case, one would expect speakers to differ when they are only asked about scope. At the same time, the stronger version is what we would need if Fox is right about \eqref{ex:david} on both kinds of reading, and I leave the choice between them open. Neither makes use of a lower copy.
+
+\subsection{Moving up does not help}
+
+Fox raises two objections to accounts of this kind (n.~13). The first is that late binding and low scope may come apart, so that Condition~C would follow the former and not the latter. We have just seen that they do come apart in one direction, and that this may be a good thing. The second is about phrases that take high scope. If scope can be high without the noun being high, why does high scope not save a name? In \eqref{ex:highobj}, the student can be a particular one, but this does not make it possible for \word{he} to be David:
+
+\begin{exe}
+\ex[*]{\label{ex:highobj} He$_1$ praised a student of David's$_1$.}
+\end{exe}
+
+This follows from the first part of \eqref{ex:when}. The function can be closed around the whole sentence, but the noun cannot be interpreted before it is heard, and at that point, \word{he} has already been heard. So there is an asymmetry between raised subjects and other phrases with high scope, and it comes from the order of the words.
+
+The same reasoning tells us that a definite subject should be fine, as it has no function that must be closed low. This seems right for \word{David's father seems to him to be a genius}.
+
+It also makes a prediction about questions that is more problematic. In \word{Which picture of Harry did he frame?}, the noun is heard before \word{he}, and nothing prevents it from being interpreted at once. We therefore expect that \word{he} can be Harry. The literature disagrees about this. \citet{stockwell2021} report an experiment in which speakers preferred someone else as the one who framed the picture, and they cite two earlier studies that call the effect into question. If there is an effect, \eqref{ex:when} is too permissive for questions. Note that it would not do to say that fronted phrases are always interpreted late, since raised subjects are not. I have to leave this open.
+
+There are also things that have not been addressed. One is what it takes for a name to serve another purpose, as in (\ref{ex:linguist}a). Another is that languages may differ. Names are reported to be possible in some languages where English requires a pronoun, and \eqref{ex:names} does not say why this should be so. These questions remain. But Condition~C no longer looks like an argument for a lower copy. What it is sensitive to is what has been heard when a noun is interpreted, and this is something that every account has to be able to talk about.
+
+\section{Dative reflexives (argument 8)}
+\label{sec:si}
+
+The last argument is about Romance, and it is the one that I find the most challenging. \citet{kayne1975} observes that French dative \word{se} cannot be bound by a derived subject, and \citet{rizzi1986} shows that the same holds for Italian \word{si}. The following examples are cited from \citet{dobrovie2006}:
+
+\begin{exe}
+\ex\label{ex:si}
+\begin{xlist}
+\ex[*]{\gll Gianni si è stato affidato.\\ Gianni \textsc{si} is been entrusted\\ \trans `Gianni was entrusted to himself.'}
+\ex[*]{\gll Gianni si sembra non fare il suo dovere.\\ Gianni \textsc{si} seems not do the his duty\\ \trans `Gianni seems to himself not to do his duty.'}
+\ex[]{\gll Gianni è stato affidato a se stesso.\\ Gianni is been entrusted to him self\\ \trans `Gianni was entrusted to himself.'}
+\end{xlist}
+\end{exe}
+
+What makes this difficult is that so far, a phrase that lacks a subject is a phrase that lacks a subject, and nobody asks where it comes from. For \word{si}, it apparently matters. Rizzi's explanation is that \word{si} comes between the subject and its trace, and thus prevents them from forming a chain. If this were the only explanation, we would have evidence for a trace.
+
+But there are problems with it. \citet{rr1993} observe that English allows the same configuration, as in \eqref{ex:herself}, and that Dutch allows it in passives as well:
+
+\begin{exe}
+\ex\label{ex:dutch}
+\gll De man werd zichzelf getoond.\\ the man was himself shown\\
+\trans `The man was shown to himself.'
+\end{exe}
+
+\noindent They conclude that what is wrong with \word{si} has nothing to do with chains. \word{Si} is not an anaphor like \word{herself}, but something that affects the argument structure of the verb, and \word{sembrare} does not have the right argument structure, since it has no external argument (n.~43). This is the view that I will adopt. It is close to what has been proposed by \citet{burzio1986}, and by Kayne and Pesetsky, and Dobrovie-Sorin argues that the requirement has to be met in the lexicon.
+
+In the terms of the previous section, \word{si} is concerned with the semantic predicate, whereas \word{se stesso} is concerned with the syntactic one. For this, the types have to distinguish between two things that a verb can lack: its own external argument, $e$, and a subject, $s$, no matter where it comes from. An active verb lacks an $e$, and can lack an $s$ instead. Passives, raising verbs and the copula only lack an $s$. As \citet{dobrovie2006} points out, Romanian adds a third possibility. Dative \word{îşi} is fine with passives, as in \eqref{ex:isi}, although it is excluded with raising verbs:
+
+\begin{exe}
+\ex\label{ex:isi}
+\gll Ion şi Maria şi-au fost prezentaţi anul trecut.\\ Ion and Maria \textsc{refl.dat}-have been introduced year.the last\\
+\trans `Ion and Maria were introduced to each other last year.'
+\end{exe}
+
+We can then say the following, where $d$ is a dative:
+
+\begin{exe}
+\ex\label{ex:refl}
+\begin{xlist}
+\ex \word{si}: $(d\wants(e\wants t))\wants(s\wants t)$
+\ex \word{îşi}: $(d\wants(s\wants t))\wants(s\wants t)$
+\ex \word{herself}: as \word{îşi}, and also $(d\wants((s\wants t)\wants(s\wants t)))\wants((s\wants t)\wants(s\wants t))$
+\end{xlist}
+\end{exe}
+
+All three identify the dative with the subject. They differ only in what they apply to:
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & Active & Passive & Adjective & Raising\\
+\midrule
+\word{si} & yes & no & no & no\\
+\word{îşi} & yes & yes & yes & no\\
+\word{herself}, \word{se stesso} & yes & yes & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is what follows, and it agrees with the facts in \citet{dobrovie2006}, except that they do not include \word{se stesso} with a raising verb.\ That Italian has a word with the type of \word{si}, and Romanian one with that of \word{îşi}, is a fact about their lexicons, and I do not try to explain it. What the types account for is that there can be such words, and what follows for each of them: given its type, a single entry settles how it behaves with actives, passives, adjectives and raising verbs. There are two more things to be said for this analysis. The first is that \word{si} takes a verb that still lacks its external argument, and the two make up a phrase that only lacks a subject, and this is what the passive does as well. So \word{si} is a voice. This explains why it does not combine with the passive, and it is in line with the fact that the reflexive and the passive often have the same form. The second is that \word{îşi} does not go with raising verbs because these lack something more than a dative and a subject, namely their complement. This is a difference in the number of arguments, and not a matter of how the subject got there.
+
+So what do dative reflexives show? They show that the grammar has to distinguish between external arguments and other subjects. I think this has to be accepted, and it means that raising verbs, passives and adjectives have something in common that types with a single kind of subject do not express. But this is a claim about argument structure, and it is the claim that Reinhart and Reuland make when they distinguish semantic predicates from syntactic ones. It would only be an argument for movement if there were no other way of saying that a subject is not external. And there is.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Let us return to the list in section~\ref{sec:case}. Expletives, idioms, case and floated quantifiers show that raising verbs pass on what their complement lacks, whatever it is. Low scope shows that indefinites are individuals that are chosen, and trapped subjects show that this has to be done in time. Binding into the subject and Condition~C show that a noun can be interpreted later than it is heard. Dative reflexives show that external arguments are different from other subjects.
+
+The following had to be stated:
+
+\begin{enumerate}
+\item Raising verbs pass on what their complement lacks. So do other words, but only up to the point where it is taken in a simple clause.
+\item Indefinites are individuals, picked out by a choice function \citep{reinhart1997}. The function is closed around a phrase that lacks at most a subject, or by a verb that uses the indefinite.
+\item A noun is interpreted at some point from where its phrase is heard until it is used, not below the point where its function is closed, and not after the phrase that the function is closed around.
+\item A name cannot be used if its referent is already in the context, unless it serves some other purpose \citep{schlenker2005}.
+\item External arguments are distinguished from other subjects, and reflexives differ in what they apply to.
+\item Two arguments of a verb with a pronoun are different (Condition~B), and a pronoun is different from the subject of what it takes. The latter does the work of the Chain Condition.
+\end{enumerate}
+
+These are assumptions about words and about meaning. The axioms are those that were needed for base order, as they were. The first assumption is what replaces movement. The second is needed for indefinites in general, and it has nothing to do with raising. The third gives the conditions on trapped subjects and on binding into the subject, and together with the fourth, it gives Condition~C. It is natural if sentences consist of parts that are heard one after the other, but it has been stated and not derived. The fifth and the sixth are about words. 
+
+If the experiment in \citet{stockwell2021} is right about questions, then names in fronted phrases are not as free as \eqref{ex:when} makes them. This is not about raising, but about phrases that are shared, which have been left out here.
+
+A lower position is not on the list above. One can of course still assume that there is one. But then it is a position where nothing is heard, where \word{every coin} and \word{nobody} are never interpreted, and which is not needed for those subjects that seem to be interpreted there. I see no reason to believe in such a position. What we have is a distinction between what something lacks and what its meaning applies to, or in other words, between what takes a phrase and what uses it. \word{Seem} lacks a subject that its meaning does not apply to, and this is all there is to raising. In \word{She seems angry at me}, \word{she} is where it has always been.
+
+\appendix
+\section{Programs}
+\label{app:programs}
+
+The code is on \href{https://github.com/OllieNilsen/universal-20}{GitHub}.
+
+\begin{center}
+\begin{tabular}{@{}lp{10.3cm}@{}}
+\toprule
+Program & What it checks\\
+\midrule
+\script{raising_parts.py} & The parts and the orders of 14 good sentences, and that 7 bad ones do not satisfy the axioms. Propositions~\ref{prop:one} and~\ref{prop:scope}, on random strings. The sizes of complements in section~\ref{sec:size}. What a subject could do if it were shared (section~\ref{sec:notshared})\\
+\script{raising_time.py} & The readings of 25 sentences, from their parts and from when these are heard, used and over: \eqref{ex:closure}, \eqref{ex:trap}, \eqref{ex:names} and \eqref{ex:when}, in both versions\\
+\script{names.py} & The same readings, from meanings that are applied to each other\\
+\script{derived_subjects.py} & Reflexives and pronouns in sections~\ref{sec:refl} and~\ref{sec:si}, idioms and floated quantifiers\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Draft status (remove before sharing)}
+
+\begin{itemize}
+\item \emph{The list in section~\ref{sec:case}} follows Fox, Lasnik, Johnson and Dobrovie-Sorin. Arguments that have been left out should be added there if they are heftier than these. One candidate is British English agreement: \word{A northern team are likely to be in the final} is said to have only high scope, unlike the version with \word{is} (Sauerland and Elbourne 2002, as cited by Maru\v{s}i\v{c} 2008). Lasnik also mentions subjects that bind something in the higher clause, but these work like \eqref{ex:soldier}.
+\item \emph{This draft} is a version of \word{Passing on} (\texttt{raising.tex}), which has the same analysis in a logic. Sections~\ref{sec:system} and~\ref{sec:notshared} and proposition~\ref{prop:scope} are new, and the rest has been adapted where it was about the logic.
+\item \emph{For section~\ref{sec:notshared}:} That passives and raising do not license parasitic gaps is known to me from later work that cites \citet{engdahl1983} for it, and the pages have to be checked. (\ref{ex:pg}b) is constructed (Claude's), and a published example should be used instead. Subjects are also known not to license gaps in adjuncts that they c-command, and someone who explains (\ref{ex:pg}b) in this way does not need the difference between being shared and being taken once. Van Urk (2017), \word{Why A-movement does not license parasitic gaps}, has to be read.
+\item \emph{For section~\ref{sec:system}:} That objects can wait mainly where they precede the verb is a suggestion (Claude's), and has not been checked for any language.
+\item \emph{For section~\ref{sec:size}:} Chapter 3 of \citet{williams2003} has been read. \eqref{ex:levels} and the argument from learning are mine (Claude's), and differ from how Williams derives the generalization. Example \eqref{ex:hyper} is constructed. There are known exceptions to the generalization for objects, such as quantifiers that leave subjunctives in French and Icelandic (findings 84 and 85).
+\item \emph{For section~\ref{sec:finite}:} \citet{leeyip2021} has been read, and \citet{mn2010}, \citet{cd2013} and \citet{dmh2023} in part, the last in a draft from 2022. Halpert (2019) on Zulu is known through \citet{dmh2023}, and must be read. Ura (1994) and the Tamil facts (Sundaresan and Greeson, manuscript) are only known from search results. According to these, the authors also hold that null subjects are not necessary, with reference to Nunes (2008), and this has to be checked. The version of Martins and Nunes's suggestion in terms of types is mine (Claude's), and null subjects have no analysis here. In Zulu and Logoori, the verb need not agree with the raised subject, which is not discussed.
+\item \emph{For section~\ref{sec:trapped}:} \citet{ruys2011} has been read. Barss (1986), Huang (1993) and Sauerland and Elbourne (2002) are known only through Ruys and Maru\v{s}i\v{c}, and van de Koot (2004) only from a search result. The same goes for Keenan (2007) and Paul, Giusti and Lebani (2022) (abstracts), and for what is said about Mayan (Broadwell on Kaqchikel and an LFG analysis of Tz'utujil). I have not found any work on the scope of subjects of raising verbs in these languages, and I have not checked which verbs in them are raising verbs. They have to be read and cited properly. \eqref{ex:trap} is my formulation (Claude's), and so is the prediction about subjects that follow the predicate. The example with \word{win the lottery} in section~\ref{sec:case} is constructed after Ruys's.
+\item \emph{Read, in the relevant parts:} \citet{fox1999}, \citet{rr1993}, \citet{dobrovie2006}, \citet{lasnik2019} (a handout), \citet{johnson}, \citet{reinhart1997} (the version in the Utrecht repository), Winter (1997), \citet{schwarz2001} (the long version) and \citet{mirrazi2025}.
+\item \emph{Known only through these, and to be read before they are cited as here:} \citet{partee1971}, \citet{may1977}, \citet{lasnik1998}, \citet{chomsky1995}, \citet{kayne1975}, \citet{burzio1986}, \citet{rizzi1986}, \citet{sportiche1988}, \citet{cresti1995}, \citet{rullmann1995} and Pesetsky (1995). \citet{jacobson1990} and \citet{sb2006} are known through summaries, \citet{jacobson2007} through a handout, \citet{chierchia2001} through \citet{schwarz2001}, and \citet{reinhart1983} and \citet{gr1993} through \citet{rr1993} and general knowledge.
+\item \emph{Not read, and should be discussed:} Kratzer (1998), who leaves the function free and lets it depend on a bound variable, and Schwarz (2011). I know Kratzer's proposal from Winter and Schwarz. Chierchia (2001) also has a restriction like weak crossover on which quantifiers a choice can depend on, and this bears on section~\ref{sec:binding}. Sauerland and Elbourne (2002), who derive low scope from movement in the phonology; Boeckx (2001); Romero (1998); Belletti and Rizzi (1988), on binding into the experiencer's domain. Reinhart and Siloni (2005) are said to propose that Romance reflexivization is triggered by an external argument, which would support section~\ref{sec:si}.
+\item \word{Someone from his class praised everyone} and \word{Someone from his class seems to have praised everyone} are constructed. The judgement on the first is the usual one for weak crossover, and there is none for the second.
+\item I have not found choice functions used for low scope in raising in the literature, but I have not searched for it thoroughly.
+\item High scope should also mean that the noun is not interpreted relative to the worlds of \word{seem}. Reinhart builds this into the functions. It might follow from \eqref{ex:integrity}, if worlds are bound like individuals. This has not been worked out.
+\item \eqref{ex:closure} is my formulation (Claude's). If \word{seem} with its experiencer could close the function above itself, but below the experiencer, there would be a reading of (\ref{ex:class}a) where each professor has a particular person in mind. It is worth asking speakers about this.
+\item If \word{a certain} is not subject to \eqref{ex:integrity}, \word{A certain student of his seems to every professor to be a genius} should allow high scope with \word{his} bound. This is constructed, and there is no judgement.
+\item The exceptions to \eqref{ex:names} are not in the programs.
+\item \eqref{ex:when} is my formulation (Claude's), and so is the claim that it derives \eqref{ex:condition} and \eqref{ex:integrity}. It also predicts that if \word{his} is bound in (\ref{ex:class}a), the noun is not understood from the speaker's point of view. I have no judgement on this, and it could be wrong.
+\item \word{David's father seems to him to be a genius} is constructed, and so is \eqref{ex:highobj}. Raising is generally said to make names possible, but a source has to be found.
+\item \emph{For section~\ref{sec:c}:} \citet{schlenker2005} has been read, except for the part on discourse, and \citet{keinepoole2018} and \citet{stockwell2021} in part. Bruening's proposal is from a draft; Bruening (2014) in \emph{Language} has to be read and cited. Known only through Keine and Poole: Sharvit (1998), Lechner (2013), and Sternefeld (2001) and Ruys (2015), who derive Fox's correlation without lower copies. Known only through Stockwell et al.: Adger et al.\ (2017) and Bruening and Al Khalaf (2019). The languages where names are freer (Thai, Vietnamese, St'\'at'imcets) are known only from search results. Barker and Shan (2014) also expect no Condition~C effect in questions.
+\item Example \eqref{ex:her} is constructed, and the way in which the Chain Condition applies to it is my inference (Claude's). Reinhart and Reuland discuss \word{He believes him to be smart}. Whether \eqref{ex:pron} also gives the right result for \word{him} in prepositional phrases has been looked at in findings 66 and 67, but not for all cases.
+\item Since a subject is complete, a few orders are allowed that English does not have, such as \word{seem win she}, and a subject before \word{how}. The first is discussed in section~\ref{sec:system}. The second belongs to an account of questions. The types in \eqref{ex:how} are mine (Claude's).
+\item The glosses in \eqref{ex:si} and \eqref{ex:isi} have been adapted.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

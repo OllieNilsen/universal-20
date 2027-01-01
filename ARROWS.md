@@ -3836,6 +3836,24 @@ What matters is whether the noun lacks its argument or the argument takes the no
 
 *Read:* Belk and Neeleman (2017), section 2 in part; Bruening (2021), *Hebrew nominals do not require functional structure above the NP*, sections 1 and 2; Sadler (1998), sections 1 to 4 in part; Mourounas (2019), chapter 4 in part. *Not read:* Giurgea (2009), Grimshaw (1990), Borer (1999), Shlonsky (2004), Siloni (2001), Ritter (1991) and Adger (2013), which are only known through these.
 
+**120. Raising in terms of parts and time** (`python/raising_parts.py`, `python/raising_time.py`, `paper/raising_parts.tex`). Øystein Nilsen asks for the raising paper in terms of parts and time. The first version, `paper/raising.tex`, stays as it is, in AK. The new one is called *Lacking a Subject* and uses the axioms of 108, without adding anything to them.
+
+*The structure.* Seem takes a phrase that lacks a subject, and takes it as it is. What the two make up takes the subject. So everything that the subject is a part of has seem in it, and there is nothing that consists of the subject and the lower verb. This follows from axiom 6. What is passed on is that something is lacking, and not a phrase. So *taken* and *used* have to be kept apart: the subject is taken by *seem to win* and used by *win*.
+
+> **Checked:** the 14 good sentences of 97 satisfy the axioms and the 7 bad ones do not, and all of them have the same orders as in AK. The sizes of complements are those of 99.
+
+*Quantifiers.* By axiom 7, every word from a quantifier that comes first to the last word of what it takes is part of what it takes. So there is no low scope, whatever the type of the raising verb is, as long as the quantifier has its simple type.
+
+*Raising is not sharing.* In 111, movement is one phrase that is part of two things. Raising could be the same, with seem taking the subject first and then a clause that has it as a part. But then the subject of a passive or a raising verb should be able to fill a parasitic gap, as in *The papers were rejected by Bob without reading*. Engdahl (1983: 11–14) is reported to say that passives and raising do not license them. If the subject is taken once, they cannot. This is weaker than it looks, since subjects are also said not to license gaps in adjuncts that they c-command.
+
+> **Checked:** with the types for sharing, the sentence is derived, and with those of 97, it is not.
+
+*Time.* The conditions on closing a function and on interpreting a noun (93, 95, 96) were stated as meanings that are applied to each other. They can also be stated on the structure, with nothing but what has been heard, what is over, and what has been used. A reading is then a choice of two things in the structure: the one that the function is closed around, and the one that the noun is interpreted around.
+
+> **Checked:** the 24 sentences of `names.py` get the same readings, both if the noun has to be interpreted where the function is closed and if it does not. A subject that comes last only gets high scope, as predicted in 98.
+
+*Open.* As in 95, the condition on when a noun is interpreted is stated and not derived. It uses the same notions as axiom 7, but it is not the same condition. *Not read:* Engdahl (1983), which is known through later work; van Urk (2017), *Why A-movement does not license parasitic gaps*.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
@@ -3849,7 +3867,7 @@ What matters is whether the noun lacks its argument or the argument takes the no
 - **A better test of the conditions on sharing** (111) would have minimal pairs, with types that are chosen in advance. Most of the mistakes are bad sentences that are derived, so what is needed is above all bad sentences that would be derived if something were attached elsewhere.
 - **The types of *uten* in the first paper** (163) should have room for an adjunct without a gap (112).
 - **Other constructions that may share a part.** If sharing is what is behind movement and Right Node Raising (111, 112), one would expect to find it elsewhere. Nothing here has been looked at yet. Free relatives: one phrase belongs to both clauses, and in many languages it has to fit both in case. (Van Riemsdijk's *grafts* are an account with sharing, according to de Vries 2007: 6.) Serial verbs: two verbs, one object. Amalgams, as in *John invited you'll never guess how many people*. Control: one subject that is understood with two verbs. Parts of words, as in *his theory under-, and her theory overgenerates* (Sabbagh 2007, in Bachrach and Katzir 2007: 5).
-- **The raising paper:** finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
+- **The raising paper** now also has a version in terms of parts and time (120). Finding 107 has raising out of finite clauses. Still to read: Halpert (2019). Open: is it only found where embedded clauses can lack an overt subject? Test subjects that come last (finding 98).
 
 *From before:*
 

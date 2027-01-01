@@ -59,6 +59,8 @@ import demonstratives
 import displacement
 import ak_raising
 import raising_levels
+import raising_parts
+import raising_time
 import one_level
 import icelandic
 import choice
@@ -1093,6 +1095,21 @@ class Arrows(unittest.TestCase):
             self.assertEqual([raising_levels.raises(k, m) for k in range(top + 1)], [k <= m for k in range(top + 1)])
             self.assertTrue(raising_levels.simple(m) and raising_levels.with_that(m))
         self.assertTrue(all(raising_levels.twice(a, b, 2) == (max(a, b) <= 2) for a in range(top + 1) for b in range(top + 1)))
+
+    def test_raising_parts(self):
+        for ws in ak_raising.GOOD + ak_raising.BAD:
+            self.assertEqual(raising_parts.orders(ws), ak_raising.orders(ws), ws)
+        for v in ('seem', 'likely'):
+            self.assertTrue(raising_parts.never_below(('someone', 'seem', 'likely', 'win'), 'someone', [v]))
+        self.assertEqual(raising_parts.structures(raising_parts.LOW), [])
+        self.assertGreater(raising_parts.not_low(1), 100)
+        got, before = raising_parts.sizes()
+        self.assertEqual(got, before)
+        self.assertEqual([tuple(map(raising_parts.derived, x)) for x in raising_parts.TWICE.values()], [(True, True), (True, True), (True, False)])
+
+    def test_raising_time(self):
+        self.assertEqual(raising_time.failures(), [])
+        self.assertEqual(raising_time.readings(raising_time.SENTENCES[raising_time.LAST]), {('some seem', 'here')})
 
     def test_ak_raising(self):
         for ws in ak_raising.GOOD:
