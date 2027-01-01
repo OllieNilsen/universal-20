@@ -25,6 +25,12 @@
 \newcommand{\heard}[2]{\node[font=\small,anchor=base] at (#1,0) {\emph{#2}};}
 \newcommand{\lack}[4]{\draw[fill=black!8,rounded corners=2pt] (#2-.46,.02+.5*#1) rectangle (#3+.46,.42+.5*#1); \node[font=\scriptsize] at ({(#2+#3)/2},.215+.5*#1) {#4};}
 \newcommand{\wrong}[2]{\node[font=\normalsize] at (#2,.215+.5*#1) {$\boldsymbol{\times}$};}
+% a part as a bar over its words, a line where it has a hole, and the name of a row: \piece{row}{from}{to}
+\newcommand{\piece}[3]{\fill[black!35,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
+\newcommand{\hole}[3]{\draw[black!60,line width=.7pt,densely dotted] (#2-.58,.16+.46*#1) -- (#3+.58,.16+.46*#1);}
+\newcommand{\row}[2]{\node[font=\footnotesize,anchor=east] at (.35,.16+.46*#1) {#2};}
+\newcommand{\under}[3]{\node[font=\footnotesize,anchor=base] at (#1,0) {\emph{#2}\vphantom{g}}; \node[font=\scriptsize,anchor=base] at (#1,-.38) {#3};}
+\newcommand{\stray}[2]{\node[font=\normalsize,fill=white,inner sep=.5pt] at (#2,.16+.46*#1) {$\boldsymbol{\times}$};}
 \title{Parts and Time\\[4pt]\large Base word order without rules}
 \author{Øystein Nilsen}
 \date{Draft, 31 December 2026. Computation and drafting by Claude (Anthropic).}
@@ -204,7 +210,30 @@ Of the two conditions, (i) is the more interesting one. It says that whatever co
 
 \subsection{Holes}
 
-One may also ask what the axiom says about the shape of things. Let us say that something has a \emph{hole} if it is not an unbroken string. In \word{N Dem A}, the phrase that consists of \word{N} and \word{A} has a hole, which is filled by \word{Dem}. In \word{A Dem N}, the same phrase has the same hole. What makes the difference is whether something was lacking when the hole began. If the axiom also held in the other direction, there would not be any holes at all:
+One may also ask what the axiom says about the shape of things. Let us say that something has a \emph{hole} if it is not an unbroken string. In \word{N Dem A}, the phrase that consists of \word{N} and \word{A} has a hole, which is filled by \word{Dem}. In \word{A Dem N}, the same phrase has the same hole. This is shown in figure~\ref{fig:holes}. The bars here stand for the parts of the noun phrase, and not for what is lacking, as they did in figure~\ref{fig:bars}. Each thing has a bar over its words, and where it has a hole, its bar is broken.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.15cm]
+\row{2}{the whole}\row{1}{\word{N} and \word{A}}
+\begin{scope}
+\heard{1}{A}\heard{2}{N}\heard{3}{Dem}
+\piece{2}{1}{3}\piece{1}{1}{2}
+\end{scope}
+\begin{scope}[shift={(3.9,0)}]
+\heard{1}{N}\heard{2}{Dem}\heard{3}{A}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\piece{1}{3}{3}
+\end{scope}
+\begin{scope}[shift={(7.8,0)}]
+\heard{1}{A}\heard{2}{Dem}\heard{3}{N}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\stray{1}{2}\piece{1}{3}{3}
+\end{scope}
+\end{tikzpicture}
+\caption{The parts of \word{A N Dem}, \word{N Dem A} and \word{A Dem N}. A bar is broken where a part has a hole. The cross marks a word that is heard in the hole while the adjective still lacks its noun.}
+\label{fig:holes}
+\end{figure}
+
+In \word{A N Dem}, nothing has a hole. In the other two orders, \word{N} and \word{A} have the same shape. What makes the difference is whether something was lacking when the hole began. In \word{N Dem A}, nothing was, since \word{N} is complete. In \word{A Dem N}, the adjective still lacked its noun. If the axiom also held in the other direction, there would not be any holes at all:
 
 \begin{theorem}\label{thm:holes}
 Leave domains aside, and let things satisfy axioms 3 to 6. Then axiom 7 holds for them both in the string and in the same string read backwards if and only if nothing has a hole and no argument lacks anything.
@@ -282,7 +311,24 @@ It follows that the parts of a scattered noun phrase come in an order that the n
 \end{xlist}
 \end{exe}
 
-The order in (\ref{ex:sc}b) is excluded for the same reason as \word{A Dem N}. Similarly, Bošković observes that if two modifiers can come in either order, either of them can be separated from the noun, and if their order is fixed, only the first one can. For him, this is because only the outermost edge of a phase is accessible to movement. Here, it is the asymmetry behind Universal~20 once more. The German example in (\ref{ex:split}a) is different. As a noun does not precede its quantifier in an ordinary German noun phrase, the two cannot be a single phrase that has been split. \citeauthor{ff2020} suggest that each part is a noun phrase of its own in such cases, and if so, nothing is discontinuous.
+The order in (\ref{ex:sc}b) is excluded for the same reason as \word{A Dem N}. This can be seen in figure~\ref{fig:scattered}. In both orders, the noun phrase has a hole where the two verbs are, and this does no harm, since they are outside of the domain. But in (\ref{ex:sc}b), there is also a word of the noun phrase itself, \word{tog}, that is heard while the adjective lacks its noun. Similarly, Bošković observes that if two modifiers can come in either order, either of them can be separated from the noun, and if their order is fixed, only the first one can. For him, this is because only the outermost edge of a phase is accessible to movement. Here, it is the asymmetry behind Universal~20 once more. The German example in (\ref{ex:split}a) is different. As a noun does not precede its quantifier in an ordinary German noun phrase, the two cannot be a single phrase that has been split. \citeauthor{ff2020} suggest that each part is a noun phrase of its own in such cases, and if so, nothing is discontinuous.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.24cm]
+\row{3}{the clause}\row{2}{\word{Dem}, \word{A} and \word{N}}\row{1}{\word{A} and \word{N}}
+\begin{scope}
+\under{1}{tog}{\word{Dem}}\under{2}{sam}{}\under{3}{vidio}{}\under{4}{ponosnog}{\word{A}}\under{5}{oca}{\word{N}}
+\piece{3}{1}{5}\piece{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{5}\piece{1}{4}{5}
+\end{scope}
+\begin{scope}[shift={(5.5,0)}]
+\under{1}{ponosnog}{\word{A}}\under{2}{sam}{}\under{3}{vidio}{}\under{4}{tog}{\word{Dem}}\under{5}{oca}{\word{N}}
+\piece{3}{1}{5}\piece{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{5}\piece{1}{1}{1}\hole{1}{2}{4}\stray{1}{4}\piece{1}{5}{5}
+\end{scope}
+\end{tikzpicture}
+\caption{The parts of \textup{(\ref{ex:sc}a)} and \textup{(\ref{ex:sc}b)}, if the noun phrase is a scattered domain. Words from outside of the domain may be heard in a hole, but \word{tog} is part of the domain.}
+\label{fig:scattered}
+\end{figure}
 
 Which domains are scattered has to be stated in the lexicon, just like the differences in word order in section~\ref{sec:order}. The word that completes the domain is the natural place for this. In German, for instance, orders like (\ref{ex:split}b) are practically confined to \word{wh}-words, as in \word{Wieviel hat Maria spannende Bücher gelesen?} `How many fascinating books did Mary read?' \citep[62]{ff2020}. So it is not that a language as a whole allows such orders or does not. Rather, \word{wieviel} would complete a scattered domain, and other words an unbroken one.
 
