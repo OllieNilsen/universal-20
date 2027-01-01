@@ -5,10 +5,14 @@ things to keep track of: what has been heard, and what is still lacking. Here, t
 
 LAST       what is shared was heard before everything that takes it, or is heard after everything that takes it. In the latter case, this goes for all of it, except for what it shares
            with other things. Otherwise, *Peter likes the, and Susan hates, book would be allowed, since the lacks book, and so does what has been begun in the meantime
-MEANWHILE  while something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too
+MEANWHILE  while something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too, so that what is still to come of it comes last
 ONCE       what is lacking already is not lacking anew when something else lacks it
+WHOLE      a domain is heard without a break, except for what comes last
+BEFORE     what a closed domain shares with the rest was heard before it, unless it comes last. Otherwise, *dass sie ohne Hans zu umarmen begrüßt hat would be allowed. Nor does
+           anything else get out of it in what comes last, as in *Mary likes, and Bill asked who hates, pictures of, with who after of
+OPEN       as in shared_parts.py. But what comes last does not count: a thing has what it has when the rest of it has been heard
 
-MEANWHILE is about what a functor lacks, and about the rest of a domain that has been begun. If nothing is shared, it says the same as axioms 7 and 8 of finding 108. Closed domains
+If nothing is shared, MEANWHILE and WHOLE say the same as axioms 7 and 8 of finding 108, and if nothing comes last, all of this is the same as in shared_parts.py. Closed domains
 need a neighbour only for what was heard before them, so islands do not matter for what comes last. What comes last need not be complete. What comes first has to be, but this follows
 from axiom 7: if it lacked something that it does not get, it would have to be taken at once.
 
@@ -21,7 +25,7 @@ python3 shared_last.py [seconds] [seed]"""
 import random
 import sys
 import time
-from functools import lru_cache
+from functools import lru_cache, reduce
 
 import equivalence
 import objects_and_adverbs
@@ -34,6 +38,7 @@ from shared_parts import A, C, G, N, P, RC, SAY, T, TO, V, W, WHO, b, closed, co
 ALL = ('last', 'meanwhile', 'once')
 after = lambda i: -1 << i + 1                                                           # all the words after word i
 first = lambda s: (s & -s).bit_length() - 1
+NEVER = 10 ** 6
 
 
 def good(y, on=ALL):
@@ -41,17 +46,14 @@ def good(y, on=ALL):
     parts, domains = [w for w in y if w[0] != '[]'], [w[1] for w in y if w[0] == '[]']
     if len({(f, t) for f, _, t in parts}) < len(parts):                                  # a functor is used once
         return False
-    takers = {}
+    made, takers = {f | a: (f, a) for f, a, _ in parts}, {}
     for f, a, _ in parts:
         takers.setdefault(a, set()).add(f)
-    shared = {z: sorted(fs, key=lambda f: (max(top(f), top(z)), f)) for z, fs in takers.items() if len(fs) > 1}
+    shared = {z: fs for z, fs in takers.items() if len(fs) > 1}
     last = {z for z, fs in shared.items() if all(top(f) < top(z) for f in fs)} if 'last' in on else set()
     fresh = [w[1] for w in y if w[0] == '[]' and complete(w[2][1])] if 'anew' in on else []
-    for z, fs in shared.items():                                                         # FIRST and OPEN from shared_parts.py
-        if z not in last and (any(top(z) > top(f) for f in fs) or not all(
-                any(within(z, g) and within(f | z, a) and top(g) < max(top(f), top(z)) for g, a, _ in parts) for f in fs[1:])):
-            return False
     things = {s for f, a, _ in parts for s in (f, a, f | a)}
+    meanwhile = not last or 'meanwhile' in on
 
     def known(z, i):
         """Has z been heard before word i, or has it been lacking since before?"""
@@ -63,36 +65,60 @@ def good(y, on=ALL):
 
     def own(s):
         """s without what it shares with something outside of it, if that was known when the rest of s was begun."""
-        rest = s
-        while old := next((z for z in abroad(s) if rest & z and rest & ~z and known(z, first(rest & ~z))), 0):
-            rest &= ~old
-        return rest
+        return next(rest for i in range(top(s), -1, -1) for rest in [reduce(lambda r, z: r & ~z if known(z, i) else r, abroad(s), s)] if first(rest) >= i)
 
-    def foreign(a, new, i):
-        """a is lacking from word i on, until everything new in it has been heard. Is there a word in between that should not be there?"""
-        between = after(i) & ~after(top(new)) & ~a if new and top(new) > i and not (last and 'meanwhile' not in on) else 0
-        for d in things if between else ():
-            start = first(own(d))
-            if start > i and within(a & after(start - 1), d):                            # d was begun in the meantime. The words in it that came before that do not count
-                between &= ~(d & after(start - 1))
-        return bool(between)
+    def solid(s):
+        """The words of s, except for those that are only in it because they are in something in it that comes last."""
+        out = 0
+        while s in made:
+            s, a = made[s]
+            out |= solid(a) if a not in last else 0
+        return out | s
 
-    if any(first(own(z)) < max(map(top, shared[z])) for z in last):                       # all of what comes last is heard after what takes it
-        return False
+    end = lambda s: top(solid(s))
+
+    def taken(f, z, seen=()):
+        """When did f take z? If z was heard as a part of something that was lacking, it is there for the rest when this has it."""
+        lacking = [b for h, b, _ in parts if b not in last and b not in seen and within(z, b) and z != b and top(h) < end(z) <= end(b) and not within(f, b)]
+        return max(end(f), end(z), *(has(b, z, (*seen, b)) for b in lacking))
+
+    def has(g, z, seen=()):
+        """When did g have z? What comes last does not count, unless this is where z is."""
+        if g not in made:
+            return NEVER
+        f, a = made[g]
+        here = taken(f, z, seen) if a == z else NEVER if not within(z, a) else top(g) if a in last else max(end(f), has(a, z, seen))
+        return min(here, has(f, z, seen))
+
+    for z, fs in shared.items():
+        if z in last:                                                                    # all of what comes last is heard after what takes it
+            if first(own(z)) < max(map(top, fs)):
+                return False
+        elif any(top(z) > top(f) for f in fs):                                           # FIRST from shared_parts.py
+            return False
+        elif sum(not any(within(z, g) and within(f | z, a) and has(g, z) < taken(f, z) for g, a, _ in parts) for f in fs) > 1:       # OPEN
+            return False
     for f, a, t in parts:
         if functor(t[0]) and t[0][0] != 'has' and top(a) < top(f):                       # a is taken as it is. Then f must have been heard
             return False
-        new = a
-        for z in last:
-            if within(z, a) and known(z, top(f)):
-                new &= ~z
-        if foreign(a, new, top(f)):
+        i = top(f)
+        new = reduce(lambda r, z: r & ~z if within(z, a) and known(z, i) else r, last, a)
+        between = after(i) & ~after(top(new)) & ~a if new and meanwhile else 0           # the words that should not be there while a is lacking
+        for d in things if between else ():
+            start, both = first(own(d)), reduce(int.__or__, (z for z in last if within(z, a) and within(z, d)), 0)
+            if start > i and within(a & after(start - 1), both):                         # d was begun in the meantime, and lacks a, too. The words in it that came before that do not count
+                between &= ~(d & after(start - 1))
+        if between:
             return False
     for d in domains:
-        if foreign(d, own(d), first(own(d))):
+        mine, out = own(d), abroad(d)
+        start, there = first(mine), reduce(int.__or__, (own(z) for z in last if within(z, d)), solid(d))
+        if meanwhile and any(not there >> k & 1 for k in range(start, top(mine & solid(d)))):        # WHOLE
             return False
-        need = [z for z in abroad(d) if not any(within(z, w) for w in abroad(d) if w in last)]       # ISLAND from shared_parts.py, for what does not come last
-        if not all(any(within(f | z, s) and not within(f | z, d) for f in shared[z]) for z in need for s in smallest(d, parts)):
+        need = [z for z in out if not any(within(z, w) for w in out if w in last)]       # what does not come last
+        if any(z & mine for z in need) or any(z & solid(d) & after(first(mine & ~z)) for z in out if z in last):       # BEFORE
+            return False
+        if not all(any(within(f | z, s) and not within(f | z, d) for f in shared[z]) for z in need for s in smallest(d, parts)):       # ISLAND from shared_parts.py
             return False
     return True
 

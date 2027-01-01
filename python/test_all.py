@@ -779,6 +779,11 @@ class Arrows(unittest.TestCase):
         self.assertEqual([q.derives([*kissed, *adverb, q.C, 'x']) for adverb in ([], [('v1', 'v1')])], [True, False])           # with C after the clause
         likes = lambda l, k: [l, q.fin('x', l, q.closed('c'))]                                  # Peter likes the, and Susan hates, book. What comes last is heard after everything that takes it, all of it
         self.assertEqual([q.derives([*likes('b', 1), *early, q.AND, *likes('m', 2), *late]) for early, late in (([], [('n', 'x'), 'n']), ([('n', 'x')], ['n']))], [True, False])
+        hug = lambda *words: q.derives(['b', *words, q.V('x'), q.T('b')])                       # dass sie Hans ohne zu umarmen begrüßt hat, but not with Hans after ohne
+        self.assertEqual([hug('x', q.W(), q.G('x')), hug(q.W(), 'x', q.G('x'))], [True, False])
+        asked = ['b', q.TT('b'), q.V('o'), q.AND, 'm', q.TT('m', 2), ('q', 'v2')]               # Mary likes, and Bill asked who hates, pictures of Sue, but not with who after of
+        who = lambda verb: ['y', ('y', (('has', None, 's'), q.closed('q'))), ('y', ('v3', 's')), q.V(verb, 3)]
+        self.assertEqual([q.derives([*asked, *who('o'), (w, 'o'), *rest]) for w, rest in (('k', ['k']), ('y', []))], [True, False])
         modifier = ('v', 'v')                                                                   # V A B X, where V and B take X. If A modifies B, it does not have to take X
         self.assertEqual([len(q.structures((('x', 'v'), ('[]', a), ('x', ('[]', modifier)), 'x'), 'v')) for a in (modifier, (modifier, modifier))], [0, 1])
         strings, structures, right = q.nothing_shared(1.5, seed=1)                              # this one fails if there is a difference

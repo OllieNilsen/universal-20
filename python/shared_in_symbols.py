@@ -69,24 +69,34 @@ def sharing(takes, last=True):
 
 
 def remains(x, shares, known):
-    """What can remain of x when the things that it shares with the rest are taken away one after the other. Every order is tried. Fails if there is nothing left."""
-    found, left = set(), {x}
-    while left:
-        rest = left.pop()
-        less = {rest - z for z in shares(x) if rest & z and known(z, min(rest - z))}
-        left |= less
-        found |= set() if less else {rest}
-    return found
+    """X without what it shares with the rest and is known at b(X), the last word i such that X begins with i when what is known at i is taken away."""
+    left = {i: x.difference(*(z for z in shares(x) if known(z, i))) for i in x}
+    return next(left[i] for i in sorted(x, reverse=True) if left[i] and min(left[i]) == i)
 
 
-def in_any_order(kind, takes):
-    """The proposition in appendix A.2: the same remains in every order. Returns the number of things from which more than one thing is taken away. Fails if the order matters."""
+def something_left(kind, takes):
+    """The proposition in appendix A.2: something is left of each thing when everything that it shares with the rest is taken away, and b(X) exists. Fails if not.
+    Returns the number of things from which more than one thing is taken away."""
     several, (*_, shares, known) = 0, sharing(takes)
     for x in kind:
-        rest, *others = remains(x, shares, known)
-        assert not others, (kind, takes)
+        assert x.difference(*shares(x)), (kind, takes)
+        rest = remains(x, shares, known)
         several += sum(not z & rest for z in shares(x)) > 1
     return several
+
+
+def times(takes, comes_last, solid):
+    """taken(f, z) is when f takes z, and has(g, z) when g has z: the smallest numbers that fit the definition. They are found from below."""
+    made, never = {f | a: (f, a) for f, a in takes}, 10 ** 6
+    end = lambda x: max(solid(x))
+    now, old = {}, None
+    get = lambda g, z: now.get((g, z), 0)
+    taken = lambda f, z: max(end(f), end(z), *(get(b, z) for h, b in takes if b not in comes_last and z < b and not f <= b and max(h) < end(z) <= end(b)))
+    while now != old:
+        old, now = now, {(g, z): min(never if g not in made else taken(*made[g]) if made[g][1] == z else never if not z <= made[g][1] else
+                                     max(g) if made[g][1] in comes_last else max(end(made[g][0]), get(made[g][1], z)),
+                                     get(made[g][0], z) if g in made else never) for g in {x for pair in takes for x in (*pair, pair[0] | pair[1])} for z in {a for _, a in takes}}
+    return taken, get
 
 
 def holds(kind, takes, last=False):
@@ -94,8 +104,11 @@ def holds(kind, takes, last=False):
     n = len(max(kind, key=len))
     complete = lambda x: not functor(bare(kind[x]))
     takers, shared, comes_last, shares, known = sharing(takes, last)
-    for z in shared - comes_last:                                                       # 6'
-        again = [f for f in takers(z) if any(z <= g and f | z <= a and max(g) < max(f) for g, a in takes)]
+    made = {f | a: (f, a) for f, a in takes}
+    solid = cache(lambda x: x if x not in made else solid(made[x][0]) if made[x][1] in comes_last else solid(made[x][0]) | solid(made[x][1]))       # without what comes last
+    taken, has = times(takes, comes_last, solid) if last else (lambda f, z: max(f), lambda g, z: max(g))
+    for z in shared - comes_last:                                                       # 6', and its second half with these times if something can come last
+        again = [f for f in takers(z) if any(z <= g and f | z <= a and has(g, z) < taken(f, z) for g, a in takes)]
         if not complete(z) or any(max(z) > max(f) for f in takers(z)) or len(again) < len(takers(z)) - 1:
             return False
     domains = [x for x in kind if is_box(kind[x])]
@@ -109,20 +122,27 @@ def holds(kind, takes, last=False):
             if max(own) - min(own) + 1 != len(own):
                 return False
     else:                                                                               # in the place of 7 and of the first part of 8'
-        own = cache(lambda x: min(remains(x, shares, known)))                           # there is only one: see in_any_order()
-
-        if any(max(f) >= min(own(z)) for z in comes_last for f in takers(z)):             # all of what comes last is heard after what takes it
+        own = cache(lambda x: remains(x, shares, known))
+        if any(max(f) >= min(own(z)) for z in comes_last for f in takers(z)):           # (d)
             return False
 
         def awaited(x, i, j):
-            begun = [(y, min(own(y))) for y in kind]
-            return all(k in x or any(k in y and i < b <= k and all(w in y for w in x if w >= b) for y, b in begun) for k in range(i + 1, j + 1))
-        for f, a in takes:
+            begun = [(y, min(own(y)), frozenset().union(*(z for z in comes_last if z <= x and z <= y))) for y in kind]
+            return all(k in x or any(k in y and i < b <= k and all(w in both for w in x if w >= b) for y, b, both in begun) for k in range(i + 1, j + 1))
+        for f, a in takes:                                                              # (a) and (c)
             new = a.difference(*(z for z in comes_last if z <= a and known(z, max(f))))
             if new and not awaited(a, max(f), max(new)) or functor(bare(kind[a])) and max(f) > max(a):
                 return False
-        if not all(awaited(x, min(own(x)), max(own(x))) for x in domains):
-            return False
+        for x in domains:
+            there = solid(x).union(*(own(z) for z in comes_last if z <= x))
+            if not all(k in there for k in range(min(own(x)), max(own(x) & solid(x)) + 1)):       # (b)
+                return False
+            for z in shares(x):                                                         # (e)
+                if z in comes_last:
+                    if z & solid(x) and max(z & solid(x)) > min(own(x) - z):
+                        return False
+                elif z & own(x) and not any(z <= w for w in shares(x) & comes_last):
+                    return False
     for x in domains:                                                                   # 8', second part
         around = [y for y in kind if x < y and complete(y)]
         old = [z for z in shares(x) if not any(z <= w for w in shares(x) & comes_last)]
@@ -161,15 +181,17 @@ def strings(seed, most):
 
 def compare(seconds, seed=0, most=4):
     """Strings, structures that satisfy the conditions, and those of them with sharing, with both sets of conditions. Fails if there is a difference.
-    Then all structures, whether they satisfy the conditions or not, and the things in them from which more than one thing is taken away: see in_any_order()."""
+    If nothing comes last, the two sets of conditions have to allow the same structures. Then all structures, whether they satisfy the conditions or not, and the things in them from which more than one thing is taken away: see something_left()."""
     end, count = time.time() + seconds, Counter()
     for words, goal in strings(seed, most):
         if time.time() > end:
             return tuple(count[k] for k in ('strings', 'structures', 'shared', 'all', 'several'))
         made = structures(words, goal)
-        count.update(strings=1, all=len(made), several=sum(in_any_order(*x) for x in made))
+        count.update(strings=1, all=len(made), several=sum(something_left(*x) for x in made))
+        before = {takes for kind, takes in made if holds(kind, takes)}
+        assert before == {takes for kind, takes in made if holds(kind, takes, True) and not sharing(takes)[2]}, (words, goal)
         for last in (False, True):
-            found = {takes for kind, takes in made if holds(kind, takes, last)}
+            found = {takes for kind, takes in made if holds(kind, takes, last)} if last else before
             assert found == program(words, goal, last), (words, goal, last)
             count.update(structures=len(found), shared=sum(len({a for _, a in x}) < len(x) for x in found))
 
@@ -184,7 +206,7 @@ def sentences(rows=shared_parts.ROWS, last=False):
             kind.update((back(f | a), (('has', back(a), t[1][0][2]), t[1][1]) if t == shared_parts.C else t[1]) for f, a, t in y if f != '[]')
             takes = frozenset((back(f), back(a)) for f, a, *_ in y if f != '[]')
             assert (used(kind, takes) and holds(kind, takes, last)) == good(y), name
-            made, right, several = made + 1, right + good(y), several + (used(kind, takes) and in_any_order(kind, takes))
+            made, right, several = made + 1, right + good(y), several + (used(kind, takes) and something_left(kind, takes))
     return made, right, several
 
 
