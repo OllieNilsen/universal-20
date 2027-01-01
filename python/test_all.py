@@ -804,6 +804,7 @@ class Arrows(unittest.TestCase):
         lacks, asks = {(0, 0)}, {('finished', 1): (2, 0), ('finished', 2): (6, 0), ('either', 1): (3, 1), ('either', 2): (12, 6)}
         self.assertEqual({x for (kind, *_), x in q.holmberg().items() if kind == 'W'}, lacks)
         self.assertEqual({k: x for (kind, *k), x in ((k, x) for k, x in q.holmberg().items()) if kind == 'R' for k in [tuple(k)]}, asks)
+        self.assertEqual(q.nouns(), {'lacks': ['NCA'], 'lacks one of two': ['NCAP', 'NCPA'], 'taken first': ['NAC', 'NCA'], 'taken last': ['NAC', 'NCA'], 'left out': []})
         self.assertEqual(q.two_structures(), {'V O A': 2, 'V A O': 0, 'O V A': 1, 'O A V': 2, 'A V O': 2, 'A O V': 1})
 
     def test_precedence(self):

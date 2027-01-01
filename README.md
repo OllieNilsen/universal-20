@@ -120,7 +120,7 @@ python3 shared_parts.py            # Movement as shared parts, tested on sentenc
 python3 shared_last.py             # Right Node Raising and gaps in adjuncts, if what is still lacking can be shared as well (finding 112)
 python3 shared_in_symbols.py       # The conditions on sharing as they are stated in the paper, against the two programs above (findings 111 and 112)
 python3 scope_islands.py           # One scale for what leaves which clauses (finding 113)
-python3 objects_and_adverbs.py     # Adverbs between a verb and its object: the opposite of Universal 20 from the same axiom (finding 114)
+python3 objects_and_adverbs.py     # Adverbs between a verb and its object: the opposite of Universal 20 from the same axiom (finding 114). Nouns with arguments (finding 119)
 python3 precedence.py              # Brody's precedence syntax compared to the axioms on parts and time (finding 115)
 python3 discontinuous.py           # Discontinuous constituents from the literature, and where the axioms allow a phrase to be interrupted (finding 116)
 python3 scattered.py               # What would have to change for a noun phrase to be split after its modifier, and what else that lets in (finding 117)

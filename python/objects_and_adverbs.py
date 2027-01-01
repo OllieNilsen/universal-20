@@ -9,6 +9,7 @@ PRECEDES   what precedes the verb: any order if the objects are complete. If the
 FRONT      a verb that lacks a phrase in which it is missing can have adverbs after it, and then they come in the order of the hierarchy
 MIXED      if arguments lack such a phrase as well, what follows the verb are the same shuffles, as in Norwegian (Nilsen 2003: (189))
 HEAVY      if an adjunct clause takes a smaller verb phrase than a sentence adverb, and only a heavy object makes up one that is this small, an ordinary object does not follow the adjunct
+NOUNS      a noun that lacks its argument, like a Hebrew noun in the construct state, has nothing between the two if it comes first. If the argument takes the noun, an adjective can come in between
 HOLMBERG   an object that lacks something does not precede the verb. One that lacks the verb phrase precedes an adverb before the verb only if the adverb can take the verb without it
 
 python3 objects_and_adverbs.py"""
@@ -19,6 +20,14 @@ import parts_and_time as p
 
 KINDS = {'C': 'complete', 'W': 'lacks something that it does not get', 'R': 'lacks the verb phrase'}
 ORDERS = ['A V O', 'A O V', 'V O A', 'O A V', 'O V A', 'V A O']                         # 1-2-3, 1-3-2, 2-3-1, 3-1-2, 3-2-1 and 2-1-3
+
+
+def nouns():
+    """The orders that begin with the noun, if it lacks its argument, if the argument takes it, with or without its adjective, and if the argument takes it and cannot be left out."""
+    noun, lacks = {'N': ['n'], 'A': [('n', 'a')]}, {'N': [('c', 'n')], 'A': [('n', 'a')], 'C': ['c']}
+    choices = {'lacks': (lacks, 'a'), 'lacks one of two': ({**lacks, 'P': [('a', 'p')]}, 'p'), 'taken first': ({'N': ['m'], 'A': [('n', 'a')], 'C': [('m', 'n')]}, 'a'),
+               'taken last': ({**noun, 'C': [('a', 'p')]}, 'p'), 'left out': ({'N': ['m'], 'A': [('n', 'a')]}, 'a')}
+    return {name: sorted(''.join(o) for o in p.orders(lexicon, goal) if o[0] == 'N') for name, (lexicon, goal) in choices.items()}
 
 
 def grammar(kinds, adverbs, levels):
@@ -164,5 +173,6 @@ if __name__ == '__main__':
     print('MIXED, Norwegian:', len(got), 'of 720 orders. They are the shuffles, with the verb first:', got == {('V', *s) for s in shuffles(('S', 'IO', 'DO'), ('ikke', 'lenger'))})
     print('    Nilsen (2003): good', *(n for n, (good, _) in NILSEN.items() if good), '| allowed', *nilsen(), '| orders of these words', len(shuffles('SIO', 'abc')))
     print('HEAVY, orders of a finite verb, never, an adjunct clause and an object:', heavy())
+    print('NOUNS, orders of a noun, an adjective, an argument C and a prepositional phrase P, with the noun first:', nouns())
     print('HOLMBERG, orders with the object before the verb, and with an adverb in between:', *(f'object {KINDS[k]}, {n} adverb(s), {name}: {x}' for (k, name, n), x in holmberg().items()), sep='\n    ')
     print('structures if an object can take a phrase without the verb:', two_structures())

@@ -3808,6 +3808,21 @@ For *Dem*, *A* and *N*, this gives 3² × 3 = 27 grammars. The table has the nin
 
 *Not read:* Berwick (1985), and the papers for and against the generalization on articles, which I only know from Bošković (2014) and from abstracts.
 
+**119. Nouns with arguments** (`python/objects_and_adverbs.py`, section 6.8 of `paper/parts.tex`). Øystein Nilsen asks about nouns like *analysis* in *analysis of the data*, since the paper says that nouns do not lack anything, and that verbs lack their objects.
+
+What matters is whether the noun lacks its argument or the argument takes the noun. Of the orders of *N*, *A* and the argument *C* that begin with the noun, the first gives only *N C A*. The second gives *N A C* and *N C A*.
+
+- **Prepositional phrases take the noun.** Adjectives after the noun precede its complements in Celtic, Romance and Semitic, unless they are heavy (Giurgea 2009, as reported in Belk and Neeleman 2017). If the noun lacked its complement, they could not. Prepositional phrases after verbs are the same (114).
+- **The Hebrew construct state looks like a noun that lacks a noun phrase.** The two are adjacent, and the adjective follows. In the free state, with *šel* 'of', the adjective comes in between. Adjacency has also been attributed to prosody (Siloni 2001).
+- **An obligatory argument need not be lacking.** If the noun is an *m*, the argument lacks an *m* and makes an *n*, and all else takes an *n* or what is made from it, the noun cannot do without its argument, and an adjective can still come in between. So it does not matter here whether Grimshaw (1990) is right that such arguments are obligatory.
+- **A bare noun phrase is not always lacking.** In Welsh, adjectives come between a noun and its possessor (Sadler 1998). So this is a choice that words make.
+
+*What does not follow:* that the adjective has to precede the prepositional phrase. \**N PP A* is derived either way, as before (114).
+
+> **Checked:** the orders with each of the types.
+
+*Read:* Belk and Neeleman (2017), section 2 in part; Bruening (2021), *Hebrew nominals do not require functional structure above the NP*, sections 1 and 2; Sadler (1998), sections 1 to 4 in part; Mourounas (2019), chapter 4 in part. *Not read:* Giurgea (2009), Grimshaw (1990), Borer (1999), Shlonsky (2004), Siloni (2001), Ritter (1991) and Adger (2013), which are only known through these.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*
