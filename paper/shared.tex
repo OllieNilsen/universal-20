@@ -26,6 +26,19 @@
 \newcommand{\heard}[2]{\node[font=\small,anchor=base] at (#1,0) {\emph{#2}};}
 \newcommand{\lack}[4]{\draw[fill=black!8,rounded corners=2pt] (#2-.46,.02+.5*#1) rectangle (#3+.46,.42+.5*#1); \node[font=\scriptsize] at ({(#2+#3)/2},.215+.5*#1) {#4};}
 \newcommand{\wrong}[2]{\node[font=\normalsize] at (#2,.215+.5*#1) {$\boldsymbol{\times}$};}
+% a part as a bar over its words, a line where it has a hole, and the name of a row: \piece{row}{from}{to}
+\newcommand{\piece}[3]{\fill[black!35,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
+\newcommand{\hole}[3]{\draw[black!60,line width=.7pt,densely dotted] (#2-.58,.16+.46*#1) -- (#3+.58,.16+.46*#1);}
+% a domain as a shaded band behind its parts, drawn first: \band{highest row}{from}{to}
+\newcommand{\band}[3]{\fill[orange!22,rounded corners=2pt] (#2-.49,-.2) rectangle (#3+.49,.37+.46*#1);}
+\newcommand{\row}[2]{\node[font=\footnotesize,anchor=east] at (.35,.16+.46*#1) {#2};}
+\newcommand{\stray}[2]{\node[font=\normalsize,inner sep=.5pt] at (#2,.16+.46*#1) {$\boldsymbol{\times}$};}
+% the same for what is shared
+\newcommand{\common}[3]{\fill[blue!45!black,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
+% below the words, with the places given exactly
+\newcommand{\bit}[3]{\fill[black!35,rounded corners=1.5pt] (#2,-.1-.4*#1) rectangle (#3,.14-.4*#1);}
+\newcommand{\same}[3]{\fill[blue!45!black,rounded corners=1.5pt] (#2,-.1-.4*#1) rectangle (#3,.14-.4*#1);}
+\newcommand{\gone}[3]{\draw[black!60,line width=.7pt,densely dotted] (#2,.02-.4*#1) -- (#3,.02-.4*#1);}
 \title{Shared Parts\\[4pt]\large Gaps, Right Node Raising, and time}
 \author{Øystein Nilsen}
 \date{Draft, 31 December 2026. Computation and drafting by Claude (Anthropic).}
@@ -88,7 +101,28 @@ Some phrases are \emph{domains}. I write $\dom A$ for the type of a finished dom
 \label{tab:axioms}
 \end{table}
 
-Together, axioms 3 to 6 say that a sentence has the structure of a tree. Order is the business of the last two. Axiom 7 says that when a functor has been heard, what it lacks has to follow at once, unless it has been heard already. Let \word{N} have the type $n$, \word{A} the type $n\wants a$, and \word{Dem} the type $a\wants d$. In \word{A Dem N}, the adjective lacks a noun, and the next word is not part of a noun, so the order is excluded. In \word{N Dem A}, the noun does not lack anything. When the demonstrative has been heard, it lacks an $a$, and the next word, \word{A}, is part of this. That the other part of it, \word{N}, was heard before does not matter. Note that the phrase that consists of \word{N} and \word{A} is not an unbroken string here. For a noun phrase with four words, the axioms allow exactly the 14 orders of \citet{cinque2005}.
+Together, axioms 3 to 6 say that a sentence has the structure of a tree. Order is the business of the last two. Axiom 7 says that when a functor has been heard, what it lacks has to follow at once, unless it has been heard already. Let \word{N} have the type $n$, \word{A} the type $n\wants a$, and \word{Dem} the type $a\wants d$. In \word{A Dem N}, the adjective lacks a noun, and the next word is not part of a noun, so the order is excluded. In \word{N Dem A}, the noun does not lack anything. When the demonstrative has been heard, it lacks an $a$, and the next word, \word{A}, is part of this. That the other part of it, \word{N}, was heard before does not matter. Note that the phrase that consists of \word{N} and \word{A} is not an unbroken string here. I will say that it has a \emph{hole}. Figure~\ref{fig:order} shows the parts of the two orders, and of \word{A N Dem}, where nothing has a hole. Each thing has a bar over its words, and the bar is broken where there is a hole. The phrase has the same shape in \word{N Dem A} and in \word{A Dem N}. What matters is whether something was lacking when the hole began. For a noun phrase with four words, the axioms allow exactly the 14 orders of \citet{cinque2005}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.15cm]
+\row{2}{the whole}\row{1}{\word{N} and \word{A}}
+\begin{scope}
+\heard{1}{A}\heard{2}{N}\heard{3}{Dem}
+\piece{2}{1}{3}\piece{1}{1}{2}
+\end{scope}
+\begin{scope}[shift={(3.9,0)}]
+\heard{1}{N}\heard{2}{Dem}\heard{3}{A}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\piece{1}{3}{3}
+\end{scope}
+\begin{scope}[shift={(7.8,0)}]
+\heard{1}{A}\heard{2}{Dem}\heard{3}{N}
+\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\stray{1}{2}\piece{1}{3}{3}
+\end{scope}
+\end{tikzpicture}
+\caption{The parts of \word{A N Dem}, \word{N Dem A} and \word{A Dem N}. The cross marks a word that is heard in the hole while the adjective still lacks its noun.}
+\label{fig:order}
+\end{figure}
 
 Axioms 4, 7 and 8 are all instances of the principle in \eqref{ex:principle}. The whole is lacking from the start, what a functor takes is lacking from when the functor has been heard, and the rest of a domain is lacking from its first word on.
 
@@ -136,7 +170,24 @@ There is no reason, then, why there should only be one gap:
 \ex\label{ex:pg} papers that Bob rejected \gap{} without reading \gap{} \hfill \citep[2]{msw2020}
 \end{exe}
 
-The second gap is what is known as a \emph{parasitic gap} \citep{engdahl1983}, because it is only possible if there is another one. If a gap were the place that a phrase has moved from, one would have to say how it can have moved from two places at once. But if a phrase can be part of two things, it can just as well be part of three. In \eqref{ex:pg}, \word{papers} is taken by \word{that}, by \word{rejected} and by \word{reading}.
+The second gap is what is known as a \emph{parasitic gap} \citep{engdahl1983}, because it is only possible if there is another one. If a gap were the place that a phrase has moved from, one would have to say how it can have moved from two places at once. But if a phrase can be part of two things, it can just as well be part of three. In \eqref{ex:pg}, \word{papers} is taken by \word{that}, by \word{rejected} and by \word{reading}. Figure~\ref{fig:parts} shows what this looks like in terms of parts. The bars are to be read as in figure~\ref{fig:order}, and the dark pieces are what is shared. If things could not share parts, one of any two bars would be inside the other, or they would not have any words in common. Here, the bars for \word{rejected} and for the adjunct overlap, and what they have in common is \word{papers}. Each of these things has a hole, but there is only one \word{papers}, and it is heard once.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.5cm]
+\row{6}{the whole}\row{5}{the clause}\row{4}{the verb phrase with the adjunct}\row{3}{the adjunct}\row{2}{\word{rejected} and what it takes}\row{1}{\word{that} and its noun}
+\heard{1}{papers}\heard{2}{that}\heard{3}{Bob}\heard{4}{rejected}\heard{5}{without}\heard{6}{reading}
+\piece{6}{1}{6}
+\piece{5}{1}{1}\hole{5}{2}{2}\piece{5}{3}{6}
+\piece{4}{1}{1}\hole{4}{2}{3}\piece{4}{4}{6}
+\piece{3}{1}{1}\hole{3}{2}{4}\piece{3}{5}{6}
+\piece{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{4}
+\piece{1}{1}{2}
+\foreach \i in {1,...,6} {\common{\i}{1}{1}}
+\end{tikzpicture}
+\caption{Parts of \eqref{ex:pg}. What is shared is dark. All of these things have it, but neither \word{rejected} with what it takes nor the adjunct is part of the other.}
+\label{fig:parts}
+\end{figure}
 
 \section{When something can be shared}
 \label{sec:when}
@@ -213,7 +264,7 @@ If one conjunct shares something with the rest of the sentence, the other one ha
 \ex\label{ex:eight} \emph{Domains.} What a domain does not share with the rest is self-connected. If the domain is closed, whatever it does share is also taken outside of it, but within the smallest complete thing around it.
 \end{exe}
 
-In (\ref{ex:island}b), the smallest complete thing around the adjunct is the verb phrase with the adjunct in it,\footnote{There is only one smallest complete thing around a domain, unless the domain itself is shared, or a functor that it is part of. In such a case, I take the condition to hold for each of them, but the question does not arise for any of the sentences below. Appendix~\ref{app:sharing} states both this axiom and \eqref{ex:six} in symbols.} and there, \word{papers} is also taken by \word{rejected}. In (\ref{ex:island}a), there is nothing else in the verb phrase that takes \word{window}. In \eqref{ex:atb}, the smallest complete thing around each conjunct is the coordination, so what is shared has to be taken in the other conjunct as well. In other words, what a closed domain has in common with the outside world, it has in common with its neighbours. The condition applies to one domain at a time, and this makes the right distinctions in \eqref{ex:two}:
+In (\ref{ex:island}b), the smallest complete thing around the adjunct is the verb phrase with the adjunct in it,\footnote{There is only one smallest complete thing around a domain, unless the domain itself is shared, or a functor that it is part of. In such a case, I take the condition to hold for each of them, but the question does not arise for any of the sentences below. Appendix~\ref{app:sharing} states both this axiom and \eqref{ex:six} in symbols.} and there, \word{papers} is also taken by \word{rejected}. In (\ref{ex:island}a), there is nothing else in the verb phrase that takes \word{window}. The two are compared in figure~\ref{fig:closed}. In \eqref{ex:atb}, the smallest complete thing around each conjunct is the coordination, so what is shared has to be taken in the other conjunct as well. In other words, what a closed domain has in common with the outside world, it has in common with its neighbours. The condition applies to one domain at a time, and this makes the right distinctions in \eqref{ex:two}:
 
 \begin{exe}
 \ex\label{ex:two}
@@ -225,6 +276,28 @@ In (\ref{ex:island}b), the smallest complete thing around the adjunct is the ver
 \end{exe}
 
 In (\ref{ex:two}b), the verb phrase next to the innermost adjunct, \word{had a revelation}, does not have \word{the book}. In (\ref{ex:two}c), the noun phrase with the relative clause is a closed domain, and there is nothing next to it that has \word{the shrimp}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.4cm]
+\begin{scope}
+\band{1}{1}{1}\band{1}{5.5}{6.5}
+\row{1}{the adjunct}\row{2}{what is next to it}
+\heard{1}{papers}\heard{2}{that}\heard{3}{Bob}\heard{4}{rejected}\heard{5.5}{without}\heard{6.5}{reading}
+\common{1}{1}{1}\hole{1}{2}{4.5}\piece{1}{5.5}{6.5}
+\common{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{4}
+\end{scope}
+\begin{scope}[shift={(0,-2.1)}]
+\band{1}{1}{1}\band{1}{5.75}{6.75}
+\row{1}{the adjunct}\row{2}{what is next to it}
+\heard{1}{window}\heard{2}{that}\heard{3}{Bob}\heard{3.85}{left}\heard{4.65}{the room}\heard{5.75}{without}\heard{6.75}{closing}
+\common{1}{1}{1}\hole{1}{2}{4.75}\piece{1}{5.75}{6.75}
+\stray{2}{1}\piece{2}{3.9}{4.6}
+\end{scope}
+\end{tikzpicture}
+\caption{The adjunct and the verb phrase next to it in \textup{(\ref{ex:island}b)}, above, and in \textup{(\ref{ex:island}a)}, below. The shaded areas are the closed domain. The cross shows where the verb phrase would have to have \word{window} as well.}
+\label{fig:closed}
+\end{figure}
 
 Which domains are closed is stipulated. I have assumed that adjuncts, subjects, conjuncts, embedded questions, and noun phrases with a clause in them are closed, as well as the first of two objects without a preposition. Other noun phrases in object position are open, and so are infinitives and clauses with \word{that}. This is a list of well-known islands, and nothing in the axioms explains why they should be on it.
 
@@ -306,19 +379,27 @@ There are two things that a listener has to keep track of, namely what has been 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=1.03cm,every path/.style={->,>=stealth}]
-\path[use as bounding box] (0,-.2) rectangle (14.1,1.35);
+\path[use as bounding box] (0,-1.15) rectangle (14.1,1.35);
 \begin{scope}
 \foreach \i/\w in {1/which book,2.35/does,3.25/Peter,4.15/like,4.95/and,5.85/Susan,6.8/hate} \node[font=\small,anchor=base] at (\i,0) {\emph{\w}};
 \draw (4.15,.36) to[out=130,in=50] (1.14,.36);
 \draw (6.8,.36) to[out=130,in=50] (.98,.36);
+\begin{scope}[every path/.style={}]
+\bit{1}{2.85}{4.5}\gone{1}{1.75}{2.75}\same{1}{.25}{1.7}
+\bit{2}{5.45}{7.15}\gone{2}{1.75}{5.35}\same{2}{.25}{1.7}
+\end{scope}
 \end{scope}
 \begin{scope}[shift={(8.4,0)}]
 \foreach \i/\w in {0/Peter,.9/likes,1.7/and,2.6/Susan,3.6/hates,4.95/this book} \node[font=\small,anchor=base] at (\i,0) {\emph{\w}};
 \draw (.9,.36) to[out=50,in=130] (4.97,.36);
 \draw (3.6,.36) to[out=60,in=120] (4.81,.36);
+\begin{scope}[every path/.style={}]
+\bit{1}{-.4}{1.3}\gone{1}{1.35}{4.2}\same{1}{4.25}{5.65}
+\bit{2}{2.2}{4}\gone{2}{4.02}{4.23}\same{2}{4.25}{5.65}
+\end{scope}
 \end{scope}
 \end{tikzpicture}
-\caption{What the verbs take in \textup{(\ref{ex:atb}a)} and in \textup{(\ref{ex:rnr}a)}}
+\caption{What the verbs take in \textup{(\ref{ex:atb}a)} and in \textup{(\ref{ex:rnr}a)}. The bars are the first and the second conjunct, leaving out \word{and}. What they share is dark.}
 \label{fig:rnr}
 \end{figure}
 

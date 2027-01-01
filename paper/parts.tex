@@ -28,9 +28,11 @@
 % a part as a bar over its words, a line where it has a hole, and the name of a row: \piece{row}{from}{to}
 \newcommand{\piece}[3]{\fill[black!35,rounded corners=1.5pt] (#2-.42,.02+.46*#1) rectangle (#3+.42,.3+.46*#1);}
 \newcommand{\hole}[3]{\draw[black!60,line width=.7pt,densely dotted] (#2-.58,.16+.46*#1) -- (#3+.58,.16+.46*#1);}
+% a domain as a shaded band behind its parts, drawn first: \band{highest row}{from}{to}
+\newcommand{\band}[3]{\fill[orange!22,rounded corners=2pt] (#2-.49,-.2) rectangle (#3+.49,.37+.46*#1);}
 \newcommand{\row}[2]{\node[font=\footnotesize,anchor=east] at (.35,.16+.46*#1) {#2};}
 \newcommand{\under}[3]{\node[font=\footnotesize,anchor=base] at (#1,0) {\emph{#2}\vphantom{g}}; \node[font=\scriptsize,anchor=base] at (#1,-.38) {#3};}
-\newcommand{\stray}[2]{\node[font=\normalsize,fill=white,inner sep=.5pt] at (#2,.16+.46*#1) {$\boldsymbol{\times}$};}
+\newcommand{\stray}[2]{\node[font=\normalsize,inner sep=.5pt] at (#2,.16+.46*#1) {$\boldsymbol{\times}$};}
 \title{Parts and Time\\[4pt]\large Base word order without rules}
 \author{Øystein Nilsen}
 \date{Draft, 31 December 2026. Computation and drafting by Claude (Anthropic).}
@@ -318,15 +320,17 @@ The order in (\ref{ex:sc}b) is excluded for the same reason as \word{A Dem N}. T
 \begin{tikzpicture}[x=1.24cm]
 \row{3}{the clause}\row{2}{\word{Dem}, \word{A} and \word{N}}\row{1}{\word{A} and \word{N}}
 \begin{scope}
+\band{2}{1}{1}\band{2}{4}{5}
 \under{1}{tog}{\word{Dem}}\under{2}{sam}{}\under{3}{vidio}{}\under{4}{ponosnog}{\word{A}}\under{5}{oca}{\word{N}}
 \piece{3}{1}{5}\piece{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{5}\piece{1}{4}{5}
 \end{scope}
 \begin{scope}[shift={(5.5,0)}]
+\band{2}{1}{1}\band{2}{4}{5}
 \under{1}{ponosnog}{\word{A}}\under{2}{sam}{}\under{3}{vidio}{}\under{4}{tog}{\word{Dem}}\under{5}{oca}{\word{N}}
 \piece{3}{1}{5}\piece{2}{1}{1}\hole{2}{2}{3}\piece{2}{4}{5}\piece{1}{1}{1}\hole{1}{2}{4}\stray{1}{4}\piece{1}{5}{5}
 \end{scope}
 \end{tikzpicture}
-\caption{The parts of \textup{(\ref{ex:sc}a)} and \textup{(\ref{ex:sc}b)}, if the noun phrase is a scattered domain. Words from outside of the domain may be heard in a hole, but \word{tog} is part of the domain.}
+\caption{The parts of \textup{(\ref{ex:sc}a)} and \textup{(\ref{ex:sc}b)}, if the noun phrase is a scattered domain. The shaded area is the domain. Words from outside of the domain may be heard in a hole, but \word{tog} is part of the domain.}
 \label{fig:scattered}
 \end{figure}
 
@@ -410,7 +414,33 @@ I show that there is one order for each phrase, and that it is an unbroken strin
 
 With four words, the eight orders of theorem~\ref{thm:eight} are those that \citet{an2012} derive without movement. The other six require that some phrase be complete.
 
-Differences in how a noun phrase can be split are of the same kind. Suppose for a moment that there are scattered domains, so that \eqref{ex:scattered} takes the place of axiom 7. Then there is a further choice for the word that completes the noun phrase: it can complete an unbroken domain, a scattered one, or none at all. With \word{Dem}, \word{A} and \word{N}, this makes $3^2\times 3=27$ grammars. The following holds for all of them, and for noun phrases with more words as well:
+Differences in how a noun phrase can be split are of the same kind. Suppose for a moment that there are scattered domains, so that \eqref{ex:scattered} takes the place of axiom 7. Then there is a further choice for the word that completes the noun phrase: it can complete an unbroken domain, a scattered one, or none at all. Figure~\ref{fig:kinds} shows the three kinds of noun phrases, and where a verb can be if the noun phrase has the order \word{N Dem A}. An unbroken domain cannot be split. If the noun phrase is no domain, the verb can be heard after \word{N}, which is complete, but not after \word{Dem}, which lacks something. If it is a scattered domain, the verb can be in both places. With \word{Dem}, \word{A} and \word{N}, this makes $3^2\times 3=27$ grammars. The following holds for all of them, and for noun phrases with more words as well:
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm]
+\row{3}{the whole}\row{2}{\word{Dem}, \word{A} and \word{N}}\row{1}{\word{A} and \word{N}}
+\begin{scope}
+\band{2}{1}{3}
+\heard{1}{N}\heard{2}{Dem}\heard{3}{A}\heard{4}{V}
+\piece{3}{1}{4}\piece{2}{1}{3}\piece{1}{1}{1}\hole{1}{2}{2}\piece{1}{3}{3}
+\node[font=\footnotesize] at (2.5,-.6) {an unbroken domain};
+\end{scope}
+\begin{scope}[shift={(4.5,0)}]
+\heard{1}{N}\heard{2}{V}\heard{3}{Dem}\heard{4}{A}
+\piece{3}{1}{4}\piece{2}{1}{1}\hole{2}{2}{2}\piece{2}{3}{4}\piece{1}{1}{1}\hole{1}{2}{3}\piece{1}{4}{4}
+\node[font=\footnotesize] at (2.5,-.6) {no domain};
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\band{2}{1}{2}\band{2}{4}{4}
+\heard{1}{N}\heard{2}{Dem}\heard{3}{V}\heard{4}{A}
+\piece{3}{1}{4}\piece{2}{1}{2}\hole{2}{3}{3}\piece{2}{4}{4}\piece{1}{1}{1}\hole{1}{2}{3}\piece{1}{4}{4}
+\node[font=\footnotesize] at (2.5,-.6) {a scattered domain};
+\end{scope}
+\end{tikzpicture}
+\caption{The three kinds of noun phrases, with a verb that takes them. The shaded areas are domains. The second order is also allowed if the noun phrase is a scattered domain, but not if it is an unbroken one, and the third one is only allowed if it is scattered.}
+\label{fig:kinds}
+\end{figure}
 
 \needspace{6\baselineskip}
 \begin{proposition}\label{prop:kinds}
