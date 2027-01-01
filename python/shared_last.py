@@ -3,7 +3,8 @@
 In shared_parts.py, what is shared was heard before everything that takes it. Then there is no Right Node Raising, as in Peter likes, and Susan hates, this book. But a listener has two
 things to keep track of: what has been heard, and what is still lacking. Here, the latter can be shared as well:
 
-LAST       what is shared was heard before everything that takes it, or is heard after everything that takes it
+LAST       what is shared was heard before everything that takes it, or is heard after everything that takes it. In the latter case, this goes for all of it, except for what it shares
+           with other things. Otherwise, *Peter likes the, and Susan hates, book would be allowed, since the lacks book, and so does what has been begun in the meantime
 MEANWHILE  while something is lacking, whatever is heard is part of it, or of something begun in the meantime that lacks it, too
 ONCE       what is lacking already is not lacking anew when something else lacks it
 
@@ -76,6 +77,8 @@ def good(y, on=ALL):
                 between &= ~(d & after(start - 1))
         return bool(between)
 
+    if any(first(own(z)) < max(map(top, shared[z])) for z in last):                       # all of what comes last is heard after what takes it
+        return False
     for f, a, t in parts:
         if functor(t[0]) and t[0][0] != 'has' and top(a) < top(f):                       # a is taken as it is. Then f must have been heard
             return False

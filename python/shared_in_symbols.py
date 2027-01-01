@@ -111,6 +111,9 @@ def holds(kind, takes, last=False):
     else:                                                                               # in the place of 7 and of the first part of 8'
         own = cache(lambda x: min(remains(x, shares, known)))                           # there is only one: see in_any_order()
 
+        if any(max(f) >= min(own(z)) for z in comes_last for f in takers(z)):             # all of what comes last is heard after what takes it
+            return False
+
         def awaited(x, i, j):
             begun = [(y, min(own(y))) for y in kind]
             return all(k in x or any(k in y and i < b <= k and all(w in y for w in x if w >= b) for y, b in begun) for k in range(i + 1, j + 1))

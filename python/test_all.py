@@ -777,6 +777,8 @@ class Arrows(unittest.TestCase):
         self.assertEqual(found('b', q.T('b'), q.SHIFT, q.UTEN, ('p', 'g'), '...', q.NO_VERB), ['no gap'])
         self.assertEqual([q.derives([q.C, *kissed, 'x'], on) for on in (q.ALL, ())], [True, False])                             # that Bob rejected papers, as a noun phrase
         self.assertEqual([q.derives([*kissed, *adverb, q.C, 'x']) for adverb in ([], [('v1', 'v1')])], [True, False])           # with C after the clause
+        likes = lambda l, k: [l, q.fin('x', l, q.closed('c'))]                                  # Peter likes the, and Susan hates, book. What comes last is heard after everything that takes it, all of it
+        self.assertEqual([q.derives([*likes('b', 1), *early, q.AND, *likes('m', 2), *late]) for early, late in (([], [('n', 'x'), 'n']), ([('n', 'x')], ['n']))], [True, False])
         modifier = ('v', 'v')                                                                   # V A B X, where V and B take X. If A modifies B, it does not have to take X
         self.assertEqual([len(q.structures((('x', 'v'), ('[]', a), ('x', ('[]', modifier)), 'x'), 'v')) for a in (modifier, (modifier, modifier))], [0, 1])
         strings, structures, right = q.nothing_shared(1.5, seed=1)                              # this one fails if there is a difference
@@ -870,7 +872,7 @@ class Arrows(unittest.TestCase):
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
         y, last = shared_in_symbols, shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST
-        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103, 24), (1138, 186, 98)))
+        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103, 24), (1138, 177, 98)))
         strings, structures, shared, made, _ = y.compare(3, seed=1)
         self.assertTrue(strings > shared > 0 and structures > shared and made > 0)
 
