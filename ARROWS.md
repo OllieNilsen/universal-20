@@ -3844,7 +3844,7 @@ What matters is whether the noun lacks its argument or the argument takes the no
 
 *Quantifiers.* By axiom 7, every word from a quantifier that comes first to the last word of what it takes is part of what it takes. So there is no low scope, whatever the type of the raising verb is, as long as the quantifier has its simple type.
 
-*Raising is not sharing.* In 111, movement is one phrase that is part of two things. Raising could be the same, with seem taking the subject first and then a clause that has it as a part. But then the subject of a passive or a raising verb should be able to fill a parasitic gap, as in *The papers were rejected by Bob without reading*. Engdahl (1983: 11–14) is reported to say that passives and raising do not license them. If the subject is taken once, they cannot. This is weaker than it looks, since subjects are also said not to license gaps in adjuncts that they c-command.
+*Raising is not sharing.* In 111, movement is one phrase that is part of two things. Raising could be the same, with seem taking the subject first and then a clause that has it as a part. But then the subject of a passive or a raising verb should be able to fill a parasitic gap, as in *The paper was filed after grabbing*. This is bad, in contrast to *What did Kim file after grabbing?* (van Urk 2016, who calls it a well-known difference; the observation is attributed to Engdahl 1983: 11–14). If the subject is taken once, they cannot. This is weaker than it looks, since subjects are also said not to license gaps in adjuncts that they c-command.
 
 > **Checked:** with the types for sharing, the sentence is derived, and with those of 97, it is not.
 
@@ -3852,7 +3852,7 @@ What matters is whether the noun lacks its argument or the argument takes the no
 
 > **Checked:** the 24 sentences of `names.py` get the same readings, both if the noun has to be interpreted where the function is closed and if it does not. A subject that comes last only gets high scope, as predicted in 98.
 
-*Open.* As in 95, the condition on when a noun is interpreted is stated and not derived. It uses the same notions as axiom 7, but it is not the same condition. *Not read:* Engdahl (1983), which is known through later work; van Urk (2017), *Why A-movement does not license parasitic gaps*.
+*Open.* As in 95, the condition on when a noun is interpreted is stated and not derived. It uses the same notions as axiom 7, but it is not the same condition. Van Urk explains the difference between the two kinds of movement with choice functions, which are used for something else here. This should be discussed. *Read:* van Urk (2016), *Why A-movement does not license parasitic gaps*, an abstract. *Not read:* Engdahl (1983), which is known through later work.
 
 ## Next
 

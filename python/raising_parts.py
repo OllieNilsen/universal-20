@@ -87,11 +87,11 @@ def sizes():
 x, c = 's', 't'
 SX = ('has', None, c)                                                                   # a clause with the subject in it
 AGAIN = (x, (SX, c))                                                                    # seem, were: takes the subject, and then a clause that has it as a part
-WITHOUT = lambda v: ('g', ('[]', (v, v)))                                               # without: takes reading and what it takes, and gives an adjunct, which is a closed domain
+AFTER = lambda v: ('g', ('[]', (v, v)))                                                 # after: takes grabbing and what it takes, and gives an adjunct, which is a closed domain
 TWICE = {  # name -> the words if the subject is shared, and if it is taken once
     'she seem win': ((x, AGAIN, (x, c)), (x, M, P)),
-    'papers were rejected': ((x, AGAIN, (x, c)), (x, M, P)),
-    'papers were rejected without reading': ((x, AGAIN, (x, c), WITHOUT(c), (x, 'g')), (x, M, P, WITHOUT(P), (x, 'g'))),
+    'the paper was filed': ((x, AGAIN, (x, c)), (x, M, P)),
+    'the paper was filed after grabbing': ((x, AGAIN, (x, c), AFTER(c), (x, 'g')), (x, M, P, AFTER(P), (x, 'g'))),
 }
 
 
