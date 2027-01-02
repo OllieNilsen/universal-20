@@ -3856,6 +3856,33 @@ What matters is whether the noun lacks its argument or the argument takes the no
 
 *Open.* As in 95, the condition on when a noun is interpreted is stated and not derived. It uses the same notions as axiom 7, but it is not the same condition. Van Urk explains the difference between the two kinds of movement with choice functions, which are used for something else here. This should be discussed. *Read:* van Urk (2016), *Why A-movement does not license parasitic gaps*, an abstract. *Not read:* Engdahl (1983), which is known through later work.
 
+**121. *Which* and *how*** (`python/which_and_how.py`). In 111, movement is sharing. But *Hvordan vet du om Jon får lov til å oppføre seg?* is bad, and *Hvilket problem vet du om Jon får lov til å løse?* should be fine, as it is with *ikke*. Cinque (1990) distinguishes two kinds of A-bar movement here, and Øystein Nilsen wants to keep this distinction. Earlier, it was stated in AK as supposing against passing on. In terms of parts, nothing has to be added for it.
+
+*What comes first can only be shared if it is complete.* Let *f* lack something and be heard first, before everything that takes it. By axiom 7, the next word is part of what *f* lacks, unless *f* has been taken. But what takes it has not been heard. So what it lacks has to follow, and *f* cannot be taken as it is later on. (This is in a footnote in *Shared Parts*.) So there are two cases:
+
+| | Example | How the gap is filled | What stops it |
+|---|---|---|---|
+| The filler is complete | *hvilket problem* | C takes it, and the verb takes it again | closed domains |
+| The filler stands for something that lacks something | *hvordan*, since a manner lacks a verb phrase | *hvordan* takes a clause that lacks a manner, and each word in between passes this on | the first word that does not |
+
+*Tro*, *glemme*, *håpe* and *at* pass on a manner, and *om* and the prepositions *på* and *med* do not. This is stated. A manner that has just been mentioned is like an individual, and then *hvordan* can be complete.
+
+> **Checked:** with one list of types, all 15 judgements by Øystein Nilsen from 27 December 2026 come out right, in simplified sentences. The types were written with these in view. If *hvordan* were always complete, four of the eight sentences with it would come out wrong.
+
+*What follows:*
+
+- **No closed domains are needed for *hvordan*.** *Fordi* does not pass on a manner, and this is enough.
+- **Parasitic gaps.** With *hvilket problem*, a second gap comes for free. With *hvordan*, it does not: passing on a manner hands on one, and there are two to be filled. Only a word that takes two things that both lack a manner can do this. *And* takes two things of the same kind, whatever they are, but *without* does not. So gaps for manners and properties should be possible across the board, but not in adjuncts. Postal (1993) is reported to have found this for English: parasitic gaps are limited to noun phrases, and gaps across the board are not. In Swedish, other phrases are reported to be possible (Engdahl 1983). Then *utan* would have another type there.
+- **Right Node Raising is different.** What comes last need not be complete, so a manner can be shared across *om*. No judgements yet.
+
+*What it costs:*
+
+- **Embedded questions have to be open.** *Shared Parts* has them as closed, and then *hvilket problem* could not leave them either. For Norwegian, experiments found no reliable effect of *whether*-clauses (Kush, Lohndal and Sprouse 2018, 2019). If they are open, one more of the 136 sentences in 111 comes out wrong, *shrimp that they threw away without asking why Joni wanted*. It has *why* and not *whether*, and it is in an adjunct.
+- **Adverbs after the verb.** What lacks a manner cannot wait for *yesterday* in *How did he behave yesterday?*, so the verb has to take it, as with *ikke* in *Jeg så ikke Ola*. The same goes for the first of two conjuncts with a gap for a manner.
+- **Prepositional phrases** are complete here. Then they should be able to fill parasitic gaps, which they are said not to do in English.
+
+*Open:* why some words do not pass on a manner. Negation and quantifiers do, and what is wrong there is the meaning (Abrusán 2007). *Not read:* Cinque (1990), Postal (1993), Engdahl (1983) and the experiments, which are known through later work and abstracts.
+
 ## Next
 
 *Agreed on 27 December 2026, in this order:*

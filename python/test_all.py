@@ -142,6 +142,7 @@ import simple
 import stops
 import systems
 import williams_cat
+import which_and_how
 from costs import NAMES, fit
 from derivations import all_derivations, frequencies
 from grammar import WORDS, orders
@@ -1588,6 +1589,14 @@ class Holmberg(unittest.TestCase):
             self.assertIn(f'{subject} fortalte det meg ikke', told(full, ('a',), complete=False))
         self.assertIn(bad.format('Jens'), told(full, ('a',), lift=True, leaning=True))              # leaning is not enough
         self.assertTrue(typed_clauses.derivable('x v9 a4 S Iw Ow'.split()))                       # fortalte ikke Jens meg det
+
+    def test_which_and_how(self):
+        """What is complete can be shared, and what is not has to be passed on."""
+        q = which_and_how
+        self.assertEqual([s for s, want, _ in q.DATA + [(*x, '') for x in q.MORE] if q.derives(s) != want], [])
+        self.assertEqual([bool(shared_parts.structures(ws, 'q')) for _, ws in q.AN_ADVERB], [False, False, True])
+        self.assertEqual([bool(shared_last.structures(*x[1:])) for x in q.AS_IT_IS], [False, True])
+        self.assertEqual(len(q.open_questions()), 1)
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""
