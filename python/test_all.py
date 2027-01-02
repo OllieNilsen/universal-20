@@ -732,13 +732,13 @@ class Arrows(unittest.TestCase):
         """Things can share complete parts, on four conditions, and each of them is needed. Without domains, this is AK where a word uses again what it has taken from the store."""
         q = shared_parts
         self.assertEqual((len(q.ROWS), sorted(source.strip('+') for *_, source in q.results())), (136, [
-            'AM 103b', 'AM 42a', 'AM 52b', 'D (iia)', 'D (iib)', 'D 30, 40', 'D 34b', 'D 41', 'D 7, 28', 'MSW p. 11', 'SD 25d', 'SD 7c', 'SU 9a', 'V 17a', 'V 17b', 'V 18a', 'V 25b, SD 12b', 'V 4']))
-        self.assertEqual([len(q.results(tuple(c for c in q.ALL if c != off))) for off in q.ALL], [22, 20, 22, 40])
+            'AM 103b', 'AM 42a', 'AM 52b', 'D (iia)', 'D (iib)', 'D 30, 40', 'D 34b', 'D 41', 'D 7, 28', 'H 10a', 'MSW p. 11', 'SD 25d', 'SD 7c', 'SU 9a', 'V 17a', 'V 17b', 'V 18a', 'V 25b, SD 12b', 'V 4']))
+        self.assertEqual([len(q.results(tuple(c for c in q.ALL if c != off))) for off in q.ALL], [23, 21, 23, 40])
         got = Counter((name[0] == '*', by) for _, name, words, _ in q.ROWS for by, yes in (('shared', q.derives(words)), ('supposed', q.supposed(words))) if yes)
-        self.assertEqual(got, {(False, 'shared'): 74, (False, 'supposed'): 14, (True, 'shared'): 14, (True, 'supposed'): 1})
+        self.assertEqual(got, {(False, 'shared'): 74, (False, 'supposed'): 14, (True, 'shared'): 15, (True, 'supposed'): 1})
         self.assertTrue(all(q.right(*row) for row in q.OWN) and all(q.derives(words) for _, words in q.OTHER_TYPES))
         first = [(kind, name, q.uncorrected(words), source) for kind, name, words, source in q.ROWS]        # before two types were corrected
-        self.assertEqual([len(q.results(rows=[r for r in first if r[3].startswith(plus)])) for plus in ('', '+')], [23, 18])
+        self.assertEqual([len(q.results(rows=[r for r in first if r[3].startswith(plus)])) for plus in ('', '+')], [24, 19])
         self.assertEqual([source for _, _, words, source in q.ROWS if not q.derives(words) and q.to_clauses(words)], ['AM 6', 'AM 7a', 'D 24b, 24c', 'D 24a'])
         copied = Counter(kind for kind, _, words, _ in q.ROWS if q.C in words and q.derives(words) != q.by_words(words))
         self.assertEqual(copied, {'a gap in the subject': 6, 'a gap in an object': 12, 'objects before their verbs': 1})        # none in an adjunct or across the board
@@ -751,7 +751,7 @@ class Arrows(unittest.TestCase):
         taken, asked = ('b', ('b', ('a', 'b')), ('b', 'a')), (('b', ('a', 'b')), 'b', ('b', 'a'))
         self.assertEqual([[bool(q.reuse(words, 'b', variant)) for variant in (None, 'never', 'asked')] for words in (taken, asked)], [[True, False, True], [False, False, True]])
         gaps = {name: all(q.nested(y, 1) for y in q.structures(tuple(words), 'r')) for _, name, words, _ in q.ROWS if words[0] == 'x' and q.C in words and q.derives(words)}
-        self.assertEqual(Counter((name.count('_') == 1, together) for name, together in gaps.items()), {(True, True): 15, (False, True): 3, (False, False): 62})
+        self.assertEqual(Counter((name.count('_') == 1, together) for name, together in gaps.items()), {(True, True): 15, (False, True): 3, (False, False): 63})
         ours = parts_and_time.orders(*parts_and_time.hierarchy(4))
         self.assertEqual(ours - q.marks(), {(3, 4, 1, 2), (4, 3, 1, 2)})
         self.assertEqual((len(q.marks()), len(q.marks(True)), sorted(q.marks(True) - ours)), (12, 16, [(1, 3, 2, 4), (2, 3, 1, 4), (3, 2, 1, 4), (3, 2, 4, 1)]))
@@ -764,13 +764,13 @@ class Arrows(unittest.TestCase):
         q = shared_last
         self.assertEqual((len(q.ROWS), [source for *_, source in q.results()]), (48, ['B 48', 'K 13a', 'K 19', 'M 29', 'N 163b, ON', 'ON']))
         variants = (q.ALL, ('last', 'once'), ('last', 'meanwhile'), ())
-        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(6, 16), (12, 16), (7, 16), (31, 18)])
+        self.assertEqual([(len(q.results(on)), len(q.results(on, shared_parts.ROWS))) for on in variants], [(6, 17), (12, 17), (7, 17), (31, 19)])
         self.assertEqual((len(q.LATER), [source for *_, source in q.results(rows=q.LATER)]), (39, ['O 75b', 'O 77, 78, 79', 'O 87b, 89a, 90a']))     # those that were added later
         self.assertEqual([len(q.results(on, q.LATER)) for on in variants], [3, 6, 6, 14])
         self.assertEqual((len(q.LATEST), [source for *_, source in q.results(rows=q.LATEST)]), (15, ['BK 2, 15, 21, 44, 71', 'BK 45a', 'BK 68']))      # Bachrach and Katzir
         self.assertEqual([len(q.results(on, q.LATEST)) for on in variants], [3, 6, 3, 6])
         anew = (*q.ALL, 'anew')                                                                 # if something is lacking anew in each conjunct
-        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [6, 16, 2, 3])
+        self.assertEqual([len(q.results(anew, rows)) for rows in (q.ROWS, shared_parts.ROWS, q.LATER, q.LATEST)], [6, 17, 2, 3])
         self.assertEqual(len(q.results(rows=q.BEFORE)), 4)
         self.assertEqual(q.same_orders(), (196, True))
         kissed, inside = ['b', q.T('b'), q.V('x')], {'gap': [q.P('x')], 'no gap': [q.P('m'), 'm']}      # an adjunct with and without a gap, after the object, and before it
@@ -880,7 +880,7 @@ class Arrows(unittest.TestCase):
     def test_shared_in_symbols(self):
         """The conditions on what is shared, as they are stated in the paper, give the same structures as the programs. All of these fail if there is a difference."""
         y, last = shared_in_symbols, shared_parts.ROWS + shared_last.ROWS + shared_last.LATER + shared_last.LATEST
-        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 103, 24), (1138, 177, 98)))
+        self.assertEqual((y.sentences(), y.sentences(last, True)), ((177, 104, 24), (1138, 178, 98)))
         strings, structures, shared, made, _ = y.compare(3, seed=1)
         self.assertTrue(strings > shared > 0 and structures > shared and made > 0)
 
@@ -1596,7 +1596,7 @@ class Holmberg(unittest.TestCase):
         self.assertEqual([s for s, want, _ in q.DATA + q.TWO + [(*x, '') for x in q.MORE] if q.derives(s) != want], [])
         self.assertEqual([bool(shared_parts.structures(ws, 'q')) for _, ws in q.AN_ADVERB], [False, False, True])
         self.assertEqual([bool(shared_last.structures(*x[1:])) for x in q.AS_IT_IS], [False, True])
-        self.assertEqual(len(q.open_questions()), 1)
+        self.assertEqual(len(q.closed_questions()), 1)
 
     def test_ledger(self):
         """Every Norwegian condition is needed, two of them for one sentence only."""

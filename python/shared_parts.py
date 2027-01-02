@@ -7,8 +7,8 @@ FIRST      it was heard before everything that takes it
 OPEN       after the first time, it is only taken inside what something that has it is still waiting for
 ISLAND     whatever a closed domain shares with the rest, the smallest complete thing around the domain also has outside of it. What it does not share is an unbroken string in any case
 
-C takes the filler, and then a clause that has the filler in it. The types are stipulated, and with them, which domains are closed: adjuncts, subjects, conjuncts, embedded
-questions, noun phrases with a clause in them, and the first of two bare objects.
+C takes the filler, and then a clause that has the filler in it. The types are stipulated, and with them, which domains are closed: adjuncts, subjects, conjuncts, noun
+phrases with a clause in them, and the first of two bare objects. Embedded questions were closed as well until 2 January 2027, see finding 121.
 
 SENTENCES  from the literature, with the judgments given there
 REUSE      without domains, this is AK where a word lets what it has taken from the store be used again in what it asks for
@@ -185,7 +185,7 @@ SENTENCES = {                                                                   
         ('*shrimp that they threw _ away after sulking because nobody wanted _', WHO + [V(x), W(), 'g', ('s', closed(('g', 'g'))), m, T(m, 2), V(x, 2)], '+H 10d'),
         ('*shrimp that they threw _ away without consulting the person who brought _', WHO + [V(x), W(), G('k'), A(closed('k')), n, RC], 'H 10b, D 21, SD 20b'),
         ('*shrimp that they threw _ away without confirming the rumor that we hated _', WHO + [V(x), W(), G('k'), A(closed('k')), ('s', 'n'), m, T(m, 2), V(x, 2)], '+H 10c'),
-        ('*shrimp that they threw _ away without asking why Joni wanted _', WHO + [V(x), W(), G('k'), ('s', closed('k')), m, T(m, 2), V(x, 2)], '+H 10a'),
+        ('*shrimp that they threw _ away without asking why Joni wanted _', WHO + [V(x), W(), G('k'), ('s', 'k'), m, T(m, 2), V(x, 2)], '+H 10a'),
         ('*shrimp that they threw _ away despite suspecting that we might want _ was still possible',
          WHO + [V(x), W(), ('s', 'g'), ('s', closed('k')), m, T(m, 3), V(x, 3), T('k', 2), v2], '+H 10e'),
         ('shrimp that they threw _ away after discovering _ had gone bad', WHO + [V(x), W(), ('s', 'g'), T(x, 2), v2], '+H 17a, D 34d'),

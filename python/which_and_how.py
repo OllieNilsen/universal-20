@@ -63,9 +63,9 @@ AS_IT_IS = [                                                                    
                                                    'f', fin('f', M, 't'), M), 's')]
 
 
-def open_questions():
-    """The rows of shared_parts.py that come out wrong only if embedded questions are open."""
-    rows = [(k, name, [('s', 'k') if t == ('s', closed('k')) and ' why ' in name else t for t in ws], source) for k, name, ws, source in q.ROWS]
+def closed_questions():
+    """The rows of shared_parts.py that change if embedded questions are closed, as they were at first."""
+    rows = [(k, name, [('s', closed('k')) if t == ('s', 'k') and ' why ' in name else t for t in ws], source) for k, name, ws, source in q.ROWS]
     return sorted({r[1] for r in q.results(rows=rows)} ^ {r[1] for r in q.results()})
 
 
@@ -86,4 +86,4 @@ if __name__ == '__main__':
     print('\nA manner that is shared as it is:')
     for name, ws, goal in AS_IT_IS:
         print('  %-55s %s' % (name, 'derived' if shared_last.structures(ws, goal) else '-'))
-    print('\nThe sentences of finding 111 that change if embedded questions are open:', open_questions())
+    print('\nThe sentences of finding 111 that come out right only if embedded questions are closed:', closed_questions())
