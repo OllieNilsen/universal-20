@@ -18,7 +18,10 @@ M, HAS = ('v', 'v'), ('has', None, 's')                                         
 # s is a main clause and t an embedded one. If they had the same type, fordi 'because' could take the main clause as the reason
 on = lambda t, x=M: ((x, t[0]), (x, t[1]))                                              # the type of a word that passes on that an x is lacking
 verb = lambda c: [(c, ('b', 's')), ((M, c), ('b', (M, 's')))]                           # takes a c and the subject b, and passes on a manner
+A = ('y', 'a')                                                                          # a property, as in syk 'sick'. It lacks a subject
 LEXICON = {
+    'hvor-syk': [((A, 's'), 'q')], 'man': ['b'], 'må': [fin('b', 'v', 's'), fin('b', (A, 'v'), (A, 's'))], 'se-ut': [(A, 'v')], 'se-ut*': [fin(((A, 'v'), (A, 'v')), (A, 'v'))],
+    '[føle-seg]': [closed((A, 'v'))], 'føle-seg': [(A, 'g')], 'og-v': [fin((A, 'v'), (A, 'v'), (A, 'v'))], 'uten': [('g', closed(('v', 'v')))],
     'hvordan': [((M, 's'), 'q')], 'certain-manner': ['m'], 'hvilket': ['x'], 'Cx': [('x', (HAS, 'q'))], 'Cm': [('m', (HAS, 'q'))],
     'du': ['b'], 'Jon': ['e'], 'dårlig': [M],
     'oppførte': [fin('e', M, 't'), fin('m', 'e', 't')], 'løse': [fin('x', 'e', 't')],
@@ -37,6 +40,9 @@ DATA = [                                                                        
     ('hvilket Cx du vite om Jon løse', True, 'ON'), ('hvilket Cx du angre på at Jon løse', True, 'ON'), ('hvilket Cx du håpe på at Jon løse', True, 'ON'),
     ('certain-manner Cm du angre på at Jon oppførte', True, 'ON, sort of'), ('certain-manner Cm du regne med at Jon oppførte', True, 'ON, sort of'),
     ('certain-manner Cm du gå fordi Jon oppførte', False, 'ON, "I think"'), ('du gå fordi Jon oppførte dårlig', True, 'ON, with HVORDAN as an echo')]
+TWO = [                                                                                 # judgements by Øystein Nilsen, 2 January 2027. se-ut* lacks what og makes up with the second conjunct
+    ('hvor-syk må man se-ut', True, '(a control)'), ('hvor-syk må man se-ut* og-v [føle-seg]', True, 'ON'), ('hvor-syk må man se-ut uten føle-seg', False, 'ON'),
+    ('hvor-syk må man se-ut* uten føle-seg', False, 'ON, the same')]
 MORE = [                                                                                # what the types lead one to expect
     ('hvilket Cx du løste mens Jon løse', True), ('hvilket Cx du [løste] og Jon [løse]', True), ('hvordan du sang mens Jon danset', False), ('hvordan du sang og Jon [danset]', False), ('hvordan du sang* og Jon [danset]', True), ('hvordan du sang* mens Jon danset', False),
     ('certain-manner Cm du sang mens Jon danset', True)]
@@ -44,7 +50,7 @@ MORE = [                                                                        
 
 def derives(sentence, lexicon=LEXICON):
     words = [lexicon[w] for w in sentence.split()]
-    goal = 'q' if sentence.split()[0] in ('hvordan', 'hvilket', 'certain-manner') else 's'
+    goal = 'q' if sentence.split()[0] in ('hvordan', 'hvilket', 'certain-manner', 'hvor-syk') else 's'
     return any(q.structures(ws, goal) for ws in product(*words))
 
 
@@ -64,7 +70,7 @@ def open_questions():
 
 
 if __name__ == '__main__':
-    for s, want, source in DATA:
+    for s, want, source in DATA + TWO:
         got = derives(s)
         print('%-55s %-9s %-6s %s' % (s, 'derived' if got else '-', 'ok' if got == want else 'WRONG', source))
     print('\nA second gap:')

@@ -1593,7 +1593,7 @@ class Holmberg(unittest.TestCase):
     def test_which_and_how(self):
         """What is complete can be shared, and what is not has to be passed on."""
         q = which_and_how
-        self.assertEqual([s for s, want, _ in q.DATA + [(*x, '') for x in q.MORE] if q.derives(s) != want], [])
+        self.assertEqual([s for s, want, _ in q.DATA + q.TWO + [(*x, '') for x in q.MORE] if q.derives(s) != want], [])
         self.assertEqual([bool(shared_parts.structures(ws, 'q')) for _, ws in q.AN_ADVERB], [False, False, True])
         self.assertEqual([bool(shared_last.structures(*x[1:])) for x in q.AS_IT_IS], [False, True])
         self.assertEqual(len(q.open_questions()), 1)
