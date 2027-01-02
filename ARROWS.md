@@ -3872,16 +3872,16 @@ What matters is whether the noun lacks its argument or the argument takes the no
 *What follows:*
 
 - **No closed domains are needed for *hvordan*.** *Fordi* does not pass on a manner, and this is enough.
-- **Parasitic gaps.** With *hvilket problem*, a second gap comes for free. With *hvordan*, it does not: passing on a manner hands on one, and there are two to be filled. Only a word that takes two things that both lack a manner can do this. *And* takes two things of the same kind, whatever they are, but *without* does not. So gaps for manners and properties should be possible across the board, but not in adjuncts. Postal (1993) is reported to have found this for English: parasitic gaps are limited to noun phrases, and gaps across the board are not. In Swedish, other phrases are reported to be possible (Engdahl 1983). Then *utan* would have another type there.
+- **Parasitic gaps.** With *hvilket problem*, a second gap comes for free. With *hvordan*, it does not: passing on a manner hands on one, and there are two to be filled. Only a word that takes two things that both lack a manner can do this. *And* takes two things of the same kind, whatever they are, but *without* does not. So gaps for manners and properties should be possible across the board, but not in adjuncts. Whether this is right is disputed. Cinque (1990) and Postal (1994, 2001) limit parasitic gaps to noun phrases, with examples like \**How sick did John say he felt before getting?* But Levine, Hukari and Calcagno (2001) give *How harshly do you think we can treat THEM without in turn being treated OURSELVES?* as good, with stress on the pronouns. They think that the bad ones are odd because one and the same degree has to hold of two things. All of these are quoted in Falk (2011, 3.2). In Swedish, such gaps are reported to be possible (Engdahl 1983). If *How harshly* is good, either *without* has a second type, or the manner is a certain one, and complete.
 - **Right Node Raising is different.** What comes last need not be complete, so a manner can be shared across *om*. No judgements yet.
 
 *What it costs:*
 
 - **Embedded questions have to be open.** *Shared Parts* has them as closed, and then *hvilket problem* could not leave them either. For Norwegian, experiments found no reliable effect of *whether*-clauses (Kush, Lohndal and Sprouse 2018, 2019). If they are open, one more of the 136 sentences in 111 comes out wrong, *shrimp that they threw away without asking why Joni wanted*. It has *why* and not *whether*, and it is in an adjunct.
 - **Adverbs after the verb.** What lacks a manner cannot wait for *yesterday* in *How did he behave yesterday?*, so the verb has to take it, as with *ikke* in *Jeg så ikke Ola*. The same goes for the first of two conjuncts with a gap for a manner.
-- **Prepositional phrases** are complete here. Then they should be able to fill parasitic gaps, which they are said not to do in English.
+- **Prepositional phrases** are complete here. Then they should be able to fill parasitic gaps. Falk (2011) has a bad example from Italian, *A chi hai lasciato la lettera dopo esserti rivolto?*, and a good one from English, from Levine et al.: *That's the kind of table on which it would be wrong to put expensive silverware without also putting a fancy centerpiece.*
 
-*Open:* why some words do not pass on a manner. Negation and quantifiers do, and what is wrong there is the meaning (Abrusán 2007). *Not read:* Cinque (1990), Postal (1993), Engdahl (1983) and the experiments, which are known through later work and abstracts.
+*Open:* why some words do not pass on a manner. Negation and quantifiers do, and what is wrong there is the meaning (Abrusán 2007). *Read:* Falk (2011), *Multiple-gap constructions*, section 3.2. *Not read:* Cinque (1990), Postal (1994, 2001), Engdahl (1983) and Levine et al. (2001), which are known through this and others, and the experiments, which are known through abstracts.
 
 ## Next
 
